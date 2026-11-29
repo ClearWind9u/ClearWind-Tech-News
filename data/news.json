@@ -1,7 +1,282 @@
 {
-  "lastUpdated": "2026-11-28T23:09:49.135Z",
+  "lastUpdated": "2026-11-29T14:48:50.054Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "bfe66d2e0e1c785f",
+      "title_vi": "Bẫy chi phí AWS: Tạo thừa shard Kinesis dẫn đến lãng phí tiền bạc không cần thiết",
+      "title_en": "AWS Cost Trap: Over-provisioning Kinesis shards leads to unnecessary financial waste",
+      "summary_vi": [
+        "Bài viết phân tích tâm lý phổ biến của các kỹ sư hệ thống khi cố tình tạo dư thừa số lượng shard trên dịch vụ dòng dữ liệu để tránh tình trạng nghẽn cổ chai vào ban đêm.",
+        "Thực tế triển khai cho thấy việc lạm dụng tài nguyên Cloud dự phòng như vậy có thể khiến doanh nghiệp phải gánh chịu những khoản chi phí duy trì hàng tháng vô cùng lãng phí.",
+        "Kinh nghiệm thực tiễn cho thấy đội ngũ vận hành cần phải theo dõi sát sao biểu đồ tải thực tế và áp dụng các giải pháp tự động mở rộng linh hoạt hơn."
+      ],
+      "summary_en": [
+        "The article analyzes the common psychological trap of systems engineers who intentionally over-provision data stream shards to prevent throttling issues during off-hours.",
+        "Actual deployment reality shows that misusing redundant cloud resources in this manner can force businesses to absorb extremely wasteful monthly maintenance expenses.",
+        "Practical experience suggests that operations teams must closely monitor actual load metrics and implement more flexible auto-scaling solutions instead of over-allocating."
+      ],
+      "originalTitle": "Bẫy chi phí AWS #23: Kinesis 10 shard cho chắc, trả $110/tháng cho 9 shard ngồi chơi",
+      "url": "https://viblo.asia/p/bay-chi-phi-aws-23-kinesis-10-shard-cho-chac-tra-110thang-cho-9-shard-ngoi-choi-kNLr3pyOVgA",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "AWS",
+        "Cloud Cost",
+        "Kinesis",
+        "DevOps",
+        "Cost Optimization"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T19:00:00.000Z",
+      "contentSnippet": "\"Tạo 10 shard cho chắc ăn.\" Nghe rất an toàn, và mình hiểu tâm lý đó: không ai muốn bị gọi dậy lúc 2 giờ sáng vì stream bị throttle. Nhưng thực tế là ...",
+      "authorName": "Dream",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "4950e643e6debc76",
+      "title_vi": "Tài khoản Google bị khóa do sử dụng dịch vụ trí tuệ nhân tạo Gemini",
+      "title_en": "Google account banned due to Gemini usage",
+      "summary_vi": [
+        "Sự cố hy hữu vừa ghi nhận khi nhiều người dùng bị khóa tài khoản Google vĩnh viễn chỉ vì tương tác với mô hình trí tuệ nhân tạo Gemini trong các tác vụ hàng ngày của họ.",
+        "Hệ thống kiểm duyệt tự động đã hiểu nhầm các đoạn mã lệnh và nội dung tạo sinh do người dùng nhập vào là vi phạm chính sách sử dụng, dẫn đến việc đình chỉ dịch vụ mà không có cảnh báo trước.",
+        "Sự việc này gióng lên hồi chuông cảnh báo về rủi ro khi phụ thuộc hoàn toàn vào các nền tảng đám mây tập trung và cơ chế kiểm duyệt tự động dựa trên trí tuệ nhân tạo."
+      ],
+      "summary_en": [
+        "An unexpected incident was reported as multiple users faced permanent Google account bans simply for interacting with the Gemini artificial intelligence model during their routine workflows.",
+        "Automated moderation systems mistakenly flagged user-generated prompts and content as policy violations, resulting in service suspension without any prior warnings given to the affected individuals.",
+        "This event raises serious concerns regarding the risks of relying entirely on centralized cloud platforms and automated artificial intelligence-driven content moderation mechanisms in software ecosystems."
+      ],
+      "originalTitle": "Google account banned due to Gemini usage",
+      "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Gemini",
+        "Google",
+        "Cloud",
+        "Security"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T14:01:07.000Z",
+      "contentSnippet": "Google account banned due to Gemini usage",
+      "authorName": "tarr11",
+      "upvotes": 100,
+      "commentsCount": 52
+    },
+    {
+      "id": "e28573378df7232a",
+      "title_vi": "Elon Musk và Yann LeCun tranh cãi về việc đặt trung tâm dữ liệu AI trong không gian: Thách thức tản nhiệt là rào cản lớn nhất",
+      "title_en": "Elon Musk and Yann LeCun Debate Orbiting AI Data Centers: Thermal Dissipation Remains the Ultimate Bottleneck",
+      "summary_vi": [
+        "Elon Musk và nhà khoa học AI Yann LeCun vừa có cuộc tranh luận sôi nổi về tính khả thi của việc xây dựng các trung tâm dữ liệu trí tuệ nhân tạo trên quỹ đạo ngoài không gian.",
+        "Tranh cãi tập trung vào định luật nhiệt động lực học khi môi trường chân không không hỗ trợ tản nhiệt bằng đối lưu, khiến việc làm mát các cụm máy chủ siêu lớn trở thành bài toán cực kỳ nan giải.",
+        "Cuộc tranh luận này mang lại góc nhìn thực tế về giới hạn vật lý của cơ sở hạ tầng điện toán đám mây quy mô lớn, buộc các kỹ sư phải cân nhắc kỹ lưỡng giữa năng lượng mặt trời dồi dào và chi phí vận hành tản nhiệt."
+      ],
+      "summary_en": [
+        "Elon Musk and AI scientist Yann LeCun recently engaged in a lively debate regarding the feasibility of deploying artificial intelligence data centers in orbital space.",
+        "The discussion centers on thermodynamic laws in a vacuum environment where convection cooling is absent, making thermal management for massive server clusters an extremely difficult engineering challenge.",
+        "This debate provides a realistic perspective on the physical limits of large-scale cloud infrastructure, forcing engineers to carefully weigh abundant solar energy against complex cooling operational costs."
+      ],
+      "originalTitle": "Musk và LeCun tranh cãi chuyện đặt trung tâm dữ liệu AI trên quỹ đạo: nhiệt thải mới là cửa ải",
+      "url": "https://tinhte.vn/thread/musk-va-lecun-tranh-cai-chuyen-dat-trung-tam-du-lieu-ai-tren-quy-dao-nhiet-thai-moi-la-cua-ai.4196885/",
+      "sourceName": "Tinh Tế",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Data Center",
+        "Cloud Computing",
+        "Hardware",
+        "SpaceTech"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T13:06:29.000Z",
+      "contentSnippet": "Cuối tuần này, Elon Musk, giám đốc điều hành SpaceX, và Yann LeCun đã công khai tranh cãi về ý tưởng đặt trung tâm dữ liệu AI lên quỹ đạo. Phần dễ đồng ý là ngoài không gian có nhiều ánh sáng Mặt...",
+      "authorName": "sonradio",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f1d35f122b1b73fb",
+      "title_vi": "Các ưu đãi công nghệ tốt nhất bạn có thể mua cho mùa mua sắm Cyber Monday",
+      "title_en": "The best Cyber Monday deals you can already shop",
+      "summary_vi": [
+        "Dịp mua sắm Cyber Monday mang đến cơ hội cuối cùng trong năm để người dùng sở hữu các thiết bị công nghệ, phần cứng và phụ kiện yêu thích với mức giá ưu đãi lớn trước kỳ nghỉ lễ.",
+        "Nhiều sản phẩm phần cứng mới nhất từ máy tính xách tay trang bị chip xử lý tiên tiến, thiết bị đeo thông minh tích hợp trí tuệ nhân tạo cho đến các dòng màn hình chơi đỗ cao cấp đều được giảm giá mạnh.",
+        "Sự kiện này giúp các kỹ sư và người yêu công nghệ tiếp cận các giải pháp phần cứng tối ưu với chi phí hợp lý, phục vụ hiệu quả cho công việc lập trình và trải nghiệm số."
+      ],
+      "summary_en": [
+        "The Cyber Monday shopping event provides a final opportunity for users to acquire favorite tech devices, hardware, and accessories at significant discounts before the holiday season.",
+        "Many latest hardware products ranging from laptops equipped with advanced processors, smart wearables integrated with artificial intelligence to high refresh rate gaming monitors are heavily discounted.",
+        "This event helps engineers and technology enthusiasts access optimal hardware solutions at reasonable costs, effectively supporting programming work and digital experiences."
+      ],
+      "originalTitle": "The best Cyber Monday deals you can already shop",
+      "url": "https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Tech Deals",
+        "Hardware",
+        "Cyber Monday",
+        "Gadgets"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-11-29T12:21:28.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268838_BF_CM_SUNDAY_Headers_CVirginia.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Cyber Monday is just around the corner, giving you one last chance to save big on our favorite goods and gear before the holidays. We’ve been monitoring the deal landscape since Black Friday kicked off in earnest, and the good news is that not much has changed since then. Many of the best deals are ",
+      "authorName": "Cameron Faulkner",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e09fea4724dace89",
+      "title_vi": "Đội robot hình người tích hợp trí tuệ nhân tạo phân loại một nghìn năm trăm bưu kiện mỗi giờ",
+      "title_en": "AI-Integrated Humanoid Robot Fleet Sorts Fifteen Hundred Parcels Per Hour",
+      "summary_vi": [
+        "Hệ thống gồm bốn mươi lăm robot hình người tích hợp trí tuệ nhân tạo do công ty công nghệ Trung Quốc Robotera phát triển đang vận hành trực tiếp tại trung tâm logistics của bưu điện Trung Quốc ở thành phố Hàng Châu.",
+        "Các robot này sử dụng thuật toán máy học tiên tiến để tự động nhận diện và phân loại bưu kiện với tốc độ cao, giúp tối ưu hóa luồng công việc và nâng cao hiệu suất xử lý đơn hàng lên hai mươi lăm phần trăm.",
+        "Ứng dụng này minh họa rõ nét xu hướng tự động hóa nhà kho bằng robot thông minh, mở ra tiềm năng lớn cho việc ứng dụng trí tuệ nhân tạo vào chuỗi cung ứng và kỹ thuật hậu cần toàn cầu."
+      ],
+      "summary_en": [
+        "A fleet of forty-five AI-integrated humanoid robots developed by Chinese tech firm Robotera is currently operating live at the China Post logistics center located in the city of Hangzhou.",
+        "These robots utilize advanced machine learning algorithms to automatically identify and sort parcels at high speeds, effectively optimizing workflow and boosting order processing efficiency by twenty-five percent.",
+        "This real-world deployment clearly illustrates the growing trend of warehouse automation using smart robotics, unlocking significant potential for applying artificial intelligence to global supply chains and logistics engineering."
+      ],
+      "originalTitle": "Đội robot hình người phân loại 1.500 bưu kiện mỗi giờ",
+      "url": "https://vnexpress.net/doi-robot-hinh-nguoi-phan-loai-1-500-buu-kien-moi-gio-5150240.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Robotics",
+        "Machine Learning",
+        "Automation",
+        "Logistics"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T11:28:51.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/29/6393121609276682405811249-1795-4086-2509-1795944269.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=cIY461Etfh2YsAslaP_ACg",
+      "contentSnippet": "45 robot hình người M7 tích hợp AI của công ty Trung Quốc Robotera làm việc tại trung tâm logistics của China Post ở Hàng Châu, giúp phân loại bưu kiện tăng 25%.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "5e3b6c9f20fc1150",
+      "title_vi": "Giao thức ACP của Google Antigravity khi dùng tác nhân tùy chỉnh tiêu tốn hạn mức gấp bốn lần cho mỗi token",
+      "title_en": "Google Antigravity ACP using custom-agent consumes 4x quota per token",
+      "summary_vi": [
+        "Các kỹ sư phần mềm phát hiện ra rằng việc sử dụng tác nhân tùy chỉnh trên nền tảng giao thức ACP của Google Antigravity đang dẫn đến tình trạng tiêu thụ hạn mức tài nguyên tăng gấp bốn lần cho mỗi token được xử lý.",
+        "Vấn đề cốt lõi xuất phát từ cơ chế phân bổ và xử lý ngữ cảnh bổ sung khi cấu hình các tác nhân tùy chỉnh, khiến hệ thống phải gánh thêm chi phí tính toán và tiêu tốn hạn mức API nhanh hơn đáng kể so với thông thường.",
+        "Hiện tượng này đặt ra bài toán tối ưu hóa quan trọng cho các nhà phát triển khi xây dựng ứng dụng tích hợp AI, đòi hỏi cần có các giải pháp giám sát hạn mức chặt chẽ nhằm tránh phát sinh chi phí vận hành bất ngờ."
+      ],
+      "summary_en": [
+        "Software engineers have discovered that utilizing custom agents on the Google Antigravity ACP protocol platform results in consuming four times the resource quota for every single processed token.",
+        "The core issue stems from the allocation and processing mechanism of additional context when configuring custom agents, forcing the system to bear extra computational overhead and deplete API quotas significantly faster.",
+        "This phenomenon poses a crucial optimization challenge for developers building AI-integrated applications, requiring strict quota monitoring solutions to prevent unexpected operational cost overruns."
+      ],
+      "originalTitle": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google",
+        "AI",
+        "API",
+        "Cloud",
+        "Software Engineering"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T10:46:31.000Z",
+      "contentSnippet": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "authorName": "bloopernova",
+      "upvotes": 273,
+      "commentsCount": 126
+    },
+    {
+      "id": "3da80bf3239e3621",
+      "title_vi": "Công ty khởi nghiệp Warp hủy bỏ bài kiểm tra lập trình tại nhà do ứng viên lạm dụng trí tuệ nhân tạo",
+      "title_en": "Startup Warp Drops Take-Home Coding Tests Due to Candidate AI Overreliance",
+      "summary_vi": [
+        "Công ty khởi nghiệp Mỹ Warp quyết định chấm dứt hoàn toàn các bài kiểm tra lập trình tại nhà trong quy trình tuyển dụng kỹ sư phần mềm sau khi phát hiện phần lớn ứng viên lạm dụng công cụ trí tuệ nhân tạo.",
+        "Sự bùng nổ của các mô hình ngôn ngữ lớn khiến các sản phẩm bài tập về nhà do ứng viên nộp trở nên đồng nhất, mất đi tính sáng tạo và không còn phản ánh chính xác năng lực thực tế của từng cá nhân.",
+        "Sự thay đổi này buộc các doanh nghiệp công nghệ phải chuyển hướng sang hình thức phỏng vấn trực tiếp và đánh giá thực chiến nhằm sàng lọc chính xác nhân sự tài năng trong kỷ nguyên tự động hóa hiện nay."
+      ],
+      "summary_en": [
+        "US-based startup Warp decided to completely eliminate take-home coding assessments in its software engineer hiring process after discovering that the vast majority of applicants were heavily abusing artificial intelligence tools.",
+        "The rapid advancement of large language models caused submitted homework assignments to become remarkably uniform, stripping away individual creativity and failing to accurately reflect the actual technical competence of candidates.",
+        "This strategic shift forces technology enterprises to pivot toward live interviews and practical evaluations to effectively filter out genuine engineering talent in the current era of widespread automation."
+      ],
+      "originalTitle": "Startup bỏ kiểm tra tuyển dụng tại nhà vì ứng viên lạm dụng AI",
+      "url": "https://vnexpress.net/startup-bo-kiem-tra-tuyen-dung-tai-nha-vi-ung-vien-lam-dung-ai-5150187.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "AI",
+        "Software Engineering",
+        "Hiring",
+        "Recruitment",
+        "Artificial Intelligence"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T06:15:27.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/29/softwaredeveloper1177581590711-6749-3244-1795926351.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=qdUUppZq1UUaCAbmTDb6lw",
+      "contentSnippet": "Startup Mỹ Warp hiện tuyển dụng thông qua phỏng vấn trực tiếp và bỏ bài kiểm tra tại nhà vì ứng viên phụ thuộc vào AI, tạo ra các sản phẩm \"y hệt nhau\".",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b24a9374cfcf8dee",
+      "title_vi": "Giải pháp ứng dụng trí tuệ nhân tạo và cảm biến trong kiểm soát nền đất đường sắt tốc độ cao",
+      "title_en": "Application of Artificial Intelligence and Sensors in Ground Control for High-Speed Railways",
+      "summary_vi": [
+        "Dự án xây dựng tuyến đường sắt tốc độ cao tại Việt Nam đang thu hút nhiều sự quan tâm với các giải pháp kỹ thuật tiên tiến từ các chuyên gia quốc tế.",
+        "Các chuyên gia đã đề xuất phương pháp tích hợp hệ thống cảm biến thông minh kết hợp thuật toán trí tuệ nhân tạo để tính toán và tự động bơm vữa xử lý nền đất yếu.",
+        "Việc ứng dụng công nghệ tự động hóa và phân tích dữ liệu lớn giúp nâng cao độ an toàn cấu trúc, mang lại bài học quan trọng cho việc phát triển hạ tầng số."
+      ],
+      "summary_en": [
+        "The construction project of the high-speed railway in Vietnam is attracting significant attention with advanced technical solutions proposed by international experts.",
+        "Experts have suggested the integration of smart sensor systems combined with artificial intelligence algorithms to calculate and automatically inject grout for weak soil treatment.",
+        "The application of automation technology and big data analytics helps improve structural safety, offering crucial lessons for the development of digital infrastructure."
+      ],
+      "originalTitle": "Giải pháp kiểm soát nền đất khi Việt Nam làm đường sắt tốc độ cao",
+      "url": "https://vnexpress.net/giai-phap-kiem-soat-nen-dat-khi-viet-nam-lam-duong-sat-toc-do-cao-5150127.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "IoT",
+        "Sensors",
+        "Automation",
+        "Big Data"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-11-29T01:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/29/dsc-jpg-1795915373-2535-1795915393.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=IBMY9cVlBuADIrS_HE5_Kw",
+      "contentSnippet": "Chuyên gia Nhật Bản gợi ý đặt cảm biến, lưới dưới lớp đá những khu vực đất yếu, còn nhà khoa học Trung Quốc bày cách dùng AI tính toán, bơm vữa chôn dưới đất.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "c521b3de9b4635e8",
       "title_vi": "Điều khiển độ sáng dải đèn LED hồ cá bằng phương pháp điều chế độ rộng xung trên Raspberry Pi bằng Python",
@@ -8187,281 +8462,6 @@
       "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/fenix8Pro3.jpg?quality=90&strip=all&crop=0,0,100,100",
       "contentSnippet": "Black Friday has become a shopping season of its own, with retailers once again offering discounts well ahead of the actual shopping holiday. We’ve already rounded up some of the best early Black Friday deals we’ve come across, but if you’re looking to save on outdoor gear or pick up something for a",
       "authorName": "Sheena Vasani",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "6c2539c06ead4df2",
-      "title_vi": "Thành viên hội đồng quản trị OpenAI từng sa thải Sam Altman nhận định rằng chúng ta vẫn chưa thể đặt trọn niềm tin vào các lãnh đạo công nghệ trí tuệ nhân tạo",
-      "title_en": "The OpenAI board member who fired Sam Altman says we still can’t trust AI CEOs",
-      "summary_vi": [
-        "Helen Toner, cựu thành viên hội đồng quản trị OpenAI, chia sẻ góc nhìn chiến lược về những thách thức trong việc kiểm soát an toàn trí tuệ nhân tạo khi các phòng thí nghiệm chạy đua thương mại hóa.",
-        "Cuộc thảo luận đi sâu vào các cơ chế kỹ thuật như tự cải thiện đệ quy và khả năng tự trị của các mô hình ngôn ngữ lớn, đồng thời phân tích khoảng cách giữa năng lực thực tế của AI và nhận thức lập pháp.",
-        "Bài học cốt lõi cho ngành kỹ sư phần mềm là sự cần thiết phải xây dựng các tiêu chuẩn kiểm soát rủi ro nghiêm ngặt hơn trước khi triển khai các hệ thống trí tuệ nhân tạo thế hệ tiếp theo."
-      ],
-      "summary_en": [
-        "Helen Toner, former OpenAI board member, shares strategic insights on the challenges of artificial intelligence safety governance as leading laboratories rush toward commercialization.",
-        "The discussion delves into technical mechanisms such as recursive self-improvement and large language model autonomy, analyzing the gap between actual AI capabilities and legislative awareness.",
-        "The core takeaway for software engineers is the critical need to establish stricter risk control standards before deploying the next generation of artificial intelligence systems."
-      ],
-      "originalTitle": "The OpenAI board member who fired Sam Altman says we still can’t trust AI CEOs",
-      "url": "https://www.theverge.com/podcast/1032907/helen-toner-openai-cset-ai-safety-policy-interview",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "OpenAI",
-        "Machine Learning",
-        "AI Safety",
-        "Anthropic"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-11-14T15:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/DCD-Helen-Toner.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Today, I’m talking with Helen Toner, the executive director of the Center for Security and Emerging Technology at Georgetown University. This episode is part two of our series on AI in real life. Helen is a well-known figure in the AI safety and policy community, though she is perhaps best known for",
-      "authorName": "Nilay Patel",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b49f89710d0140cc",
-      "title_vi": "Acer Nitro ProPanel (ANV16-12) - Tích hợp card đồ họa RTX 3050 và màn hình 100% sRGB cho công việc đồ họa",
-      "title_en": "Acer Nitro ProPanel (ANV16-12) Integrates RTX 3050 GPU and 100% sRGB Display for Graphic Design Workloads",
-      "summary_vi": [
-        "Hãng Acer vừa cho ra mắt dòng máy tính xách tay Acer Nitro ProPanel phiên bản mã ANV16-I12 nhằm đáp ứng tối ưu các yêu cầu khắt khe của người dùng làm công việc sáng tạo hình ảnh kỹ thuật số.",
-        "Thiết bị được trang bị bộ xử lý đồ họa mạnh mẽ NVIDIA GeForce RTX 3050 kết hợp màn hình hiển thị đạt chuẩn một trăm phần trăm dải màu sRGB giúp tái tạo màu sắc chính xác cho việc chỉnh sửa ảnh.",
-        "Sản phẩm mang lại giải pháp phần cứng kinh tế và hiệu quả cho các nhà thiết kế đồ họa trẻ tuổi cùng những người chuyên biên tập video cần độ chuẩn xác cao trong từng khung hình."
-      ],
-      "summary_en": [
-        "Acer has recently introduced the Acer Nitro ProPanel laptop model ANV16-I12 to optimally meet the rigorous demands of digital content creators and visual artists.",
-        "The device is equipped with a powerful NVIDIA GeForce RTX 3050 graphics processing unit paired with a 100 percent sRGB color gamut display ensuring precise color reproduction for photo editing.",
-        "This product delivers a cost-effective and efficient hardware solution for young graphic designers and video editors who require high accuracy in every single video frame."
-      ],
-      "originalTitle": "Acer Nitro ProPanel (ANV16-12) - Kết hợp RTX 3050 và màn hình 100% sRGB cho nhu cầu thiết kế đồ họa",
-      "url": "https://genk.vn/acer-nitro-propanel-anv16-12-ket-hop-rtx-3050-va-man-hinh-100-srgb-cho-nhu-cau-thiet-ke-do-hoa-165261114202038875.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Acer",
-        "RTX 3050",
-        "Hardware",
-        "Graphic Design",
-        "Laptop"
-      ],
-      "hotScore": 78,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-11-14T13:30:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/14/avatar1794662445550-17946624459292046474873.jpg",
-      "contentSnippet": "Bên cạnh khả năng chơi game, laptop gaming ngày nay còn được người dùng lựa chọn cho các công việc sáng tạo nội dung.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c01bdbf1824b2103",
-      "title_vi": "12 plugin DeepSeek Harness: lựa chọn thông minh qua bài kiểm tra thực tế thay vì danh sách tính năng",
-      "title_en": "Twelve DeepSeek Harness Plugins: Choosing via Practical Tests Instead of Feature Lists",
-      "summary_vi": [
-        "Bài viết phân tích mười hai plugin trong hệ thống DeepSeek Harness tuy có giao diện tương đồng nhưng mang lại hiệu năng thực tế hoàn toàn khác biệt đối với các nhà phát triển phần mềm.",
-        "Tác giả đề xuất phương pháp đánh giá năng lực các công cụ hỗ trợ trí tuệ nhân tạo thông qua các bài kiểm tra thực tế thay vì dựa vào các thông số kỹ thuật được liệt kê trên giấy tờ.",
-        "Cách tiếp cận này giúp các kỹ sư phần mềm tối ưu hóa quy trình làm việc, lựa chọn đúng đắn các công cụ bổ trợ phù hợp nhất cho dự án lập trình thực tế của họ."
-      ],
-      "summary_en": [
-        "The article analyzes twelve plugins within the DeepSeek Harness ecosystem that share similar user interfaces yet deliver vastly different practical performance for software developers.",
-        "The author proposes evaluating the capabilities of artificial intelligence support tools through practical benchmarks rather than relying solely on specifications listed on paper.",
-        "This approach helps software engineers optimize their workflows and select the most appropriate auxiliary tools for their real-world programming projects effectively."
-      ],
-      "originalTitle": "12 plugin DeepSeek Harness: chọn bằng bài kiểm tra nhỏ, không bằng danh sách tính năng",
-      "url": "https://viblo.asia/p/12-plugin-deepseek-harness-chon-bang-bai-kiem-tra-nho-khong-bang-danh-sach-tinh-nang-ZoJjeOpA4Y7",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "DeepSeek",
-        "AI Plugins",
-        "Software Engineering",
-        "Developer Tools"
-      ],
-      "hotScore": 85,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T10:43:22.000Z",
-      "contentSnippet": "Mười hai plugin trên trang DeepSeek Harness trông giống nhau ở chỗ đều có tên, mô tả và công tắc bật tắt. Nhưng tác động của chúng rất khác: một plu...",
-      "authorName": "crboluo",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "60216ba63c785975",
-      "title_vi": "Chuyển đổi OpenAI Python SDK sang API tương thích: Năm lỗi phổ biến khi thay đổi Base URL và mô hình",
-      "title_en": "Migrating OpenAI Python SDK to Compatible APIs: Five Common Mistakes When Changing Base URL and Models",
-      "summary_vi": [
-        "Các dự án lập trình Python hiện đại thường tận dụng OpenAI SDK để kết nối với nhiều dịch vụ trí tuệ nhân tạo khác nhau mà không cần viết lại toàn bộ mã nguồn hệ thống từ đầu.",
-        "Quá trình thay đổi cấu hình cơ sở bao gồm việc điều chỉnh địa chỉ URL kết nối và tên mô hình sao cho tương thích chính xác với các nhà cung cấp dịch vụ thay thế.",
-        "Việc nhận diện sớm năm lỗi kỹ thuật phổ biến giúp các kỹ sư phần mềm tối ưu hóa thời gian phát triển và đảm bảo tính ổn định cao cho ứng dụng tích hợp."
-      ],
-      "summary_en": [
-        "Modern Python programming projects typically leverage the OpenAI SDK to connect with various artificial intelligence services without rewriting the entire system source code from scratch.",
-        "The process of modifying core configurations involves adjusting endpoint connection URLs and model names to accurately match alternative service providers.",
-        "Early identification of five common technical errors helps software engineers optimize development time and ensure high stability for integrated enterprise applications."
-      ],
-      "originalTitle": "Chuyển OpenAI Python SDK sang API tương thích: 5 lỗi thường gặp khi đổi Base URL và model",
-      "url": "https://viblo.asia/p/chuyen-openai-python-sdk-sang-api-tuong-thich-5-loi-thuong-gap-khi-doi-base-url-va-model-2vJPdvXnJeK",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Python",
-        "OpenAI SDK",
-        "API",
-        "Software Development",
-        "Artificial Intelligence"
-      ],
-      "hotScore": 88,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T10:31:35.000Z",
-      "contentSnippet": "Một dự án Python đang dùng OpenAI SDK thường không cần viết lại toàn bộ lớp gọi API khi chuyển sang một dịch vụ tương thích OpenAI. Thông thường chỉ...",
-      "authorName": "crboluo",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "5cc94f3c706f97a8",
-      "title_vi": "Sự khác biệt giữa Local API và CDP khi tự động hóa hàng trăm hồ sơ trình duyệt",
-      "title_en": "Differences Between Local API and CDP When Automating Hundreds of Browser Profiles",
-      "summary_vi": [
-        "Một lập trình viên tại Hà Nội gặp sự cố treo tiến trình khi sử dụng Playwright để tự động hóa việc mở đồng thời hai trăm hồ sơ trình duyệt, gây gián đoạn nghiêm trọng cho toàn bộ hệ thống.",
-        "Phân tích kỹ thuật chỉ ra rằng việc lạm dụng tự động hóa cấp độ giao diện người dùng trên quy mô lớn tiêu tốn lượng lớn tài nguyên phần cứng và gây mất ổn định trình duyệt.",
-        "Giải pháp tối ưu là chuyển dịch kiến trúc sang sử dụng Local API hoặc Chrome DevTools Protocol để tương tác trực tiếp hiệu quả hơn, giúp tối ưu hóa hiệu suất và độ bền vững."
-      ],
-      "summary_en": [
-        "A developer in Hanoi encountered process crashes while using Playwright to automate the simultaneous opening of two hundred browser profiles, causing severe system disruptions.",
-        "Technical analysis indicates that abusing high-level user interface automation at scale consumes excessive hardware resources and compromises overall browser stability.",
-        "The optimal solution involves shifting the architecture to leverage Local API or Chrome DevTools Protocol for direct interaction, significantly improving performance and reliability."
-      ],
-      "originalTitle": "Local API và CDP khác nhau thế nào khi tự động hóa hàng trăm hồ sơ?",
-      "url": "https://viblo.asia/p/local-api-va-cdp-khac-nhau-the-nao-khi-tu-dong-hoa-hang-tram-ho-so-8X4EjB0AJN2",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Playwright",
-        "Automation",
-        "Browser Profiles",
-        "CDP",
-        "Local API"
-      ],
-      "hotScore": 88,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T10:25:26.000Z",
-      "contentSnippet": "Một bạn dev ở Hà Nội nhắn cho mình đoạn log dài cả màn hình. Bạn ấy viết script Playwright để mở 200 hồ sơ, chạy được khoảng 20 cái thì tiến trình tre...",
-      "authorName": "Lý Chính Dân",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "24cbb9eedf315e2e",
-      "title_vi": "Hệ thống trí tuệ nhân tạo tự động giám sát các giao dịch chuyển tiền rủi ro cao từ ngày 15 tháng 11",
-      "title_en": "Artificial intelligence systems automatically monitor high-risk money transfer transactions starting November 15",
-      "summary_vi": [
-        "Các hệ thống trí tuệ nhân tạo tự động bắt đầu triển khai giám sát chặt chẽ các giao dịch chuyển tiền trực tuyến với ngưỡng giá trị lớn áp dụng cho cả khách hàng cá nhân và tổ chức.",
-        "Cơ chế hoạt động kỹ thuật dựa trên việc phân tích luồng dữ liệu thời gian thực để phát hiện các mẫu giao dịch vượt định mức quy định và tự động gắn cờ rủi ro cao.",
-        "Việc tích hợp trí tuệ nhân tạo vào hệ thống thanh toán đặt ra yêu cầu cao cho các kỹ sư phần mềm trong việc tối ưu hóa thuật toán phát hiện gian lận và bảo mật dữ liệu tài chính."
-      ],
-      "summary_en": [
-        "Automated artificial intelligence systems are beginning to deploy strict monitoring of online money transfer transactions with large value thresholds applied to both individual and corporate customers.",
-        "The technical operating mechanism relies on real-time data stream analysis to detect transaction patterns exceeding regulatory limits and automatically flag high-risk activities.",
-        "Integrating artificial intelligence into payment systems poses high demands for software engineers in optimizing fraud detection algorithms and securing financial data."
-      ],
-      "originalTitle": "Từ ngày mai (15/11), có quy định mới áp dụng với các giao dịch chuyển tiền từ 10 triệu, 50 triệu, 100 triệu đồng,... sau",
-      "url": "https://genk.vn/tu-ngay-mai-15-11-co-quy-dinh-moi-ap-dung-voi-cac-giao-dich-chuyen-tien-tu-10-trieu-50-trieu-100-trieu-dong-sau-165261114171518816.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Cybersecurity",
-        "Fintech",
-        "Machine Learning",
-        "Data Security"
-      ],
-      "hotScore": 88,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T10:15:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/14/avatar1794651169841-1794651170311368808007.jpg",
-      "contentSnippet": "Các hệ thống AI tự động thực hiện giao dịch chuyển tiền trên 10 triệu đồng/lần hoặc tổng giá trị trên 20 triệu đồng/ngày đối với cá nhân, trên 50 triệu đồng/lần hoặc 100 triệu đồng/ngày đối với tổ chức sẽ bị xếp vào nhóm rủi ro cao.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "68e91d14542a0a1e",
-      "title_vi": "Cách build và đưa ứng dụng iOS lên App Store từ hệ điều hành Windows mà không cần mua máy Mac",
-      "title_en": "How to build and deploy iOS applications to the App Store from Windows without buying a Mac",
-      "summary_vi": [
-        "Bài viết hướng dẫn lập trình viên phát triển ứng dụng di động xây dựng và xuất bản phần mềm iOS trực tiếp từ môi trường Windows mà không cần đầu tư thiết bị Mac đắt đỏ.",
-        "Giải pháp kỹ thuật tận dụng các dịch vụ đám mây và công cụ biên dịch từ xa giúp xử lý mã nguồn Swift, Flutter hoặc React Native một cách mượt mà và hiệu quả.",
-        "Phương pháp này giúp tối ưu hóa chi phí phần cứng đáng kể cho các lập trình viên tự do và doanh nghiệp nhỏ khi tham gia hệ sinh thái ứng dụng Apple."
-      ],
-      "summary_en": [
-        "The article guides mobile developers on how to build and publish iOS software directly from a Windows environment without investing in expensive Mac hardware.",
-        "The technical solution leverages cloud services and remote compilation tools to handle Swift, Flutter, or React Native source code smoothly and efficiently.",
-        "This method significantly optimizes hardware costs for independent developers and small businesses entering the Apple application ecosystem."
-      ],
-      "originalTitle": "Cách build và đưa ứng dụng iOS lên App Store từ Windows (không cần mua Mac)",
-      "url": "https://viblo.asia/p/cach-build-va-dua-ung-dung-ios-len-app-store-tu-windows-khong-can-mua-mac-oKLnqObNJQO",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "iOS",
-        "Windows",
-        "App Store",
-        "Flutter",
-        "React Native"
-      ],
-      "hotScore": 88,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T09:37:34.000Z",
-      "contentSnippet": "Bạn đã làm xong app. Có thể là Flutter hoặc React Native, bản Android đã lên Google Play rồi. Hoặc là một project Swift nhỏ bạn viết trong VS Code. Rồ...",
-      "authorName": "Anna Skokova",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "7d93dcc5f3851e61",
-      "title_vi": "Microsoft mất gần một ngày khắc phục sự cố ngừng trệ dịch vụ do vòng lặp quá tải mạng",
-      "title_en": "Microsoft takes nearly 24 hours to resolve major outage caused by cascading network overload loop",
-      "summary_vi": [
-        "Tập đoàn công nghệ Microsoft đã mất gần một ngày để hoàn tất quá trình khôi phục các dịch vụ trực tuyến quan trọng như Outlook, Teams và Copilot sau một sự cố gián đoạn diện rộng trên toàn cầu.",
-        "Nguyên nhân ban đầu bắt nguồn từ lỗi nâng cấp mạng và thay đổi cấu hình, sau đó nhanh chóng leo thang do các máy chủ hoạt động phải gánh thêm lưu lượng từ hệ thống lỗi, tạo ra vòng lặp quá tải dây chuyền.",
-        "Sự cố này gióng lên hồi chuông cảnh báo cho các kỹ sư hệ thống và nhà quản trị hạ tầng cloud về tầm quan trọng của việc thiết kế cơ chế chịu lỗi và kiểm soát lưu lượng đột biến trong kiến trúc mạng phân tán."
-      ],
-      "summary_en": [
-        "Tech giant Microsoft spent nearly a day fully restoring critical online services including Outlook, Teams, and Copilot following a massive and unexpected global service disruption affecting enterprise users.",
-        "The root cause stemmed from a network upgrade and configuration change, which quickly escalated when operational servers absorbed traffic from failed nodes, creating a severe cascading overload loop during recovery.",
-        "This significant incident serves as a crucial wake-up call for system engineers and cloud administrators regarding the vital importance of fault tolerance and traffic spike management in distributed network architectures."
-      ],
-      "originalTitle": "Microsoft mất gần 24 giờ khắc phục sự cố, chuyên gia hé lộ “vòng lặp tử thần” khiến hệ thống càng sửa càng quá tải",
-      "url": "https://genk.vn/microsoft-mat-gan-24-gio-khac-phuc-su-co-chuyen-gia-he-lo-vong-lap-tu-than-khien-he-thong-cang-sua-cang-qua-tai-16526111413454657.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Microsoft",
-        "Cloud Computing",
-        "Network Architecture",
-        "System Outage",
-        "DevOps"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-14T07:45:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/14/avatar1794638732411-1794638732844199438242-81-0-1331-2000-crop-1794638742084489737852.jpg",
-      "contentSnippet": "Trước đó theo tuyên bố của Microsoft, sự cố này bắt nguồn từ một lỗi trong quá trình nâng cấp mạng chứ không phải do các cuộc tấn công mạng.",
-      "authorName": "GenK",
       "upvotes": 0,
       "commentsCount": 0
     }
