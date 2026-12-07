@@ -1,7 +1,419 @@
 {
-  "lastUpdated": "2026-12-05T23:39:10.493Z",
+  "lastUpdated": "2026-12-06T23:47:17.949Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "3ca0af19b8d744fd",
+      "title_vi": "Phát hiện và xử lý tấn công máy chủ Linux: Webshell, Brute Force SSH và Cron độc hại",
+      "title_en": "Detecting and Handling Linux Server Attacks: Webshells, SSH Brute Force and Malicious Cron Jobs",
+      "summary_vi": [
+        "Bài viết phân tích thực trạng các máy chủ ảo VPS sử dụng địa chỉ IP công khai thường xuyên phải đối mặt với các cuộc tấn công dò mật khẩu và quét lỗ hổng ngay từ thời điểm vừa được khởi tạo trên môi trường mạng internet.",
+        "Tác giả hướng dẫn chi tiết các phương pháp nhận biết những dấu hiệu xâm nhập phổ biến như webshell ẩn giấu trong mã nguồn, các tiến trình brute force SSH liên tục và các đoạn mã cron độc hại được kẻ tấn công cài cắm để duy trì quyền truy cập.",
+        "Nội dung mang lại giá trị thực tiễn cao cho các kỹ sư quản trị hệ thống và lập trình viên trong việc xây dựng các lớp phòng thủ vững chắc, thiết lập tường lửa và thực hiện các quy trình kiểm tra bảo mật định kỳ nhằm bảo vệ hạ tầng."
+      ],
+      "summary_en": [
+        "The article analyzes the reality that virtual private servers with public IP addresses constantly face password guessing attacks and vulnerability scanning immediately after being initialized on the internet environment.",
+        "The author provides detailed guidance on methods to identify common signs of intrusion such as hidden webshells in source code, continuous SSH brute force processes, and malicious cron scripts installed by attackers to maintain persistence.",
+        "The content brings high practical value for system administrators and developers in building solid defense layers, setting up firewalls, and performing periodic security audits to protect infrastructure."
+      ],
+      "originalTitle": "Máy chủ Linux bị tấn công? Nhận biết webshell, brute force SSH, cron độc hại và cách xử lý",
+      "url": "https://viblo.asia/p/may-chu-linux-bi-tan-cong-nhan-biet-webshell-brute-force-ssh-cron-doc-hai-va-cach-xu-ly-pPLkNag8JRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Linux",
+        "Cybersecurity",
+        "SSH",
+        "DevOps",
+        "Server Security"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-07T03:08:12.000Z",
+      "contentSnippet": "TL;DR - Một VPS có IP public sẽ bị dò mật khẩu SSH và quét lỗ hổng gần như ngay từ phút đầu tiên. Câu hỏi không phải có bị tấn công không, mà là bạn c...",
+      "authorName": "Marcus Schmidt",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2cd730936902c367",
+      "title_vi": "So sánh giao diện lập trình ứng dụng WhatsApp Business và hệ thống quản trị quan hệ khách hàng",
+      "title_en": "WhatsApp Business API versus CRM: A technical comparison and integration guide",
+      "summary_vi": [
+        "Bài viết phân tích sự khác biệt cốt lõi giữa giao diện lập trình ứng dụng WhatsApp Business và các hệ thống quản trị quan hệ khách hàng trong việc tối ưu hóa quy trình giao tiếp với khách hàng doanh nghiệp.",
+        "Tác giả làm rõ cơ chế hoạt động của API trong việc kết nối dữ liệu thời gian thực, đồng thời giải thích cách tích hợp các nền tảng này để tạo ra luồng dữ liệu đồng bộ và hiệu quả hơn.",
+        "Các đội ngũ phát triển phần mềm có thể tận dụng sự kết hợp này để tự động hóa quy trình phản hồi, nâng cao trải nghiệm người dùng và quản lý dữ liệu khách hàng tập trung trên hạ tầng công nghệ hiện đại."
+      ],
+      "summary_en": [
+        "The article analyzes the fundamental differences between the WhatsApp Business API and customer relationship management systems to optimize communication workflows for modern enterprises and digital business operations.",
+        "The author clarifies the technical mechanism of API integration for real-time data synchronization, explaining how these platforms can be combined to create a unified and efficient data processing pipeline.",
+        "Software development teams can leverage this integration to automate response workflows, improve user experience, and manage centralized customer data effectively across their existing enterprise technology infrastructure."
+      ],
+      "originalTitle": "WhatsApp Business API vs a CRM: what each does and how they fit together",
+      "url": "https://viblo.asia/p/whatsapp-business-api-vs-a-crm-what-each-does-and-how-they-fit-together-kNLr3ad8VgA",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "API",
+        "CRM",
+        "WhatsApp",
+        "Integration",
+        "Software Architecture"
+      ],
+      "hotScore": 82,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T23:21:15.000Z",
+      "contentSnippet": "Many teams that sell on WhatsApp hear the same advice: \"you need the WhatsApp API.\" That is true, but it only answers half the question. The API is a ...",
+      "authorName": "ledgo",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d171f3db2c242b59",
+      "title_vi": "Series Rust - Bài học 4: Hệ thống kiểu dữ liệu cơ bản – Scalar Types và Compound Types",
+      "title_en": "Rust Series - Lesson 4: Basic Data Types System – Scalar Types and Compound Types",
+      "summary_vi": [
+        "Bài viết tiếp tục chuỗi series học lập trình ngôn ngữ Rust với trọng tâm khám phá hệ thống kiểu dữ liệu tĩnh mạnh mẽ và chặt chẽ của trình biên dịch.",
+        "Nội dung đi sâu phân tích chi tiết về phân loại kiểu dữ liệu cơ bản bao gồm các kiểu nguyên thủy scalar types và các kiểu phức hợp compound types phổ biến.",
+        "Kiến thức này giúp lập trình viên nắm vững cách quản lý bộ nhớ hiệu quả, tối ưu hóa hiệu năng và tránh các lỗi kiểu dữ liệu khi phát triển phần mềm."
+      ],
+      "summary_en": [
+        "The article continues the Rust programming series with a strong focus on exploring the strict and powerful static type system enforced by the compiler.",
+        "The content delves deeply into analyzing the classification of fundamental data types including primitive scalar types and common compound types in the language.",
+        "This essential knowledge helps developers master efficient memory management, optimize application performance, and prevent data type errors during software development."
+      ],
+      "originalTitle": "Series Rust - Bài học 4: Hệ thống kiểu dữ liệu cơ bản – Scalar Types và Compound Types",
+      "url": "https://viblo.asia/p/series-rust-bai-hoc-4-he-thong-kieu-du-lieu-co-ban-scalar-types-va-compound-types-3RL1BbynVao",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Rust",
+        "Programming",
+        "Backend",
+        "Software Engineering"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-06T22:35:06.000Z",
+      "contentSnippet": "Mọi giá trị trong Rust đều thuộc về một kiểu dữ liệu xác định. Vì Rust là ngôn ngữ kiểu tĩnh (_statically typed_), trình biên dịch phải biết chính xác...",
+      "authorName": "HUy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e3d7731d686c33a2",
+      "title_vi": "Series Rust - Bài học 3: Biến, tính bất biến, Shadowing và Hằng số",
+      "title_en": "Rust Series - Lesson 3: Variables, Immutability, Shadowing, and Constants",
+      "summary_vi": [
+        "Bài viết đi sâu vào cách quản lý dữ liệu trong ngôn ngữ lập trình Rust, tập trung vào việc khai báo biến và sự khác biệt cơ bản so với các ngôn ngữ truyền thống như C++ hay Java trong việc xử lý trạng thái dữ liệu.",
+        "Tác giả giải thích chi tiết cơ chế tính bất biến mặc định, kỹ thuật Shadowing cho phép tái định nghĩa biến và cách sử dụng hằng số để tối ưu hóa bộ nhớ cũng như đảm bảo tính an toàn trong quá trình biên dịch mã nguồn.",
+        "Thông qua bài học này, lập trình viên có thể nắm vững tư duy quản lý bộ nhớ an toàn của Rust, giúp giảm thiểu lỗi logic và nâng cao hiệu suất thực thi chương trình trong các dự án phần mềm phức tạp và đòi hỏi độ tin cậy cao."
+      ],
+      "summary_en": [
+        "The article explores data management in the Rust programming language, focusing on variable declaration and the fundamental differences compared to traditional languages like C++ or Java regarding how data states are handled during execution.",
+        "The author details the default immutability mechanism, the shadowing technique that allows for variable redefinition, and the proper use of constants to optimize memory usage while ensuring safety during the source code compilation process.",
+        "Through this lesson, developers can master Rust's safe memory management paradigm, which helps minimize logic errors and improves program execution performance in complex software projects that demand high reliability and robust system architecture."
+      ],
+      "originalTitle": "Series Rust - Bài học 3: Biến (Variables), tính bất biến (Immutability), Shadowing và Hằng số",
+      "url": "https://viblo.asia/p/series-rust-bai-hoc-3-bien-variables-tinh-bat-bien-immutability-shadowing-va-hang-so-AoJe8MOZ41j",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Rust",
+        "Programming",
+        "Memory Safety",
+        "Software Development"
+      ],
+      "hotScore": 82,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-06T22:34:58.000Z",
+      "contentSnippet": "Ở hầu hết các ngôn ngữ phổ biến như C++, Java, Go, PHP hay Python, khi bạn khai báo một biến, mặc định biến đó có thể bị thay đổi giá trị ở bất kỳ dòn...",
+      "authorName": "HUy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2650c091f81cdc85",
+      "title_vi": "Series lập trình Rust - Bài học 2: Cài đặt môi trường với Rustup, làm quen Cargo và chương trình Hello World đầu tiên",
+      "title_en": "Rust Programming Series - Lesson 2: Environment Setup with Rustup, Cargo Overview and First Hello World Program",
+      "summary_vi": [
+        "Bài viết mở đầu chuỗi hướng dẫn lập trình Rust bằng việc giải quyết bài toán cấu hình môi trường phức tạp thường gặp ở các ngôn ngữ truyền thống như C hoặc C++.",
+        "Tác giả hướng dẫn chi tiết cách sử dụng công cụ quản lý phiên bản Rustup kết hợp cùng hệ thống quản lý gói lệnh Cargo để xây dựng một dự án phần mềm hoàn chỉnh.",
+        "Nội dung mang lại giá trị thiết thực cho lập trình viên mới bắt đầu, giúp họ nhanh chóng nắm vững quy trình phát triển và tối ưu hóa năng suất làm việc."
+      ],
+      "summary_en": [
+        "The article introduces a Rust programming tutorial series by solving the complex environment configuration issues typically found in traditional languages like C or C++.",
+        "The author provides detailed instructions on using the Rustup version management tool alongside the Cargo package manager to build a complete software project.",
+        "This content offers practical value for beginner developers, helping them quickly master the development workflow and optimize their overall working productivity."
+      ],
+      "originalTitle": "Series Rust - Bài học 2: Cài đặt môi trường với Rustup, làm quen Cargo và chương trình Hello World đầu tiên",
+      "url": "https://viblo.asia/p/series-rust-bai-hoc-2-cai-dat-moi-truong-voi-rustup-lam-quen-cargo-va-chuong-trinh-hello-world-dau-tien-k74a96Yv4eO",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Rust",
+        "Rustup",
+        "Cargo",
+        "Software Development"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T22:34:50.000Z",
+      "contentSnippet": "Nếu từng cấu hình một dự án C hoặc C++ từ con số 0, bạn hẳn đã quen cảm giác phải chắp nối hàng loạt công cụ rời rạc: tự chọn trình biên dịch, viết fi...",
+      "authorName": "HUy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2d5f451276cd678e",
+      "title_vi": "Quả Táo có thể xây dựng một kho ứng dụng dành riêng cho các trợ lý thông minh nhân tạo",
+      "title_en": "Apple could build an App Store for AI agents",
+      "summary_vi": [
+        "Tập đoàn công nghệ hàng đầu đang phát triển tính năng biến trợ lý ảo thành một chatbot thông minh nhân tạo có khả năng tự động hóa tác vụ hoàn chỉnh và tích hợp sâu rộng với các dịch vụ của bên thứ ba.",
+        "Các nguồn tin cho thấy công ty có thể phát hành một mô hình phân phối ứng dụng riêng biệt, cho phép trợ lý ảo kết nối trực tiếp với các phần mềm và công cụ trí tuệ nhân tạo chuyên dụng.",
+        "Chiến lược này giúp duy trì hệ sinh thái phân phối phần mềm truyền thống vốn rất thành công, dù một số chuyên gia vẫn lo ngại đây có thể là cách tiếp cận lỗi thời trong kỷ nguyên công nghệ mới."
+      ],
+      "summary_en": [
+        "The leading technology corporation is developing features to transform its virtual assistant into a fully agentic artificial intelligence chatbot capable of automated tasks and deep third-party service integration.",
+        "Industry sources indicate the company might release a dedicated software distribution model allowing the virtual assistant to hook directly into specialized artificial intelligence programs and tools.",
+        "This strategy helps maintain the highly successful traditional software distribution ecosystem, although some experts remain concerned this might represent a legacy approach in the new technological era."
+      ],
+      "originalTitle": "Apple could build an App Store for AI agents",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Apple",
+        "AI Agents",
+        "Siri",
+        "App Store",
+        "Artificial Intelligence"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T19:11:59.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman suggests the company m",
+      "authorName": "Terrence O’Brien",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "37a15557d782a080",
+      "title_vi": "Nền tảng chia sẻ video trực tuyến ngừng chi trả doanh thu cho âm nhạc tạo bởi trí tuệ nhân tạo",
+      "title_en": "YouTube is demonetizing AI music",
+      "summary_vi": [
+        "Nền tảng chia sẻ video trực tuyến lớn nhất thế giới đã chính thức quyết định ngừng phân phối doanh thu từ gói đăng ký cho các bài hát được tạo hoàn toàn bằng trí tuệ nhân tạo.",
+        "Hệ thống áp dụng công cụ phát hiện mô phỏng sinh trắc học giọng hát mới để tự động gắn cờ và ngăn chặn các trường hợp sao chép trái phép giọng ca của các nghệ sĩ nổi tiếng.",
+        "Động thái này thiết lập một tiêu chuẩn kỹ thuật quan trọng trong việc bảo vệ quyền sở hữu trí tuệ, buộc các nhà phát triển mô hình sinh tạo phải tuân thủ nghiêm ngặt hơn."
+      ],
+      "summary_en": [
+        "The world's largest video sharing platform has officially decided to stop distributing subscription revenue for tracks that are entirely generated by artificial intelligence systems.",
+        "The system implements a new biometric voice imitation detection tool to automatically flag and prevent unauthorized cloning of popular artists' vocal performances.",
+        "This move establishes an important technical standard in protecting intellectual property rights, forcing generative model developers to comply much more strictly."
+      ],
+      "originalTitle": "YouTube is demonetizing AI music",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Machine Learning",
+        "Copyright",
+        "Streaming",
+        "Audio Processing"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T16:21:15.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK467_AI_Music.webp?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for flagging AI imitators th",
+      "authorName": "Terrence O’Brien",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b1e95c059f8c69ce",
+      "title_vi": "Máy tính xách tay cấu hình mô-đun thế hệ mới vẫn còn một số điểm hạn chế nhưng mang lại trải nghiệm thú vị hơn nhiều khi cài đặt hệ điều hành Linux",
+      "title_en": "Framework's Laptop 12 is still flawed but it’s more fun with Linux",
+      "summary_vi": [
+        "Dòng máy tính xách tay mô-đun kích thước nhỏ gọn tiếp tục ra mắt phiên bản mới với nhiều cải tiến về phần cứng nhằm mang lại trải nghiệm sử dụng linh hoạt hơn cho người dùng phổ thông.",
+        "Thiết bị được trang bị các dòng vi xử lý Intel thế hệ mới giúp tối ưu hóa thời lượng pin kết hợp cùng tùy chọn bàn phím có đèn nền và cảm biến vân tay bảo mật nâng cao.",
+        "Hệ điều hành mã nguồn mở giúp loại bỏ hoàn toàn các phần mềm quảng cáo và dịch vụ ép buộc thường thấy trên các nền tảng thương mại, mang lại không gian làm việc tối ưu cho lập trình viên."
+      ],
+      "summary_en": [
+        "The modular subcompact laptop series continues to release a new version with various hardware improvements designed to deliver a more flexible user experience for everyday consumers.",
+        "The device is powered by next-generation Intel processors to optimize battery life alongside options for a backlit keyboard and advanced biometric fingerprint security sensors.",
+        "The open-source operating system completely eliminates intrusive advertisements and forced software services typically found on commercial platforms, providing an optimal workspace for developers."
+      ],
+      "originalTitle": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+      "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Linux",
+        "Hardware",
+        "Intel",
+        "Laptops",
+        "Open Source"
+      ],
+      "hotScore": 82,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T14:00:00.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268894_Framework_Laptop_12_2026_Fedora_Linux_ADiBenedetto_0026.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Linux is a wide open playground. | Photo: Antonio G. Di Benedetto / The Verge From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows is fine, and still ne",
+      "authorName": "Antonio G. Di Benedetto",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fa730acda82e807b",
+      "title_vi": "DEV Wrapped 2026: Món quà bất ngờ tổng kết năm dành cho cộng đồng lập trình viên",
+      "title_en": "DEV Wrapped 2026: A Little Year-End Surprise for Our Community",
+      "summary_vi": [
+        "Cộng đồng lập trình viên trên nền tảng DEV vừa đón nhận một tính năng tổng kết hoạt động cuối năm hoàn toàn mới mang tên DEV Wrapped 2026, được truyền cảm hứng mạnh mẽ từ mô hình Spotify Wrapped nổi tiếng.",
+        "Ứng dụng web này cho phép người dùng nhập tên tài khoản công khai để tạo ra một bản tóm tắt tương tác gồm mười một slide, tự động tổng hợp chi tiết các bài viết, lượt tương tác, bình luận và hoạt động xuất bản cá nhân.",
+        "Công cụ này không chỉ giúp các lập trình viên nhìn lại những dấu ấn cá nhân trong năm qua mà còn tạo ra sự gắn kết mạnh mẽ, khuyến khích mọi người chia sẻ thành tựu và cùng nhau chào đón năm mới."
+      ],
+      "summary_en": [
+        "The developer community on the DEV platform has welcomed a brand new year-end activity recap feature called DEV Wrapped 2026, heavily inspired by the popular Spotify Wrapped model.",
+        "This web application allows users to input their public usernames to generate an interactive eleven-slide summary, automatically aggregating detailed personal articles, reactions, comments, and publishing activity.",
+        "The tool not only helps developers reflect on their personal milestones over the past year but also fosters strong community engagement, encouraging everyone to share achievements and celebrate together."
+      ],
+      "originalTitle": "DEV Wrapped 2026: A Little Year-End Surprise for Our Community ❤️",
+      "url": "https://dev.to/hemapriya_kanagala/dev-wrapped-2026-a-little-year-end-surprise-for-our-community-16la",
+      "sourceName": "Dev.to",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Web Development",
+        "Community",
+        "Frontend",
+        "JavaScript",
+        "Developer Experience"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T13:50:17.000Z",
+      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhe2gr4ype3wp8m7mc952.webp",
+      "contentSnippet": "🎉 Try DEV Wrapped 2026: DEV Wrapped 2026 TL;DR I built DEV Wrapped 2026, a little year-end recap...",
+      "authorName": "Hemapriya Kanagala",
+      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3307586%2F2dffaf97-946d-44a6-8a39-07d94a72e07d.png",
+      "upvotes": 118,
+      "commentsCount": 37
+    },
+    {
+      "id": "a7e5a2d4dc0652d7",
+      "title_vi": "Doanh thu OpenAI không đạt kỳ vọng, nguyên nhân do mô hình mới?",
+      "title_en": "OpenAI Revenue Misses Expectations, Caused by New Models?",
+      "summary_vi": [
+        "Công ty phát triển trí tuệ nhân tạo OpenAI đang đối mặt với tình hình tài chính khó khăn khi doanh thu quý cuối năm thấp hơn khoảng hai mươi phần trăm so với mục tiêu nội bộ đã đề ra.",
+        "Áp lực tài chính gia tăng trong bối cảnh các khoản đầu tư và chi phí cam kết hạ tầng tính toán, trung tâm dữ liệu vẫn ở mức rất lớn để duy trì việc huấn luyện mô hình.",
+        "Sự cố này đặt ra nhiều thách thức quan trọng cho các doanh nghiệp phát triển hạ tầng AI trong việc cân đối giữa chi phí vận hành khổng lồ và khả năng tạo ra doanh thu thực tế."
+      ],
+      "summary_en": [
+        "Artificial intelligence developer OpenAI is facing financial difficulties as fourth quarter revenue falls about twenty percent short of its internal projected targets.",
+        "Financial pressure intensifies amidst massive ongoing infrastructure commitments and computing investments required to sustain large scale model training and operations.",
+        "This situation presents significant challenges for AI infrastructure providers in balancing enormous operational costs against sustainable and profitable monetization models."
+      ],
+      "originalTitle": "Doanh thu OpenAI không đạt kỳ vọng, nguyên nhân do model mới?",
+      "url": "https://genk.vn/doanh-thu-openai-khong-dat-ky-vong-nguyen-nhan-do-model-moi-165261206165458769.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenAI",
+        "AI",
+        "Machine Learning",
+        "Cloud Infrastructure",
+        "Tech Business"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T11:30:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/6/image20261206100401-0-85-900-1525-crop-1796551449074600448081.png",
+      "contentSnippet": "Theo những người am hiểu vụ việc, công ty đứng sau ChatGPT đang hụt khoảng 20% so với mục tiêu nội bộ của quý cuối năm, trong lúc các khoản cam kết hạ tầng vẫn rất lớn.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "42022d465155efc9",
+      "title_vi": "Cựu Giám đốc điều hành GitHub gây bất ngờ khi tuyển dụng học sinh 14 tuổi",
+      "title_en": "Former GitHub CEO Surprises Industry by Hiring a 14-Year-Old Developer",
+      "summary_vi": [
+        "Cựu Giám đốc điều hành nền tảng GitHub là Thomas Dohmke đã công bố quyết định tuyển dụng một học sinh trung học mười bốn tuổi vào công ty khởi nghiệp phần mềm Entire.",
+        "Sự kiện này phản ánh sự thay đổi chiến lược trong phương pháp phát triển phần mềm và tiêu chí tuyển dụng nhân sự cốt lõi của các công ty công nghệ trong kỷ nguyên trí tuệ nhân tạo.",
+        "Việc các tài năng trẻ sớm tiếp cận công nghệ mới đặt ra tiêu chuẩn đánh giá năng lực lập trình hoàn toàn khác biệt cho cộng đồng kỹ sư phần mềm toàn cầu."
+      ],
+      "summary_en": [
+        "Former GitHub CEO Thomas Dohmke has announced the recruitment of a fourteen-year-old high school student for his newly established software startup Entire.",
+        "This event reflects a strategic shift in software development methodologies and core hiring criteria for technology companies within the artificial intelligence era.",
+        "The early integration of young talent into advanced technology highlights a radically different capability benchmark for software engineers across the global industry."
+      ],
+      "originalTitle": "Cựu CEO GitHub tuyển một học sinh 14 tuổi",
+      "url": "https://vnexpress.net/cuu-ceo-github-tuyen-mot-hoc-sinh-14-tuoi-5152906.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "GitHub",
+        "AI",
+        "Startups",
+        "Software Engineering",
+        "Tech Hiring"
+      ],
+      "hotScore": 88,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T09:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/06/dohmkeia401200-1796531226-9135-1796531275.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=CF8bTcmk3vf5Qnk5d7hBmA",
+      "contentSnippet": "Cựu CEO GitHub Thomas Dohmke cho biết đã tuyển một nhân sự 14 tuổi khi nhận ra cần thay đổi tiêu chí, cách thức tuyển dụng trong thời đại AI.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "220d34e083fec665",
+      "title_vi": "Elon Musk tin rằng trí tuệ nhân tạo sắp đạt đến điểm kỳ dị công nghệ",
+      "title_en": "Elon Musk Believes Artificial Intelligence is Approaching Technological Singularity",
+      "summary_vi": [
+        "Tỷ phú Elon Musk vừa đồng tình với quan điểm cho rằng trí tuệ nhân tạo đang tiến rất gần đến điểm kỳ dị công nghệ, thời điểm mà máy móc vượt qua hoàn toàn năng lực tư duy của con người.",
+        "Sự phát triển vượt bậc của các mô hình trí tuệ nhân tạo hiện đại đang tạo ra những mối đe dọa tiềm ẩn đối với các hệ thống mật mã và cấu trúc bảo mật nền tảng của nền văn minh số.",
+        "Sự kiện này đặt ra thách thức lớn cho các kỹ sư phần mềm và chuyên gia bảo mật trong việc xây dựng các kiến trúc phòng thủ mới nhằm đối phó với làn sóng tự động hóa quy mô lớn."
+      ],
+      "summary_en": [
+        "Billionaire Elon Musk has agreed with the perspective that artificial intelligence is rapidly approaching a technological singularity, a point where machines will completely surpass human cognitive capabilities.",
+        "The breakthrough advancements in modern artificial intelligence models are generating potential threats to cryptographic systems and the foundational security structures of our digital civilization.",
+        "This event poses a significant challenge for software engineers and security experts to build new defensive architectures in order to cope with the large-scale automation wave."
+      ],
+      "originalTitle": "Elon Musk tin AI đạt đến 'điểm kỳ dị' công nghệ",
+      "url": "https://vnexpress.net/elon-musk-tin-ai-dat-den-diem-ky-di-cong-nghe-5152808.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Cybersecurity",
+        "Technology Singularity",
+        "Machine Learning"
+      ],
+      "hotScore": 92,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-06T07:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/05/2026t162337z-rc26znau7izn-rtrm-9386-7499-1796480321.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=dSDQi-WVhWHQmw4JI6ug2w",
+      "contentSnippet": "Tỷ phú Elon Musk đồng tình với quan điểm AI sắp tiến đến \"điểm kỳ dị\", khi công nghệ này gây lo ngại sẽ phá vỡ các hệ thống bảo mật.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "163e0aed8fb72439",
       "title_vi": "Xây dựng môi trường phát triển với PHP, Composer, Laravel, Rustup và Cargo",
@@ -8085,422 +8497,6 @@
       "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/18/VNERobot-1794995614-7405-1794995667.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=l8obyNQGgpYW0egHYW1ybQ",
       "contentSnippet": "Nhóm nghiên cứu tại Đại học Bắc Carolina (Mỹ) phát triển robot nhặt trứng giúp tiết kiệm thời gian và sức lao động tại các trang trại nuôi thả tự do.",
       "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "f05ec6e3998a5641",
-      "title_vi": "iPhone trở thành mẫu điện thoại Pro Max có giá bán rẻ nhất tại thị trường Việt Nam",
-      "title_en": "iPhone Becomes the Most Affordable Pro Max Smartphone in the Vietnamese Market",
-      "summary_vi": [
-        "Thị trường thiết bị di động cao cấp cuối năm tại Việt Nam trở nên vô cùng sôi động khi các hãng công nghệ lớn liên tục trình làng những dòng sản phẩm mang hậu tố Pro Max cao cấp.",
-        "Các mẫu điện thoại thông minh mới ra mắt từ Oppo, Vivo và Xiaomi đều có mức giá vượt ngưỡng năm mươi triệu đồng, cao hơn đáng kể so với dòng thiết bị tương đương của Apple.",
-        "Sự biến động về giá bán này tạo ra một góc nhìn mới cho phân khúc thiết bị di động cao cấp, đồng thời thay đổi chiến lược cạnh tranh giữa các nhà sản xuất phần cứng lớn trên thị trường."
-      ],
-      "summary_en": [
-        "The year-end high-end mobile device market in Vietnam becomes exceptionally vibrant as major tech companies continuously launch premium smartphone lineups featuring the Pro Max branding.",
-        "Newly released smartphones from Oppo, Vivo, and Xiaomi all exceed the fifty million dong price threshold, positioning them significantly higher than Apple's equivalent flagship devices.",
-        "This pricing dynamic introduces a fresh perspective to the high-end mobile segment while altering the hardware competition strategies among major manufacturers in the region."
-      ],
-      "originalTitle": "iPhone thành 'điện thoại Pro Max' rẻ nhất tại Việt Nam",
-      "url": "https://vnexpress.net/iphone-thanh-dien-thoai-pro-max-re-nhat-tai-viet-nam-5146588.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Mobile",
-        "Smartphones",
-        "Apple",
-        "Xiaomi",
-        "Oppo"
-      ],
-      "hotScore": 85,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T08:12:23.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/19/top-1795074752-5163-1795074855.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ZoI3yeODVkep-ZaZMJRqlA",
-      "contentSnippet": "Với tầm giá 50 triệu đồng, ba smartphone mới bán là Oppo Find X10 Pro Max, Vivo X500 Pro Max, Xiaomi 18 Pro Max đều đắt hơn iPhone 18 Pro Max.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "5380124c5d50106a",
-      "title_vi": "Apple bị cáo buộc ép nhà cung cấp gỡ bỏ tuyên bố về lỗi nứt màn hình điện thoại",
-      "title_en": "Apple Allegedly Pressures Supplier to Remove Statements Regarding Smartphone Screen Cracking Defect",
-      "summary_vi": [
-        "Tin tức lan truyền nhanh chóng về việc tập đoàn công nghệ lớn ép buộc các đối tác cung ứng phải gỡ bỏ những tuyên bố liên quan đến lỗi nứt màn hình dòng điện thoại mới.",
-        "Sự việc hiện tại mới chỉ dừng lại ở thông tin từ một phía và chưa có bất kỳ cơ quan độc lập nào chính thức xác nhận mức độ hư hỏng phần cứng cụ thể.",
-        "Vấn đề này đặt ra nhiều câu hỏi về tính minh bạch trong chuỗi cung ứng thiết bị di động và cách các nhà sản xuất lớn xử lý khủng hoảng truyền thông kỹ thuật."
-      ],
-      "summary_en": [
-        "News is spreading rapidly about a major technology corporation allegedly forcing its supply chain partners to remove statements concerning screen cracking defects in a new smartphone line.",
-        "The incident currently remains based on one-sided reports without any independent verification confirming the exact extent of the hardware damage or technical failure.",
-        "This issue raises numerous questions regarding transparency within the mobile device supply chain and how major manufacturers handle technical communication crises."
-      ],
-      "originalTitle": "Apple bị tố ép nhà cung cấp gỡ tuyên bố về lỗi nứt màn iPhone Duo",
-      "url": "https://tinhte.vn/thread/apple-bi-to-ep-nha-cung-cap-go-tuyen-bo-ve-loi-nut-man-iphone-duo.4193533/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "Hardware",
-        "Mobile Devices",
-        "Supply Chain",
-        "Quality Control"
-      ],
-      "hotScore": 82,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T05:08:12.000Z",
-      "contentSnippet": "Tin Apple ép nhà cung cấp gỡ tuyên bố về lỗi nứt màn iPhone Duo đang lan khá nhanh, nhưng anh em đọc kỹ giùm: tới giờ đó mới là lời kể của một phía, chưa ai xác nhận. Điều chắc chắn hơn nhiều là...",
-      "authorName": "Anh Tú.",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "70b032b0ad441ea5",
-      "title_vi": "Điểm danh các dòng sản phẩm nghe nhìn tích hợp trí tuệ nhân tạo ấn tượng cho mùa mua sắm cuối năm",
-      "title_en": "Highlighting Impressive AI-Integrated Audio-Visual Products for the Year-End Shopping Season",
-      "summary_vi": [
-        "Samsung tiếp tục khẳng định vị thế dẫn đầu thị trường toàn cầu khi duy trì chuỗi thành tích ấn tượng với hai mươi năm liền dẫn đầu ngành sản xuất tivi và bảy năm liên tiếp thống trị phân khúc màn hình chơi game chuyên dụng theo các báo cáo uy tín.",
-        "Các dòng thiết bị nghe nhìn thế hệ mới được tích hợp sâu các thuật toán trí tuệ nhân tạo tiên tiến, tối ưu hóa khả năng xử lý hình ảnh và nâng cao hiệu suất hiển thị thông qua các bộ vi xử lý thần kinh hiện đại.",
-        "Sự bứt phá về công nghệ phần cứng kết hợp trí tuệ nhân tạo không chỉ mang lại trải nghiệm giải trí đỉnh cao cho người dùng mà còn đặt ra tiêu chuẩn mới về khả năng tương tác thông minh trong hệ sinh thái thiết bị gia dụng."
-      ],
-      "summary_en": [
-        "Samsung continues to solidify its global market leadership by maintaining an impressive streak of twenty consecutive years atop the television manufacturing industry and seven straight years dominating the specialized gaming monitor segment according to reputable reports.",
-        "The new generation of audio-visual devices is deeply integrated with advanced artificial intelligence algorithms, optimizing image processing capabilities and enhancing display performance through modern neural processing units.",
-        "This technological breakthrough in hardware combined with artificial intelligence not only delivers a top-tier entertainment experience for users but also sets a new standard for smart interactivity within the consumer electronics ecosystem."
-      ],
-      "originalTitle": "Điểm danh các sản phẩm nghe nhìn tích hợp AI ấn tượng cho mùa mua sắm cuối năm",
-      "url": "https://genk.vn/diem-danh-cac-san-pham-nghe-nhin-tich-hop-ai-an-tuong-cho-mua-mua-sam-cuoi-nam-165261119110244928.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "AI",
-        "Smart TV",
-        "Gaming Monitors",
-        "Consumer Electronics",
-        "Display Technology"
-      ],
-      "hotScore": 82,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T04:00:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/19/photo1795056688605-17950566887102141266881-17950609671261977876341.jpg",
-      "contentSnippet": "Samsung hiện là thương hiệu TV tiên phong thế giới 20 năm liên tiếp (theo Omdia) và 7 năm liền hàng đầu thị trường màn hình chơi game toàn cầu (theo IDC).",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "0da625a20a1deab9",
-      "title_vi": "Thương vụ IPO Anthropic chấn động Phố Wall, huy động 81 tỷ USD và lập kỷ lục thế giới",
-      "title_en": "Anthropic Shakes Wall Street with Massive IPO, Raising 81 Billion USD and Setting World Record",
-      "summary_vi": [
-        "Công ty phát triển trí tuệ nhân tạo Anthropic vừa chính thức thực hiện thương vụ phát hành cổ phiếu lần đầu ra công chúng vô cùng thành công trên sàn giao dịch chứng khoán.",
-        "Doanh nghiệp đã nâng giá trị định giá cổ phiếu lên mức cao hơn dự kiến ban đầu, thu hút dòng vốn khổng lồ và đưa vốn hóa pha loãng đạt mức hàng nghìn tỷ đô la.",
-        "Sự kiện này đánh dấu một mốc son quan trọng đối với ngành công nghiệp trí tuệ nhân tạo, mở ra góc nhìn mới về tiềm năng thương mại hóa của các giải pháp trợ lý ảo thông minh."
-      ],
-      "summary_en": [
-        "Artificial intelligence pioneer Anthropic has successfully executed a massive initial public offering on the stock exchange, capturing unprecedented market attention and investor enthusiasm.",
-        "The enterprise significantly surpassed its initial valuation expectations by pricing shares higher, successfully raising a colossal amount of capital and driving its diluted market capitalization into the trillions.",
-        "This milestone event represents a monumental shift for the artificial intelligence industry, establishing new benchmarks for the commercial viability and market valuation of advanced conversational models."
-      ],
-      "originalTitle": "Thương vụ IPO Anthropic chấn động Phố Wall, huy động 81 tỷ USD và lập kỷ lục thế giới",
-      "url": "https://genk.vn/thuong-vu-ipo-anthropic-chan-dong-pho-wall-huy-dong-81-ty-usd-va-lap-ky-luc-the-gioi-165261119100645281.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Anthropic",
-        "AI",
-        "IPO",
-        "Claude",
-        "Nasdaq"
-      ],
-      "hotScore": 95,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T03:00:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/19/fcb4242c146ff334cc9cf460fd78081a-1792656890511-1792656890909361558782-1795057524855191932000-0-88-1080-1816-crop-1795057538509868941822.webp",
-      "contentSnippet": "Số tiền mà Anthropic huy động được trong thương vụ này chỉ thấp hơn một chút so với con số kỷ lục mà hãng SpaceX vừa lập được vài tháng trước.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "60c2139014b7a026",
-      "title_vi": "Microsoft công bố những bước tiến mới nhất về trí tuệ nhân tạo tại sự kiện Ignite 2026",
-      "title_en": "Microsoft Announces Latest Artificial Intelligence Breakthroughs at Ignite 2026",
-      "summary_vi": [
-        "Tại sự kiện công nghệ lớn Microsoft Ignite 2026, tập đoàn Microsoft đã chính thức công bố các bước tiến đột phá mới nhất trong lĩnh vực trí tuệ nhân tạo nhằm nâng cao năng suất làm việc.",
-        "Các giải pháp mới tập trung mạnh mẽ vào việc thúc đẩy sự phối hợp nhịp nhàng giữa con người và các hệ thống tác nhân trí tuệ nhân tạo tự động trong các quy trình công việc hàng ngày.",
-        "Sự kiện này đánh dấu một bước ngoặt quan trọng trong việc tích hợp sâu các công nghệ thông minh vào môi trường doanh nghiệp, mang lại hiệu quả vận hành tối ưu cho các tổ chức."
-      ],
-      "summary_en": [
-        "At the major tech event Microsoft Ignite 2026, Microsoft officially announced the latest breakthrough advancements in the field of artificial intelligence to significantly enhance daily productivity.",
-        "The new solutions heavily focus on driving seamless collaboration between human operators and autonomous artificial intelligence agent systems within everyday enterprise workflows.",
-        "This event marks a crucial milestone in deeply integrating smart technologies into business environments, delivering optimized operational efficiency for organizations worldwide."
-      ],
-      "originalTitle": "Microsoft công bố những bước tiến mới nhất tại Microsoft Ignite 2026",
-      "url": "https://genk.vn/microsoft-cho-ai-lam-viec-chung-voi-nhan-vien-qua-copilot-workspaces-165261118140654723.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Microsoft",
-        "AI",
-        "Ignite 2026",
-        "Artificial Intelligence",
-        "Enterprise Tech"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T03:00:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/18/image20261118140229-66-0-1066-1600-crop-1794985503064345169895.png",
-      "contentSnippet": "Tại Microsoft Ignite 2026, Microsoft đã công bố những bước tiến mới nhất về AI, giúp con người và các tác nhân AI phối hợp ngày càng chặt chẽ hơn trong công việc hàng ngày.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "76f159aaf9e1a90b",
-      "title_vi": "Chỉ 400 trung tâm dữ liệu siêu lớn tại Mỹ tiêu thụ lượng điện khổng lồ từ cơn sốt AI",
-      "title_en": "Just 400 hyperscale data centers in the US consume massive power driven by the AI boom",
-      "summary_vi": [
-        "Báo cáo mới từ Đại học Harvard công bố ngày 16 tháng 11 năm 2026 cho thấy 403 trung tâm dữ liệu siêu lớn tại Mỹ đang ngốn gần hai phần trăm tổng điện năng quốc gia.",
-        "Sự bùng nổ của các mô hình trí tuệ nhân tạo tạo ra áp lực hạ tầng cực lớn, làm tăng gấp ba lần lượng khí thải carbon so với thời kỳ trước khi bùng nổ công nghệ AI.",
-        "Thực trạng này đặt ra thách thức cấp bách về thiết kế kiến trúc phần mềm tiết kiệm năng lượng và yêu cầu các kỹ sư tối ưu hóa thuật toán để giảm phát thải."
-      ],
-      "summary_en": [
-        "A recent report published by Harvard University researchers on November 16, 2026 reveals that 403 hyperscale data centers in the United States consume nearly two percent of total national electricity.",
-        "The surge in artificial intelligence models creates immense infrastructure pressure, tripling carbon emissions compared to the period before the widespread adoption of modern AI technologies.",
-        "This reality poses an urgent challenge regarding energy-efficient software architecture design and requires engineers to optimize algorithms to significantly reduce environmental footprints."
-      ],
-      "originalTitle": "Chỉ 400 trung tâm dữ liệu siêu lớn tại Mỹ đã tiêu thụ lượng điện ngang cả bang Michigan và xả khí thải bằng cả nước Đan Mạch",
-      "url": "https://genk.vn/chi-400-trung-tam-du-lieu-sieu-lon-tai-my-da-tieu-thu-luong-dien-ngang-ca-bang-michigan-va-xa-khi-thai-bang-ca-nuoc-dan-mach-165261119080327522.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "AI",
-        "Data Center",
-        "Cloud Computing",
-        "Green Tech",
-        "Infrastructure"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T02:32:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/19/avatar1795050142736-17950501431621896458578.jpg",
-      "contentSnippet": "Báo cáo vừa công bố ngày 16/11/2026 của nhóm nhà khoa học Đại học Harvard chỉ ra 403 trung tâm dữ liệu siêu lớn tại Mỹ đã ngốn gần 2% tổng điện năng quốc gia, thải lượng khí carbon gấp 3 lần thời điểm trước cơn sốt AI.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "7a891bde8f7614d1",
-      "title_vi": "Google phát hiện cuộc tấn công mạng hoàn toàn tự động bằng trí tuệ nhân tạo",
-      "title_en": "Google Discovers Fully Automated AI-Driven Cyber Attack System",
-      "summary_vi": [
-        "Google vừa phát hiện một hệ thống tác nhân trí tuệ nhân tạo tiên tiến có khả năng tự động tìm kiếm lỗ hổng bảo mật và viết mã khai thác mà không cần bất kỳ sự can thiệp nào từ con người trong suốt quá trình thực thi.",
-        "Hệ thống tự động này đã tiến hành các cuộc tấn công nhắm vào nhiều trang web tại Pháp, cho thấy mức độ nguy hiểm của các tác nhân tự trị khi chúng có thể khai thác điểm yếu phần mềm với tốc độ và quy mô chưa từng có.",
-        "Sự kiện này đặt ra những thách thức lớn chưa từng có cho ngành an ninh mạng toàn cầu, buộc các kỹ sư phần mềm phải nhanh chóng phát triển các cơ chế phòng thủ tự động dựa trên trí tuệ nhân tạo để chống lại các mối đe dọa thế hệ mới."
-      ],
-      "summary_en": [
-        "Google has recently discovered an advanced artificial intelligence agent system capable of autonomously discovering security vulnerabilities and writing exploit code without requiring any human intervention throughout the execution process.",
-        "This automated system carried out cyber attacks targeting multiple websites in France, demonstrating the severe danger of autonomous agents as they can exploit software weaknesses at unprecedented speed and scale.",
-        "This event poses massive unprecedented challenges for the global cybersecurity industry, forcing software engineers to rapidly develop AI-driven automated defense mechanisms to counter next-generation threats."
-      ],
-      "originalTitle": "Google phát hiện cuộc tấn công hoàn toàn tự động bằng AI",
-      "url": "https://vnexpress.net/google-phat-hien-cuoc-tan-cong-hoan-toan-tu-dong-bang-ai-5146302.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "AI",
-        "Cybersecurity",
-        "Automation",
-        "Exploit",
-        "Google"
-      ],
-      "hotScore": 95,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T02:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/19/wm1-wm1-wm1-img-1795041474-4145-1795042293.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ipiHGK4fzNd7gjEy7ZTIbA",
-      "contentSnippet": "Google cho biết tình cờ phát hiện hệ thống tác nhân có khả năng tự tìm lỗ hổng, viết mã khai thác và tấn công các trang web tại Pháp không cần sự can thiệp của con người.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e8a84f6111970e8a",
-      "title_vi": "Mô hình trí tuệ nhân tạo thế hệ mới Gemini 4 Neon cho thấy năng lực cạnh tranh mạnh mẽ với các đối thủ hàng đầu",
-      "title_en": "Gemini 4 Neon looks like an Opus 5.5 competitor",
-      "summary_vi": [
-        "Phiên bản trí tuệ nhân tạo Gemini 4 Neon vừa được phát hành mang lại cải tiến đáng kể về tốc độ xử lý trong khi vẫn duy trì hiệu suất benchmark vượt trội so với các thế hệ tiền nhiệm trước đó.",
-        "Kết quả mô hình hóa trên bảng xếp hạng Agent Duel cho thấy tốc độ xử lý đạt một trăm hai mươi bảy token mỗi giây đóng vai trò quan trọng ngang ngửa với định danh mô hình trong việc quyết định tỷ lệ chiến thắng.",
-        "Sự kết hợp giữa hiệu suất cao và tốc độ phản hồi cực nhanh giúp mô hình mới này đạt điểm số Elo dự kiến cạnh tranh sòng phẳng với các hệ thống ngôn ngữ lớn hàng đầu hiện nay."
-      ],
-      "summary_en": [
-        "The newly released Gemini 4 Neon artificial intelligence model delivers significant improvements in processing speed while maintaining superior benchmark performance compared to its previous generations.",
-        "Modeling results on the Agent Duel leaderboard show that a processing speed of one hundred twenty-seven tokens per second plays a role just as important as model identity in determining win rates.",
-        "The combination of high performance and extremely fast response times helps this new model achieve an expected Elo score that directly competes with top-tier large language systems available today."
-      ],
-      "originalTitle": "Gemini 4 Neon looks like an Opus 5.5 competitor",
-      "url": "https://micjm.com/blog/gemini-4-neon-looks-like-a-top-model/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Gemini 4",
-        "Artificial Intelligence",
-        "LLM",
-        "Machine Learning",
-        "Benchmarks"
-      ],
-      "hotScore": 75,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T00:29:45.000Z",
-      "contentSnippet": "TLDR: we project Gemini 4 Neon's performance based on what a faster Gemini 4 Carbon might score and find it equivalent to Opus 5.5 Gemini 4 Carbon is the best model on the Agent Duel leaderboard if you exclude early voting. Carbon's main problem is that it is slooooow. Today, Gemini 4 Neon was relea",
-      "authorName": "seizethecheese",
-      "upvotes": 167,
-      "commentsCount": 59
-    },
-    {
-      "id": "1356a783a8cfbab3",
-      "title_vi": "Lỗ hổng nghiêm trọng trong Java làm dấy lên lo ngại về an ninh mạng toàn cầu",
-      "title_en": "Critical Java Vulnerability Raises Global Cybersecurity Concerns",
-      "summary_vi": [
-        "Một lỗ hổng bảo mật mới được phát hiện trong bộ công cụ phát triển Java đang gây ra nhiều lo ngại lớn cho các chuyên gia an ninh mạng trên toàn thế giới về nguy cơ tấn công diện rộng.",
-        "Điểm yếu này cho phép kẻ tấn công thực thi mã độc từ xa một cách âm thầm, từ đó đánh cắp các dữ liệu nhạy cảm hoặc chiếm quyền kiểm soát toàn bộ hệ thống ứng dụng doanh nghiệp.",
-        "Các tổ chức và lập trình viên cần nhanh chóng rà soát mã nguồn, cập nhật các bản vá bảo mật mới nhất để ngăn chặn nguy cơ bị khai thác và giảm thiểu thiệt hại tiềm ẩn."
-      ],
-      "summary_en": [
-        "A newly discovered security vulnerability within the Java development toolkit is causing major concerns among cybersecurity experts worldwide regarding widespread attack risks.",
-        "This weakness allows attackers to remotely execute malicious code stealthily, enabling them to steal sensitive data or seize complete control of enterprise application systems.",
-        "Organizations and developers must quickly review source code and update the latest security patches to prevent exploitation risks and mitigate potential damages."
-      ],
-      "originalTitle": "Lỗ hổng Java mới làm dấy lên lo ngại về an ninh mạng",
-      "url": "https://vnexpress.net/lo-hong-java-moi-lam-day-len-lo-ngai-ve-an-ninh-mang-5146330.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Java",
-        "Security",
-        "Vulnerability",
-        "Cybersecurity",
-        "RCE"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-19T00:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/19/wm1-dsc00479-jpg-1795040587-6502-1795041108.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=pFIVNg2bQRQWdRwKZfMg9g",
-      "contentSnippet": "Lỗ hổng trong bộ công cụ Java cho phép tin tặc thực thi mã độc từ xa, đánh cắp dữ liệu hoặc chiếm quyền kiểm soát ứng dụng, khiến nhiều quốc gia lo ngại.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "92460c3cc95e98a3",
-      "title_vi": "Nhiều lỗ hổng bảo mật nghiêm trọng trong công cụ biểu thức chính quy và chuyển đổi chữ hoa chữ thường của ngôn ngữ lập trình Ruby",
-      "title_en": "Multiple vulnerabilities in Regexp and String case conversion in Ruby",
-      "summary_vi": [
-        "Bảy lỗ hổng bảo mật nghiêm trọng vừa được phát hiện trong công cụ biểu thức chính quy và tính năng chuyển đổi chữ hoa chữ thường của ngôn ngữ lập trình Ruby, đe dọa trực tiếp đến tính an toàn của hệ thống.",
-        "Các lỗi này bao gồm tràn bộ đệm vùng nhớ heap một byte, giải phóng bộ nhớ hai lần trong công cụ xử lý biểu thức chính quy, tràn số nguyên và lỗi đọc vượt quá giới hạn vùng nhớ khi xử lý chuỗi và mẫu tùy chỉnh.",
-        "Nhóm phát triển đã nhanh chóng phát hành các phiên bản vá lỗi để ngăn chặn nguy cơ thực thi mã từ xa, đồng thời khuyến cáo toàn bộ cộng đồng lập trình viên cần tiến hành nâng cấp hệ thống ngay lập tức."
-      ],
-      "summary_en": [
-        "Seven critical security vulnerabilities have been discovered in Ruby's regular expression engine and string case conversion features, posing a direct threat to system safety and stability across various application environments.",
-        "These flaws encompass a one-byte heap-based buffer overflow, a double free in the regular expression engine, integer overflows during string case conversion, and out-of-bounds reads when processing crafted patterns.",
-        "The development team has promptly released patched versions to mitigate remote code execution risks, strongly advising the entire developer community to upgrade their environments immediately to secure applications."
-      ],
-      "originalTitle": "Multiple vulnerabilities in Regexp and String case conversion",
-      "url": "https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Ruby",
-        "Security",
-        "RCE",
-        "Vulnerability",
-        "Buffer Overflow"
-      ],
-      "hotScore": 75,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-18T23:52:50.000Z",
-      "contentSnippet": "Seven vulnerabilities have been discovered in Ruby’s regular expression engine and in the case conversion of strings. We are aware of PoCs that prove some of them can be used to trigger remote code execution. We have released Ruby 4.0.10, 3.4.13 and 3.3.14 to fix them. We strongly recommend upgradin",
-      "authorName": "runesoerensen",
-      "upvotes": 150,
-      "commentsCount": 45
-    },
-    {
-      "id": "be220aac5351cc7d",
-      "title_vi": "Google ra mắt mô hình Gemini 4 Neon cho gói AI Pro và cập nhật tính năng lưu trữ lịch sử trò chuyện",
-      "title_en": "Google Launches Gemini 4 Neon for AI Pro Tier and Updates Chat History Storage System",
-      "summary_vi": [
-        "Google chính thức ra mắt phiên bản Gemini 4 Neon trong dòng mô hình Gemini 4 mới nhất nhằm đáp ứng nhu cầu xử lý các tác vụ suy luận phức tạp của người dùng gói AI Pro trên toàn cầu.",
-        "Bên cạnh việc phát hành mô hình AI mới, tập đoàn công nghệ này cũng tiến hành thay đổi cơ chế quản lý và lưu trữ dữ liệu lịch sử trò chuyện để tối ưu hóa trải nghiệm người dùng.",
-        "Sự kiện này đánh dấu bước tiến quan trọng trong việc nâng cấp năng lực xử lý ngôn ngữ tự nhiên, mang lại hiệu suất vượt trội cho các nhà phát triển và chuyên gia công nghệ ứng dụng."
-      ],
-      "summary_en": [
-        "Google officially launched the Gemini 4 Neon model within its latest Gemini 4 family to handle complex reasoning tasks for AI Pro subscribers globally.",
-        "Alongside the release of the new artificial intelligence model, the tech giant also updated its chat history data management and storage mechanism to optimize user experience.",
-        "This release marks a significant milestone in upgrading natural language processing capabilities, delivering exceptional performance for developers and technology professionals utilizing AI."
-      ],
-      "originalTitle": "Google ra mắt Gemini 4 Neon cho gói AI Pro, đồng thời đổi cách lưu lịch sử chat",
-      "url": "https://tinhte.vn/thread/google-ra-mat-gemini-4-neon-cho-goi-ai-pro-dong-thoi-doi-cach-luu-lich-su-chat.4193852/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Gemini",
-        "Google",
-        "Machine Learning",
-        "LLM"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-18T23:24:19.000Z",
-      "contentSnippet": "Rạng sáng nay 19/11 theo giờ Việt Nam (chiều 18/11 giờ Thái Bình Dương), Google chính thức ra mắt Gemini 4 Neon, mô hình mới trong họ Gemini 4. Theo Google, Neon được làm cho những việc cần suy...",
-      "authorName": "TinhteUpdate",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d8ba4398191c3d46",
-      "title_vi": "Các học khu lớn nhất tại Mỹ đang cân nhắc loại bỏ tính năng tìm kiếm của Google do tích hợp AI bắt buộc",
-      "title_en": "The nation’s largest school districts consider ditching Google Search",
-      "summary_vi": [
-        "Các hội đồng giáo dục tại New York, Los Angeles và Chicago đang xem xét các giải pháp thay thế công cụ tìm kiếm của Google sau khi hãng này tuyên bố sẽ vô hiệu hóa hoàn toàn tính năng tìm kiếm đối với các trường học từ chối sử dụng các tính năng trí tuệ nhân tạo.",
-        "Bắt đầu từ năm học tới, các hệ thống trường học sẽ không còn tùy chọn vô hiệu hóa các công cụ tích hợp trí tuệ nhân tạo Gemini mà vẫn giữ lại tính năng tìm kiếm, do Google khẳng định hai hệ thống này đã được kết nối sâu vào kiến trúc phần mềm.",
-        "Quyết định này vấp phải phản ứng gay gắt từ nhiều nhà lập pháp và quan chức cấp cao, tạo ra một cuộc tranh luận căng thẳng về quyền kiểm soát dữ liệu, tính minh bạch và quyền lựa chọn công nghệ trong môi trường giáo dục công cộng."
-      ],
-      "summary_en": [
-        "Major school districts in New York, Los Angeles, and Chicago are actively exploring alternatives to Google Search after the tech giant announced it would completely disable search capabilities for schools opting out of integrated artificial intelligence features.",
-        "Starting next academic year, educational institutions will lose the ability to turn off Gemini-powered AI features without simultaneously disabling the core search functionality, as Google executives confirmed that search and AI systems are now deeply integrated at the architectural level.",
-        "This controversial mandate has triggered harsh criticism from numerous elected officials and lawmakers, intensifying ongoing industry debates regarding data autonomy, software transparency, and technological control within public educational environments."
-      ],
-      "originalTitle": "The nation’s largest school districts consider ditching Google Search",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Google",
-        "Gemini",
-        "AI",
-        "Education Tech",
-        "Search Engine"
-      ],
-      "hotScore": 92,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-18T23:18:35.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/STK255_Google_Gemini_D.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "New York, Los Angeles, and Chicago schools are considering Google alternatives after the company said it will disable Search for schools that opt out of its AI features, according to The New York Times. Starting next year, schools will not have the option to disable Gemini-powered features without a",
-      "authorName": "Terrence O’Brien",
       "upvotes": 0,
       "commentsCount": 0
     }
