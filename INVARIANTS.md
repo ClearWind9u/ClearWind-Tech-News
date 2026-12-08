@@ -10,11 +10,11 @@ Tài liệu lưu trữ các yêu cầu kiến trúc và tính năng mang tính *
 - **Dark / Light Mode**: 100% component hỗ trợ 2 theme qua class `.dark` (`bg-slate-50 dark:bg-[#090A0F]`, `border-slate-200 dark:border-white/10`). Cấm hardcode màu chết.
 - **Thư Viện Icon Thống Nhất**: 100% icon sử dụng **`lucide-react`**. **CẤM TUYỆT ĐỐI** chèn emoji thô (`🇻🇳`, `🌐`, `🔥`, `⚡`, `✨`...) vào JSX làm icon.
 - **Tìm Kiếm Duy Nhất (Single Search Capsule)**: Duy nhất một ô tìm kiếm Spotlight (`⌘K` / `Ctrl+K`) trên Navbar. Thanh lọc dưới Feed chỉ phục vụ filter, không tạo thêm ô search thứ hai.
-- **Loại Bỏ Hậu Tố `pts`**: Điểm số (`hotScore`) hiển thị gọn gàng, không kèm chữ `pts` để duy trì phong cách tối giản Linear.
+- **`hotScore` từ tín hiệu thật**: Tính tất định bằng `computeHotScore` (`lib/hot_score.ts`) từ upvotes/bình luận; cấm `Math.random` hoặc để LLM đoán. Giao diện không hiển thị điểm thô; chỉ hiện số điểm/bình luận gốc khi nguồn có (HN, Dev.to).
 
 ### 2. Dữ Liệu & Song Ngữ (Data & Language Invariants)
 - **Song Ngữ Toàn Diện (100% Bilingual VI & EN)**: Mọi chuỗi văn bản tĩnh lấy từ `t.<key>` trong `BilingualContext.tsx`. Tin quốc tế ở chế độ VI phải dịch chuẩn thuật ngữ IT (`title_vi`, `summary_vi`), không pha tạp tiếng Anh thô.
-- **Chuẩn Tóm Tắt 3 Điểm Vàng (3 Takeaways)**: `summary_vi` và `summary_en` luôn là mảng đúng 3 chuỗi kỹ thuật có chiều sâu (Bối cảnh $\rightarrow$ Công nghệ/Kiến trúc $\rightarrow$ Giá trị thực chiến). Mỗi ý dài 25-45 từ.
+- **Chuẩn Tóm Tắt 3 Điểm Vàng (3 Takeaways)**: `summary_vi` và `summary_en` luôn là mảng đúng 3 chuỗi kỹ thuật có chiều sâu (Bối cảnh $\rightarrow$ Công nghệ/Kiến trúc $\rightarrow$ Giá trị thực chiến). Mỗi ý dài 25-45 từ. Không đủ nội dung thật thì bỏ bài; cấm câu mẫu điền sẵn (`lib/summary_quality.ts` chặn cả khi lưu lẫn khi đọc).
 - **Kiểm Định Schema Bắt Buộc (Zod Validation)**: Mọi bản ghi dữ liệu trước khi lưu vào `data/news.json` hoặc render UI phải qua `NewsItemSchema.safeParse()`. Cấm lạm dụng toán tử `||` mơ hồ; ưu tiên dùng `??` (Nullish Coalescing) và các hàm trích xuất an toàn.
 
 ### 3. Vận Hành & Kiến Trúc (Architecture & Operations Invariants)

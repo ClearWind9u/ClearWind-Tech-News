@@ -1,3 +1,5 @@
+> **Superseded (2026-12-07):** current state lives in `docs/ai/STATE.md`, decisions in `docs/ai/DECISIONS.md`. Parts of this file describe removed features (month archive, Tech Radar, read-time/hot filters).
+
 # Working Memory (Task On Progress)
 
 Tài liệu lưu trữ trạng thái thực thi hiện tại, checkpoint bàn giao session và các bước tiếp theo.
