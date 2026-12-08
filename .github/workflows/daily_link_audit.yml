@@ -7,7 +7,8 @@ on:
   workflow_dispatch: # Allows manual trigger from GitHub Actions UI
 
 concurrency:
-  group: daily-link-audit
+  # Shared with update_news.yml: both rewrite data/news.json and must not overlap.
+  group: news-data-writer
   cancel-in-progress: false
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm ci
 
       - name: Run Dead Link Audit + Content Re-Validation
         env:

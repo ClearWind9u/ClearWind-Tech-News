@@ -8,7 +8,8 @@ on:
   workflow_dispatch: # Allows manual trigger from GitHub Actions UI
 
 concurrency:
-  group: update-news-cron
+  # Shared with daily_link_audit.yml: both rewrite data/news.json and must not overlap.
+  group: news-data-writer
   cancel-in-progress: false
 
 permissions:
@@ -17,8 +18,8 @@ permissions:
 jobs:
   fetch-and-update:
     runs-on: ubuntu-latest
-    # Each run: npm ci (~1min) + crawl 8 RSS feeds + HN + Dev.to + Gemini summarize (~15min)
-    timeout-minutes: 20
+    # Each run: npm ci (~1 min) + 12 RSS feeds + HN + Dev.to, Gemini up to 45 s per article (usually 5-15 s)
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -35,7 +36,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm ci
 
       - name: Crawl RSS Feeds, Summarize with Gemini & Save to DB
         env:
@@ -56,7 +57,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
           # Stage only data/news.json (all other cloud DBs are updated in-process)
-          git add data/news.json
+          git add data/news.json data/rejected_ids.json
 
           if git diff --staged --quiet; then
             echo "✅ DB synchronized (no new articles or all stored in cloud DB). No commit needed."
@@ -64,7 +65,7 @@ jobs:
             echo "📰 New articles added to local JSON fallback. Committing..."
             # Discard any unrelated changes (e.g. package-lock.json touched by npm ci)
             git checkout -- .
-            git add data/news.json
+            git add data/news.json data/rejected_ids.json
             git commit -m "🤖 auto(news): update tech news digest [skip ci]"
             git pull --rebase origin develop
             git push origin develop

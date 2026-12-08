@@ -9,6 +9,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Semantic tokens backed by CSS variables in app/globals.css (switch with html.light / html.dark)
+        canvas: 'var(--bg-page)',
+        surface: 'var(--bg-card)',
+        'surface-hover': 'var(--bg-card-hover)',
+        subtle: 'var(--bg-subtle)',
+        line: 'var(--border-color)',
+        'line-strong': 'var(--border-strong)',
+        body: 'var(--text-primary)',
+        muted: 'var(--text-secondary)',
+        faint: 'var(--text-muted)',
         dark: {
           bg: '#090A0F',
           card: '#11141E',
