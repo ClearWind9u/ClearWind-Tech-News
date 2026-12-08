@@ -74,6 +74,9 @@ npm run fetch-news
 # Chạy thử, in kết quả, không ghi dữ liệu
 npm run fetch-news -- --dry-run --limit=5 --source=verge
 
+# Xem API key gọi được những model Gemini nào
+npm run fetch-news -- --list-models
+
 # Rà soát link chết
 npm run audit-links
 

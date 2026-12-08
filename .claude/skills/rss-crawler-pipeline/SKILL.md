@@ -24,5 +24,6 @@ dedupe by SHA-256 of the URL → scrape the page when the RSS snippet < 1200 cha
 
 ## Commands
 - `npm run fetch-news -- --dry-run [--limit=N] [--source=text]` — summarize and print, never saves.
+- `npm run fetch-news -- --list-models` — models this Gemini key can call and which ones the crawler uses.
 - `npm run fetch-news` — real run (CI does this every 6 h via `.github/workflows/update_news.yml`, 30-min timeout).
 - Local Gemini: put `GEMINI_API_KEY=...` in `.env.local` (loaded before `.env`).

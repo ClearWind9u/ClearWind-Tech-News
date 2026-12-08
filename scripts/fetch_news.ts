@@ -8,6 +8,14 @@ import { isTemplateSummary } from '../lib/summary_quality';
 import { GEMINI_RESPONSE_SCHEMA, parseGeminiResponse, type GeminiResult } from './gemini_response';
 import { isBoilerplateParagraph, isScrapableUrl, isShoppingContent } from './content_filters';
 import { loadRejected, saveRejected, type RejectedCache } from './rejected_cache';
+import {
+  classifyGeminiError,
+  GEMINI_MODEL_SPECS,
+  listGenerativeModels,
+  MAX_GEMINI_CALLS_PER_RUN,
+  ModelPool,
+  resolveAvailable,
+} from './gemini_models';
 import path from 'path';
 import {
   classifyCategory,
@@ -322,18 +330,6 @@ async function fetchFullArticleText(url: string): Promise<ScrapedPage> {
   }
 }
 
-/**
- * Model fallback chain, best quality first. A model is skipped when it errors (quota, unknown name,
- * timeout) or when its answer fails parseGeminiResponse (shape, template text, invented numbers).
- */
-const GEMINI_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
-  'gemini-3.5-flash-lite',
-  'gemini-3.1-flash-lite',
-  'gemini-3.5-flash',
-];
-
 /** Long enough for a JSON answer from a thinking model; 7s used to push most articles to the fallback. */
 const GEMINI_TIMEOUT_MS = 45_000;
 
@@ -342,17 +338,45 @@ interface GeminiAttempt {
   model: string;
 }
 
-async function callGeminiWithFallback(
-  genAI: GoogleGenerativeAI,
-  prompt: string,
-  sourceText: string
-): Promise<GeminiAttempt> {
+/** One pool per process (the crawler and the daily audit each run alone), built from what this key can call. */
+let activePool: ModelPool | undefined;
+let poolPromise: Promise<ModelPool> | undefined;
+
+function getModelPool(apiKey: string): Promise<ModelPool> {
+  poolPromise ??= (async () => {
+    try {
+      const { models, missing } = resolveAvailable(GEMINI_MODEL_SPECS, await listGenerativeModels(apiKey));
+      if (missing.length > 0) console.warn(`[Gemini] Not available for this API key, skipped: ${missing.join(', ')}`);
+      activePool = new ModelPool(models);
+    } catch (error) {
+      console.warn(`[Gemini] Could not verify the model list (${error instanceof Error ? error.message : error}); using the configured chain.`);
+      activePool = new ModelPool(GEMINI_MODEL_SPECS);
+    }
+    return activePool;
+  })();
+  return poolPromise;
+}
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Tries models best-first, pacing each to its RPM. A model that is out of daily quota or unknown is
+ * dropped for the rest of the run; a rejected answer (shape, template text, invented numbers) just moves on.
+ */
+async function callGeminiWithFallback(apiKey: string, prompt: string, sourceText: string): Promise<GeminiAttempt> {
+  const pool = await getModelPool(apiKey);
+  const genAI = new GoogleGenerativeAI(apiKey);
   const errors: string[] = [];
-  for (const modelName of GEMINI_MODELS) {
+
+  for (const spec of pool.usable()) {
+    const wait = pool.waitMs(spec);
+    if (wait > 0) await sleep(wait);
+    pool.recordCall(spec.id);
+
     let timer: NodeJS.Timeout | undefined;
     try {
       const model = genAI.getGenerativeModel({
-        model: modelName,
+        model: spec.id,
         generationConfig: {
           responseMimeType: 'application/json',
           responseSchema: GEMINI_RESPONSE_SCHEMA,
@@ -363,15 +387,18 @@ async function callGeminiWithFallback(
         timer = setTimeout(() => reject(new Error(`timeout ${GEMINI_TIMEOUT_MS / 1000}s`)), GEMINI_TIMEOUT_MS);
       });
       const response = await Promise.race([model.generateContent(prompt), timeout]);
-      return { result: parseGeminiResponse(response.response.text(), sourceText), model: modelName };
+      const result = parseGeminiResponse(response.response.text(), sourceText);
+      pool.recordSuccess(spec.id);
+      return { result, model: spec.id };
     } catch (err) {
       const message = err instanceof Error ? err.message.split('\n')[0] : String(err);
-      errors.push(`${modelName}: ${message}`);
+      pool.recordFailure(spec.id, classifyGeminiError(message));
+      errors.push(`${spec.id}: ${message}`);
     } finally {
       clearTimeout(timer);
     }
   }
-  throw new Error(errors.join(' | '));
+  throw new Error(errors.length > 0 ? errors.join(' | ') : 'no Gemini model left with quota');
 }
 
 function buildSummaryPrompt(input: {
@@ -471,9 +498,8 @@ async function summarizeWithGemini(
 
   const isVietnamSource = origin === 'vietnam';
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
     const prompt = buildSummaryPrompt({ title, articleText: fullText, sourceName, isVietnamSource, url });
-    const { result, model } = await callGeminiWithFallback(genAI, prompt, `${title} ${fullText}`);
+    const { result, model } = await callGeminiWithFallback(apiKey, prompt, `${title} ${fullText}`);
 
     if (!result.isITRelated) {
       console.log(`[Gemini Filter] ${model} classified "${title}" as non-IT or too thin to summarize.`);
@@ -564,7 +590,7 @@ export async function resummarizeStoredArticle(
     url: article.url,
   });
   try {
-    const { result } = await callGeminiWithFallback(new GoogleGenerativeAI(apiKey), prompt, `${article.originalTitle} ${text}`);
+    const { result } = await callGeminiWithFallback(apiKey, prompt, `${article.originalTitle} ${text}`);
     if (!result.isITRelated) return null;
     if (!result.summary_vi.every(hasVietnameseDiacritics) || result.summary_en.some(hasVietnameseSpecificLetters)) return null;
     const { title_vi, title_en, summary_vi, summary_en, category, tags } = result;
@@ -584,6 +610,8 @@ interface RunOptions {
   limit: number;
   /** Only crawl sources whose name contains this text (case-insensitive). */
   source?: string;
+  /** Print the models this API key can call and which of them the crawler uses, then exit. */
+  listModels: boolean;
 }
 
 interface PipelineContext {
@@ -616,7 +644,10 @@ interface Candidate {
 }
 
 function hasBudget(ctx: PipelineContext): boolean {
-  return ctx.processed < ctx.options.limit && Date.now() < ctx.deadline;
+  if (ctx.processed >= ctx.options.limit || Date.now() >= ctx.deadline) return false;
+  if (activePool && activePool.totalCalls >= MAX_GEMINI_CALLS_PER_RUN) return false;
+  // Out of quota everywhere: stop instead of publishing lower-quality fallback summaries. The rest waits for the next run.
+  return !activePool?.isExhausted();
 }
 
 function sourceSelected(ctx: PipelineContext, sourceName: string): boolean {
@@ -802,15 +833,31 @@ function printDryRunReport(ctx: PipelineContext, startedAt: number): void {
   console.log(`processed ${ctx.processed} · accepted ${ctx.accepted.length} · rejected ${ctx.rejected.length}`);
   console.log(`written by: ${Array.from(byGenerator, ([k, v]) => `${k} ×${v}`).join(', ') || '-'}`);
   for (const { title, reason } of ctx.rejected) console.log(`  rejected (${reason}): ${title}`);
+  if (activePool) console.log(`gemini: ${activePool.summary()}`);
   console.log(`took ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
+}
+
+async function printAvailableModels(apiKey: string | undefined): Promise<void> {
+  if (!apiKey) throw new Error('--list-models needs GEMINI_API_KEY (put it in .env.local)');
+  const listed = await listGenerativeModels(apiKey);
+  const { models, missing } = resolveAvailable(GEMINI_MODEL_SPECS, listed);
+  console.log(`This key can call ${listed.length} models with generateContent.
+`);
+  console.log('Crawler chain (best first):');
+  for (const m of models) console.log(`  ✓ ${m.id}  (${m.rpm} RPM, ${m.rpd}/day)`);
+  for (const id of missing) console.log(`  ✗ ${id}  (not available for this key; skipped at run time)`);
+  const configured = new Set(GEMINI_MODEL_SPECS.map((m) => m.id));
+  console.log('\nOther models on this key (candidates to add in scripts/gemini_models.ts after checking their quota):');
+  for (const id of listed.filter((name) => !configured.has(name)).sort()) console.log(`  ${id}`);
 }
 
 export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
   const startedAt = Date.now();
   const apiKey = process.env.GEMINI_API_KEY || undefined; // '' (unset CI secret) means no key
+  if (options.listModels) return printAvailableModels(apiKey);
   console.log(
     apiKey
-      ? `[News Pipeline] Gemini enabled. Model chain: ${GEMINI_MODELS.join(' -> ')}`
+      ? `[News Pipeline] Gemini enabled. Model chain: ${GEMINI_MODEL_SPECS.map((m) => m.id).join(' -> ')}`
       : '[News Pipeline] GEMINI_API_KEY not set: using the extractive fallback (lower quality).'
   );
   if (options.dryRun) console.log(`[News Pipeline] DRY RUN · limit ${options.limit} · source ${options.source ?? 'all'}`);
@@ -842,6 +889,10 @@ export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
   }
 
   if (Date.now() >= ctx.deadline) console.warn('[News Pipeline] Run budget reached; saving what was accepted so far.');
+  if (activePool) {
+    console.log(`[Gemini] ${activePool.summary()}`);
+    if (activePool.isExhausted()) console.warn('[Gemini] Every model is out of quota; the crawl stopped early and resumes next run.');
+  }
   saveRejected(REJECTED_IDS_FILE, ctx.rejectedIds);
   if (ctx.accepted.length === 0) {
     // Nothing new: leave news.json (and its lastUpdated) untouched so CI makes no commit.
@@ -865,14 +916,15 @@ export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
 
 /** Throws on unknown flags: a typo like `--dryrun` must not silently turn into a saving run. */
 export function parseRunOptions(argv: readonly string[]): RunOptions {
-  const unknown = argv.filter((arg) => arg !== '--dry-run' && !/^--(?:limit|source)=/.test(arg));
+  const unknown = argv.filter((arg) => arg !== '--dry-run' && arg !== '--list-models' && !/^--(?:limit|source)=/.test(arg));
   if (unknown.length > 0) {
-    throw new Error(`Unknown option(s): ${unknown.join(' ')}. Allowed: --dry-run --limit=N --source=text`);
+    throw new Error(`Unknown option(s): ${unknown.join(' ')}. Allowed: --dry-run --list-models --limit=N --source=text`);
   }
   const value = (name: string) => argv.find((arg) => arg.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
   const limit = Number(value('limit'));
   return {
     dryRun: argv.includes('--dry-run'),
+    listModels: argv.includes('--list-models'),
     limit: Number.isInteger(limit) && limit > 0 ? limit : Number.POSITIVE_INFINITY,
     source: value('source') || undefined,
   };
