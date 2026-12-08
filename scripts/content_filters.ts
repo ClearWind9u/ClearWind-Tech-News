@@ -26,8 +26,12 @@ export function isShoppingContent(title: string, text: string): boolean {
   return SHOPPING_TITLE.test(title) || AFFILIATE_TEXT.test(text);
 }
 
-/** Hosts whose pages are apps or feeds, where paragraph scraping only picks up navigation. */
-const SKIP_SCRAPE_HOSTS = ['github.com', 'twitter.com', 'x.com', 'reddit.com', 'youtube.com'];
+/**
+ * Pages that are apps, not articles: repositories, gists, social networks, video. Only these exact hosts
+ * (and their subdomains for the social/video ones) are skipped: blog.github.com is the GitHub Blog.
+ */
+const SKIP_EXACT_HOSTS = ['github.com', 'gist.github.com'];
+const SKIP_HOST_SUFFIXES = ['twitter.com', 'x.com', 'reddit.com', 'youtube.com', 'youtu.be'];
 
 export function isScrapableUrl(url: string): boolean {
   let parsed: URL;
@@ -38,6 +42,7 @@ export function isScrapableUrl(url: string): boolean {
   }
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
   const host = parsed.hostname.toLowerCase();
-  if (SKIP_SCRAPE_HOSTS.some((skip) => host === skip || host.endsWith(`.${skip}`))) return false;
+  if (SKIP_EXACT_HOSTS.includes(host)) return false;
+  if (SKIP_HOST_SUFFIXES.some((suffix) => host === suffix || host.endsWith(`.${suffix}`))) return false;
   return !parsed.pathname.toLowerCase().endsWith('.pdf');
 }

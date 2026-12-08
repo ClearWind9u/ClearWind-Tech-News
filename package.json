@@ -10,7 +10,8 @@
     "fetch-news": "tsx scripts/fetch_news.ts",
     "audit-links": "tsx scripts/audit_dead_links.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "probe-sources": "tsx scripts/probe_sources.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",

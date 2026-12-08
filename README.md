@@ -14,8 +14,8 @@ flowchart LR
     Store --> Web["Next.js 15 Frontend\n(Vercel ISR)"]
 ```
 
-1. **Thu thập dữ liệu** (mỗi 6 giờ): khoảng 70% nguồn Việt Nam (VnExpress Số Hóa, GenK, Tinh Tế, Thanh Niên, Tuổi Trẻ, Viblo) và 30% quốc tế (The Verge, Ars Technica, TechCrunch, InfoQ, BleepingComputer, GitHub Blog, Hacker News, Dev.to). Danh sách và tiêu chí chọn nguồn: `scripts/fetch_news.ts`, skill `rss-crawler-pipeline`.
-2. **Xử lý nội dung**: tải toàn văn khi mô tả RSS quá ngắn, loại bài bán hàng/không phải tin công nghệ, Gemini tóm tắt 3 ý song ngữ theo schema cố định. Câu trả lời bị loại nếu có con số không có trong bài gốc hoặc câu mẫu sáo rỗng.
+1. **Thu thập dữ liệu** (mỗi 6 giờ): nguồn Việt Nam (VnExpress Số Hóa, GenK, Zing News, Thanh Niên, Tuổi Trẻ, Viblo) và quốc tế (The Verge, TechCrunch, The Register, BleepingComputer, GitHub Blog, Cloudflare Blog, Hacker News, Dev.to). Mỗi nguồn được chọn sau khi đo lượng văn bản bài viết thật sự lấy được. Danh sách và tiêu chí chọn nguồn: `scripts/fetch_news.ts`, skill `rss-crawler-pipeline`.
+2. **Xử lý nội dung**: tải toàn văn khi mô tả RSS quá ngắn (bài dưới 400 ký tự bị bỏ qua, không tốn quota), loại bài bán hàng/không phải tin công nghệ, Gemini tóm tắt 3 ý song ngữ theo schema cố định. Gemini lỗi thì bài được thử lại ở lần chạy sau, không xuất bản bản tóm tắt chất lượng thấp. Câu trả lời bị loại nếu có con số không có trong bài gốc hoặc câu mẫu sáo rỗng.
 3. **Lưu trữ**: `data/news.json` giữ 250 bài mới nhất (khoảng 2–3 tuần); bài cũ hơn được loại khi có tin mới.
 4. **Hiển thị**: Next.js ISR; bookmark, lịch sử đọc và sở thích lưu trong `localStorage` của trình duyệt.
 
@@ -73,6 +73,9 @@ npm run fetch-news
 
 # Chạy thử, in kết quả, không ghi dữ liệu
 npm run fetch-news -- --dry-run --limit=5 --source=verge
+
+# Đo lượng văn bản bài viết lấy được của từng nguồn (dùng khi thêm/bớt nguồn)
+npm run probe-sources
 
 # Xem API key gọi được những model Gemini nào
 npm run fetch-news -- --list-models

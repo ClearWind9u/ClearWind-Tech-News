@@ -1,6 +1,7 @@
 import { NewsItem } from '../types/news';
 import { getNewsDatabase, saveNewsDatabase } from '../lib/db';
 import { resummarizeStoredArticle } from './fetch_news';
+import { runMain } from './run_main';
 import { hasVietnameseSpecificLetters, isEditorialCleanArticle } from './it_translator';
 
 // Modern Browser User-Agent to prevent anti-scraping blocks from VnExpress, Tuổi Trẻ, etc.
@@ -313,8 +314,6 @@ export async function runDeadLinkAudit() {
 }
 
 if (require.main === module) {
-  runDeadLinkAudit().catch((err) => {
-    console.error('💥 [Daily Auditor Fatal Error]:', err);
-    process.exit(1);
-  });
+  // Explicit exit and a hard limit, like the crawler (see run_main.ts).
+  runMain(runDeadLinkAudit, 24 * 60 * 1000);
 }
