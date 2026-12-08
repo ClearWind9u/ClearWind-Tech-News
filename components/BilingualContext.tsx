@@ -1,355 +1,357 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { TimeFilterOption } from '../types/news';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { DEFAULT_TIME_FILTER, TimeFilterOption } from '../types/news';
+import {
+  BOOKMARKS_STORAGE_KEY,
+  BookmarkEntry,
+  BookmarkSource,
+  enrichBookmarkEntries,
+  parseStoredBookmarks,
+  toggleBookmarkEntry,
+} from '../lib/bookmarks';
 
 export type Language = 'vi' | 'en';
 export type ViewMode = 'grid' | 'compact';
-export type SortOption = 'latest' | 'trending' | 'forYou' | 'unread' | 'saved';
+export type SortOption = 'latest' | 'trending' | 'forYou';
 
 interface Translations {
-  appName: string;
-  tagline: string;
   subTagline: string;
-  poweredBy: string;
   searchPlaceholder: string;
   allCategories: string;
   allOrigins: string;
   vnOrigins: string;
   globalOrigins: string;
-  featuredTitle: string;
-  latestTitle: string;
-  keyTakeaways: string;
-  quickRead: string;
-  originalArticle: string;
   bookmarks: string;
   noBookmarks: string;
+  savedCount: string;
+  openOriginal: string;
+  bookmarkGone: string;
+  confirmClearBookmarks: string;
+  removeBookmark: string;
+  close: string;
+  articleCountOne: string;
+  searchResultOne: string;
+  engagementPoints: string;
+  engagementComments: string;
+  byAuthor: string;
+  otherLanguageSummary: string;
+  readFullAt: string;
+  moreInCategory: string;
+  seeAllInCategory: string;
+  readArticle: string;
+  shortcutsFeed: string;
+  shortcutsReader: string;
+  shortcutsApp: string;
+  scMoveFocus: string;
+  scOpen: string;
+  scListenFocused: string;
+  scSaveFocused: string;
+  scOpenOriginal: string;
+  scPage: string;
+  scNextPrevArticle: string;
+  scListen: string;
+  scSave: string;
+  scCloseReader: string;
+  scSearch: string;
+  scBriefing: string;
+  scView: string;
+  scLang: string;
+  scTheme: string;
+  scHelp: string;
+  searchResults: string;
+  searchAllInFeed: string;
+  searchFor: string;
+  clearSearch: string;
+  resumeAudio: string;
+  sortBy: string;
+  summaryHeading: string;
+  errorTitle: string;
+  errorBody: string;
+  retry: string;
+  backHome: string;
+  saveArticle: string;
+  language: string;
+  categoryLabel: string;
+  listenSummary: string;
+  noResultsHint: string;
+  pagination: string;
+  prevPage: string;
+  nextPage: string;
   noResults: string;
-  hotScore: string;
   readTime: string;
-  lastUpdated: string;
-  copyLink: string;
   copied: string;
-  freeHostingBadge: string;
   themeToggle: string;
   clearAll: string;
   gridView: string;
   compactView: string;
   shortcuts: string;
-  trendingNow: string;
   share: string;
-  fontSize: string;
   tabLatest: string;
   tabTrending: string;
   tabForYou: string;
   tabUnread: string;
-  tabSaved: string;
   relatedArticles: string;
-  forYouBadge: string;
   markAllRead: string;
-  unreadCount: string;
-  readLater: string;
   unreadBadge: string;
-  timeFilterLabel: string;
   timeHorizon: string;
   timeAll: string;
   time24h: string;
-  time3d: string;
   time7d: string;
-  timeArchived: string;
-  archive: string;
-  readTimeFilter: string;
-  readQuick: string;
-  readMedium: string;
-  readDeep: string;
-  hotTrending: string;
-  hotSuper: string;
-  itemsPerPage: string;
-  pageIndicator: string;
   resetFilters: string;
-  filterByMonth: string;
-  allMonths: string;
   filters: string;
-  activeFilters: string;
-  searchInlinePlaceholder: string;
   sourceOrigin: string;
-  hotnessLevel: string;
   techTags: string;
   articlesCount: string;
-  listenAudio: string;
   stopAudio: string;
   pauseAudio: string;
-  resumeAudio: string;
   audioSpeed: string;
-  audioNotSupported: string;
   morningBriefing: string;
-  morningBriefingDesc: string;
   playBriefing: string;
   prevStory: string;
   nextStory: string;
   storyCounter: string;
-  podcastRadio: string;
   closeBriefing: string;
-  jumpToStory: string;
-  techRadarTitle: string;
-  techRadarDesc: string;
-  surgingGroup: string;
-  adoptGroup: string;
-  emergingGroup: string;
-  radarCollapse: string;
-  radarExpand: string;
-  articlesCountLabel: string;
-  avgScoreLabel: string;
-  filterByTagActive: string;
   expandPlaylist: string;
   playFilteredList: string;
   playSelectedQueue: string;
   addToQueue: string;
   removeFromQueue: string;
-  inQueue: string;
   multiSourceBadge: string;
   customPlaylist: string;
   filteredPlaylist: string;
-  audioQueueEmpty: string;
   clearAudioQueue: string;
-  dailyBriefingBadge: string;
+  dailyBriefingTitle: string;
   dailyBriefingSubtitle: string;
   playAll3Min: string;
   briefingCollapse: string;
   briefingExpand: string;
-  rankLead: string;
-  rankSpotlight: string;
-  rankBreakthrough: string;
 }
 
 const translationsDict: Record<Language, Translations> = {
   vi: {
-    appName: 'ClearWind Tech',
-    tagline: 'Làn Gió Tin Tức Công Nghệ Tinh Gọn 24/7',
-    subTagline: 'Chắt lọc tri thức, thanh lọc thông tin công nghệ đa nguồn mỗi ngày.',
-    poweredBy: 'Biên tập bởi ClearWind Tech',
-    searchPlaceholder: 'Tìm kiếm tin tức, công nghệ (Ctrl+K)...',
-    allCategories: 'Tất cả danh mục',
+    subTagline: 'Tin công nghệ cho lập trình viên, tóm tắt 3 ý, song ngữ Việt – Anh.',
+    searchPlaceholder: 'Tìm tin, công nghệ, nguồn…',
+    allCategories: 'Tất cả',
     allOrigins: 'Tất cả nguồn',
     vnOrigins: 'Việt Nam',
     globalOrigins: 'Quốc tế',
-    featuredTitle: 'Tiêu điểm công nghệ',
-    latestTitle: 'Dòng tin tức',
-    keyTakeaways: 'Tóm tắt cốt lõi:',
-    quickRead: 'Đọc nhanh',
-    originalArticle: 'Bài viết gốc',
     bookmarks: 'Đã lưu',
-    noBookmarks: 'Chưa có bài viết nào được lưu. Hãy bấm biểu tượng Bookmark trên các bài viết để đọc lại sau!',
+    noBookmarks: 'Chưa lưu bài nào. Bấm biểu tượng dấu trang trên bài viết để đọc lại sau.',
+    savedCount: 'bài đã lưu',
+    openOriginal: 'Mở bài gốc',
+    bookmarkGone: 'Bài này không còn trong kho tin',
+    confirmClearBookmarks: 'Xóa tất cả bài đã lưu? Không thể hoàn tác.',
+    removeBookmark: 'Bỏ lưu',
+    close: 'Đóng',
+    articleCountOne: 'bài',
+    searchResultOne: 'kết quả',
+    engagementPoints: 'điểm',
+    engagementComments: 'bình luận',
+    byAuthor: 'Tác giả',
+    otherLanguageSummary: 'Tóm tắt tiếng Anh',
+    readFullAt: 'Đọc bài đầy đủ tại',
+    moreInCategory: 'Cùng chuyên mục',
+    seeAllInCategory: 'Xem tất cả bài',
+    readArticle: 'Đọc bài này',
+    shortcutsFeed: 'Danh sách tin',
+    shortcutsReader: 'Khi đang đọc bài',
+    shortcutsApp: 'Chung',
+    scMoveFocus: 'Chọn bài tiếp / trước',
+    scOpen: 'Mở bài đang chọn',
+    scListenFocused: 'Nghe bài đang chọn, hoặc bản tin',
+    scSaveFocused: 'Lưu bài đang chọn, hoặc mở danh sách đã lưu',
+    scOpenOriginal: 'Mở bài gốc ở tab mới',
+    scPage: 'Trang trước / trang sau',
+    scNextPrevArticle: 'Bài sau / bài trước',
+    scListen: 'Nghe / tạm dừng tóm tắt',
+    scSave: 'Lưu / bỏ lưu bài',
+    scCloseReader: 'Đóng cửa sổ đọc',
+    scSearch: 'Tìm kiếm',
+    scBriefing: 'Bật / tắt bản tin',
+    scView: 'Đổi dạng lưới / danh sách',
+    scLang: 'Đổi ngôn ngữ',
+    scTheme: 'Đổi giao diện sáng / tối',
+    scHelp: 'Mở bảng phím tắt này',
+    searchResults: 'kết quả',
+    searchAllInFeed: 'Xem tất cả kết quả cho',
+    searchFor: 'Kết quả cho',
+    clearSearch: 'Bỏ tìm kiếm',
+    resumeAudio: 'Nghe tiếp',
+    sortBy: 'Sắp xếp',
+    summaryHeading: 'Tóm tắt',
+    errorTitle: 'Đã có lỗi xảy ra',
+    errorBody: 'Trang không tải được. Thử lại, hoặc quay về trang chủ.',
+    retry: 'Thử lại',
+    backHome: 'Về trang chủ',
+    saveArticle: 'Lưu bài',
+    language: 'Ngôn ngữ',
+    categoryLabel: 'Chuyên mục',
+    listenSummary: 'Nghe tóm tắt',
+    noResultsHint: 'Thử từ khóa khác, mở rộng khoảng thời gian hoặc chọn chuyên mục khác.',
+    pagination: 'Phân trang',
+    prevPage: 'Trước',
+    nextPage: 'Sau',
     noResults: 'Không tìm thấy bài viết phù hợp.',
-    hotScore: 'Điểm',
     readTime: 'phút đọc',
-    lastUpdated: 'Cập nhật:',
-    copyLink: 'Sao chép link',
     copied: 'Đã sao chép',
-    freeHostingBadge: 'Cập nhật liên tục 24/7',
-    themeToggle: 'Chế độ hiển thị',
+    themeToggle: 'Đổi giao diện sáng/tối',
     clearAll: 'Xóa tất cả',
     gridView: 'Lưới',
     compactView: 'Danh sách',
     shortcuts: 'Phím tắt',
-    trendingNow: 'Tiêu điểm',
     share: 'Chia sẻ',
-    fontSize: 'Cỡ chữ',
     tabLatest: 'Mới nhất',
     tabTrending: 'Nổi bật',
     tabForYou: 'Dành cho bạn',
-    tabUnread: 'Chưa đọc',
-    tabSaved: 'Xem lại sau',
+    tabUnread: 'Chỉ bài chưa đọc',
     relatedArticles: 'Có thể bạn quan tâm',
-    forYouBadge: 'Gợi ý AI',
-    markAllRead: 'Đánh dấu đã đọc',
-    unreadCount: 'bài chưa đọc',
-    readLater: 'Lưu xem sau',
+    markAllRead: 'Đánh dấu tất cả đã đọc',
     unreadBadge: 'Mới',
-    timeFilterLabel: 'Thời gian:',
     timeHorizon: 'Thời gian đăng',
-    timeAll: 'Tất cả',
+    timeAll: 'Mọi thời gian',
     time24h: '24 giờ qua',
-    time3d: '3 ngày qua',
-    time7d: '7 ngày gần đây',
-    timeArchived: 'Lưu trữ cũ (> 7 ngày)',
-    archive: 'Kho lưu trữ',
-    readTimeFilter: 'Thời lượng đọc',
-    readQuick: '< 3p (Đọc nhanh)',
-    readMedium: '3 - 6p (Tiêu chuẩn)',
-    readDeep: '> 6p (Chuyên sâu)',
-    hotTrending: 'Thịnh hành (>=85)',
-    hotSuper: 'Chấn động (>=90)',
-    itemsPerPage: 'Số lượng/trang',
-    pageIndicator: 'Trang',
+    time7d: '7 ngày qua',
     resetFilters: 'Đặt lại bộ lọc',
-    filterByMonth: 'Lọc theo tháng',
-    allMonths: 'Tất cả các tháng',
     filters: 'Bộ lọc',
-    activeFilters: 'Đang áp dụng',
-    searchInlinePlaceholder: 'Tìm kiếm tin tức hoặc nhấn / để gõ...',
-    sourceOrigin: 'Nguồn tin & Khu vực',
-    hotnessLevel: 'Mức độ quan tâm',
-    techTags: 'Tags công nghệ',
-    articlesCount: 'bản tin',
-    listenAudio: 'Nghe tóm tắt',
+    sourceOrigin: 'Nguồn tin',
+    techTags: 'Chủ đề',
+    articlesCount: 'bài',
     stopAudio: 'Dừng đọc',
     pauseAudio: 'Tạm dừng',
-    resumeAudio: 'Tiếp tục',
     audioSpeed: 'Tốc độ',
-    audioNotSupported: 'Trình duyệt không hỗ trợ đọc',
-    morningBriefing: 'Bản tin sáng 3 phút',
-    morningBriefingDesc: 'Điểm tin 5 bài công nghệ nổi bật hôm nay qua giọng đọc AI',
-    playBriefing: 'Bật Bản Tin',
+    morningBriefing: 'Nghe tin nổi bật',
+    playBriefing: 'Phát',
     prevStory: 'Bài trước',
     nextStory: 'Bài tiếp',
     storyCounter: 'Bài',
-    podcastRadio: 'Radio Công Nghệ 24/7',
-    closeBriefing: 'Đóng bản tin',
-    jumpToStory: 'Nghe bài này',
-    techRadarTitle: 'Radar Xu Hướng Công Nghệ',
-    techRadarDesc: 'Chỉ số đo lường mức độ quan tâm và nhịp đập công nghệ thời gian thực',
-    surgingGroup: 'Đang bùng nổ',
-    adoptGroup: 'Trọng tâm & Ổn định',
-    emergingGroup: 'Mới nổi & Tiềm năng',
-    radarCollapse: 'Thu gọn',
-    radarExpand: 'Mở rộng Radar',
-    articlesCountLabel: 'bài',
-    avgScoreLabel: 'điểm TB',
-    filterByTagActive: 'Đang lọc theo',
+    closeBriefing: 'Đóng trình phát',
     expandPlaylist: 'Mở rộng danh sách phát',
     playFilteredList: 'Nghe danh sách này',
-    playSelectedQueue: 'Phát bài đã chọn',
+    playSelectedQueue: 'Nghe các bài đã chọn',
     addToQueue: 'Thêm vào danh sách nghe',
     removeFromQueue: 'Bỏ khỏi danh sách nghe',
-    inQueue: 'Đã trong hàng đợi',
-    multiSourceBadge: 'nguồn hội tụ',
-    customPlaylist: 'Playlist tùy chọn',
-    filteredPlaylist: 'Bản tin theo bộ lọc',
-    audioQueueEmpty: 'Hàng đợi nghe đang trống',
-    clearAudioQueue: 'Xóa hàng đợi',
-    dailyBriefingBadge: 'RADIO DIGEST 24H',
-    dailyBriefingSubtitle: '3 sự kiện công nghệ định hình 24 giờ qua',
-    playAll3Min: 'Nghe trọn bộ (3 phút)',
+    multiSourceBadge: 'nguồn cùng đưa tin',
+    customPlaylist: 'Danh sách nghe của bạn',
+    filteredPlaylist: 'Danh sách hiện tại',
+    clearAudioQueue: 'Xóa danh sách nghe',
+    dailyBriefingTitle: 'Tin nổi bật gần đây',
+    dailyBriefingSubtitle: '3 tin, mỗi tin một chuyên mục',
+    playAll3Min: 'Nghe cả 3 tin',
     briefingCollapse: 'Thu gọn',
-    briefingExpand: 'Mở rộng bản tin 3 phút',
-    rankLead: '#1 Điểm nóng',
-    rankSpotlight: '#2 Tiêu điểm',
-    rankBreakthrough: '#3 Đột phá',
+    briefingExpand: 'Mở rộng',
   },
   en: {
-    appName: 'ClearWind Tech',
-    tagline: 'Pure, Autonomous 24/7 Tech & IT Digest',
-    subTagline: 'Breeze through tech noise with curated daily software & IT insights.',
-    poweredBy: 'Curated by ClearWind Tech',
-    searchPlaceholder: 'Search tech news (Ctrl+K)...',
-    allCategories: 'All Categories',
-    allOrigins: 'All Sources',
+    subTagline: 'Tech news for developers, summarized in 3 points, in Vietnamese and English.',
+    searchPlaceholder: 'Search news, tech, sources…',
+    allCategories: 'All',
+    allOrigins: 'All sources',
     vnOrigins: 'Vietnam',
     globalOrigins: 'Global',
-    featuredTitle: 'Featured Highlights',
-    latestTitle: 'News Feed',
-    keyTakeaways: 'Key Takeaways:',
-    quickRead: 'Quick Read',
-    originalArticle: 'Original Source',
-    bookmarks: 'Saved Articles',
-    noBookmarks: 'No saved articles yet. Click the bookmark icon on any article to save for later reading!',
+    bookmarks: 'Saved',
+    noBookmarks: 'Nothing saved yet. Use the bookmark icon on an article to read it later.',
+    savedCount: 'saved',
+    openOriginal: 'Open original',
+    bookmarkGone: 'No longer in the news feed',
+    confirmClearBookmarks: 'Remove all saved articles? This cannot be undone.',
+    removeBookmark: 'Unsave',
+    close: 'Close',
+    articleCountOne: 'article',
+    searchResultOne: 'result',
+    engagementPoints: 'points',
+    engagementComments: 'comments',
+    byAuthor: 'By',
+    otherLanguageSummary: 'Vietnamese summary',
+    readFullAt: 'Read the full story at',
+    moreInCategory: 'More in',
+    seeAllInCategory: 'See all in',
+    readArticle: 'Read this story',
+    shortcutsFeed: 'Feed',
+    shortcutsReader: 'While reading',
+    shortcutsApp: 'General',
+    scMoveFocus: 'Move to next / previous story',
+    scOpen: 'Open the selected story',
+    scListenFocused: 'Listen to the selected story, or the briefing',
+    scSaveFocused: 'Save the selected story, or open saved',
+    scOpenOriginal: 'Open the original in a new tab',
+    scPage: 'Previous / next page',
+    scNextPrevArticle: 'Next / previous story',
+    scListen: 'Listen / pause the summary',
+    scSave: 'Save / unsave',
+    scCloseReader: 'Close the reader',
+    scSearch: 'Search',
+    scBriefing: 'Play / stop the briefing',
+    scView: 'Switch grid / list',
+    scLang: 'Switch language',
+    scTheme: 'Switch light / dark',
+    scHelp: 'Show this list',
+    searchResults: 'results',
+    searchAllInFeed: 'See all results for',
+    searchFor: 'Results for',
+    clearSearch: 'Clear search',
+    resumeAudio: 'Resume',
+    sortBy: 'Sort by',
+    summaryHeading: 'Summary',
+    errorTitle: 'Something went wrong',
+    errorBody: 'This page failed to load. Try again or go back home.',
+    retry: 'Try again',
+    backHome: 'Back to home',
+    saveArticle: 'Save',
+    language: 'Language',
+    categoryLabel: 'Categories',
+    listenSummary: 'Listen to summary',
+    noResultsHint: 'Try other keywords, a wider time range or another category.',
+    pagination: 'Pagination',
+    prevPage: 'Prev',
+    nextPage: 'Next',
     noResults: 'No articles found.',
-    hotScore: 'Score',
     readTime: 'min read',
-    lastUpdated: 'Updated:',
-    copyLink: 'Copy link',
     copied: 'Copied',
-    freeHostingBadge: 'Autonomous 24/7',
-    themeToggle: 'Theme',
+    themeToggle: 'Toggle light/dark theme',
     clearAll: 'Clear all',
     gridView: 'Grid',
     compactView: 'Compact',
     shortcuts: 'Shortcuts',
-    trendingNow: 'Trending',
     share: 'Share',
-    fontSize: 'Font Size',
     tabLatest: 'Latest',
     tabTrending: 'Trending',
-    tabForYou: 'For You',
-    tabUnread: 'Unread',
-    tabSaved: 'Read Later',
-    relatedArticles: 'You Might Also Like',
-    forYouBadge: 'AI Pick',
+    tabForYou: 'For you',
+    tabUnread: 'Unread only',
+    relatedArticles: 'You might also like',
     markAllRead: 'Mark all as read',
-    unreadCount: 'unread',
-    readLater: 'Read later',
     unreadBadge: 'New',
-    timeFilterLabel: 'Timeframe:',
-    timeHorizon: 'Published Time',
-    timeAll: 'All Time',
-    time24h: 'Last 24h',
-    time3d: 'Last 3 Days',
-    time7d: 'Last 7 Days',
-    timeArchived: 'Archived (> 7 Days)',
-    archive: 'Archive',
-    readTimeFilter: 'Reading Time',
-    readQuick: '< 3m (Quick)',
-    readMedium: '3 - 6m (Standard)',
-    readDeep: '> 6m (In-depth)',
-    hotTrending: 'Trending (>=85)',
-    hotSuper: 'Breaking (>=90)',
-    itemsPerPage: 'Items/page',
-    pageIndicator: 'Page',
+    timeHorizon: 'Published',
+    timeAll: 'Any time',
+    time24h: 'Last 24 hours',
+    time7d: 'Last 7 days',
     resetFilters: 'Reset filters',
-    filterByMonth: 'Filter by month',
-    allMonths: 'All months',
     filters: 'Filters',
-    activeFilters: 'Active Filters',
-    searchInlinePlaceholder: 'Search news or press / to filter...',
-    sourceOrigin: 'Source Origin',
-    hotnessLevel: 'Hotness Level',
-    techTags: 'Tech Tags',
+    sourceOrigin: 'Source',
+    techTags: 'Topics',
     articlesCount: 'articles',
-    listenAudio: 'Listen Takeaways',
-    stopAudio: 'Stop Audio',
+    stopAudio: 'Stop',
     pauseAudio: 'Pause',
-    resumeAudio: 'Resume',
     audioSpeed: 'Speed',
-    audioNotSupported: 'Speech synthesis not supported',
-    morningBriefing: '3-Min Daily Briefing',
-    morningBriefingDesc: 'Top 5 trending tech stories today in an AI-narrated audio podcast',
-    playBriefing: 'Play Briefing',
-    prevStory: 'Previous Story',
-    nextStory: 'Next Story',
+    morningBriefing: 'Listen to top stories',
+    playBriefing: 'Play',
+    prevStory: 'Previous',
+    nextStory: 'Next',
     storyCounter: 'Story',
-    podcastRadio: '24/7 Tech Radio',
-    closeBriefing: 'Close Briefing',
-    jumpToStory: 'Play this story',
-    techRadarTitle: 'Tech Radar & Pulse',
-    techRadarDesc: 'Real-time technology adoption velocity and developer interest pulse',
-    surgingGroup: 'Surging Now',
-    adoptGroup: 'Core & Adopt',
-    emergingGroup: 'Emerging & Fresh',
-    radarCollapse: 'Collapse',
-    radarExpand: 'Expand Radar',
-    articlesCountLabel: 'stories',
-    avgScoreLabel: 'pts avg',
-    filterByTagActive: 'Filtered by',
-    expandPlaylist: 'Expand Playlist',
+    closeBriefing: 'Close player',
+    expandPlaylist: 'Show playlist',
     playFilteredList: 'Listen to this list',
     playSelectedQueue: 'Play selected queue',
     addToQueue: 'Add to audio queue',
     removeFromQueue: 'Remove from queue',
-    inQueue: 'In audio queue',
-    multiSourceBadge: 'sources converging',
-    customPlaylist: 'Custom Playlist',
-    filteredPlaylist: 'Filtered Briefing',
-    audioQueueEmpty: 'Audio queue is empty',
+    multiSourceBadge: 'sources covering this',
+    customPlaylist: 'Your queue',
+    filteredPlaylist: 'Current list',
     clearAudioQueue: 'Clear audio queue',
-    dailyBriefingBadge: 'RADIO DIGEST 24H',
-    dailyBriefingSubtitle: '3 tech stories shaping the last 24 hours',
-    playAll3Min: 'Play All (3 mins)',
+    dailyBriefingTitle: 'Top stories right now',
+    dailyBriefingSubtitle: '3 stories, one per category',
+    playAll3Min: 'Play all 3',
     briefingCollapse: 'Collapse',
-    briefingExpand: 'Expand 3-Min Briefing',
-    rankLead: '#1 Top Lead',
-    rankSpotlight: '#2 Spotlight',
-    rankBreakthrough: '#3 Breakthrough',
+    briefingExpand: 'Expand',
   },
 };
 
@@ -357,11 +359,15 @@ interface BilingualContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   t: Translations;
+  /** Saved article ids, in save order. */
   bookmarks: string[];
-  toggleBookmark: (id: string) => void;
+  /** Saved articles with their own snapshot (survive the article leaving news.json). */
+  bookmarkEntries: BookmarkEntry[];
+  toggleBookmark: (article: BookmarkSource) => void;
+  /** Persists snapshots for legacy id-only bookmarks whose article is currently loaded. */
+  backfillBookmarks: (articles: readonly BookmarkSource[]) => void;
   isBookmarked: (id: string) => boolean;
   clearBookmarks: () => void;
-  cleanupStaleBookmarks: (validIds: string[]) => void;
   readArticles: string[];
   markAsRead: (id: string) => void;
   markAllAsRead: (allIds: string[]) => void;
@@ -385,10 +391,11 @@ const BilingualContext = createContext<BilingualContextType | undefined>(undefin
 
 export function BilingualProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>('vi');
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [bookmarkEntries, setBookmarkEntries] = useState<BookmarkEntry[]>([]);
+  const bookmarks = useMemo(() => bookmarkEntries.map((entry) => entry.id), [bookmarkEntries]);
   const [readArticles, setReadArticles] = useState<string[]>([]);
   const [sortOption, setSortOption] = useState<SortOption>('latest');
-  const [timeFilter, setTimeFilterState] = useState<TimeFilterOption>('24h');
+  const [timeFilter, setTimeFilterState] = useState<TimeFilterOption>(DEFAULT_TIME_FILTER);
   const [upvotes, setUpvotes] = useState<Record<string, boolean>>({});
   const [viewMode, setViewModeState] = useState<ViewMode>('grid');
   const [isDark, setIsDark] = useState<boolean>(true);
@@ -398,13 +405,7 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     const savedLang = localStorage.getItem('tech_news_lang') as Language;
     if (savedLang === 'vi' || savedLang === 'en') setLangState(savedLang);
 
-    const savedBookmarks = localStorage.getItem('tech_news_bookmarks');
-    if (savedBookmarks) {
-      try {
-        const parsed = JSON.parse(savedBookmarks);
-        if (Array.isArray(parsed)) setBookmarks(parsed);
-      } catch (e) {}
-    }
+    setBookmarkEntries(parseStoredBookmarks(localStorage.getItem(BOOKMARKS_STORAGE_KEY)));
 
     const savedReads = localStorage.getItem('tech_news_read_articles');
     if (savedReads) {
@@ -425,17 +426,13 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     const savedView = localStorage.getItem('tech_news_view') as ViewMode;
     if (savedView === 'grid' || savedView === 'compact') setViewModeState(savedView);
 
-    const savedTheme = localStorage.getItem('tech_news_theme');
-    if (savedTheme === 'light') {
-      setIsDark(false);
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      setIsDark(true);
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    }
+    // The class was already applied before first paint by THEME_INIT_SCRIPT in app/layout.tsx.
+    setIsDark(document.documentElement.classList.contains('dark'));
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const setLang = useCallback((newLang: Language) => {
     setLangState(newLang);
@@ -451,30 +448,25 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     setTimeFilterState(newTime);
   }, []);
 
-  const toggleBookmark = useCallback((id: string) => {
-    setBookmarks((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
-      localStorage.setItem('tech_news_bookmarks', JSON.stringify(next));
+  const toggleBookmark = useCallback((article: BookmarkSource) => {
+    setBookmarkEntries((prev) => {
+      const next = toggleBookmarkEntry(prev, article);
+      localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  const backfillBookmarks = useCallback((articles: readonly BookmarkSource[]) => {
+    setBookmarkEntries((prev) => {
+      const next = enrichBookmarkEntries(prev, articles);
+      if (next !== prev) localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
       return next;
     });
   }, []);
 
   const clearBookmarks = useCallback(() => {
-    setBookmarks([]);
-    localStorage.removeItem('tech_news_bookmarks');
-  }, []);
-
-  const cleanupStaleBookmarks = useCallback((validIds: string[]) => {
-    if (!validIds || validIds.length === 0) return;
-    setBookmarks((prev) => {
-      const validSet = new Set(validIds);
-      const filtered = prev.filter((id) => validSet.has(id));
-      if (filtered.length !== prev.length) {
-        localStorage.setItem('tech_news_bookmarks', JSON.stringify(filtered));
-        return filtered;
-      }
-      return prev;
-    });
+    setBookmarkEntries([]);
+    localStorage.removeItem(BOOKMARKS_STORAGE_KEY);
   }, []);
 
   const isBookmarked = useCallback((id: string) => bookmarks.includes(id), [bookmarks]);
@@ -528,10 +520,11 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
         setLang,
         t: translationsDict[lang],
         bookmarks,
+        bookmarkEntries,
         toggleBookmark,
+        backfillBookmarks,
         isBookmarked,
         clearBookmarks,
-        cleanupStaleBookmarks,
         readArticles,
         markAsRead,
         markAllAsRead,

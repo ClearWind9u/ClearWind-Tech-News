@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getNewsDatabase } from '@/lib/db';
+import { SITE_URL, articleUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = 'https://windtech-sandy.vercel.app';
 
 function escapeXml(str: string): string {
   return (str ?? '')
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
             ? (article.summary_vi ?? []).join(' • ')
             : (article.summary_en ?? []).join(' • ');
         const pubDate = new Date(article.publishedAt).toUTCString();
-        const articleUrl = `${BASE_URL}/article/${article.id}`;
+        const link = articleUrl(article.id);
         const tags = (article.tags ?? [])
           .map((t) => `<category>${escapeXml(t)}</category>`)
           .join('\n        ');
@@ -50,11 +50,11 @@ export async function GET(request: NextRequest) {
         return `
     <item>
       <title>${escapeXml(title)}</title>
-      <link>${escapeXml(articleUrl)}</link>
-      <guid isPermaLink="true">${escapeXml(articleUrl)}</guid>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
       <description>${escapeXml(summary)}</description>
       <pubDate>${pubDate}</pubDate>
-      <author>${escapeXml(article.authorName ?? article.sourceName ?? 'ClearWind')}</author>
+      <dc:creator>${escapeXml(article.authorName ?? article.sourceName)}</dc:creator>
       <source url="${escapeXml(article.url)}">${escapeXml(article.sourceName ?? 'ClearWind')}</source>
       ${tags}
       ${article.thumbnailUrl ? `<enclosure url="${escapeXml(article.thumbnailUrl)}" type="image/jpeg" length="0" />` : ''}
@@ -70,18 +70,17 @@ export async function GET(request: NextRequest) {
 >
   <channel>
     <title>${escapeXml(feedTitle)}</title>
-    <link>${BASE_URL}</link>
+    <link>${SITE_URL}</link>
     <description>${escapeXml(feedDescription)}</description>
     <language>${lang === 'vi' ? 'vi-VN' : 'en-US'}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <managingEditor>contact@clearwind.tech (ClearWind Editorial)</managingEditor>
     <generator>ClearWind Tech News Auto-Digest</generator>
     <ttl>360</ttl>
-    <atom:link href="${BASE_URL}/api/rss?lang=${lang}" rel="self" type="application/rss+xml" />
+    <atom:link href="${SITE_URL}/api/rss?lang=${lang}" rel="self" type="application/rss+xml" />
     <image>
-      <url>${BASE_URL}/icon.svg</url>
+      <url>${SITE_URL}/icon.svg</url>
       <title>${escapeXml(feedTitle)}</title>
-      <link>${BASE_URL}</link>
+      <link>${SITE_URL}</link>
     </image>
     ${items}
   </channel>
@@ -95,7 +94,8 @@ export async function GET(request: NextRequest) {
         'X-Content-Type-Options': 'nosniff',
       },
     });
-  } catch (error: any) {
-    return new NextResponse(`RSS generation error: ${error.message}`, { status: 500 });
+  } catch (error) {
+    console.error('[api/rss] Failed to build feed:', error);
+    return new NextResponse('RSS generation error', { status: 500 });
   }
 }

@@ -4,7 +4,9 @@ import React from 'react';
 import Link from 'next/link';
 import { NewsItem, getCategoryLabel, formatRelativeTime } from '../types/news';
 import { useBilingual } from './BilingualContext';
-import { Clock, Bookmark, ArrowUpRight, Headphones, Layers, ListPlus, Check, Calendar } from 'lucide-react';
+import { ArticleMedia } from './ArticleMedia';
+import { cardIconButton, isPlainClick } from './NewsCard';
+import { Bookmark, Headphones, ListPlus, Check } from 'lucide-react';
 import { MultiSourceInfo } from '../lib/trend_clustering';
 
 interface NewsRowCompactProps {
@@ -26,157 +28,92 @@ export const NewsRowCompact: React.FC<NewsRowCompactProps> = ({
   isInAudioQueue = false,
   onToggleAudioQueue,
 }) => {
-  const {
-    lang,
-    t,
-    toggleBookmark,
-    isBookmarked,
-    setSelectedTag,
-    isRead,
-    markAsRead,
-  } = useBilingual();
+  const { lang, t, toggleBookmark, isBookmarked, isRead } = useBilingual();
 
-  const title =
-    (lang === 'vi' ? article.title_vi : article.title_en) ||
-    article.title_vi ||
-    article.originalTitle ||
-    '';
-  const categoryLabel = getCategoryLabel(article.category, lang);
-  const timeAgo = formatRelativeTime(article.publishedAt, lang);
+  const title = (lang === 'vi' ? article.title_vi : article.title_en) || article.title_vi;
   const read = isRead(article.id);
+  const saved = isBookmarked(article.id);
+  const sourcesCount = multiSourceInfo?.sourcesCount ?? 0;
 
-  const handleRowClick = () => {
-    markAsRead(article.id);
+  const handleOpen = (e: React.MouseEvent) => {
+    if (!isPlainClick(e)) return;
+    e.preventDefault();
     onSelectArticle(article);
   };
 
   return (
-    <div
+    <article
       id={`article-card-${article.id}`}
-      onClick={handleRowClick}
-      className={`group p-4 rounded-xl bg-white dark:bg-[#11141E] hover:bg-slate-50 dark:hover:bg-[#151B28] border transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer shadow-sm hover:shadow-md ${
-        isFocused
-          ? 'ring-2 ring-emerald-500 dark:ring-emerald-400 border-emerald-500/80 dark:border-emerald-400/80 shadow-lg shadow-emerald-500/15 -translate-y-0.5 z-10'
-          : 'border-slate-200/90 dark:border-white/[0.08] hover:border-emerald-500/50 dark:hover:border-emerald-500/40'
-      } ${read ? 'opacity-85' : 'opacity-100'}`}
+      className={`group relative flex items-center gap-3 rounded-xl border bg-surface px-3 py-2.5 transition-colors hover:border-line-strong sm:px-4 ${
+        isFocused ? 'border-emerald-600 ring-2 ring-emerald-600/30 dark:border-emerald-400' : 'border-line'
+      }`}
     >
-      {/* Date & Time Badge */}
-      <div
-        className="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-400 shrink-0 font-mono"
-        title={new Date(article.publishedAt).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')}
-      >
-        <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mb-0.5" />
-        <span className="text-[9.5px] font-bold truncate max-w-[44px] text-center leading-tight">{timeAgo}</span>
-      </div>
+      <ArticleMedia src={article.thumbnailUrl} category={article.category} sourceName={article.sourceName} variant="thumb" />
 
-      {/* Main Content */}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1 flex-wrap">
-          {!read && <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title={t.unreadBadge} />}
-          {multiSourceInfo && multiSourceInfo.sourcesCount >= 2 && (
-            <span
-              className="inline-flex items-center gap-1 text-[9.5px] font-mono font-bold text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30"
-              title={`${multiSourceInfo.sourcesCount} ${t.multiSourceBadge}: ${multiSourceInfo.sources.join(', ')}`}
-            >
-              <Layers className="w-2.5 h-2.5 animate-pulse text-amber-500" />
-              <span>{multiSourceInfo.sourcesCount} {t.multiSourceBadge}</span>
+      <div className="min-w-0 flex-1">
+        <h3 className={`text-sm font-semibold leading-snug sm:text-[15px] ${read ? 'text-muted' : 'text-body'}`}>
+          <Link
+            href={`/article/${article.id}`}
+            prefetch={false}
+            onClick={handleOpen}
+            className="line-clamp-2 focus-visible:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-emerald-600 dark:focus-visible:after:ring-emerald-400"
+          >
+            {title}
+          </Link>
+        </h3>
+        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-faint">
+          {!read && (
+            <>
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="sr-only">{t.unreadBadge}</span>
+            </>
+          )}
+          <span className="font-medium text-muted">{article.sourceName}</span>
+          <span aria-hidden="true">·</span>
+          <span>{getCategoryLabel(article.category, lang)}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={article.publishedAt}>{formatRelativeTime(article.publishedAt, lang)}</time>
+          {sourcesCount >= 2 && (
+            <span className="text-amber-700 dark:text-amber-300">
+              · {sourcesCount} {t.multiSourceBadge}
             </span>
           )}
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-            {article.sourceName}
-          </span>
-          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">
-            {categoryLabel}
-          </span>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1 font-medium">
-            <Clock className="w-2.5 h-2.5" />
-            {article.readTimeMinutes} {t.readTime}
-          </span>
-        </div>
-
-        {/* Title — click opens /article/[id] page; row body click opens modal */}
-        <Link
-          href={`/article/${article.id}`}
-          onClick={(e) => e.stopPropagation()}
-          className={`block text-sm sm:text-base leading-snug line-clamp-1 transition-colors font-bold hover:underline decoration-emerald-500/40 underline-offset-2 ${
-            read
-              ? 'text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400'
-              : 'text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400'
-          }`}
-          title={title}
-        >
-          {title}
-        </Link>
-
-        <div className="flex items-center gap-2 mt-1">
-          {article.tags.slice(0, 3).map((tag, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedTag(tag);
-              }}
-              className="text-[10px] font-mono text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400"
-            >
-              #{tag}
-            </button>
-          ))}
-        </div>
+        </p>
       </div>
 
-      {/* Right Actions */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex shrink-0 items-center">
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onListen ? onListen(article) : onSelectArticle(article);
-          }}
-          className="p-2 rounded-lg border bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 dark:border-emerald-500/30 transition-colors"
-          title={lang === 'vi' ? 'Nghe tóm tắt' : 'Listen Takeaways'}
+          onClick={() => (onListen ? onListen(article) : onSelectArticle(article))}
+          className={cardIconButton}
+          aria-label={t.listenSummary}
+          title={t.listenSummary}
         >
-          <Headphones className="w-3.5 h-3.5" />
+          <Headphones className="h-4 w-4" aria-hidden="true" />
         </button>
-
         {onToggleAudioQueue && (
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleAudioQueue(article);
-            }}
-            className={`p-2 rounded-lg border transition-colors ${
-              isInAudioQueue
-                ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
-                : 'bg-slate-50 dark:bg-[#0D1018] text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 border-slate-200 dark:border-white/10'
-            }`}
+            onClick={() => onToggleAudioQueue(article)}
+            className={`${cardIconButton} hidden sm:inline-flex ${isInAudioQueue ? 'text-emerald-700 dark:text-emerald-400' : ''}`}
+            aria-pressed={isInAudioQueue}
+            aria-label={isInAudioQueue ? t.removeFromQueue : t.addToQueue}
             title={isInAudioQueue ? t.removeFromQueue : t.addToQueue}
           >
-            {isInAudioQueue ? <Check className="w-3.5 h-3.5" /> : <ListPlus className="w-3.5 h-3.5" />}
+            {isInAudioQueue ? <Check className="h-4 w-4" aria-hidden="true" /> : <ListPlus className="h-4 w-4" aria-hidden="true" />}
           </button>
         )}
-
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleBookmark(article.id);
-          }}
-          className={`p-2 rounded-lg border transition-colors ${
-            isBookmarked(article.id)
-              ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
-              : 'bg-slate-50 dark:bg-[#0D1018] text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 border-slate-200 dark:border-white/10'
-          }`}
-          title={t.readLater}
+          onClick={() => toggleBookmark(article)}
+          className={`${cardIconButton} ${saved ? 'text-emerald-700 dark:text-emerald-400' : ''}`}
+          aria-pressed={saved}
+          aria-label={t.saveArticle}
+          title={saved ? t.removeBookmark : t.saveArticle}
         >
-          <Bookmark className="w-3.5 h-3.5" />
+          <Bookmark className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
         </button>
-
-        <span className="p-2 text-slate-400 group-hover:text-emerald-500 transition-colors">
-          <ArrowUpRight className="w-4 h-4" />
-        </span>
       </div>
-    </div>
+    </article>
   );
 };

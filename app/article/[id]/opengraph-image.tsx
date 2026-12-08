@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getNewsDatabase } from '@/lib/db';
+import { SITE_HOST } from '@/lib/site';
 
 export const revalidate = 3600;
 export const contentType = 'image/png';
@@ -14,10 +15,11 @@ const CAT_ACCENTS: Record<string, { color: string; label: string }> = {
   'Tech Trends & Startups': { color: '#F59E0B', label: 'TECH TRENDS' },
 };
 
-export default async function Image({ params }: { params: { id: string } }) {
+export default async function Image({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   try {
     const db = await getNewsDatabase();
-    const article = db.articles.find((a) => a.id === params.id);
+    const article = db.articles.find((a) => a.id === id);
 
     if (!article) {
       // Fallback to site-level OG image
@@ -171,7 +173,7 @@ export default async function Image({ params }: { params: { id: string } }) {
               </div>
             </div>
             <span style={{ color: '#475569', fontSize: '13px', fontWeight: 700, fontFamily: 'monospace' }}>
-              windtech-sandy.vercel.app
+              {SITE_HOST}
             </span>
           </div>
         </div>

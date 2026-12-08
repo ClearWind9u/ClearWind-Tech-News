@@ -2,25 +2,34 @@ import fs from 'fs';
 import path from 'path';
 import {
   NewsDatabase,
-  NewsDatabaseSchema,
-  NewsItem,
-  SearchIndexItem,
-  ArchiveManifest,
-  ArchiveMonthInfo,
 } from '../types/news';
 import clientPromise from './mongodb';
+import { normalizeArticles } from './normalize_articles';
 
 const LOCAL_DATA_FILE = path.join(process.cwd(), 'data', 'news.json');
-const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'clearwind_news';
+const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'clearwind_news'; // || on purpose: CI passes unset secrets as ''
 const MONGODB_COLLECTION = 'articles';
 
+/** Validates a stored database blob article by article, so one bad record cannot hide the whole feed. */
+function parseStoredDatabase(raw: unknown): NewsDatabase | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { lastUpdated, articles } = raw as { lastUpdated?: unknown; articles?: unknown };
+  if (!Array.isArray(articles)) return null;
+  const valid = normalizeArticles(articles);
+  return {
+    lastUpdated: typeof lastUpdated === 'string' ? lastUpdated : new Date().toISOString(),
+    totalArticles: valid.length,
+    articles: valid,
+  };
+}
+
 /**
- * Universal Database Layer for ClearWind Tech News
- * Prioritizes high-performance Serverless Cloud Databases:
- * 1. MongoDB Atlas (Official Native Driver / Connection Pooling)
- * 2. Cloud Serverless KV (Upstash Redis / Vercel KV)
- * 3. Cloud Remote Gist DB (GitHub Gist API)
- * 4. Local JSON Fallback (data/news.json - for offline development)
+ * Reads the news database from the first configured backend that has data:
+ * 1. MongoDB Atlas (MONGODB_URI)
+ * 2. Upstash Redis / Vercel KV (UPSTASH_REDIS_REST_* or KV_REST_API_*)
+ * 3. GitHub Gist (GIST_ID)
+ * 4. data/news.json (always present; the default in production)
+ * Every source goes through normalizeArticles.
  */
 
 export async function getNewsDatabase(): Promise<NewsDatabase> {
@@ -37,13 +46,8 @@ export async function getNewsDatabase(): Promise<NewsDatabase> {
         .limit(250)
         .toArray();
 
-      if (docs.length > 0) {
-        // Strip MongoDB internal _id
-        const articles: NewsItem[] = docs.map((doc) => {
-          const { _id, ...item } = doc as any;
-          return item as NewsItem;
-        });
-
+      const articles = normalizeArticles(docs);
+      if (articles.length > 0) {
         return {
           lastUpdated: new Date().toISOString(),
           totalArticles: articles.length,
@@ -69,10 +73,8 @@ export async function getNewsDatabase(): Promise<NewsDatabase> {
         const json = await response.json();
         if (json.result) {
           const parsed = typeof json.result === 'string' ? JSON.parse(json.result) : json.result;
-          const valid = NewsDatabaseSchema.safeParse(parsed);
-          if (valid.success) {
-            return valid.data;
-          }
+          const stored = parseStoredDatabase(parsed);
+          if (stored && stored.articles.length > 0) return stored;
         }
       }
     } catch (error) {
@@ -97,11 +99,8 @@ export async function getNewsDatabase(): Promise<NewsDatabase> {
         const gist = await response.json();
         const fileContent = gist.files?.['news.json']?.content;
         if (fileContent) {
-          const parsed = JSON.parse(fileContent);
-          const valid = NewsDatabaseSchema.safeParse(parsed);
-          if (valid.success) {
-            return valid.data;
-          }
+          const stored = parseStoredDatabase(JSON.parse(fileContent));
+          if (stored && stored.articles.length > 0) return stored;
         }
       }
     } catch (error) {
@@ -113,11 +112,8 @@ export async function getNewsDatabase(): Promise<NewsDatabase> {
   if (fs.existsSync(LOCAL_DATA_FILE)) {
     try {
       const raw = fs.readFileSync(LOCAL_DATA_FILE, 'utf-8');
-      const parsed = JSON.parse(raw);
-      const valid = NewsDatabaseSchema.safeParse(parsed);
-      if (valid.success) {
-        return valid.data;
-      }
+      const stored = parseStoredDatabase(JSON.parse(raw));
+      if (stored && stored.articles.length > 0) return stored;
     } catch (error) {
       console.warn('[DB Layer] Failed to parse local news.json:', error);
     }
@@ -232,72 +228,4 @@ export async function saveNewsDatabase(db: NewsDatabase): Promise<boolean> {
     console.error('[DB Layer] Error writing local JSON backup:', error);
     return savedToCloud;
   }
-}
-
-
-/**
- * Dynamically computes Archive Manifest (month partitions & article counts)
- * directly in memory from active articles - 0 extra JSON files needed!
- */
-export function getArchiveManifest(db?: NewsDatabase): ArchiveManifest {
-  const articles = db?.articles ?? [];
-  const monthCounts = new Map<string, number>();
-
-  for (const a of articles) {
-    const m = a.publishedAt ? a.publishedAt.slice(0, 7) : '';
-    if (m && m.length === 7) {
-      monthCounts.set(m, (monthCounts.get(m) ?? 0) + 1);
-    }
-  }
-
-  const sortedMonths: ArchiveMonthInfo[] = Array.from(monthCounts.entries())
-    .sort((a, b) => b[0].localeCompare(a[0]))
-    .map(([key, count]) => {
-      const [year, month] = key.split('-');
-      return {
-        key,
-        label_vi: `Tháng ${month}/${year}`,
-        label_en: new Date(`${key}-01`).toLocaleString('en-US', { month: 'long', year: 'numeric' }),
-        count,
-      };
-    });
-
-  return {
-    lastUpdated: db?.lastUpdated ?? new Date().toISOString(),
-    totalArticles: db?.totalArticles ?? articles.length,
-    months: sortedMonths,
-  };
-}
-
-/**
- * Get articles from a specific archive month dynamically from database pool
- */
-export async function getArchiveMonth(monthKey: string, db?: NewsDatabase): Promise<NewsItem[]> {
-  const activeDb = db ?? (await getNewsDatabase());
-  return activeDb.articles.filter((a) => a.publishedAt && a.publishedAt.startsWith(monthKey));
-}
-
-/**
- * Build lightweight search index from full articles
- */
-export function buildSearchIndex(articles: NewsItem[]): SearchIndexItem[] {
-  return articles.map((a) => ({
-    id: a.id,
-    vi: a.title_vi,
-    en: a.title_en,
-    cat: a.category,
-    tags: a.tags ?? [],
-    t: a.publishedAt,
-    h: a.hotScore,
-    o: a.sourceOrigin,
-    r: a.readTimeMinutes ?? 3,
-  }));
-}
-
-/**
- * Get lightweight search index for fast client-side query
- */
-export async function getSearchIndex(db?: NewsDatabase): Promise<SearchIndexItem[]> {
-  const activeDb = db ?? (await getNewsDatabase());
-  return buildSearchIndex(activeDb.articles);
 }

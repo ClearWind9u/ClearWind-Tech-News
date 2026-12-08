@@ -127,7 +127,7 @@ const IT_ABBREVIATIONS_EN: Record<string, string> = {
 /**
  * Normalizes technical text for natural speech synthesis
  */
-export function normalizeTextForSpeech(text: string, lang: 'vi' | 'en'): string {
+function normalizeTextForSpeech(text: string, lang: 'vi' | 'en'): string {
   if (!text) return '';
   let normalized = text;
 
@@ -174,7 +174,7 @@ export function normalizeTextForSpeech(text: string, lang: 'vi' | 'en'): string 
 /**
  * Hierarchical clause-aware chunker under 175 characters for natural speech cadence
  */
-export function splitIntoAudioChunks(text: string, maxLength = 175): string[] {
+function splitIntoAudioChunks(text: string, maxLength = 175): string[] {
   if (!text) return [];
   if (text.length <= maxLength) return [text];
 
@@ -317,7 +317,7 @@ class GlobalAudioManager {
   }
 }
 
-export interface UseSpeechSynthesisReturn {
+interface UseSpeechSynthesisReturn {
   isSupported: boolean;
   isPlaying: boolean;
   isPaused: boolean;
@@ -331,11 +331,12 @@ export interface UseSpeechSynthesisReturn {
 }
 
 /**
- * Custom React hook providing authentic "Chị Google" audio digest
+ * Reads one article's title and summary aloud
  * Uses streaming Google Translate TTS API as primary engine with Web Speech API fallback.
  */
 export function useTextToSpeech(lang: 'vi' | 'en'): UseSpeechSynthesisReturn {
-  const [isSupported, setIsSupported] = useState(true);
+  // Audio goes through the /api/tts proxy, which every browser can play; Web Speech is only a fallback.
+  const isSupported = true;
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
@@ -565,8 +566,7 @@ interface BriefingSegment {
 }
 
 /**
- * Continuous playlist audio synthesizer for 3-minute morning briefing, filtered news, or custom queues.
- * Chains top articles into a unified, seamless podcast stream with rich narration.
+ * Plays a list of articles one after another (daily briefing, current filtered list, or the user's queue).
  */
 export function useDailyBriefingPlaylist(
   articles: NewsItem[],

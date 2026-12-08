@@ -1,6 +1,7 @@
-import { NewsDatabase, NewsItem } from '../types/news';
+import { NewsItem } from '../types/news';
 import { getNewsDatabase, saveNewsDatabase } from '../lib/db';
-import { isEditorialCleanArticle } from './it_translator';
+import { resummarizeStoredArticle } from './fetch_news';
+import { hasVietnameseSpecificLetters, isEditorialCleanArticle } from './it_translator';
 
 // Modern Browser User-Agent to prevent anti-scraping blocks from VnExpress, Tuổi Trẻ, etc.
 const BROWSER_HEADERS = {
@@ -136,20 +137,6 @@ async function asyncPool<T, R>(
 
 // ─── Phase 2: Content Re-Validator ────────────────────────────────────────────
 
-/**
- * Gemini Model Fallback Chain — mirrors fetch_news.ts for consistency.
- * Ordered: quality first → high-RPD Lite models (500/day) as safety net.
- * See fetch_news.ts GEMINI_MODELS comment for full quota rationale.
- */
-const GEMINI_MODELS = [
-  'gemini-2.5-flash',        // Tier 1: Best quality,      RPM: 5,  RPD: 20
-  'gemini-2.5-flash-lite',   // Tier 2: Fast + 2x RPM,     RPM: 10, RPD: 20
-  'gemini-3.5-flash-lite',   // Tier 3: HIGH QUOTA backup,  RPM: 15, RPD: 500 ← Critical
-  'gemini-3.1-flash-lite',   // Tier 4: HIGH QUOTA backup,  RPM: 15, RPD: 500 ← Critical
-  'gemini-3.5-flash',        // Tier 5: Newer mid-tier,     RPM: 5,  RPD: 20
-  'gemini-1.5-flash',        // Tier 6: Legacy reliable,    most permissive fallback
-];
-
 const VI_DIACRITICS_RE = /[àáảãạăắặẳẵằâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/i;
 
 /**
@@ -182,7 +169,7 @@ function needsContentRevalidation(article: NewsItem): boolean {
   if (viSummary.length > 20 && !VI_DIACRITICS_RE.test(viSummary)) return true;
 
   // 3. summary_en contains Vietnamese diacritics (language contamination)
-  if (enSummary.length > 20 && VI_DIACRITICS_RE.test(enSummary)) return true;
+  if (enSummary.length > 20 && hasVietnameseSpecificLetters(enSummary)) return true;
 
   // 4. Summary arrays have fewer than 3 items
   if (!article.summary_vi || article.summary_vi.length < 3) return true;
@@ -201,97 +188,11 @@ function needsContentRevalidation(article: NewsItem): boolean {
 }
 
 /**
- * Calls Gemini to regenerate bilingual title + 3-point summary for a stale article.
- * Returns only the updated fields to be merged; returns null on failure.
+ * Same prompt, structured output and accuracy checks as the crawler (scripts/fetch_news.ts).
+ * Null means "keep the stored summary".
  */
-async function regenerateSummaryWithGemini(
-  article: NewsItem,
-  apiKey: string
-): Promise<Partial<NewsItem> | null> {
-  const { GoogleGenerativeAI } = await import('@google/generative-ai');
-  const genAI = new GoogleGenerativeAI(apiKey);
-
-  const isVN = article.sourceOrigin === 'vietnam';
-  const context = [
-    article.originalTitle ?? article.title_en,
-    article.contentSnippet ?? '',
-  ]
-    .join('\n')
-    .substring(0, 1200);
-
-  const prompt = `
-Bạn là chuyên gia phân tích công nghệ cao cấp và kỹ sư trưởng (Principal Engineer).
-Nhiệm vụ: Phân tích bài báo IT dưới đây và trả về DUY NHẤT một JSON Object hợp lệ (không markdown, không giải thích thêm).
-
-Nguồn tin: ${isVN ? 'Việt Nam (bài gốc tiếng Việt)' : 'Quốc tế (bài gốc tiếng Anh)'}
-Tiêu đề gốc: ${article.originalTitle ?? article.title_en}
-Nội dung: ${context}
-
-QUY TẮC BẮT BUỘC:
-- title_vi: Tiêu đề hoàn toàn bằng Tiếng Việt tự nhiên, thuần Việt. Tên sản phẩm/công ty (Google, React, Kubernetes...) giữ nguyên, phần mô tả phải tiếng Việt.
-- title_en: Tiêu đề hoàn toàn bằng Tiếng Anh phong cách The Verge/TechCrunch. TUYỆT ĐỐI không chứa ký tự có dấu tiếng Việt (ă, â, đ, ê, ô, ơ, ư...).
-- summary_vi: Mảng ĐÚNG 3 chuỗi tiếng Việt (25-45 từ/chuỗi). PHẢI có ký tự có dấu tiếng Việt. KHÔNG được là câu rập khuôn/template.
-  • Ý 1: Bối cảnh và sự kiện cốt lõi thực sự trong bài.
-  • Ý 2: Chi tiết kỹ thuật, số liệu cụ thể, kiến trúc hoặc cơ chế vận hành.
-  • Ý 3: Tác động thực tiễn và giá trị cho kỹ sư/lập trình viên.
-- summary_en: Mảng ĐÚNG 3 chuỗi tiếng Anh kỹ thuật tương ứng (25-45 từ/chuỗi). TUYỆT ĐỐI không chứa bất kỳ ký tự có dấu tiếng Việt.
-
-JSON Output (chỉ 4 trường này):
-{
-  "title_vi": "...",
-  "title_en": "...",
-  "summary_vi": ["...", "...", "..."],
-  "summary_en": ["...", "...", "..."]
-}
-`;
-
-  const errors: string[] = [];
-  for (const modelName of GEMINI_MODELS) {
-    try {
-      const model = genAI.getGenerativeModel({
-        model: modelName,
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.15 },
-      });
-
-      const generatePromise = model.generateContent(prompt);
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Timeout (8s) exceeded')), 8000)
-      );
-
-      const result = await Promise.race([generatePromise, timeoutPromise]);
-      const text = result.response
-        .text()
-        .trim()
-        .replace(/^```json\s*/, '')
-        .replace(/\s*```$/, '');
-      const parsed = JSON.parse(text);
-
-      // Strict validation of returned fields
-      if (
-        parsed.title_vi &&
-        parsed.title_en &&
-        Array.isArray(parsed.summary_vi) &&
-        parsed.summary_vi.length === 3 &&
-        Array.isArray(parsed.summary_en) &&
-        parsed.summary_en.length === 3 &&
-        VI_DIACRITICS_RE.test(parsed.summary_vi.join(' ')) &&        // VI must have diacritics
-        !VI_DIACRITICS_RE.test(parsed.summary_en.join(' '))           // EN must NOT have diacritics
-      ) {
-        return {
-          title_vi: parsed.title_vi,
-          title_en: parsed.title_en,
-          summary_vi: parsed.summary_vi,
-          summary_en: parsed.summary_en,
-        };
-      }
-      errors.push(`[${modelName}]: Response failed quality guard`);
-    } catch (err: any) {
-      errors.push(`[${modelName}]: ${String(err?.message ?? err).split('\n')[0]}`);
-    }
-  }
-
-  console.warn(`  ⚠️  Re-validate failed for "${article.title_en?.slice(0, 50)}...": ${errors.slice(0, 2).join(' | ')}`);
-  return null;
+async function regenerateSummaryWithGemini(article: NewsItem, apiKey: string): Promise<Partial<NewsItem> | null> {
+  return resummarizeStoredArticle(article, apiKey);
 }
 
 // ─── Main Export ──────────────────────────────────────────────────────────────

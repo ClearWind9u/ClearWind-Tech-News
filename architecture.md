@@ -1,3 +1,5 @@
+> **Superseded (2026-12-07):** current state lives in `docs/ai/STATE.md`, decisions in `docs/ai/DECISIONS.md`. Parts of this file describe removed features (month archive, Tech Radar, read-time/hot filters).
+
 # Architecture & Technical Conventions (Long-Term Memory)
 
 Tài liệu lưu trữ kiến trúc lõi, data flow, schema chuẩn và quy ước kỹ thuật của dự án **ClearWind Tech News**.

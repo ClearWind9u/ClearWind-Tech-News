@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useBilingual } from './BilingualContext';
-import { Search, Bookmark, Sun, Moon, Radio, Keyboard } from 'lucide-react';
+import { Search, Bookmark, Sun, Moon, Headphones, Keyboard } from 'lucide-react';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -13,6 +14,9 @@ interface NavbarProps {
   onOpenShortcuts?: () => void;
 }
 
+const iconButton =
+  'relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-muted hover:text-body hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400';
+
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenSearch,
   onOpenBookmarks,
@@ -22,21 +26,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenShortcuts,
 }) => {
   const { lang, setLang, t, bookmarks, isDark, toggleTheme } = useBilingual();
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [shortcutHint, setShortcutHint] = useState('Ctrl K');
 
   const displayBookmarksCount = typeof savedCount === 'number' ? savedCount : bookmarks.length;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcutHint('⌘K');
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         onOpenSearch();
       }
@@ -46,150 +46,83 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [onOpenSearch]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-        isScrolled
-          ? 'bg-white/90 dark:bg-[#090A0F]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 shadow-sm dark:shadow-2xl'
-          : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
-          {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center shadow-md shadow-emerald-500/15 text-white font-bold p-1.5 shrink-0">
-              <svg viewBox="0 0 100 100" className="w-full h-full text-white" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round">
-                <path d="M25 35 C 36 22, 62 22, 70 32 C 76 40, 70 50, 60 50 C 50 50, 48 42, 56 40" />
-                <path d="M18 52 C 30 52, 70 52, 78 52 C 86 52, 88 64, 78 66 C 70 68, 68 60, 76 58" />
-                <path d="M25 70 C 38 70, 50 70, 56 76 C 60 80, 56 86, 50 86 C 44 86, 42 80, 48 78" />
-              </svg>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white font-display">
-                Clear<span className="text-emerald-500 dark:text-emerald-400">Wind</span>
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 dark:border-emerald-500/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Tech Digest
-              </span>
-            </div>
-          </div>
+    <header className="sticky top-0 z-40 w-full border-b border-line bg-canvas">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400">
+          <img src="/icon.svg" alt="" className="h-7 w-7" />
+          <span className="hidden text-base font-bold tracking-tight text-body min-[400px]:inline">ClearWind</span>
+        </Link>
 
-          {/* Raycast / Linear Minimalist Spotlight Search Capsule */}
-          <button
-            onClick={onOpenSearch}
-            className="flex-1 max-w-xs sm:max-w-sm hidden sm:flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10 text-xs transition-all duration-200 group shadow-xs cursor-pointer text-left"
-            title={t.searchPlaceholder}
-          >
-            <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 min-w-0">
-              <Search className="w-3.5 h-3.5 text-emerald-500 shrink-0 group-hover:scale-110 transition-transform" />
-              <span className="truncate">{lang === 'vi' ? 'Tìm nhanh bản tin...' : 'Quick search news...'}</span>
-            </div>
-            <div className="flex items-center gap-1 shrink-0 ml-2">
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-white/[0.08] rounded border border-slate-200 dark:border-white/10 shadow-2xs">
-                ⌘K
-              </kbd>
-            </div>
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          className="ml-2 hidden h-9 max-w-sm flex-1 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-left text-sm text-faint hover:border-line-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400 sm:flex"
+        >
+          <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1 truncate">{t.searchPlaceholder}</span>
+          <kbd className="rounded border border-line px-1.5 font-mono text-[11px]">{shortcutHint}</kbd>
+        </button>
+
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
+          <button type="button" onClick={onOpenSearch} className={`${iconButton} sm:hidden`} aria-label={t.searchPlaceholder}>
+            <Search className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Morning Briefing / Radio 3 Phút Button */}
-            {onOpenBriefing && (
-              <>
-                <button
-                  onClick={onOpenBriefing}
-                  className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 hover:from-emerald-500/20 hover:to-cyan-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold transition-all shadow-xs cursor-pointer"
-                  title={`${t.morningBriefing} (P)`}
-                >
-                  <Radio
-                    className={`w-3.5 h-3.5 ${isBriefingPlaying ? 'animate-pulse text-emerald-500' : ''}`}
-                  />
-                  <span>{t.morningBriefing}</span>
-                  <kbd className="px-1 py-0.2 text-[9px] font-mono font-bold bg-white/60 dark:bg-black/30 rounded border border-emerald-500/20 text-slate-500 dark:text-slate-400">
-                    P
-                  </kbd>
-                </button>
-                <button
-                  onClick={onOpenBriefing}
-                  className="md:hidden p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors"
-                  title={t.morningBriefing}
-                >
-                  <Radio
-                    className={`w-4 h-4 ${isBriefingPlaying ? 'animate-pulse text-emerald-500' : ''}`}
-                  />
-                </button>
-              </>
-            )}
-
-            {/* Mobile Search Icon Button */}
+          {onOpenBriefing && (
             <button
-              onClick={onOpenSearch}
-              className="sm:hidden p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-colors"
-              title={t.searchPlaceholder}
+              type="button"
+              onClick={onOpenBriefing}
+              className={`${iconButton} hidden gap-1.5 sm:inline-flex md:px-2.5 ${isBriefingPlaying ? 'text-emerald-600 dark:text-emerald-400' : ''}`}
+              aria-label={t.morningBriefing}
+              title={`${t.morningBriefing} (P)`}
             >
-              <Search className="w-4 h-4 text-emerald-500" />
+              <Headphones className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden text-sm md:inline">{t.morningBriefing}</span>
             </button>
-            {/* Language Switcher */}
-            <div className="flex items-center bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 rounded-xl p-0.5 text-xs">
+          )}
+
+          <div className="mx-1 inline-flex rounded-lg border border-line p-0.5" role="group" aria-label={t.language}>
+            {(['vi', 'en'] as const).map((code) => (
               <button
-                onClick={() => setLang('vi')}
-                className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg transition-colors font-mono font-bold text-[11px] sm:text-xs min-h-[32px] flex items-center justify-center ${
-                  lang === 'vi'
-                    ? 'bg-emerald-500 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                lang={code}
+                title={code === 'vi' ? 'Tiếng Việt' : 'English'}
+                className={`min-h-[36px] rounded-md px-2 text-xs font-semibold uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400 ${
+                  lang === code ? 'bg-surface-hover text-body' : 'text-faint hover:text-body'
                 }`}
-                title="Tiếng Việt"
               >
-                VI
+                {code}
               </button>
-              <button
-                onClick={() => setLang('en')}
-                className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg transition-colors font-mono font-bold text-[11px] sm:text-xs min-h-[32px] flex items-center justify-center ${
-                  lang === 'en'
-                    ? 'bg-emerald-500 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-                title="English"
-              >
-                EN
-              </button>
-            </div>
-
-            {/* Bookmarks Trigger */}
-            <button
-              onClick={onOpenBookmarks}
-              className="relative p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
-              title={t.bookmarks}
-            >
-              <Bookmark className="w-4 h-4" />
-              {displayBookmarksCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-[10px] text-white font-bold flex items-center justify-center font-mono">
-                  {displayBookmarksCount}
-                </span>
-              )}
-            </button>
-
-            {/* Keyboard Shortcuts Trigger */}
-            {onOpenShortcuts && (
-              <button
-                onClick={onOpenShortcuts}
-                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
-                title={`${t.shortcuts} (?)`}
-              >
-                <Keyboard className="w-4 h-4" />
-              </button>
-            )}
-
-            {/* Dark/Light Mode Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-amber-500 dark:hover:text-cyan-400 hover:border-amber-400/40 dark:hover:border-cyan-500/40 transition-colors"
-              title={t.themeToggle}
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
-            </button>
+            ))}
           </div>
+
+          <button type="button" onClick={onOpenBookmarks} className={iconButton} aria-label={t.bookmarks} title={t.bookmarks}>
+            <Bookmark className="h-4 w-4" aria-hidden="true" />
+            {displayBookmarksCount > 0 && (
+              <span className="absolute right-1 top-1 min-w-[16px] rounded-full bg-emerald-700 px-1 text-[10px] font-semibold leading-4 text-white tabular-nums">
+                {displayBookmarksCount}
+              </span>
+            )}
+          </button>
+
+          {onOpenShortcuts && (
+            <button
+              type="button"
+              onClick={onOpenShortcuts}
+              className={`${iconButton} hidden md:inline-flex`}
+              aria-label={t.shortcuts}
+              title={`${t.shortcuts} (?)`}
+            >
+              <Keyboard className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+
+          <button type="button" onClick={toggleTheme} className={iconButton} aria-label={t.themeToggle} title={t.themeToggle}>
+            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          </button>
         </div>
       </div>
     </header>

@@ -27,15 +27,15 @@ export default function GlobalError({
           </h2>
 
           <p className="text-xs text-slate-400 mb-6 leading-relaxed">
-            Ứng dụng gặp lỗi không thể phục hồi tại giao diện gốc. Vui lòng nhấn nút thử lại để làm mới phiên làm việc.
+            Trang không tải được. Bấm Thử lại; nếu vẫn lỗi, hãy tải lại trang.
           </p>
 
           <button
             onClick={() => reset()}
-            className="w-full px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
+            className="w-full px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center justify-center gap-2"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Khởi động lại (Reset)</span>
+            <span>Thử lại</span>
           </button>
         </div>
       </body>

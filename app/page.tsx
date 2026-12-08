@@ -1,11 +1,13 @@
-import { getNewsDatabase, getArchiveManifest } from '@/lib/db';
+import { getNewsDatabase } from '@/lib/db';
 import { NewsAppClient } from '@/components/NewsAppClient';
+import { articleUrl } from '@/lib/site';
+import { selectInitialArticles } from '@/lib/feed';
+import { toJsonLd } from '@/lib/json_ld';
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
 
 export default async function HomePage() {
   const newsData = await getNewsDatabase();
-  const archiveManifest = getArchiveManifest(newsData);
 
   // Generate ItemList JSON-LD for rich snippet indexing of the top 20 latest articles
   const itemListJsonLd = {
@@ -19,8 +21,9 @@ export default async function HomePage() {
       item: {
         '@type': 'NewsArticle',
         headline: art.title_vi || art.title_en,
-        description: art.summary_vi?.[0] || art.contentSnippet || '',
-        url: art.url,
+        description: art.summary_vi[0],
+        url: articleUrl(art.id),
+        sameAs: art.url,
         datePublished: art.publishedAt,
         inLanguage: 'vi',
         author: {
@@ -29,7 +32,7 @@ export default async function HomePage() {
         },
         publisher: {
           '@type': 'Organization',
-          name: art.sourceName || 'ClearWind Tech News',
+          name: art.sourceName,
         },
         image: art.thumbnailUrl ? [art.thumbnailUrl] : undefined,
       },
@@ -40,9 +43,11 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(itemListJsonLd) }}
       />
-      <NewsAppClient initialData={newsData} archiveManifest={archiveManifest} />
+      <NewsAppClient
+        initialData={{ ...newsData, articles: selectInitialArticles(newsData.articles) }}
+      />
     </>
   );
 }

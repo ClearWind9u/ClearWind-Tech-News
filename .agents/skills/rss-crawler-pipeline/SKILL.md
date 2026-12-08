@@ -1,34 +1,28 @@
 ---
 name: rss-crawler-pipeline
-description: Danh mục nguồn RSS công nghệ (70% VN, 30% Quốc tế) và quy trình cào tin an toàn.
+description: How the news crawler picks sources and runs (scripts/fetch_news.ts) — current verified feeds, how to add or drop a source, quality gates, dry-run commands. Use before touching RSS_FEEDS, scraping, or the update_news workflow.
 ---
 
-# RSS Crawler Pipeline Skill
+# RSS crawler pipeline
 
-Danh mục các nguồn RSS đã được kiểm duyệt và quy trình fetch/parse chuẩn.
+Source of truth: `RSS_FEEDS` and `ITEMS_PER_RUN` in `scripts/fetch_news.ts`. Do not copy the list elsewhere; this skill explains the rules.
 
-## 1. Nguồn tin Việt Nam (Ưu tiên cao - 70%)
+## Sources (verified 2026-12-08)
+- **Vietnam (5 items/run each):** VnExpress Số Hóa, GenK, Tinh Tế, Thanh Niên Công nghệ, Tuổi Trẻ Nhịp Sống Số, Viblo.
+- **Global (3 items/run each):** The Verge, Ars Technica (main feed), TechCrunch, InfoQ, BleepingComputer, GitHub Blog.
+- **APIs:** Hacker News top 5 (score ≥ 50), Dev.to top 5 of the week.
+- Removed: VietNamNet ICT (no post for ~19 months), Ars technology-lab (≈2 posts/week). Rejected candidates: Dân trí, ICTVietnam (404), TopDev (403).
 
-| Nguồn | Tên hiển thị | RSS Feed URL | Thể loại |
-| :--- | :--- | :--- | :--- |
-| **VnExpress** | VnExpress Số Hóa | `https://vnexpress.net/rss/so-hoa.rss` | Tech Trends, AI, Gadgets |
-| **GenK** | GenK | `https://genk.vn/tin-ict.rss` | ICT, Software, Hardware |
-| **Tinhte** | Tinh Tế | `https://tinhte.vn/rss` | Tech News, Mobile, Gadgets |
-| **VietNamNet** | VietNamNet ICT | `https://vietnamnet.vn/rss/cong-nghe.rss` | Chuyển đổi số, Viễn thông, IT |
-| **Tuổi Trẻ** | Tuổi Trẻ Nhịp sống số | `https://tuoitre.vn/rss/nhip-song-so.rss` | Đời sống số, Công nghệ |
-| **Thanh Niên** | Thanh Niên Công nghệ | `https://thanhnien.vn/rss/cong-nghe.rss` | Tin công nghệ tổng hợp |
+## Adding or dropping a source
+1. Measure, don't guess: parse the feed and check it returns items, has posts in the last 7 days, and comes from a newsroom or an official engineering blog (no aggregators, no SEO farms).
+2. Run `npm run fetch-news -- --dry-run --limit=3 --source=<name>` and read the report (titles, 3 points, category, which model wrote it, rejections).
+3. Keep roughly 70% Vietnamese sources (INVARIANTS / README); tune `ITEMS_PER_RUN`, not ad-hoc slicing.
+4. Update this list and README.
 
-## 2. Nguồn tin Quốc tế (30%)
+## Pipeline per item (`processCandidate`)
+dedupe by SHA-256 of the URL → scrape the page when the RSS snippet < 1200 chars (max 6000 chars, boilerplate paragraphs dropped by `scripts/content_filters.ts`) → shopping/affiliate posts rejected → title blacklist (`evaluateITRelevance`; keyword score only when there is no Gemini key) → Gemini (see `gemini-news-summarizer`) or extractive fallback → bilingual guards → editorial/junk check → exactly 3 real points (`hasPublishableSummaries`) → `NewsItemSchema`.
 
-| Nguồn | Tên hiển thị | RSS Feed URL | Thể loại |
-| :--- | :--- | :--- | :--- |
-| **Hacker News** | Hacker News | `https://hnrss.org/frontpage` | Computer Science, Startups |
-| **Dev.to** | Dev.to | `https://dev.to/feed` | Software Engineering, Tutorials |
-| **The Verge** | The Verge Tech | `https://www.theverge.com/rss/index.xml` | Global Tech News, Big Tech |
-| **TechCrunch** | TechCrunch | `https://techcrunch.com/feed/` | Startups, Venture Capital, AI |
-
-## 3. Best Practices khi Fetch RSS
-- Sử dụng thư viện `rss-parser` trong Node.js.
-- Luôn truyền `User-Agent` hợp lệ để tránh bị chặn 403.
-- Xử lý sanitize HTML trong trường `content` hoặc `description` để bóc tách text thuần trước khi gửi cho Gemini.
-- Giới hạn mỗi feed lấy 3 - 5 bài mới nhất mỗi chu kỳ để tối ưu quota API.
+## Commands
+- `npm run fetch-news -- --dry-run [--limit=N] [--source=text]` — summarize and print, never saves.
+- `npm run fetch-news` — real run (CI does this every 6 h via `.github/workflows/update_news.yml`, 30-min timeout).
+- Local Gemini: put `GEMINI_API_KEY=...` in `.env.local` (loaded before `.env`).

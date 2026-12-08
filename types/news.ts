@@ -12,7 +12,7 @@ export const CANONICAL_CATEGORIES = [
 
 export type CanonicalCategory = (typeof CANONICAL_CATEGORIES)[number];
 
-export const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
+const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
   'AI & Machine Learning': { vi: 'Trí tuệ nhân tạo', en: 'AI & Machine Learning' },
   'Software Engineering': { vi: 'Kỹ thuật phần mềm', en: 'Software Engineering' },
   'Cybersecurity': { vi: 'An ninh mạng', en: 'Cybersecurity' },
@@ -28,6 +28,12 @@ export function getCategoryLabel(category: string, lang: 'vi' | 'en'): string {
   return category;
 }
 
+/** Only web links may reach href/src: blocks javascript:, data: and other schemes. */
+const isWebUrl = (value: string) => /^https?:\/\//i.test(value);
+const WebUrl = z.string().url().refine(isWebUrl, 'must be an http(s) URL');
+/** An unusable image link drops the image, not the whole article. */
+const OptionalWebUrl = WebUrl.optional().catch(undefined);
+
 export const NewsItemSchema = z.object({
   id: z.string(),
   title_vi: z.string(),
@@ -35,7 +41,7 @@ export const NewsItemSchema = z.object({
   summary_vi: z.array(z.string()).min(1),
   summary_en: z.array(z.string()).min(1),
   originalTitle: z.string(),
-  url: z.string().url(),
+  url: WebUrl,
   sourceName: z.string(),
   sourceOrigin: z.enum(['vietnam', 'global']),
   category: z.string(),
@@ -43,10 +49,10 @@ export const NewsItemSchema = z.object({
   hotScore: z.number().min(1).max(100),
   readTimeMinutes: z.number().min(1).max(30),
   publishedAt: z.string(),
-  thumbnailUrl: z.string().optional(),
+  thumbnailUrl: OptionalWebUrl,
   contentSnippet: z.string().optional(),
   authorName: z.string().optional(),
-  authorAvatar: z.string().optional(),
+  authorAvatar: OptionalWebUrl,
   upvotes: z.number().optional().default(0),
   commentsCount: z.number().optional().default(0),
 });
@@ -61,30 +67,25 @@ export const NewsDatabaseSchema = z.object({
 
 export type NewsDatabase = z.infer<typeof NewsDatabaseSchema>;
 
-export type TimeFilterOption = 'all' | '24h' | '3d' | '7d' | 'archived';
+export type TimeFilterOption = 'all' | '24h' | '7d';
+
+export const TIME_FILTER_OPTIONS: readonly TimeFilterOption[] = ['all', '24h', '7d'];
+
+/** Time range shown on first visit and restored by "reset filters". */
+export const DEFAULT_TIME_FILTER: TimeFilterOption = 'all';
+
+/** "All" still hides stories older than this, so the feed stays about current news. */
+const ALL_WINDOW_HOURS = 24 * 30;
+const RANGE_HOURS: Record<TimeFilterOption, number> = { all: ALL_WINDOW_HOURS, '24h': 24, '7d': 24 * 7 };
+
+export function isTimeFilterOption(value: string | null): value is TimeFilterOption {
+  return value !== null && (TIME_FILTER_OPTIONS as readonly string[]).includes(value);
+}
 
 export function isArticleInTimeRange(publishedAt: string, filter: TimeFilterOption): boolean {
-  const now = Date.now();
   const articleTime = new Date(publishedAt).getTime();
   if (isNaN(articleTime)) return true;
-
-  const diffHours = (now - articleTime) / (1000 * 60 * 60);
-
-  switch (filter) {
-    case 'all':
-      // Tạm ẩn tin tức cũ quá 30 ngày khỏi UI mặc định (30 ngày = 720 giờ)
-      return diffHours <= 24 * 30;
-    case '24h':
-      return diffHours <= 24;
-    case '3d':
-      return diffHours <= 72;
-    case '7d':
-      return diffHours <= 168; // 7 days
-    case 'archived':
-      return diffHours > 168; // older than 7 days
-    default:
-      return true;
-  }
+  return (Date.now() - articleTime) / 3_600_000 <= RANGE_HOURS[filter];
 }
 
 export function isArticleOlderThanDays(publishedAt: string, days = 30): boolean {
@@ -125,38 +126,3 @@ export function formatRelativeTime(publishedAt: string, lang: 'vi' | 'en'): stri
     year: diffDays > 365 ? 'numeric' : undefined,
   });
 }
-
-/**
- * Lightweight search index item (reduces payload by ~85% for lightning-fast client search)
- */
-export const SearchIndexItemSchema = z.object({
-  id: z.string(),
-  vi: z.string(),
-  en: z.string(),
-  cat: z.string(),
-  tags: z.array(z.string()),
-  t: z.string(), // publishedAt ISO string
-  h: z.number(), // hotScore
-  o: z.enum(['vietnam', 'global']),
-  r: z.number(), // readTimeMinutes
-});
-
-export type SearchIndexItem = z.infer<typeof SearchIndexItemSchema>;
-
-export interface ArchiveMonthInfo {
-  key: string;       // '2026-09'
-  label_vi: string;  // 'Tháng 09/2026'
-  label_en: string;  // 'September 2026'
-  count: number;
-}
-
-export interface ArchiveManifest {
-  lastUpdated: string;
-  totalArticles: number;
-  months: ArchiveMonthInfo[];
-}
-
-export type ReadTimeFilterOption = 'all' | 'quick' | 'medium' | 'deep';
-export type HotFilterOption = 'all' | 'trending' | 'superhot';
-
-

@@ -4,7 +4,7 @@ import React from 'react';
 
 export const CardSkeleton: React.FC = () => {
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#11141E] border border-slate-200 dark:border-white/10 p-5 flex flex-col justify-between animate-pulse">
+    <div className="rounded-2xl bg-surface border border-slate-200 dark:border-white/10 p-5 flex flex-col justify-between motion-safe:animate-pulse">
       <div>
         {/* Thumbnail skeleton */}
         <div className="w-full aspect-[16/9] rounded-xl bg-slate-200 dark:bg-white/[0.06] mb-4" />
@@ -38,27 +38,9 @@ export const CardSkeleton: React.FC = () => {
   );
 };
 
-export const RowSkeleton: React.FC = () => {
-  return (
-    <div className="p-4 rounded-xl bg-white dark:bg-[#11141E] border border-slate-200 dark:border-white/10 flex items-center justify-between gap-4 animate-pulse">
-      <div className="flex items-center gap-3.5 flex-1 min-w-0">
-        <div className="w-10 h-10 rounded-lg bg-slate-200 dark:bg-white/[0.06] shrink-0 hidden sm:block" />
-        <div className="flex-1 space-y-1.5 min-w-0">
-          <div className="flex items-center gap-2">
-            <div className="w-16 h-3.5 rounded bg-slate-200 dark:bg-white/[0.06]" />
-            <div className="w-12 h-3.5 rounded bg-slate-200 dark:bg-white/[0.06]" />
-          </div>
-          <div className="w-4/5 h-4 rounded bg-slate-200 dark:bg-white/[0.08]" />
-        </div>
-      </div>
-      <div className="w-16 h-4 rounded bg-slate-200 dark:bg-white/[0.06] shrink-0" />
-    </div>
-  );
-};
-
 export const HeroSkeleton: React.FC = () => {
   return (
-    <div className="mb-10 rounded-2xl bg-white dark:bg-[#11141E] border border-slate-200 dark:border-white/10 p-5 sm:p-7 shadow-xs animate-pulse">
+    <div className="mb-10 rounded-2xl bg-surface border border-slate-200 dark:border-white/10 p-5 sm:p-7 shadow-xs motion-safe:animate-pulse">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
         {/* Main Lead Story skeleton */}
         <div className="lg:col-span-8 flex flex-col justify-between pr-0 lg:pr-6 lg:border-r border-slate-200 dark:border-white/10">

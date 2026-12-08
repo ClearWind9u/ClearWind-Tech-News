@@ -14,35 +14,24 @@ export function normalizeVietnamese(str: string): string {
 }
 
 /**
- * Checks if any target field matches the search query (supporting both raw and diacritic-stripped matching)
+ * True when any field contains the query at the start of a word, ignoring case and Vietnamese
+ * diacritics ("rust" finds "Rust 1.90" but not "trust"; "tri tue" finds "Trí tuệ nhân tạo").
  */
 export function matchSearchQuery(
   query: string,
   ...targets: (string | string[] | undefined | null)[]
 ): boolean {
-  if (!query || !query.trim()) return true;
-  const cleanQuery = query.toLowerCase().trim();
-  const normalizedQuery = normalizeVietnamese(cleanQuery);
+  const normalizedQuery = normalizeVietnamese(query ?? '');
+  if (!normalizedQuery) return true;
+  const escaped = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordStart = new RegExp(`(^|[^a-z0-9])${escaped}`);
 
   for (const target of targets) {
-    if (!target) continue;
-
-    if (Array.isArray(target)) {
-      for (const item of target) {
-        if (!item) continue;
-        const lower = item.toLowerCase();
-        if (lower.includes(cleanQuery) || normalizeVietnamese(lower).includes(normalizedQuery)) {
-          return true;
-        }
-      }
-    } else {
-      const lower = target.toLowerCase();
-      if (lower.includes(cleanQuery) || normalizeVietnamese(lower).includes(normalizedQuery)) {
-        return true;
-      }
+    const values = Array.isArray(target) ? target : [target];
+    for (const value of values) {
+      if (value && wordStart.test(normalizeVietnamese(value))) return true;
     }
   }
-
   return false;
 }
 
