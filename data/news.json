@@ -1,7 +1,336 @@
 {
-  "lastUpdated": "2026-12-08T16:58:34.228Z",
+  "lastUpdated": "2026-12-08T17:47:20.002Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "e99dd0d8c0b0da90",
+      "title_vi": "Sử dụng lệnh openssl s_client qua proxy và cách khắc phục lỗi kết nối",
+      "title_en": "Using openssl s_client through a proxy and troubleshooting connection errors",
+      "summary_vi": [
+        "OpenSSL s_client cung cấp các tùy chọn dòng lệnh giúp lập trình viên kiểm tra kết nối TLS và chứng chỉ thông qua HTTP CONNECT proxy trong môi trường mạng nội bộ.",
+        "Debian 13 chạy OpenSSL 3.5.9 kết hợp với local proxy tại địa chỉ 127.0.0.1:8791 được dùng làm môi trường xác thực và kiểm tra các lỗi kết nối.",
+        "Kỹ sư phần mềm cần lưu ý lệnh s_client không tự động đọc biến môi trường https_proxy mà phải khai báo tường minh tham số -proxy với định dạng host và port."
+      ],
+      "summary_en": [
+        "OpenSSL s_client provides command-line options that help developers test TLS connections and certificates through an HTTP CONNECT proxy in restricted networks.",
+        "Debian 13 running OpenSSL 3.5.9 alongside a local proxy at 127.0.0.1:8791 serves as the testing environment to verify connection behaviors and error outputs.",
+        "Software engineers must note that s_client ignores environment variables like https_proxy and requires explicitly defining the -proxy parameter with host and port."
+      ],
+      "originalTitle": "openssl s_client をプロキシ越しに使う：-proxy、-proxy_user と CONNECT が失敗したときの読み方",
+      "url": "https://viblo.asia/p/openssl-s-client-をプロキシ越しに使う-proxy-proxy-user-と-connect-が失敗したときの読み方-PoL7evje4vk",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "OpenSSL",
+        "TLS",
+        "Debian"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T23:57:10.000Z",
+      "contentSnippet": "社内ネットワークで「この API だけ TLS エラーになる」と言われたとき、最初に確かめたいのは証明書チェーンと SNI です。ところがプロキシ必須の環境だと、openssl s_client -connect host:443 がそもそも外に出られません。OpenSSL には HTTP CONN...",
+      "authorName": "Leo Lin",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c960c93db03e3060",
+      "title_vi": "Using darcs behind a corporate proxy: HTTPS_PROXY, NO_PROXY and SSH push",
+      "title_en": "Using darcs behind a corporate proxy: HTTPS_PROXY, NO_PROXY and SSH push",
+      "summary_vi": [
+        "Darcs gặp sự cố kết nối khi sử dụng đằng sau proxy công ty với các lệnh clone và push trên Debian.",
+        "Darcs 2.18.4 sử dụng Haskell HTTP client stack để đọc các biến môi trường proxy như https_proxy cho các kết nối HTTP.",
+        "OpenSSH cần được cấu hình riêng trong tệp ~/.ssh/config để hỗ trợ lệnh push qua SSH đằng sau proxy."
+      ],
+      "summary_en": [
+        "Darcs encounters connection issues when used behind a corporate proxy for clone and push operations on Debian.",
+        "Darcs 2.18.4 uses the Haskell HTTP client stack to read proxy environment variables like https_proxy for HTTP connections.",
+        "OpenSSH requires separate configuration in the ~/.ssh/config file to support SSH push commands behind a proxy."
+      ],
+      "originalTitle": "Using darcs behind a corporate proxy: HTTPS_PROXY, NO_PROXY and SSH push",
+      "url": "https://viblo.asia/p/using-darcs-behind-a-corporate-proxy-https-proxy-no-proxy-and-ssh-push-13VM9Mw0VY7",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Darcs",
+        "Debian",
+        "OpenSSH"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-08T23:56:58.000Z",
+      "contentSnippet": "Leo Lin, Product Manager at FlashIP. Notes tested with darcs 2.18.4 on Debian, December 2026. Darcs is small and pleasant to use until your laptop si...",
+      "authorName": "Leo Lin",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8ecf06f0169e89f0",
+      "title_vi": "Cấu hình Emacs trong môi trường proxy nội bộ: url-proxy-services, package.el, SOCKS và CA nội bộ",
+      "title_en": "Using Emacs in an internal proxy environment: url-proxy-services, package.el, SOCKS, and internal CA setup",
+      "summary_vi": [
+        "Emacs gặp sự cố khi tải gói phần mềm hoặc mở trang web trong mạng nội bộ bị giới hạn bởi HTTP proxy.",
+        "Biến url-proxy-services cho phép cấu hình proxy cho thư viện url, trong khi socks.el hỗ trợ kết nối SOCKS và gnutls-trustfiles xử lý chứng chỉ CA nội bộ.",
+        "Lập trình viên cần lưu ý các công cụ sử dụng Git hoặc lệnh ngoài như npm và pip cần được cấu hình riêng biệt bên ngoài Emacs."
+      ],
+      "summary_en": [
+        "Emacs encounters errors when downloading packages or opening web pages within internal networks restricted by an HTTP proxy.",
+        "The url-proxy-services variable allows proxy configuration for the url library, while socks.el supports SOCKS connections and gnutls-trustfiles handles internal CA certificates.",
+        "Developers must note that tools using Git or external commands like npm and pip require separate configuration outside of Emacs."
+      ],
+      "originalTitle": "社内プロキシ環境で Emacs を使う：url-proxy-services、package.el、SOCKS、社内 CA 証明書の設定",
+      "url": "https://viblo.asia/p/社内プロキシ環境で-emacs-を使うurl-proxy-servicespackageelsocks社内-ca-証明書の設定-XP4WEO2BL7G",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Emacs",
+        "Git",
+        "npm",
+        "pip"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T18:08:46.000Z",
+      "contentSnippet": "Leo Lin（FlashIP プロダクトマネージャー） 会社のネットワークでは、外部への通信がすべて HTTP プロキシ経由に制限されていることがよくあります。この環境で Emacs を起動すると、M-x package-refresh-contents が止まったまま返ってこない、packag...",
+      "authorName": "Leo Lin",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "bb5de5ffe0a23977",
+      "title_vi": "Dùng Neovim sau proxy công ty: lazy.nvim, Mason, HTTPS_PROXY và chứng chỉ nội bộ",
+      "title_en": "Using Neovim behind corporate proxy: lazy.nvim, Mason, HTTPS_PROXY and internal certificates",
+      "summary_vi": [
+        "Neovim gặp sự cố khi tải plugin qua lazy.nvim hoặc cài LSP server bằng Mason khi máy tính nằm sau hệ thống proxy của công ty.",
+        "Cả lazy.nvim lẫn Mason đều không tự xây dựng client HTTP mà dựa vào các chương trình bên ngoài như git và curl để thực hiện kết nối mạng.",
+        "Nhóm dùng Neovim sau proxy cần đặt biến môi trường trong init.lua thật sớm trước mọi lệnh require và cấu hình chứng chỉ nội bộ đúng cách."
+      ],
+      "summary_en": [
+        "Neovim encounters connection issues when loading plugins via lazy.nvim or installing LSP servers with Mason while operating behind a corporate proxy system.",
+        "Both lazy.nvim and Mason do not implement their own HTTP clients and instead rely on external programs such as git and curl for network operations.",
+        "Developers using Neovim behind a proxy must configure environment variables early in init.lua before any require statements and handle internal certificates properly."
+      ],
+      "originalTitle": "Dùng Neovim sau proxy công ty: lazy.nvim, Mason, HTTPS_PROXY và chứng chỉ nội bộ",
+      "url": "https://viblo.asia/p/dung-neovim-sau-proxy-cong-ty-lazynvim-mason-https-proxy-va-chung-chi-noi-bo-ym40097A491",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Neovim",
+        "lazy.nvim",
+        "Mason",
+        "Git",
+        "npm"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T18:08:15.000Z",
+      "contentSnippet": "Leo Lin, Product Manager tại FlashIP Neovim tự nó gần như không cần mạng. Nhưng một cấu hình hiện đại thường có lazy.nvim để quản lý plugin và Mason ...",
+      "authorName": "Leo Lin",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "680eff25a7dea738",
+      "title_vi": "LLM đang thúc đẩy các thử nghiệm hệ điều hành Lisp",
+      "title_en": "LLMs are driving Lisp OS experimentation",
+      "summary_vi": [
+        "Công cụ LLM đang giúp hạ thấp đáng kể rào cản gia nhập, từ đó thúc đẩy sự xuất hiện của các dự án hệ điều hành và ngôn ngữ Lisp thử nghiệm mới.",
+        "Nhiều dự án như Mezzano, ChrysaLisp, Lone, Modus-Lisp, Clara OS và Schevana đang tích cực phát triển các hệ thống dựa trên Lisp cho phần cứng khác nhau.",
+        "Lập trình viên và nhà phát triển quan tâm có thể tìm thấy tài liệu hướng dẫn, mã nguồn cũng như các tệp trợ giúp cho trợ lý lập trình ngay trên kho lưu trữ."
+      ],
+      "summary_en": [
+        "AI language models are significantly lowering barriers to entry, which is driving the emergence of new experimental Lisp-based operating systems.",
+        "Projects such as Mezzano, ChrysaLisp, Lone, Modus-Lisp, Clara OS, and Schevana are actively developing Lisp-based systems for various hardware architectures.",
+        "Software developers and engineers interested in these unconventional projects can find documentation, source code, and assistant instructions directly in the repositories."
+      ],
+      "originalTitle": "LLMs are driving Lisp OS experimentation",
+      "url": "https://www.theregister.com/software/2026/12/08/llms-are-driving-lisp-os-experimentation/5315291",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Lisp",
+        "Mezzano",
+        "ChrysaLisp",
+        "Claude",
+        "Linux"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-08T17:30:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5315305&width=800",
+      "contentSnippet": "Claude and kin lend a hand to computing's more unconventional projects",
+      "authorName": " Liam Proven ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fce4188884f7e420",
+      "title_vi": "Cây thông Noel online mở lời chúc theo múi giờ nào?",
+      "title_en": "Cay thong Noel online mo loi chuc theo mui gio nao?",
+      "summary_vi": [
+        "Pin My Tree là một ứng dụng cây thông Noel online cho phép người dùng tạo cây, gửi link nhận đồ trang trí và để lại lời chúc từ bạn bè.",
+        "Hệ thống xử lý thời gian bằng cách lưu giờ mở dưới dạng mốc UTC và máy chủ so sánh với thời gian hiện tại khi có người truy cập.",
+        "Nhóm phát triển cần thực hiện một buổi spike để thử nghiệm việc gọi API kiểm tra dữ liệu trước và sau giờ mở nhằm đưa ra quy tắc ước lượng công việc chính xác."
+      ],
+      "summary_en": [
+        "Pin My Tree is an online Christmas tree application that allows users to create trees, share links to receive decorations, and collect friends' wishes.",
+        "The system handles time by storing the opening hour as a UTC timestamp and comparing it with the current time on the server when users access the link.",
+        "Development teams should conduct a spike session to test API calls before and after the opening time to establish clear rules for accurate task estimation."
+      ],
+      "originalTitle": "Cây thông Noel online mở lời chúc theo múi giờ nào?",
+      "url": "https://viblo.asia/p/cay-thong-noel-online-mo-loi-chuc-theo-mui-gio-nao-AoJe8aza41j",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Pin My Tree",
+        "JavaScript",
+        "API",
+        "UTC"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T17:15:15.000Z",
+      "contentSnippet": "Trong buổi lên kế hoạch sprint, có những yêu cầu nghe qua tưởng chừng làm rất nhanh. Chẳng hạn, “mở lời chúc vào sáng Giáng sinh”. Đến lúc có người hỏ...",
+      "authorName": "Quiz My Tree",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c4b8f21d7862f15d",
+      "title_vi": "Mỹ truy tố 3 người vì chuyển hướng GPU Nvidia để bán cho Megaspeed",
+      "title_en": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+      "summary_vi": [
+        "Công tố viên liên bang tại New York đã công bố bản cáo trạng mới buộc tội ba người đàn ông chuyển hướng GPU Nvidia sang Megaspeed.",
+        "Ba nghi phạm đã mua khoảng 2,5 tỷ USD thiết bị máy chủ gồm các dòng B200 và H200 để bán lại cho Megaspeed vi phạm lệnh kiểm soát xuất khẩu.",
+        "Bản cáo trạng cho thấy nhóm trung gian này tiếp tục thực hiện kế hoạch bất chấp việc Nvidia đã đưa Megaspeed vào diện tạm hoãn cung cấp từ tháng 2 năm 2025."
+      ],
+      "summary_en": [
+        "Federal prosecutors in New York unsealed a new indictment charging three men with diverting Nvidia GPUs to Megaspeed.",
+        "The three suspects purchased roughly 2.5 billion dollars worth of server equipment including B200 and H200 GPUs to resell to Megaspeed violating export controls.",
+        "The indictment reveals that the intermediaries continued their scheme despite Nvidia placing Megaspeed on a supplier hold in February 2025."
+      ],
+      "originalTitle": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+      "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Nvidia",
+        "Megaspeed",
+        "B200",
+        "H200"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T17:00:38.000Z",
+      "contentSnippet": "The men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.",
+      "authorName": "Russell Brandom",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2d309876da951494",
+      "title_vi": "Google ra mắt mô hình tạo ảnh Nano Banana 3 với tính năng chỉnh sửa tùy chỉnh",
+      "title_en": "Google’s Nano Banana 3 AI image generator can match your custom style",
+      "summary_vi": [
+        "Google công bố mô hình tạo ảnh Nano Banana 3 mới cùng trải nghiệm tạo ảnh được cập nhật trong ứng dụng Gemini.",
+        "Nano Banana 3 cho phép người dùng chỉnh sửa từng đối tượng đơn lẻ bằng mã màu hex, thay đổi phông chữ của văn bản, làm trong suốt nền và điều chỉnh tỷ lệ khung hình.",
+        "Google phát hành mô hình mới trên toàn cầu bắt đầu từ hôm nay cho các ứng dụng Gemini, Google Search, Antigravity và Gemini Notebook."
+      ],
+      "summary_en": [
+        "Google announced the new Nano Banana 3 image model alongside an updated image generation experience within the Gemini app.",
+        "Nano Banana 3 allows users to edit single objects using a hex code for colors, update text to specific fonts, make backgrounds transparent, and adjust aspect ratios.",
+        "Google is rolling out the new model globally starting today across the Gemini App, Google Search, Antigravity, and Gemini Notebook."
+      ],
+      "originalTitle": "Google’s Nano Banana 3 AI image generator can match your custom style",
+      "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google",
+        "Gemini",
+        "Nano Banana 3"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-08T17:00:00.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Styles_-Shawna-X-.png?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Google worked with creators to create custom styles you can use with Gemini and Nano Banana 3. Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app. As part of the changes, you can now build a \"custom style\" to use with image",
+      "authorName": "Jay Peters",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8fefdde18e271abd",
+      "title_vi": "Google ra mắt Nano Banana 3 cạnh tranh chỉnh sửa ảnh chuyên nghiệp",
+      "title_en": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+      "summary_vi": [
+        "Google phát hành mô hình tạo ảnh Nano Banana 3 với khả năng chia nhỏ hình ảnh thành nhiều lớp phục vụ thị trường chỉnh sửa chuyên nghiệp.",
+        "Nano Banana 3 phân biệt tốt các đối tượng, hỗ trợ nền trong suốt, xuất tệp SVG và tích hợp hình mờ Synth ID cho tất cả ảnh tạo ra.",
+        "Nano Banana 3 hoạt động qua ứng dụng Gemini, Google Search, Google Antigravity, Gemini Notebook và Gemini API trong Google AI Studio."
+      ],
+      "summary_en": [
+        "Google released the Nano Banana 3 image generation model featuring layer-based editing capabilities to target the professional image editing market.",
+        "Nano Banana 3 separates images into layers, adds transparent backgrounds, exports SVG files, and applies Synth ID watermarks to all generated images.",
+        "Nano Banana 3 is available via the Gemini app, Google Search, Google Antigravity, Gemini Notebook, and the Gemini API in Google AI Studio."
+      ],
+      "originalTitle": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+      "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google",
+        "Nano Banana 3",
+        "Gemini"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T17:00:00.000Z",
+      "contentSnippet": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns.",
+      "authorName": "Ivan Mehta",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "aa16940e5b4f060c",
+      "title_vi": "Fortra thu hồi toàn bộ giấy phép Cobalt Strike sau sự cố xâm nhập nghi do AI",
+      "title_en": "Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion",
+      "summary_vi": [
+        "Fortra đã thu hồi toàn bộ khóa giấy phép Cobalt Strike sau khi trở thành nạn nhân của một sự cố an ninh mạng được mô tả là do AI thúc đẩy.",
+        "Doanh nghiệp này đã ngắt máy chủ tải xuống Cobalt Strike vào ngày 30 tháng 11 và chuẩn bị phát hành phiên bản phần mềm 4.13.1 không chấp nhận khóa cũ.",
+        "Khách hàng đang thực hiện kiểm thử xâm nhập có thể tiếp tục sử dụng phiên bản 4.13 cho đến khi giấy phép hiện tại hết hạn."
+      ],
+      "summary_en": [
+        "Fortra revoked all Cobalt Strike license keys after falling victim to a cybersecurity event described as being driven by artificial intelligence.",
+        "The business took the Cobalt Strike download server offline on November 30 and prepared software version 4.13.1 to reject the old keys.",
+        "Customers currently engaged in penetration testing can continue using version 4.13 until their existing licenses expire."
+      ],
+      "originalTitle": "Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion",
+      "url": "https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Fortra",
+        "Cobalt Strike"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T16:46:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5294333&width=800",
+      "contentSnippet": "Security biz insists customer data is safe, but questions remain over blanket license revocation",
+      "authorName": " Carly Page ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "5ab3877327ab12b9",
       "title_vi": "Nestlé điều tra vụ tấn công mạng bị nhận trách nhiệm bởi hai nhóm hacker",
@@ -293,6 +622,39 @@
       "commentsCount": 0
     },
     {
+      "id": "ec6fc739f664a3d2",
+      "title_vi": "Donald Knuth, Gần Cuối",
+      "title_en": "Donald Knuth, Near the End",
+      "summary_vi": [
+        "Donald Knuth đã tổ chức bài giảng Giáng sinh hàng năm với tiêu đề \"Claude and The Art of Computer Programming\" để chia sẻ về mối quan hệ của ông với các mô hình ngôn ngữ lớn.",
+        "Donald Knuth đã phải tạm dừng chương trình trả thưởng 2,56 USD cho mỗi lỗi phát hiện trong sách vì lượng email báo lỗi tăng vọt từ tháng 5 năm nay do sự can thiệp của AI.",
+        "Donald Knuth chia sẻ rằng các LLM không chỉ tìm ra lỗi sai mà còn tự động trả lời các câu hỏi nghiên cứu tương lai ở cuối chương sách của ông."
+      ],
+      "summary_en": [
+        "Donald Knuth delivered his annual Christmas Lecture titled \"Claude and The Art of Computer Programming\" to discuss his encounters with large language models.",
+        "Donald Knuth had to suspend his bounty of 2,56 USD per reported book error after receiving a massive surge of bug reports generated by AI starting in May.",
+        "Donald Knuth revealed that LLMs not only submitted error reports but also provided unprompted answers to the future research questions at the end of his chapters."
+      ],
+      "originalTitle": "Donald Knuth, Near the End",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Donald Knuth",
+        "LLM",
+        "Claude",
+        "Gemini"
+      ],
+      "hotScore": 84,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-08T14:48:53.000Z",
+      "contentSnippet": "",
+      "authorName": "encyclopedism",
+      "upvotes": 276,
+      "commentsCount": 197
+    },
+    {
       "id": "0458ece8ad148a66",
       "title_vi": "Động cơ điện không cần nam châm đất hiếm của Oak Ridge loại bỏ chổi than",
       "title_en": "Oak Ridge motor gives rare earth magnets the brush-off",
@@ -391,6 +753,40 @@
       "commentsCount": 0
     },
     {
+      "id": "f22ca79a991c6c49",
+      "title_vi": "Thị trường ra mắt bao nhiêu đồ mới cũng mặc, 5 món công nghệ này vẫn đáng tiền, càng dùng càng mê",
+      "title_en": "5 tech products remain worthwhile and increasingly engaging over time despite market releases",
+      "summary_vi": [
+        "Logitech MX Master 3S ra mắt tháng 5/2022 vẫn là mẫu chuột không dây đáng chú ý với thiết kế công thái học và cảm biến Darkfield 8.000 DPI.",
+        "Logitech công bố pin chuột có thể sử dụng tối đa 70 ngày mỗi lần sạc cùng công nghệ Quiet Click giảm khoảng 90% tiếng ồn.",
+        "Người dùng làm việc nhiều giờ trước máy tính nên cân nhắc sản phẩm này để xử lý tài liệu, bảng tính hay công việc sáng tạo."
+      ],
+      "summary_en": [
+        "Logitech MX Master 3S launched in May 2022 remains a notable wireless mouse featuring ergonomic design and an 8000 DPI Darkfield sensor.",
+        "Logitech announced that the mouse battery lasts up to 70 days per charge alongside Quiet Click technology reducing noise by about 90 percent.",
+        "Users working long hours before computers should consider this product to handle documents spreadsheets or creative work."
+      ],
+      "originalTitle": "Thị trường ra mắt bao nhiêu đồ mới cũng mặc, 5 món công nghệ này vẫn đáng tiền, càng dùng càng mê",
+      "url": "https://genk.vn/thi-truong-ra-mat-bao-nhieu-do-moi-cung-mac-5-mon-cong-nghe-nay-van-dang-tien-cang-dung-cang-me-165261208153056795.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Logitech",
+        "JBL",
+        "Anker",
+        "Panasonic"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T13:15:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/8/avatar1796718546931-17967185490271614154545.png",
+      "contentSnippet": "Có những thiết bị đã ra mắt từ vài năm trước nhưng vẫn đáp ứng tốt nhu cầu sử dụng, sở hữu thiết kế thực dụng và nhiều tính năng đáng giá.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "ee6ecc945555774c",
       "title_vi": "Samsung Galaxy A58 lộ diện với thay đổi bất ngờ sau hai thế hệ",
       "title_en": "Samsung Galaxy A58 reveals unexpected changes after two generations",
@@ -457,6 +853,41 @@
       "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/8/ai-ram-crisis-17967212223451455647955-0-64-660-1120-crop-1796721230124751059012.jpg",
       "contentSnippet": "Từ thanh RAM đắt gấp hơn 3 lần đến dự báo giá điện thoại tăng 10 đến 30%, cuộc khủng hoảng chip nhớ đang đi từ phòng máy chủ đến túi người mua.",
       "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ccedd923b4245c91",
+      "title_vi": "Ra mắt 2 trung tâm dữ liệu AI tại Hà Nội và TP.HCM",
+      "title_en": "Launching 2 AI Data Centers in Hanoi and HCMC",
+      "summary_vi": [
+        "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel) chính thức khai trương Trung tâm dữ liệu An Khánh tại Hà Nội và Trung tâm dữ liệu Hoàng Hoa Thám tại TP.HCM.",
+        "Hai trung tâm dữ liệu AI nâng tổng số trung tâm dữ liệu của Viettel lên 17 với tổng công suất tăng thêm 60 MW và mật độ điện năng lên tới 60 kW mỗi tủ máy.",
+        "Doanh nghiệp Việt Nam có thể thuê năng lực tính toán trên các dòng GPU NVIDIA H200, B200, B300 dưới dạng dịch vụ đám mây từ Viettel."
+      ],
+      "summary_en": [
+        "Viettel officially inaugurated the An Khanh Data Center in Hanoi and the Hoang Hoa Tham Data Center in HCMC designed specifically for AI.",
+        "These two AI data centers bring Viettel's total data center count to 17 with an added capacity of 60 MW and power density up to 60 kW per rack.",
+        "Vietnamese enterprises can rent computing capacity on NVIDIA H200, B200, and B300 GPUs as a cloud service provided by Viettel."
+      ],
+      "originalTitle": "Ra mắt 2 trung tâm dữ liệu AI tại Hà Nội và TP.HCM",
+      "url": "https://thanhnien.vn/ra-mat-2-trung-tam-du-lieu-ai-tai-ha-noi-va-tphcm-185261208185227974.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Viettel",
+        "NVIDIA",
+        "GreenNode",
+        "H200",
+        "B200"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-08T12:59:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/8/trung-tam-du-lieu-1796730501943241351421-0-0-1052-1682-crop-1796730669388961691862.jpg",
+      "contentSnippet": "Hai trung tâm dữ liệu được thiết kế phục vụ chuyên biệt cho trí tuệ nhân tạo (AI) vừa được Viettel khai trương tại Hà Nội và TP.HCM, nâng tổng số trung tâm dữ liệu của tập đoàn này lên 17.",
+      "authorName": "Thanh Niên Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -792,6 +1223,40 @@
       "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/07/ap25090108526988-1796654162-9308-1796654218.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=OvV9wnjbz1_2vl71QaIMuQ",
       "contentSnippet": "Elon Musk khẳng định vệ tinh Starlink V4 sẽ có năng lực truyền tải đánh bại cáp quang ngầm, giữa lúc CEO JPMorgan lo ngại nguy cơ cáp biển bị phá hoại.",
       "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8132a397cf297e5c",
+      "title_vi": "'Ông lớn' pin LG bị tấn công mạng, nhà máy phải dừng hoạt động",
+      "title_en": "LG Energy Solution Hit by Cyberattack, Forcing Factory Operations to Halt",
+      "summary_vi": [
+        "LG Energy Solution xác nhận hệ thống mạng bị tấn công từ bên ngoài vào sáng sớm ngày 6-12, buộc doanh nghiệp phải tạm dừng hoạt động tại các nhà máy.",
+        "LG Energy Solution chưa xác nhận thông tin đã báo cáo sự việc với Cơ quan An ninh mạng và Internet Hàn Quốc sau khi nghi ngờ bị tấn công bằng mã độc tống tiền.",
+        "LG Energy Solution hiện vận hành các cơ sở sản xuất tại Hàn Quốc, Ba Lan, Canada, Trung Quốc và Mỹ nhưng chưa xác định thời điểm hoạt động trở lại."
+      ],
+      "summary_en": [
+        "LG Energy Solution confirmed that its network system suffered an external cyberattack in the early hours of December 6, forcing the company to temporarily halt factory operations.",
+        "LG Energy Solution has not yet confirmed reports regarding notifying the Korea Internet and Security Agency after suspecting a ransomware attack.",
+        "LG Energy Solution currently operates manufacturing facilities in South Korea, Poland, Canada, China, and the United States without a specified timeline for resuming operations."
+      ],
+      "originalTitle": "'Ông lớn' pin LG bị tấn công mạng, nhà máy phải dừng hoạt động",
+      "url": "https://tuoitre.vn/ong-lon-pin-lg-bi-tan-cong-mang-nha-may-phai-dung-hoat-dong-100261207175308969.htm",
+      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "LG Energy Solution",
+        "LG CNS",
+        "KISA",
+        "Woolworths"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-07T18:46:00.000Z",
+      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/7/images-17966403617391695929487-18-0-442-678-crop-1796640552576373851160.jpeg",
+      "contentSnippet": "LG Energy Solution (Hàn Quốc) xác nhận hệ thống mạng bị tấn công, buộc doanh nghiệp phải tạm dừng hoạt động tại các nhà máy và kích hoạt quy trình ứng phó khẩn cấp.",
+      "authorName": "THANH HIỆP⭐",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -3466,6 +3931,41 @@
       "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/01/bi-an-lich-su-1796100738-2866-1796100787.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=pfN3PJWe0Cw0VEtZvstpbw",
       "contentSnippet": "ChatGPT 6.2 Astra được sử dụng để xác định danh tính một họa sĩ vô danh, mở ra đột phá trong lĩnh vực \"không mang tính xác định\".",
       "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2095bf3e0f1c4325",
+      "title_vi": "Mật mã hậu lượng tử vẫn an toàn",
+      "title_en": "Post-quantum cryptography is still safe",
+      "summary_vi": [
+        "Cloudflare tăng tốc mốc thời gian chuyển đổi hoàn toàn sang mật mã hậu lượng tử từ năm 2029 lên năm 2027 sau khi đánh giá rủi ro nội bộ và đưa ra tuyên bố chung với NSA.",
+        "Anthropic công bố bốn bài báo toán học về mật mã dựa trên mạng lưới cùng với hình thức hóa Lean để khám phá các chiến lược giải quyết bài toán Module-LWE và Module-SIS.",
+        "Kỹ sư phần mềm và quản trị viên hệ thống có thể yên tâm rằng dữ liệu mã hóa cùng kết nối Internet vẫn được bảo vệ an toàn trước các mối đe dọa lý thuyết này."
+      ],
+      "summary_en": [
+        "Cloudflare accelerated its timeline to be fully post-quantum from 2029 to 2027 based on internal risk assessments and a joint statement with the NSA.",
+        "Anthropic published four math papers about lattice-based cryptography and Lean formalization to uncover strategies tackling Module-LWE and Module-SIS problems.",
+        "Software engineers and system administrators can rest assured that encrypted data and Internet connections remain secure against these theoretical quantum threats."
+      ],
+      "originalTitle": "Post-quantum cryptography is still safe",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "sourceName": "Cloudflare Blog",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Cloudflare",
+        "Anthropic",
+        "ML-DSA",
+        "ML-KEM",
+        "NSA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-01T01:04:14.000Z",
+      "thumbnailUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01M8QJ2BNEMDMP808PM28XP20T.01M8QJ2BY9QBVTW97FQN9CP9NG.webp",
+      "contentSnippet": "Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are still safe. Here's what the research shows.",
+      "authorName": "JP Aumasson",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -8017,514 +8517,6 @@
       "publishedAt": "2026-11-20T19:00:00.000Z",
       "contentSnippet": "$0,005 một giờ. Con số nhỏ đến mức không ai để ý. Nhưng nhân với số IP public trong tài khoản và 8.760 giờ mỗi năm, nó thành hơn một nghìn đô, trả cho...",
       "authorName": "Dream",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3afdf5a7b1a6fd8a",
-      "title_vi": "Cựu tổng thống Mỹ đe dọa áp thuế nặng đối với việc xây dựng trung tâm dữ liệu trí tuệ nhân tạo ở nước ngoài",
-      "title_en": "Trump threatens tremendous tax for moving AI data centers outside the US",
-      "summary_vi": [
-        "Chính quyền Hoa Kỳ vừa đưa ra cảnh báo nghiêm khắc về việc áp dụng mức thuế cực lớn đối với các doanh nghiệp cố gắng xây dựng hệ thống trung tâm dữ liệu trí tuệ nhân tạo bên ngoài lãnh thổ quốc gia nhằm bảo vệ hạ tầng công nghệ lõi.",
-        "Động thái này diễn ra trong bối cảnh nhiều thành phố và tiểu bang nội địa đang ban hành các quy định hạn chế nghiêm ngặt đối với việc cấp phép mới cho các dự án cơ sở hạ tầng tính toán quy mô lớn tiêu thụ điện năng khổng lồ.",
-        "Quyết định can thiệp trực tiếp vào chiến lược phân bổ phần cứng và hạ tầng đám mây này có thể làm thay đổi đáng kể chi phí vận hành, buộc các tập đoàn công nghệ lớn phải tái định hình chiến lược đầu tư toàn cầu."
-      ],
-      "summary_en": [
-        "The US administration recently issued a strict warning regarding severe taxation on enterprises attempting to build artificial intelligence data center systems outside national borders to protect core technological infrastructure.",
-        "This move occurs as numerous domestic cities and states are implementing rigorous regulatory restrictions on new permits for large-scale computing infrastructure projects that consume massive amounts of electrical power.",
-        "This direct intervention in hardware allocation and cloud infrastructure strategies could significantly alter operational costs, forcing major technology corporations to reshape their global investment strategies."
-      ],
-      "originalTitle": "Trump threatens ‘tremendous tax’ for moving AI data centers outside the US",
-      "url": "https://www.theverge.com/policy/1038892/trump-foreign-data-centers-tax",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Data Centers",
-        "Cloud",
-        "Infrastructure",
-        "Tech Policy"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T18:50:19.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK466_ELECTION_2024_CVirginia_E.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "President Donald Trump promised to put a \"tremendous tax\" on companies that build data centers outside of the US, even as states and cities around the country are placing restrictions on new applications to build them. \"We're not going to allow our companies to build data centers outside of our coun",
-      "authorName": "Lauren Feiner",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c884460ec18c9cae",
-      "title_vi": "Chúng tôi đã thăng chức các lập trình viên thành kiến trúc sư phần mềm mà không hề thông báo cho họ",
-      "title_en": "We promoted developers into architects without informing them",
-      "summary_vi": [
-        "Một tổ chức công nghệ đã thực hiện chiến lược thăng chức ngầm cho các lập trình viên kỳ cựu lên vai trò kiến trúc sư phần mềm mà không đưa ra thông báo chính thức.",
-        "Cách tiếp cận này buộc các kỹ sư phải tự thích nghi với trách nhiệm thiết kế hệ thống, đánh giá công nghệ và ra quyết định kỹ thuật cấp cao mà không bị áp lực bởi danh hiệu mới.",
-        "Bài học rút ra là việc trao quyền tự chủ và kỳ vọng kỹ thuật thực tế hiệu quả hơn nhiều so với việc thay đổi chức danh hành chính trong các đội ngũ phát triển phần mềm."
-      ],
-      "summary_en": [
-        "A technology organization implemented a stealth promotion strategy elevating senior developers to software architect roles without making any formal announcements.",
-        "This unconventional approach forced engineers to naturally adapt to system design responsibilities, technology evaluations, and high-level technical decisions without title pressure.",
-        "The key takeaway is that granting true autonomy and realistic technical expectations works much better than administrative title changes within software development teams."
-      ],
-      "originalTitle": "We promoted developers into architects without informing them",
-      "url": "https://manidoraisamy.com/developer-to-architect.html",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Software Architecture",
-        "Engineering Management",
-        "Career Development",
-        "Leadership"
-      ],
-      "hotScore": 83,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T18:17:51.000Z",
-      "contentSnippet": "We promoted developers into architects without informing them",
-      "authorName": "QueensGambit",
-      "upvotes": 238,
-      "commentsCount": 154
-    },
-    {
-      "id": "64582bcc48b13a51",
-      "title_vi": "Thuật toán và Cấu trúc dữ liệu: Phân tích cơ chế hoạt động của Selection Sort khi mảng đã sắp xếp",
-      "title_en": "Algorithms and Data Structures: Analyzing Selection Sort Mechanism on Pre-sorted Arrays",
-      "summary_vi": [
-        "Bài viết phân tích một đặc điểm khá bất cập của thuật toán sắp xếp chọn Selection Sort trong quá trình xử lý dữ liệu lập trình cơ bản.",
-        "Mặc dù mảng đầu vào đã được sắp xếp hoàn toàn từ trước, thuật toán này vẫn phải thực hiện đầy đủ các vòng lặp so sánh mà không hề dừng lại sớm.",
-        "Kiến thức này giúp các lập trình viên hiểu rõ hơn về hiệu năng thực tế của thuật toán để lựa chọn giải pháp tối ưu cho từng bài toán cụ thể."
-      ],
-      "summary_en": [
-        "The article analyzes a notable limitation of the Selection Sort algorithm during basic programming data processing operations.",
-        "Even though the input array has been completely sorted in advance, the algorithm still executes all comparison loops without early termination.",
-        "This technical insight helps developers better understand actual algorithmic performance to choose optimal solutions for specific engineering problems."
-      ],
-      "originalTitle": "Thuật toán & CTDL #02: Selection Sort - mảng đã sắp sẵn mà vẫn chạy đủ 28 lần so sánh",
-      "url": "https://viblo.asia/p/thuat-toan-ctdl-02-selection-sort-mang-da-sap-san-ma-van-chay-du-28-lan-so-sanh-lZL9XYv8JQK",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Algorithms",
-        "Data Structures",
-        "Selection Sort",
-        "Performance"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T18:00:00.000Z",
-      "contentSnippet": "Selection Sort có một tính cách khá khó chịu: kể cả khi mảng đã sắp xếp sẵn, nó vẫn so sánh y như cũ. Không dừng sớm, không tận dụng được gì. Nhưng nó...",
-      "authorName": "Dream",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "aea22745858819d0",
-      "title_vi": "Cách Trung Quốc giải quyết nhu cầu điện năng khổng lồ cho trí tuệ nhân tạo",
-      "title_en": "How China Resolves Massive Power Demands for Artificial Intelligence",
-      "summary_vi": [
-        "Nhà chức trách tại Trung Quốc đang triển khai nhiều sáng kiến chiến lược nhằm tận dụng nguồn năng lượng tái tạo dồi dào, nhằm đáp ứng nhu cầu tiêu thụ điện năng ngày càng tăng cao của các trung tâm dữ liệu trí tuệ nhân tạo.",
-        "Việc tích hợp các nguồn điện gió và năng lượng mặt trời quy mô lớn vào hệ thống lưới điện thông minh giúp tối ưu hóa hiệu suất vận hành, giảm thiểu lượng khí thải carbon cho hạ tầng tính toán đám mây và máy chủ hiệu năng cao.",
-        "Giải pháp này không chỉ đảm bảo sự phát triển bền vững cho ngành công nghệ trí tuệ nhân tạo mà còn tạo ra mô hình tham khảo quan trọng về quản lý năng lượng xanh cho các trung tâm dữ liệu toàn cầu."
-      ],
-      "summary_en": [
-        "Authorities in China are implementing strategic initiatives to utilize abundant renewable energy sources in order to meet the rapidly increasing power consumption demands of artificial intelligence data centers.",
-        "The integration of large-scale wind and solar power into smart grid systems helps optimize operational performance and minimize carbon footprints for cloud computing infrastructure and high-performance servers.",
-        "This solution not only ensures sustainable development for the artificial intelligence industry but also provides a vital reference model for green energy management in global data centers."
-      ],
-      "originalTitle": "Cách Trung Quốc giải cơn khát điện của AI",
-      "url": "https://vnexpress.net/cach-trung-quoc-giai-con-khat-dien-cua-ai-5146713.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "AI",
-        "Data Center",
-        "Cloud Computing",
-        "Green Energy"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T17:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/19/VNEAI-1795081999-8977-1795082060.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=VdnZMuEvdkFgYS-RLRCcVA",
-      "contentSnippet": "Nhà chức trách Trung Quốc áp dụng nhiều sáng kiến để tận dụng nguồn năng lượng tái tạo dồi dào, đáp ứng nhu cầu điện ngày càng tăng của trung tâm dữ liệu AI.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "cafdf86652d27e9f",
-      "title_vi": "Hãy chia sẻ câu chuyện lập trình của bạn để có cơ hội xuất hiện trên Podcast Lập trình viên",
-      "title_en": "Tell us your story, and we might read it on the CodeNewbie Podcast",
-      "summary_vi": [
-        "Chương trình podcast chuyên về lập trình đang kêu gọi cộng đồng gửi gắm những trải nghiệm thực tế trong quá trình viết mã hoặc xây dựng sản phẩm phần mềm.",
-        "Nội dung tập trung phân tích sâu các sự cố kỹ thuật, trải nghiệm xây dựng ứng dụng tích hợp trí tuệ nhân tạo và những tình huống bất ngờ dưới mã nguồn.",
-        "Cơ hội này mang lại bài học kinh nghiệm quý giá cho các nhà phát triển phần mềm ở mọi cấp độ khi đối mặt với thách thức thực tế."
-      ],
-      "summary_en": [
-        "The coding podcast community is currently calling for developers to submit their real-world experiences regarding software creation and debugging processes.",
-        "Submissions heavily focus on analyzing technical incidents, artificial intelligence integration experiences, and unexpected behaviors happening under the hood.",
-        "This initiative provides valuable practical lessons for software developers at all levels when facing challenging situations in their daily work."
-      ],
-      "originalTitle": "Tell us your story, and we might read it on the CodeNewbie Podcast 🎙️",
-      "url": "https://dev.to/codenewbie/tell-us-your-story-and-we-might-read-it-on-the-codenewbie-podcast-2840",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Software Engineering",
-        "Podcast",
-        "AI",
-        "Debugging",
-        "Developers"
-      ],
-      "hotScore": 69,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T16:28:49.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fha5ti01f54tg2zar52fk.png",
-      "contentSnippet": "Hi! I’m Lauren 👩🏼‍💻, the new host of the CodeNewbie Podcast, and I’d love to hear your...",
-      "authorName": "Lauren Lee👩🏼‍💻",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F236316%2Ff37b78ae-1962-4d42-a508-e19f25cf6452.png",
-      "upvotes": 29,
-      "commentsCount": 4
-    },
-    {
-      "id": "95692e5ab30ce363",
-      "title_vi": "Byte ấm cúng 🍺 | Rust::Ai sở hữu con mèo? 🐈🦀",
-      "title_en": "Cozy Bytes 🍺 | Rust::Who Owns the Cat? 🐈🦀",
-      "summary_vi": [
-        "Giải thích các quy tắc ghi nhớ bằng cách sử dụng những chú mèo thân thiện Thứ Sáu vui vẻ!",
-        "Hãy cùng tìm hiểu một chút về Rust nhé!",
-        "😸🍻 Không có kiến ​​trúc phức tạp."
-      ],
-      "summary_en": [
-        "Explains memory rules using friendly felines Happy Friday!",
-        "Let's learn a tiny bit of Rust!",
-        "😸🍻 No complicated architecture."
-      ],
-      "originalTitle": "Cozy Bytes 🍺 | Rust::Who Owns the Cat? 🐈🦀",
-      "url": "https://dev.to/_yourbrainbuffer_/cozy-bytes-rustwho-owns-the-cat-13ch",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Rust"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-11-20T16:21:37.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F36ic1wwew7q0m53uv65e.gif",
-      "contentSnippet": "Hoi hoi! 😸 Happy Friday! Let's learn a tiny bit of Rust! 😸🍻 No complicated architecture. No giant...",
-      "authorName": "nyaomaru",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F1436158%2Fa78bc4ed-7796-4760-baa5-06283c2404d6.png",
-      "upvotes": 108,
-      "commentsCount": 38
-    },
-    {
-      "id": "344c516d95d2ecd8",
-      "title_vi": "Trải nghiệm camera điện thoại Oppo Find X10: hướng tới hình ảnh chân thực thay vì tối ưu hóa bằng trí tuệ nhân tạo quá đà",
-      "title_en": "Oppo Find X10 Camera Experience: Prioritizing Realism Over Over-Processed Artificial Intelligence Enhancement",
-      "summary_vi": [
-        "Trong bối cảnh thị trường thiết bị di động hiện nay, các hãng công nghệ lớn đang lạm dụng trí tuệ nhân tạo để làm rực rỡ và can thiệp sâu vào hình ảnh chụp từ camera.",
-        "Bài viết đánh giá trải nghiệm thực tế trên dòng sản phẩm Oppo Find X10, tập trung phân tích cách thuật toán xử lý hình ảnh cân bằng giữa độ chi tiết và sự chân thực của màu sắc.",
-        "Sự thay đổi triết lý thiết kế camera này mang lại góc nhìn mới cho các kỹ sư phát triển phần mềm nhiếp ảnh di động, đề cao trải nghiệm thị giác tự nhiên cho người dùng."
-      ],
-      "summary_en": [
-        "Amidst the current mobile device market, major tech companies are heavily relying on artificial intelligence to dramatically enhance and artificially boost smartphone photography outputs.",
-        "This article evaluates the real-world camera experience on the Oppo Find X10, closely analyzing how image processing algorithms successfully balance fine details with natural color reproduction.",
-        "This evolving philosophy in mobile camera engineering offers fresh perspectives for software developers working on computational photography, emphasizing natural visual experiences for end users."
-      ],
-      "originalTitle": "Trải nghiệm camera Oppo Find X10: không cố đẹp hơn, mà gần với thực tế hơn",
-      "url": "https://tinhte.vn/thread/trai-nghiem-camera-oppo-find-x10-khong-co-dep-hon-ma-gan-voi-thuc-te-hon.4188241/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Oppo",
-        "Camera",
-        "AI",
-        "Mobile",
-        "Computational Photography"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T15:06:28.000Z",
-      "contentSnippet": "Trong cuộc đua camera điện thoại thời gian vừa qua, AI đóng vai trò như một thành phần không thể thiếu ở chiến lược của nhiều hãng. Tập trung hơn vào sự tái tạo, làm sao cho ảnh đẹp hơn, rực rỡ,...",
-      "authorName": "Nhà Của Cáo",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "981cd0dd0df05868",
-      "title_vi": "Đối đầu Anthropic, Microsoft ra mắt 7 mô hình AI mới, chi phí thấp hơn tới 95%",
-      "title_en": "Challenging Anthropic, Microsoft Launches Seven New AI Models With Up To 95 Percent Lower Cost",
-      "summary_vi": [
-        "Microsoft chính thức chuyển đổi từ đối tác sang đối thủ cạnh tranh trực tiếp khi công bố dòng mô hình trí tuệ nhân tạo MAI tại hội nghị Ignite nhằm thách thức vị thế của các bên.",
-        "Tập đoàn công nghệ Mỹ giới thiệu bảy mô hình mới chuyên biệt cho lập trình và an ninh mạng, nổi bật là MAI Code 2 đạt hiệu năng tương đương Claude Opus 5.5 nhưng tiết kiệm đáng kể chi phí.",
-        "Bước đi chiến lược này tái định hình thị trường phần mềm doanh nghiệp, buộc các kỹ sư và tổ chức phải cân nhắc lại hạ tầng công nghệ cùng các giải pháp trí tuệ nhân tạo thế hệ mới."
-      ],
-      "summary_en": [
-        "Microsoft officially transitioned from a partner to a direct competitor by unveiling the MAI artificial intelligence model series at the Ignite conference to challenge prevailing market positions.",
-        "The American tech giant introduced seven new specialized models for programming and cybersecurity, highlighting MAI Code 2 which achieves performance comparable to Claude Opus 5.5 while significantly reducing expenses.",
-        "This strategic move reshapes the enterprise software market, compelling engineers and organizations to reassess their technology infrastructure and next generation artificial intelligence solutions."
-      ],
-      "originalTitle": "Đối đầu Anthropic, Microsoft ra mắt 7 mô hình AI mới, chi phí thấp hơn tới 95%",
-      "url": "https://genk.vn/doi-dau-anthropic-microsoft-ra-mat-7-mo-hinh-ai-moi-chi-phi-thap-hon-toi-95-165261120214407864.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Microsoft",
-        "AI",
-        "Machine Learning",
-        "Copilot",
-        "Enterprise Software"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T14:44:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/20/avatar1795185833668-1795185834296151364446.png",
-      "contentSnippet": "Microsoft tung 7 mô hình AI mới, tuyên bố đạt hiệu năng gần Claude nhưng chi phí lập trình chỉ bằng 5%.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "64343dd09b1e3f76",
-      "title_vi": "Chương trình ưu đãi thay pin iPhone nhân dịp Black Friday 2026",
-      "title_en": "iPhone Battery Replacement Discounts Offered for Black Friday 2026",
-      "summary_vi": [
-        "Sự kiện mua sắm Black Friday năm 2026 mang lại nhiều chương trình giảm giá hấp dẫn cho dịch vụ sửa chữa và bảo dưỡng thiết bị di động, nổi bật là chiến dịch ưu đãi thay pin iPhone tại hệ thống Điện Thoại Vui.",
-        "Người dùng có cơ hội tiếp cận các voucher giảm giá trực tiếp lên đến năm mươi phần trăm, với mức hỗ trợ tối đa năm trăm nghìn đồng trong các phiên livestream thương mại điện tử diễn ra vào tối ngày hai mươi tám tháng mười một.",
-        "Chính sách giá này giúp người sở hữu các dòng điện thoại thông minh tối ưu hóa chi phí bảo trì phần cứng, kéo dài tuổi thọ thiết bị di động và duy trì hiệu năng ổn định trong suốt chu kỳ sử dụng."
-      ],
-      "summary_en": [
-        "The Black Friday 2026 shopping event introduces attractive promotional campaigns for mobile device repair and maintenance services, highlighting the iPhone battery replacement discounts at Dien Thoai Vui system.",
-        "Users have the opportunity to access direct discount vouchers of up to fifty percent, with a maximum support of five hundred thousand VND during e-commerce livestream sessions held on the evening of November twenty-eighth.",
-        "This pricing policy helps smartphone owners optimize hardware maintenance costs, extend mobile device longevity, and maintain stable performance throughout their usage lifecycle."
-      ],
-      "originalTitle": "Black Friday đổ bộ, liệu có ưu đãi cho thay pin iPhone?",
-      "url": "https://genk.vn/black-friday-do-bo-lieu-co-uu-dai-cho-thay-pin-iphone-165261120194631159.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "iPhone",
-        "Mobile",
-        "Hardware",
-        "Discount",
-        "Maintenance"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-11-20T13:00:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/20/photo1795160451571-17951604520421321945397-1795178796817933409382.jpg",
-      "contentSnippet": "Thay pin iPhone dịp Black Friday 2026 tại Điện Thoại Vui được giảm giá với voucher sửa chữa 50%, tối đa 500.000 đồng trong buổi livestream tối 28/11. Với bảng giá tháng 11/2026, người dùng có voucher tiết kiệm từ đến 50% chi phí tùy đời máy.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "af7d30f58230f923",
-      "title_vi": "Ứng dụng nhắn tin bảo mật Signal chặn trợ lý ảo Gemini và Siri đọc màn hình điện thoại",
-      "title_en": "Signal is blocking Gemini and Siri AI from reading your screen",
-      "summary_vi": [
-        "Ứng dụng nhắn tin bảo mật Signal vừa cập nhật tính năng mới trên cả hai hệ điều hành lớn nhằm ngăn chặn các trợ lý ảo tích hợp trí tuệ nhân tạo quét nội dung hiển thị trên màn hình người dùng.",
-        "Động thái kỹ thuật này nhằm vô hiệu hóa khả năng chụp ảnh màn hình và phân tích dữ liệu tự động của các tác nhân trí tuệ nhân tạo, điều mà nhà phát triển cho là đang làm suy yếu các cam kết bảo mật cốt lõi.",
-        "Sự việc này làm nổi bật cuộc chiến bảo mật dữ liệu cá nhân trong kỷ nguyên trí tuệ nhân tạo, buộc các nhà phát triển ứng dụng phải tìm kiếm những công cụ kiểm soát quyền truy cập hệ thống mạnh mẽ hơn từ các nhà cung cấp nền tảng."
-      ],
-      "summary_en": [
-        "The secure messaging application Signal has updated its platform across major mobile operating systems to prevent integrated artificial intelligence assistants from scanning and reading on-screen user content.",
-        "This technical move aims to disable automatic screenshot capabilities and data analysis by built-in artificial intelligence agents, which developers argue undermine core privacy guarantees.",
-        "This incident highlights the ongoing battle for personal data privacy in the artificial intelligence era, forcing application developers to demand more robust platform access control tools from operating system providers."
-      ],
-      "originalTitle": "Signal is blocking Gemini and Siri AI from reading your screen",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Signal",
-        "Cybersecurity",
-        "AI",
-        "Privacy",
-        "Mobile Security"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T12:30:47.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/protecting-your-privacy-1.png?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Signal users on iOS will see this option to toggle blocking screenshots and preventing Siri AI from scanning on-screen content. | Image: Signal Signal is restricting the ability to take screenshots on Android and iOS devices in an effort to prevent AI agents from reading users' messages and other da",
-      "authorName": "Jess Weatherbed",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3381c1b46b2b81fa",
-      "title_vi": "Frostbite: Kiến trúc CPU đột phá được thiết kế và kiểm chứng hoàn toàn bởi trí tuệ nhân tạo",
-      "title_en": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-      "summary_vi": [
-        "Các nhà nghiên cứu vừa giới thiệu Frostbite, một kiến trúc CPU đa năng hoàn toàn mới được phát triển thông qua hệ thống trí tuệ nhân tạo tự động, đánh dấu bước tiến quan trọng trong việc ứng dụng AI vào thiết kế phần cứng phức tạp.",
-        "Kiến trúc này tận dụng các đặc tính của mạng tương tác để tối ưu hóa luồng dữ liệu, giúp đạt hiệu suất năng lượng vượt trội gấp 4,59 lần so với các bộ vi xử lý siêu vô hướng truyền thống hiện có trên thị trường.",
-        "Sự thành công của dự án chứng minh rằng AI có khả năng tự chủ trong toàn bộ quy trình từ biên dịch, thiết kế tập lệnh đến kiểm chứng RTL, mở ra kỷ nguyên mới cho việc tối ưu hóa phần cứng và phần mềm đồng bộ."
-      ],
-      "summary_en": [
-        "Researchers have introduced Frostbite, a novel general-purpose CPU architecture developed entirely through autonomous AI systems, marking a significant milestone in applying artificial intelligence to the complex domain of hardware design and silicon engineering.",
-        "The architecture leverages interaction nets to optimize data flow, achieving a 4.59x performance-per-watt improvement compared to modern silicon-proven superscalar CPU cores, demonstrating a massive leap in efficiency over traditional human-designed hardware.",
-        "This project proves that AI can autonomously manage the entire stack from compiler and ISA design to RTL verification, signaling a new era where hardware and software are co-designed to unlock previously inaccessible performance gains."
-      ],
-      "originalTitle": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-      "url": "https://architectlabs.com/blog/frostbite",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "CPU",
-        "Hardware",
-        "Semiconductor",
-        "Architecture"
-      ],
-      "hotScore": 85,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-11-20T10:01:41.000Z",
-      "contentSnippet": "In our previous post, Redwood, we showed that given an architecture, our AI systems could implement, verify, and deploy an inference accelerator in record time. However, similar to other scientific domains, we believe that AI systems, given the correct freedom and guardrails, can co-design software ",
-      "authorName": "shioyama",
-      "upvotes": 335,
-      "commentsCount": 222
-    },
-    {
-      "id": "c2a08f7ebf51c2ed",
-      "title_vi": "Thêm 130.000 người dân vùng sâu vùng xa có sóng di động",
-      "title_en": "An additional 130,000 people in remote areas have mobile signal",
-      "summary_vi": [
-        "Viettel triển khai 1.337 trạm phát, xóa vùng lõm sóng ở 788 thôn, bản dối với 130.000 người dân, trong bảy tháng.",
-        "Đây là \"lời giải cho bài toán hơn ba thập kỷ\" - nhà mạng đánh giá tại hội nghị tổng kết chương trình phủ sóng di động tại các thôn, bản và cụm dân cư lõm sóng ở vùng sâu, vùng xa, biên giới năm 2026, sáng 20/11 ở Hà Nội.",
-        "Sau hơn 30 năm mạng di động vào Việt Nam, phần lớn người dân trong nước đã được tiếp cận mạng di động cùng Internet tốc độ cao."
-      ],
-      "summary_en": [
-        "Viettel deployed 1,337 transmitting stations, eliminating signal depressions in 788 villages and hamlets with 130,000 people, in seven months.",
-        "This is \"the solution to a problem of more than three decades\" - the network evaluated at the conference summarizing the mobile coverage program in hamlets, villages and residential clusters with low coverage in remote and border areas in 2026, on the morning of November 20 in Hanoi.",
-        "After more than 30 years of mobile networks entering Vietnam, the majority of people in the country have access to mobile networks and high-speed Internet."
-      ],
-      "originalTitle": "Thêm 130.000 người dân vùng sâu vùng xa có sóng di động",
-      "url": "https://vnexpress.net/them-130-000-nguoi-dan-vung-sau-vung-xa-co-song-di-dong-5147096.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "WebDev",
-        "Mobile"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-11-20T09:22:11.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/20/wm1-wm1-lq-1795164119-8804-1795164177.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=Om9Tj8J8wz7G2D1GCt_xJw",
-      "contentSnippet": "Viettel triển khai 1.337 trạm phát, xóa vùng lõm sóng ở 788 thôn, bản dối với 130.000 người dân, trong bảy tháng.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "96700ded6a4659ed",
-      "title_vi": "Tái tạo toàn bộ hay chỉnh sửa tại chỗ: Quyết định thiết kế cổng đánh giá cho các luồng xử lý hình ảnh AI",
-      "title_en": "Regenerate-All vs Edit-in-Place: A Review Gate Design Decision for AI Image Pipelines",
-      "summary_vi": [
-        "Khi các nhóm phát triển tích hợp trình tạo hình ảnh trí tuệ nhân tạo vào hệ thống sản xuất nội dung, quyết định kiến trúc cốt lõi đầu tiên cần giải quyết là phương pháp xử lý khi có yêu cầu chỉnh sửa hình ảnh từ người kiểm duyệt.",
-        "Hệ thống phải cân nhắc giữa việc tạo lại toàn bộ hình ảnh từ đầu bằng câu lệnh mới hoặc áp dụng kỹ thuật chỉnh sửa cục bộ tại chỗ để giữ nguyên bố cục và tiết kiệm tài nguyên tính toán.",
-        "Việc lựa chọn đúng mô hình thiết kế cổng đánh giá giúp tối ưu hóa chi phí vận hành, giảm độ trễ cho đường ống xử lý dữ liệu và nâng cao hiệu quả làm việc cho các kỹ sư phần mềm."
-      ],
-      "summary_en": [
-        "When development teams integrate artificial intelligence image generators into content production systems, the first core architectural decision to resolve is handling image editing requests from human reviewers.",
-        "The system must evaluate whether to regenerate the entire image from scratch using a new prompt or apply local in-place editing techniques to preserve layout consistency and save computational resources.",
-        "Choosing the right review gate design pattern helps optimize operational costs, reduce latency for data processing pipelines, and significantly improve workflow efficiency for software engineers."
-      ],
-      "originalTitle": "Regenerate-All vs Edit-in-Place: A Review Gate Design Decision for AI Image Pipelines",
-      "url": "https://viblo.asia/p/regenerate-all-vs-edit-in-place-a-review-gate-design-decision-for-ai-image-pipelines-gdJzvA3GJz5",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Machine Learning",
-        "Image Generation",
-        "Pipeline Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T06:45:14.000Z",
-      "contentSnippet": "Where batch generation breaks down in review pipelines When a team wires an AI image generator into a content or QA pipeline, the first design decisi...",
-      "authorName": "Wendy",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "650303f8a98a743d",
-      "title_vi": "Google chọn đối thủ của Elon Musk xây dựng trung tâm dữ liệu không gian",
-      "title_en": "Google Selects Elon Musk Rival to Build Space-Based Data Center",
-      "summary_vi": [
-        "Công ty vũ trụ Blue Origin, đối thủ cạnh tranh trực tiếp của SpaceX, đã được Google chọn mặt gửi vàng để phóng vệ tinh lên quỹ đạo trong dự án trung tâm dữ liệu ngoài không gian.",
-        "Sự kiện này đánh dấu bước ngoặt quan trọng khi các hệ thống lưu trữ và xử lý dữ liệu đám mây bắt đầu mở rộng biên giới vật lý ra khỏi Trái Đất thông qua các vụ phóng tên lửa hạng nặng.",
-        "Bước tiến này mở ra hướng đi mới cho ngành hạ tầng công nghệ và điện toán đám mây, giúp tối ưu hóa khả năng kết nối toàn cầu và giảm tải cho các trung tâm dữ liệu truyền thống."
-      ],
-      "summary_en": [
-        "Space exploration company Blue Origin, a direct competitor to SpaceX, has been selected by Google to launch satellites into orbit for a pioneering space-based data center project.",
-        "This milestone marks a significant shift as cloud storage and data processing systems begin extending their physical boundaries beyond Earth using heavy-lift rocket launch capabilities.",
-        "This advancement paves the way for new paradigms in technology infrastructure and cloud computing, optimizing global connectivity and reducing the load on traditional terrestrial data centers."
-      ],
-      "originalTitle": "Google chọn đối thủ của Elon Musk xây trung tâm dữ liệu không gian",
-      "url": "https://vnexpress.net/google-chon-doi-thu-cua-elon-musk-xay-trung-tam-du-lieu-khong-gian-5146825.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Cloud Computing",
-        "Data Center",
-        "Infrastructure",
-        "Space Tech"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-20T04:04:51.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/20/ten-lua-blue-origin-1795112304-9555-1795112590.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=vfMM7-4Gt8BpLZE4QcQMNQ",
-      "contentSnippet": "Blue Origin, đối thủ của SpaceX, sẽ đưa vệ tinh Google lên quỹ đạo, trong vụ phóng tên lửa hạng nặng đầu tiên của dự án trung tâm dữ liệu ngoài không gian.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c1a47801adfd5112",
-      "title_vi": "Hướng dẫn sử dụng UniKeyNT.exe toàn tập: Giải phẫu chi tiết từng thành phần",
-      "title_en": "Comprehensive Guide to UniKeyNT.exe: Detailed Anatomy of Every Component",
-      "summary_vi": [
-        "Bài viết cung cấp cái nhìn toàn diện về tệp thực thi chính UniKeyNT.exe của phần mềm gõ tiếng Việt phổ biến nhất trên hệ điều hành Windows",
-        "Phân tích sâu về cấu trúc thành phần bên trong cách thức hoạt động và cơ chế móc nối hệ thống mà phần mềm sử dụng để xử lý phím bấm",
-        "Mang lại giá trị thực tiễn cao giúp lập trình viên và người dùng cuối hiểu rõ hơn về cách tối ưu hóa cũng như khắc phục sự cố bộ gõ"
-      ],
-      "summary_en": [
-        "The article provides a comprehensive overview of UniKeyNT.exe, the main executable file of the most popular Vietnamese input method software on Windows",
-        "It deeply analyzes the internal component architecture, operational workflows, and system hooking mechanisms utilized by the software to process keystrokes",
-        "It delivers high practical value by helping developers and end-users better understand how to optimize configuration and troubleshoot input method issues effectively"
-      ],
-      "originalTitle": "Hướng dẫn sử dụng UniKeyNT.exe toàn tập: Giải phẫu chi tiết từng thành phần",
-      "url": "https://viblo.asia/p/huong-dan-su-dung-unikeyntexe-toan-tap-giai-phau-chi-tiet-tung-thanh-phan-bA468W1BLKv",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "UniKey",
-        "Windows",
-        "Software Architecture",
-        "Input Method"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-11-20T00:32:36.000Z",
-      "contentSnippet": "UniKeyNT.exe là tệp thực thi chính của phần mềm gõ tiếng Việt phổ biến nhất trên Windows — UniKey (phiên bản dành cho các hệ điều hành nhân Windows NT...",
-      "authorName": "Huy Hoàng",
       "upvotes": 0,
       "commentsCount": 0
     }
