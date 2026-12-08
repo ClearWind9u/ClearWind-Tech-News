@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE_HOST } from '@/lib/site';
 
 export const runtime = 'edge';
 export const alt = 'ClearWind Tech News - Bản Tin Công Nghệ Tự Động 24/7';
@@ -160,7 +161,7 @@ export default async function Image() {
               fontFamily: 'monospace',
             }}
           >
-            windtech-sandy.vercel.app
+            {SITE_HOST}
           </div>
         </div>
       </div>

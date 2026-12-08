@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { BilingualProvider } from '@/components/BilingualContext';
+import { SITE_URL } from '@/lib/site';
+import { toJsonLd } from '@/lib/json_ld';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin', 'vietnamese'],
@@ -18,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://windtech-sandy.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: 'ClearWind Tech News - Bản Tin Công Nghệ & IT Tinh Gọn 24/7',
   description:
     'ClearWind Tech News - Làn gió tin tức công nghệ tinh gọn 24/7. Tổng hợp và phân tích 3 điểm cốt lõi chuyên sâu từ các nguồn tin IT uy tín hàng đầu Việt Nam và thế giới.',
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'ClearWind Editorial Team' }],
   creator: 'ClearWind',
   alternates: {
-    canonical: 'https://windtech-sandy.vercel.app',
+    canonical: SITE_URL,
   },
   icons: {
     icon: '/icon.svg',
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'vi_VN',
     alternateLocale: ['en_US'],
-    url: 'https://windtech-sandy.vercel.app',
+    url: SITE_URL,
     title: 'ClearWind Tech News - Báo Công Nghệ & IT Tinh Gọn 24/7',
     description: 'Chắt lọc tri thức, thanh lọc thông tin công nghệ chuyên sâu mỗi ngày.',
     siteName: 'ClearWind Tech News',
@@ -85,34 +87,43 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#07090E',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#090A0F' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+  ],
 };
+
+/**
+ * Runs before first paint so the page never flashes the wrong theme.
+ * Stored choice wins; otherwise follow the OS setting.
+ */
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('tech_news_theme');var d=s?s==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;var c=document.documentElement.classList;c.add(d?'dark':'light');c.remove(d?'light':'dark');}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'NewsMediaOrganization',
-      '@id': 'https://windtech-sandy.vercel.app/#organization',
+      '@id': `${SITE_URL}/#organization`,
       name: 'ClearWind Tech News',
-      url: 'https://windtech-sandy.vercel.app',
-      logo: 'https://windtech-sandy.vercel.app/icon.svg',
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
       description: 'Nền tảng tổng hợp và phân tích tin tức công nghệ song ngữ tự động 24/7.',
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://windtech-sandy.vercel.app/#website',
-      url: 'https://windtech-sandy.vercel.app',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: 'ClearWind Tech News',
       publisher: {
-        '@id': 'https://windtech-sandy.vercel.app/#organization',
+        '@id': `${SITE_URL}/#organization`,
       },
       inLanguage: ['vi-VN', 'en-US'],
       potentialAction: {
         '@type': 'SearchAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: 'https://windtech-sandy.vercel.app/?q={search_term_string}',
+          urlTemplate: `${SITE_URL}/?q={search_term_string}`,
         },
         'query-input': 'required name=search_term_string',
       },
@@ -132,6 +143,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="dns-prefetch" href="https://vcdn1-vnexpress.vnecdn.net" />
         <link rel="dns-prefetch" href="https://images.viblo.asia" />
         <link rel="dns-prefetch" href="https://media.dev.to" />
@@ -143,11 +155,10 @@ export default function RootLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
         />
       </head>
       <body className="antialiased selection:bg-emerald-500 selection:text-white relative bg-canvas text-body font-sans">
-        <div className="daily-hero-gradient" />
         <BilingualProvider>{children}</BilingualProvider>
       </body>
     </html>

@@ -1,6 +1,6 @@
-import { NewsItem, CanonicalCategory } from '../types/news';
+import { NewsItem } from '../types/news';
 
-export interface UserInterestProfile {
+interface UserInterestProfile {
   categoryWeights: Record<string, number>;
   tagWeights: Record<string, number>;
   interactedArticleIds: string[];
@@ -20,7 +20,7 @@ const ACTION_WEIGHTS = {
 /**
  * Retrieves the local user interest profile safely from localStorage
  */
-export function getUserProfile(): UserInterestProfile {
+function getUserProfile(): UserInterestProfile {
   if (typeof window === 'undefined') {
     return {
       categoryWeights: {},
@@ -109,7 +109,7 @@ export function recordUserAction(
 /**
  * Computes a personalized affinity score (0 - 100) for an article based on user preference vector
  */
-export function calculateArticleRecommendationScore(
+function calculateArticleRecommendationScore(
   article: NewsItem,
   profile: UserInterestProfile
 ): { score: number; matchReason: string } {

@@ -3,10 +3,20 @@ import { NextRequest, NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 /**
- * High-fidelity Google Translate TTS audio proxy ("Chị Google" voice)
- * 100% Free Tier, zero cost, no third-party API key required.
+ * Proxies Google Translate's text-to-speech endpoint (no API key, free).
+ * Unofficial endpoint: it can change or rate-limit without notice; the client falls back to Web Speech.
  */
+const MAX_TTS_CHARS = 200; // upstream limit per request
+
 export async function GET(request: NextRequest) {
+  // Only our own pages may use the proxy. Browsers send Sec-Fetch-Site on every request; other
+  // websites get "cross-site" and scripts/curl usually send nothing, so both are refused.
+  // (Not a hard guarantee against a determined client, but it stops casual reuse of the endpoint.)
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if (fetchSite !== 'same-origin' && fetchSite !== 'same-site') {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
   try {
     const { searchParams } = new URL(request.url);
     const text = searchParams.get('text')?.trim();
@@ -16,8 +26,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Text parameter is required' }, { status: 400 });
     }
 
-    // Google Translate TTS limits single query length to ~200 characters
-    const cleanText = text.slice(0, 200);
+    const cleanText = text.slice(0, MAX_TTS_CHARS);
 
     const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(
       cleanText
@@ -32,10 +41,8 @@ export async function GET(request: NextRequest) {
     });
 
     if (!response.ok) {
-      return NextResponse.json(
-        { error: `Google TTS upstream error: ${response.status}` },
-        { status: response.status }
-      );
+      console.warn(`[api/tts] Upstream responded ${response.status}`);
+      return NextResponse.json({ error: 'Speech service unavailable' }, { status: 502 });
     }
 
     const audioBuffer = await response.arrayBuffer();
@@ -46,10 +53,8 @@ export async function GET(request: NextRequest) {
         'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
       },
     });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error?.message || 'Failed to synthesize speech' },
-      { status: 500 }
-    );
+  } catch (error) {
+    console.error('[api/tts] Failed to synthesize speech:', error);
+    return NextResponse.json({ error: 'Failed to synthesize speech' }, { status: 500 });
   }
 }

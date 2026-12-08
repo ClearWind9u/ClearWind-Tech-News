@@ -3,21 +3,28 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef, useTransition } from 'react';
 import {
   NewsDatabase,
+  NewsDatabaseSchema,
   NewsItem,
-  ArchiveManifest,
+  TimeFilterOption,
   isArticleInTimeRange,
-  isArticleOlderThanDays,
-  ReadTimeFilterOption,
-  HotFilterOption,
+  DEFAULT_TIME_FILTER,
+  isTimeFilterOption,
+  CANONICAL_CATEGORIES,
 } from '@/types/news';
 import { Navbar } from './Navbar';
 import { DailyBriefingWidget } from './DailyBriefingWidget';
 import { CategoryFilter } from './CategoryFilter';
+import { FeedToolbar } from './FeedToolbar';
 import { NewsCard } from './NewsCard';
 import { NewsRowCompact } from './NewsRowCompact';
 import { Footer } from './Footer';
-import { CardSkeleton, RowSkeleton } from './NewsSkeleton';
 import { useBilingual, SortOption } from './BilingualContext';
+import {
+  mergeFeeds,
+} from '@/lib/feed';
+import { pickDailyBriefing } from '@/lib/briefing';
+import { topTopics } from '@/lib/topics';
+import { focusFeed, scrollBehavior } from '@/lib/scroll';
 import dynamic from 'next/dynamic';
 
 const NewsDetailModal = dynamic(
@@ -41,10 +48,54 @@ const DailyBriefingPlayer = dynamic(
   { ssr: false }
 );
 import { useDailyBriefingPlaylist } from '@/lib/speech_synthesizer';
-import { TechRadarWidget } from './TechRadarWidget';
-import { computeTechRadar } from '@/lib/tech_radar_engine';
 import { matchSearchQuery, matchTechnologyTag } from '@/lib/search_utils';
 import { computeMultiSourceConvergence, getEffectiveHotScore } from '@/lib/trend_clustering';
+
+const TOP_TAG_COUNT = 14;
+const PAGE_SIZE = 12;
+
+const pageButton =
+  'inline-flex min-h-[36px] items-center justify-center rounded-lg text-sm disabled:opacity-40 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400';
+
+function parseSort(value: string | null): SortOption {
+  return value === 'trending' || value === 'forYou' ? value : 'latest';
+}
+
+type OriginFilter = 'all' | 'vietnam' | 'global';
+
+interface FeedFilters {
+  category: string;
+  origin: OriginFilter;
+  time: TimeFilterOption;
+  sort: SortOption;
+  hideRead: boolean;
+  tag: string | null;
+  query: string;
+  page: number;
+}
+
+/** Reads every feed filter from the URL; missing or invalid values fall back to the defaults. */
+function readFiltersFromUrl(params: URLSearchParams): FeedFilters {
+  const origin = params.get('origin');
+  const time = params.get('time');
+  const page = parseInt(params.get('page') ?? '', 10);
+  return {
+    category: params.get('category') ?? 'all',
+    origin: origin === 'vietnam' || origin === 'global' ? origin : 'all',
+    time: isTimeFilterOption(time) ? time : DEFAULT_TIME_FILTER,
+    sort: parseSort(params.get('sort')),
+    // `sort=unread` is the pre-2026-12 form of the unread toggle.
+    hideRead: params.get('unread') === '1' || params.get('sort') === 'unread',
+    tag: params.get('tag'),
+    query: params.get('q') ?? '',
+    page: Number.isInteger(page) && page > 1 ? page : 1,
+  };
+}
+
+/** Identity of the filters that decide which articles are listed (page excluded). */
+function filterKey(f: Omit<FeedFilters, 'page'>): string {
+  return JSON.stringify([f.category, f.origin, f.time, f.sort, f.hideRead, f.tag, f.query.trim()]);
+}
 
 function areParamsEqual(searchString: string, newParams: URLSearchParams): boolean {
   const currentParams = new URLSearchParams(searchString);
@@ -60,33 +111,18 @@ function areParamsEqual(searchString: string, newParams: URLSearchParams): boole
 }
 import {
   SearchX,
-  LayoutGrid,
-  List,
-  CheckCheck,
-  Flame,
-  Clock,
-  Compass,
-  EyeOff,
-  Bookmark,
   ChevronLeft,
   ChevronRight,
   SlidersHorizontal,
-  Keyboard,
-  Headphones,
-  ListMusic,
-  Play,
-  Trash2,
 } from 'lucide-react';
 import { getPersonalizedRecommendations } from '@/lib/user_interest_tracker';
 
 interface NewsAppClientProps {
   initialData: NewsDatabase;
-  archiveManifest?: ArchiveManifest;
 }
 
 export const NewsAppClient: React.FC<NewsAppClientProps> = ({
   initialData,
-  archiveManifest,
 }) => {
   const {
     lang,
@@ -99,17 +135,45 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     setSelectedTag,
     readArticles,
     isRead,
+    markAsRead,
     markAllAsRead,
     bookmarks,
     toggleBookmark,
-    cleanupStaleBookmarks,
+    backfillBookmarks,
     sortOption,
     setSortOption,
     timeFilter,
     setTimeFilter,
   } = useBilingual();
 
+  // First paint uses the server-selected subset; the full feed replaces it once /api/feed responds.
+  const [articles, setArticles] = useState<NewsItem[]>(initialData.articles);
+  const [isFeedComplete, setIsFeedComplete] = useState(false);
+  const pendingArticleIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/feed', { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data: { articles?: unknown }) => {
+        const parsed = NewsDatabaseSchema.shape.articles.safeParse(data.articles);
+        if (parsed.success) setArticles((prev) => mergeFeeds(prev, parsed.data));
+        else console.warn('[NewsAppClient] /api/feed returned invalid articles; keeping the initial subset');
+        setIsFeedComplete(true);
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        console.warn('[NewsAppClient] Full feed failed to load; showing the initial subset:', err);
+        setIsFeedComplete(true);
+      });
+    return () => controller.abort();
+  }, []);
+
   const [searchQuery, setSearchQuery] = useState('');
+  const [hideRead, setHideRead] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedOrigin, setSelectedOrigin] = useState<'all' | 'vietnam' | 'global'>('all');
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
@@ -120,71 +184,28 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
   const [isBriefingOpen, setIsBriefingOpen] = useState(false);
   const [focusedCardIndex, setFocusedCardIndex] = useState<number>(-1);
 
-  // Top 5 stories for 3-minute morning briefing / 24/7 tech radio podcast
-  const topBriefingArticles = useMemo(() => {
-    return [...(initialData?.articles ?? [])]
-      .filter((a) => !isArticleOlderThanDays(a.publishedAt, 30))
-      .sort((a, b) => b.hotScore - a.hotScore)
-      .slice(0, 5);
-  }, [initialData?.articles]);
-
-  const briefingPlayer = useDailyBriefingPlaylist(topBriefingArticles, lang);
+  // One "today's briefing" for every entry point: the widget, the navbar button and the P shortcut.
+  const briefingArticles = useMemo(() => pickDailyBriefing(articles), [articles]);
+  const briefingPlayer = useDailyBriefingPlaylist(briefingArticles, lang);
 
   const handleOpenArticle = useCallback(
     (art: NewsItem, autoPlay = false) => {
       if (autoPlay && briefingPlayer.isPlaying) {
         briefingPlayer.stop();
       }
+      markAsRead(art.id);
       setActiveArticle(art);
       setAutoPlayAudio(autoPlay);
     },
-    [briefingPlayer]
+    [briefingPlayer, markAsRead]
   );
 
-  // Advanced Filters State
-  const [selectedMonth, setSelectedMonth] = useState('all');
-  const [readTimeFilter, setReadTimeFilter] = useState<ReadTimeFilterOption>('all');
-  const [hotFilter, setHotFilter] = useState<HotFilterOption>('all');
-  const [itemsPerPage, setItemsPerPage] = useState(12);
-  const [monthArticlesCache, setMonthArticlesCache] = useState<Record<string, NewsItem[]>>({});
-  const [isMonthLoading, setIsMonthLoading] = useState(false);
+  const activeArticlesPool = articles;
 
-  // Load monthly partition when a specific month is selected
+  // Give legacy id-only bookmarks a snapshot while their article is still loaded.
   useEffect(() => {
-    if (selectedMonth === 'all') return;
-    if (monthArticlesCache[selectedMonth]) return;
-
-    setIsMonthLoading(true);
-    fetch(`/api/news?month=${selectedMonth}&limit=250`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.articles)) {
-          setMonthArticlesCache((prev) => ({
-            ...prev,
-            [selectedMonth]: data.articles,
-          }));
-        }
-      })
-      .catch((err) => {
-        console.warn('[NewsAppClient] Failed to load archive month:', err);
-      })
-      .finally(() => {
-        setIsMonthLoading(false);
-      });
-  }, [selectedMonth, monthArticlesCache]);
-
-  // Active articles pool (from month partition if chosen, else from initialData)
-  const activeArticlesPool = useMemo(() => {
-    if (selectedMonth !== 'all' && monthArticlesCache[selectedMonth]) {
-      return monthArticlesCache[selectedMonth];
-    }
-    return initialData?.articles ?? [];
-  }, [selectedMonth, monthArticlesCache, initialData?.articles]);
-
-  // Real-time Tech Radar data computed from current active articles pool
-  const radarData = useMemo(() => {
-    return computeTechRadar(activeArticlesPool);
-  }, [activeArticlesPool]);
+    backfillBookmarks(articles);
+  }, [articles, bookmarks, backfillBookmarks]);
 
   // Multi-source convergence map (boosts stories appearing across multiple outlets)
   const multiSourceMap = useMemo(() => {
@@ -239,10 +260,45 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
   }, [audioQueueIds, activeArticlesPool]);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const isUrlInitialized = useRef(false);
   const lastSyncedQueryRef = useRef<string>('');
+
+  // Back to page 1 only when the reader changes a filter. Filters restored from the URL (first load,
+  // Back/Forward) record their key first, so `?page=3` deep links keep their page.
+  const lastFilterKeyRef = useRef<string | null>(null);
+  const currentFilterKey = filterKey({
+    category: selectedCategory,
+    origin: selectedOrigin,
+    time: timeFilter,
+    sort: sortOption,
+    hideRead,
+    tag: selectedTag,
+    query: searchQuery,
+  });
+  useEffect(() => {
+    if (lastFilterKeyRef.current === null || lastFilterKeyRef.current === currentFilterKey) {
+      lastFilterKeyRef.current ??= currentFilterKey;
+      return;
+    }
+    lastFilterKeyRef.current = currentFilterKey;
+    setCurrentPage(1);
+  }, [currentFilterKey]);
+
+  const applyUrlFilters = useCallback(
+    (f: FeedFilters) => {
+      lastFilterKeyRef.current = filterKey(f);
+      setSelectedCategory(f.category);
+      setSelectedOrigin(f.origin);
+      setTimeFilter(f.time);
+      setSortOption(f.sort);
+      setHideRead(f.hideRead);
+      setSelectedTag(f.tag);
+      setSearchQuery(f.query);
+      setCurrentPage(f.page);
+    },
+    [setTimeFilter, setSortOption, setSelectedTag]
+  );
 
   // 1. Initial URL Hydration (Deep Linking on first load)
   useEffect(() => {
@@ -253,46 +309,26 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     const params = new URLSearchParams(window.location.search);
 
     const artId = params.get('article');
-    if (artId && initialData?.articles) {
-      const found = initialData.articles.find((a) => a.id === artId);
+    if (artId) {
+      const found = articles.find((a) => a.id === artId);
       if (found) setActiveArticle(found);
+      else pendingArticleIdRef.current = artId; // resolved when the full feed arrives
     }
 
-    const cat = params.get('category');
-    if (cat) setSelectedCategory(cat);
+    const filters = readFiltersFromUrl(params);
+    applyUrlFilters(filters);
+    // Mount-only on purpose: the URL is read once to restore state; afterwards state drives the URL
+    // (next effect). Re-running on state changes would overwrite what the reader just chose.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    const origin = params.get('origin');
-    if (origin === 'vietnam' || origin === 'global') setSelectedOrigin(origin);
-
-    const time = params.get('time');
-    if (time === '24h' || time === '3d' || time === '7d' || time === 'all') setTimeFilter(time);
-
-    const sort = params.get('sort');
-    if (sort === 'trending' || sort === 'forYou' || sort === 'unread' || sort === 'saved') {
-      setSortOption(sort);
-    }
-
-    const tag = params.get('tag');
-    if (tag) setSelectedTag(tag);
-
-    const month = params.get('month');
-    if (month) setSelectedMonth(month);
-
-    const rt = params.get('readTime');
-    if (rt === 'quick' || rt === 'medium' || rt === 'deep') setReadTimeFilter(rt);
-
-    const hf = params.get('hot');
-    if (hf === 'trending' || hf === 'superhot') setHotFilter(hf);
-
-    const q = params.get('q');
-    if (q) setSearchQuery(q);
-
-    const p = params.get('page');
-    if (p) {
-      const pageNum = parseInt(p, 10);
-      if (!isNaN(pageNum) && pageNum > 1) setCurrentPage(pageNum);
-    }
-  }, []); // Run strictly once on mount to prevent infinite render loops
+  useEffect(() => {
+    const pendingId = pendingArticleIdRef.current;
+    if (!pendingId || !isFeedComplete) return;
+    pendingArticleIdRef.current = null;
+    const found = articles.find((a) => a.id === pendingId);
+    if (found) setActiveArticle(found);
+  }, [articles, isFeedComplete]);
 
   // 2. Bidirectional URL Synchronization (State -> URL Query Params)
   useEffect(() => {
@@ -303,13 +339,10 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     if (activeArticle) params.set('article', activeArticle.id);
     if (selectedCategory !== 'all') params.set('category', selectedCategory);
     if (selectedOrigin !== 'all') params.set('origin', selectedOrigin);
-    if (timeFilter !== '24h' && timeFilter !== 'all') params.set('time', timeFilter);
-    else if (timeFilter === 'all') params.set('time', 'all');
+    if (timeFilter !== DEFAULT_TIME_FILTER) params.set('time', timeFilter);
     if (sortOption !== 'latest') params.set('sort', sortOption);
+    if (hideRead) params.set('unread', '1');
     if (selectedTag) params.set('tag', selectedTag);
-    if (selectedMonth !== 'all') params.set('month', selectedMonth);
-    if (readTimeFilter !== 'all') params.set('readTime', readTimeFilter);
-    if (hotFilter !== 'all') params.set('hot', hotFilter);
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (currentPage > 1) params.set('page', String(currentPage));
 
@@ -334,10 +367,8 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     selectedOrigin,
     timeFilter,
     sortOption,
+    hideRead,
     selectedTag,
-    selectedMonth,
-    readTimeFilter,
-    hotFilter,
     searchQuery,
     currentPage,
   ]);
@@ -354,116 +385,33 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
       } else {
         setActiveArticle(null);
       }
-      setSelectedCategory(params.get('category') ?? 'all');
-      const origin = params.get('origin');
-      setSelectedOrigin(origin === 'vietnam' || origin === 'global' ? origin : 'all');
-      const time = params.get('time');
-      setTimeFilter(time === '24h' || time === '3d' || time === '7d' ? time : 'all');
-      const sort = params.get('sort');
-      setSortOption(
-        sort === 'trending' || sort === 'forYou' || sort === 'unread' || sort === 'saved'
-          ? sort
-          : 'latest'
-      );
-      setSelectedTag(params.get('tag') ?? null);
-      setSelectedMonth(params.get('month') ?? 'all');
-      const rt = params.get('readTime');
-      setReadTimeFilter(rt === 'quick' || rt === 'medium' || rt === 'deep' ? rt : 'all');
-      const hf = params.get('hot');
-      setHotFilter(hf === 'trending' || hf === 'superhot' ? hf : 'all');
-      setSearchQuery(params.get('q') ?? '');
-      const p = params.get('page');
-      setCurrentPage(p ? Math.max(1, parseInt(p, 10) || 1) : 1);
+      applyUrlFilters(readFiltersFromUrl(params));
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [activeArticlesPool, setTimeFilter, setSortOption, setSelectedTag]);
-
-  // Brief shimmer loading feedback when filters change
-  useEffect(() => {
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 280);
-    return () => clearTimeout(timer);
-  }, [
-    selectedCategory,
-    selectedOrigin,
-    sortOption,
-    timeFilter,
-    selectedTag,
-    selectedMonth,
-    readTimeFilter,
-    hotFilter,
-  ]);
-
-  // Auto clean up stale bookmarks when articles load
-  useEffect(() => {
-    if (initialData?.articles && initialData.articles.length > 0) {
-      cleanupStaleBookmarks(initialData.articles.map((a: NewsItem) => a.id));
-    }
-  }, [initialData?.articles, cleanupStaleBookmarks]);
-
-  // Reset pagination to Page 1 when any filter changes
-  useEffect(() => {
-    if (!isUrlInitialized.current) return;
-    setCurrentPage(1);
-  }, [
-    selectedCategory,
-    selectedOrigin,
-    searchQuery,
-    selectedTag,
-    sortOption,
-    timeFilter,
-    selectedMonth,
-    readTimeFilter,
-    hotFilter,
-    itemsPerPage,
-  ]);
-
-  const ALL_CANONICAL_CATEGORIES = [
-    'AI & Machine Learning',
-    'Software Engineering',
-    'DevOps & Cloud',
-    'Cybersecurity',
-    'Mobile & Web',
-    'Tech Trends & Startups',
-  ];
+  }, [activeArticlesPool, applyUrlFilters]);
 
   const categories = useMemo(() => {
     const existingSet = new Set<string>();
     activeArticlesPool.forEach((a) => {
       if (a.category) existingSet.add(a.category);
     });
-    return ALL_CANONICAL_CATEGORIES.filter((c) => existingSet.has(c)).concat(
-      Array.from(existingSet).filter((c) => !ALL_CANONICAL_CATEGORIES.includes(c))
+    return (CANONICAL_CATEGORIES as readonly string[]).filter((c) => existingSet.has(c)).concat(
+      Array.from(existingSet).filter((c) => !(CANONICAL_CATEGORIES as readonly string[]).includes(c))
     );
   }, [activeArticlesPool]);
 
   // Available popular tech tags
-  const availableTags = useMemo(() => {
-    const tagCount: Record<string, number> = {};
-    activeArticlesPool.forEach((a) => {
-      (a.tags ?? []).forEach((t) => {
-        tagCount[t] = (tagCount[t] || 0) + 1;
-      });
-    });
-    return Object.entries(tagCount)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 12)
-      .map(([t]) => t);
-  }, [activeArticlesPool]);
+  const topTags = useMemo(
+    () => topTopics(activeArticlesPool.map((a) => a.tags), TOP_TAG_COUNT),
+    [activeArticlesPool]
+  );
 
   // Unread count
   const unreadCount = useMemo(() => {
     return activeArticlesPool.filter((a) => !readArticles.includes(a.id)).length;
   }, [activeArticlesPool, readArticles]);
-
-  // Valid Saved count
-  const savedArticlesCount = useMemo(() => {
-    return activeArticlesPool.filter((a) => bookmarks.includes(a.id)).length;
-  }, [activeArticlesPool, bookmarks]);
 
   // Check if any filter is actively applied
   const isFiltered = useMemo(() => {
@@ -471,33 +419,18 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
       selectedCategory !== 'all' ||
       selectedOrigin !== 'all' ||
       selectedTag !== null ||
-      timeFilter !== 'all' ||
-      selectedMonth !== 'all' ||
-      readTimeFilter !== 'all' ||
-      hotFilter !== 'all' ||
+      timeFilter !== DEFAULT_TIME_FILTER ||
+      hideRead ||
       searchQuery.trim() !== ''
     );
   }, [
+    hideRead,
     selectedCategory,
     selectedOrigin,
     selectedTag,
     timeFilter,
-    selectedMonth,
-    readTimeFilter,
-    hotFilter,
     searchQuery,
   ]);
-
-  const activeFiltersCount = useMemo(() => {
-    let count = 0;
-    if (selectedOrigin !== 'all') count++;
-    if (timeFilter !== 'all') count++;
-    if (selectedMonth !== 'all') count++;
-    if (readTimeFilter !== 'all') count++;
-    if (hotFilter !== 'all') count++;
-    if (selectedTag !== null) count++;
-    return count;
-  }, [selectedOrigin, timeFilter, selectedMonth, readTimeFilter, hotFilter, selectedTag]);
 
   const handleSelectCategory = useCallback((cat: string) => {
     startTransition(() => {
@@ -520,46 +453,39 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     });
   }, [setSelectedTag, startTransition]);
 
-  const handleSelectMonth = useCallback((month: string) => {
-    startTransition(() => {
-      setSelectedMonth(month);
-      setCurrentPage(1);
-    });
-  }, [startTransition]);
-
-  const handleSelectReadTime = useCallback((opt: ReadTimeFilterOption) => {
-    startTransition(() => {
-      setReadTimeFilter(opt);
-      setCurrentPage(1);
-    });
-  }, [startTransition]);
-
-  const handleSelectHotFilter = useCallback((opt: HotFilterOption) => {
-    startTransition(() => {
-      setHotFilter(opt);
-      setCurrentPage(1);
-    });
-  }, [startTransition]);
-
   const handleResetAllFilters = useCallback(() => {
     startTransition(() => {
       setSelectedCategory('all');
       setSelectedOrigin('all');
       setSelectedTag(null);
-      setTimeFilter('all');
-      setSelectedMonth('all');
-      setReadTimeFilter('all');
-      setHotFilter('all');
+      setTimeFilter(DEFAULT_TIME_FILTER);
       setSearchQuery('');
       setSortOption('latest');
+      setHideRead(false);
       setCurrentPage(1);
     });
+    focusFeed(); // the reset button unmounts; keep keyboard focus in a sensible place
   }, [setSelectedTag, setTimeFilter, setSortOption, startTransition]);
 
   // Filter & Sort Pipeline
+  // The briefing appears only in the default view; its stories are then left out of the feed below.
+  const showBriefing =
+    sortOption === 'latest' &&
+    selectedCategory === 'all' &&
+    selectedOrigin === 'all' &&
+    !searchQuery &&
+    !selectedTag &&
+    !hideRead &&
+    timeFilter === DEFAULT_TIME_FILTER;
+  const briefingIds = useMemo(
+    () => new Set(showBriefing ? briefingArticles.map((a) => a.id) : []),
+    [showBriefing, briefingArticles]
+  );
+
   const filteredArticles = useMemo(() => {
     let result = activeArticlesPool.filter((article) => {
-      // 1. Tag & Technology Entity Filter (Tech Radar and Tags)
+      if (briefingIds.has(article.id)) return false;
+      // Topic chip: matches tags and known technology names in the title
       if (selectedTag && !matchTechnologyTag(selectedTag, article)) {
         return false;
       }
@@ -572,30 +498,12 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
         return false;
       }
 
-      if (sortOption === 'unread' && isRead(article.id)) {
+      if (hideRead && isRead(article.id) && article.id !== activeArticle?.id) {
         return false;
       }
 
-      if (sortOption === 'saved' && !bookmarks.includes(article.id)) {
-        return false;
-      }
-
-      // Read time filter
-      if (readTimeFilter !== 'all') {
-        const minutes = article.readTimeMinutes ?? 3;
-        if (readTimeFilter === 'quick' && minutes > 3) return false;
-        if (readTimeFilter === 'medium' && (minutes <= 3 || minutes > 6)) return false;
-        if (readTimeFilter === 'deep' && minutes <= 6) return false;
-      }
-
-      // Hotness threshold filter
-      if (hotFilter !== 'all') {
-        if (hotFilter === 'trending' && article.hotScore < 85) return false;
-        if (hotFilter === 'superhot' && article.hotScore < 90) return false;
-      }
-
-      // Timeframe Filter (Default to <= 30 days; preserve bookmarks, search results and archive partitions)
-      if (sortOption !== 'saved' && !searchQuery.trim() && selectedMonth === 'all') {
+      // Time range does not apply while searching, so older matches still show up
+      if (!searchQuery.trim()) {
         if (!isArticleInTimeRange(article.publishedAt, timeFilter)) {
           return false;
         }
@@ -640,7 +548,6 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
         })
         .map((r) => r.article);
     } else {
-      // 'latest', 'unread', 'saved' sort by newest first
       result = [...result].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       );
@@ -649,24 +556,28 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     return result;
   }, [
     activeArticlesPool,
+    briefingIds,
+    activeArticle,
     multiSourceMap,
     selectedOrigin,
     selectedCategory,
     searchQuery,
     selectedTag,
     sortOption,
+    hideRead,
     timeFilter,
-    selectedMonth,
-    readTimeFilter,
-    hotFilter,
-    bookmarks,
     isRead,
   ]);
 
   // Pagination Calculations
-  const totalPages = Math.max(1, Math.ceil(filteredArticles.length / itemsPerPage));
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
+  const totalPages = Math.max(1, Math.ceil(filteredArticles.length / PAGE_SIZE));
+
+  // Keep the page in range when the list shrinks (e.g. reading the last unread item).
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const endIndex = startIndex + PAGE_SIZE;
   const paginatedArticles = useMemo(() => {
     return filteredArticles.slice(startIndex, endIndex);
   }, [filteredArticles, startIndex, endIndex]);
@@ -702,22 +613,17 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     });
     const feedElement = document.getElementById('news-feed-container');
     if (feedElement) {
-      feedElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      feedElement.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }
   }, [totalPages, startTransition]);
-
-  const filteredPlaylistCount = Math.min(filteredArticles.length, 30);
 
   const handlePlayFilteredList = useCallback(() => {
     if (filteredArticles.length === 0) return;
     const count = Math.min(filteredArticles.length, 30);
     const playList = filteredArticles.slice(0, count);
-    const title = isFiltered
-      ? t.filteredPlaylist
-      : (lang === 'vi' ? 'Bản tin danh sách hiện tại' : 'Current News Playlist');
-    briefingPlayer.playCustomList(playList, title);
+    briefingPlayer.playCustomList(playList, t.filteredPlaylist);
     setIsBriefingOpen(true);
-  }, [filteredArticles, isFiltered, briefingPlayer, t.filteredPlaylist, lang]);
+  }, [filteredArticles, briefingPlayer, t.filteredPlaylist]);
 
   const handlePlaySelectedQueue = useCallback(() => {
     if (selectedQueueArticles.length === 0) return;
@@ -728,35 +634,39 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
   // Reset card focus when changing page, filter or search
   useEffect(() => {
     setFocusedCardIndex(-1);
-  }, [currentPage, selectedCategory, sortOption, searchQuery, selectedOrigin, selectedMonth]);
+  }, [currentPage, currentFilterKey]);
 
   // Smooth scroll focused card into view
   useEffect(() => {
     if (focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
       const el = document.getElementById(`article-card-${paginatedArticles[focusedCardIndex].id}`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        el.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
       }
     }
   }, [focusedCardIndex, paginatedArticles]);
 
-  // Keyboard navigation shortcuts (Vim / Linear pro navigation)
+  // Keyboard shortcuts for the feed (j/k move, Enter opens, b saves, ? shows the list)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) {
-        return;
-      }
+      const targetTag = (e.target as HTMLElement)?.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(targetTag)) return;
+      // Leave browser/OS shortcuts (Ctrl+K, Cmd+L, …) alone.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Space/Enter on a focused button or link must activate that control, not a feed shortcut.
+      if ((e.key === ' ' || e.key === 'Enter') && (e.target as HTMLElement)?.closest?.('button,a,[contenteditable]')) return;
 
       // If Escape is pressed, dismiss dialogs or clear focus
+      // Dialogs with their own keyboard handling (search, reader, player) take over while open.
+      if (isSpotlightOpen || (e.target as HTMLElement)?.closest?.('[role="dialog"]')) return;
+
+      // Esc closes the topmost panel. The reader closes itself, and Esc never hides the audio player:
+      // hiding it while it plays would leave speech running with no controls.
       if (e.key === 'Escape') {
         if (isShortcutsOpen) {
           setIsShortcutsOpen(false);
         } else if (isBookmarkDrawerOpen) {
           setIsBookmarkDrawerOpen(false);
-        } else if (activeArticle) {
-          setActiveArticle(null);
-        } else if (isBriefingOpen) {
-          setIsBriefingOpen(false);
         } else if (focusedCardIndex !== -1) {
           setFocusedCardIndex(-1);
         }
@@ -771,29 +681,16 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
       if (e.key === '?') {
         e.preventDefault();
         setIsShortcutsOpen((prev) => !prev);
-      } else if (e.key.toLowerCase() === 'j' || e.key === 'ArrowDown') {
+      } else if (e.key.toLowerCase() === 'j' || (e.key === 'ArrowDown' && focusedCardIndex >= 0)) {
         e.preventDefault();
         setFocusedCardIndex((prev) => (prev === -1 ? 0 : prev < paginatedArticles.length - 1 ? prev + 1 : prev));
-      } else if (e.key.toLowerCase() === 'k' || e.key === 'ArrowUp') {
+      } else if (e.key.toLowerCase() === 'k' || (e.key === 'ArrowUp' && focusedCardIndex >= 0)) {
         e.preventDefault();
         setFocusedCardIndex((prev) => (prev <= 0 ? 0 : prev - 1));
-      } else if (e.key === ' ') {
+      } else if (e.key === ' ' && focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
+        // Only with a selected card; otherwise Space keeps scrolling the page.
         e.preventDefault();
-        if (focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
-          handleOpenArticle(paginatedArticles[focusedCardIndex], true);
-        } else {
-          // Toggle Daily Briefing
-          if (briefingPlayer.isPlaying) {
-            if (briefingPlayer.isPaused) {
-              briefingPlayer.resume();
-            } else {
-              briefingPlayer.pause();
-            }
-          } else {
-            setIsBriefingOpen(true);
-            briefingPlayer.startBriefing();
-          }
-        }
+        handleOpenArticle(paginatedArticles[focusedCardIndex], true);
       } else if (e.key === 'Enter') {
         if (focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
           e.preventDefault();
@@ -802,14 +699,14 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
       } else if (e.key.toLowerCase() === 'b') {
         e.preventDefault();
         if (focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
-          toggleBookmark(paginatedArticles[focusedCardIndex].id);
+          toggleBookmark(paginatedArticles[focusedCardIndex]);
         } else {
           setIsBookmarkDrawerOpen((prev) => !prev);
         }
       } else if (e.key.toLowerCase() === 'o') {
         if (focusedCardIndex >= 0 && paginatedArticles[focusedCardIndex]) {
           e.preventDefault();
-          window.open(paginatedArticles[focusedCardIndex].url, '_blank');
+          window.open(paginatedArticles[focusedCardIndex].url, '_blank', 'noopener,noreferrer');
         }
       } else if (e.key.toLowerCase() === 'p') {
         e.preventDefault();
@@ -854,11 +751,11 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
     isShortcutsOpen,
     isBookmarkDrawerOpen,
     isBriefingOpen,
+    isSpotlightOpen,
     briefingPlayer,
     handleOpenArticle,
     toggleBookmark,
   ]);
-
 
   const handleMarkAllRead = () => {
     markAllAsRead(activeArticlesPool.map((a) => a.id));
@@ -881,12 +778,12 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
   }, [totalPages, currentPage]);
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-[#090A0F] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col justify-between bg-canvas text-body">
       <div>
         <Navbar
           onOpenSearch={() => setIsSpotlightOpen(true)}
           onOpenBookmarks={() => setIsBookmarkDrawerOpen(true)}
-          savedCount={savedArticlesCount}
+          savedCount={bookmarks.length}
           onOpenBriefing={() => {
             setIsBriefingOpen(true);
             if (!briefingPlayer.isPlaying) {
@@ -898,261 +795,47 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
         />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          {/* Daily 3-Minute Morning Briefing Widget (Story 1) */}
-          {currentPage === 1 &&
-            sortOption === 'latest' &&
-            selectedCategory === 'all' &&
-            selectedOrigin === 'all' &&
-            selectedMonth === 'all' &&
-            !searchQuery &&
-            !selectedTag &&
-            timeFilter === 'all' && (
+          <h1 className="sr-only">ClearWind — {t.subTagline}</h1>
+          {showBriefing && currentPage === 1 && (
               <DailyBriefingWidget
-                articles={activeArticlesPool}
+                articles={briefingArticles}
                 onSelectArticle={(art) => handleOpenArticle(art, false)}
                 onListenArticle={(art) => handleOpenArticle(art, true)}
                 briefingPlayer={briefingPlayer}
+                onPlay={() => setIsBriefingOpen(true)}
               />
             )}
 
-          {/* Upgraded Category & Advanced Filters Navigation */}
           <CategoryFilter
             categories={categories}
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
-            selectedOrigin={selectedOrigin}
-            onSelectOrigin={handleSelectOrigin}
-            totalArticlesCount={filteredArticles.length}
-            archiveManifest={archiveManifest}
-            selectedMonth={selectedMonth}
-            onSelectMonth={handleSelectMonth}
-            readTimeFilter={readTimeFilter}
-            onSelectReadTime={handleSelectReadTime}
-            hotFilter={hotFilter}
-            onSelectHotFilter={handleSelectHotFilter}
-            availableTags={availableTags}
+            topTags={topTags}
             selectedTag={selectedTag}
             onSelectTag={handleSelectTag}
-            onResetAllFilters={handleResetAllFilters}
+          />
+
+          <FeedToolbar
+            searchQuery={searchQuery.trim()}
+            onClearSearch={() => setSearchQuery('')}
+            hideRead={hideRead}
+            onToggleHideRead={() => setHideRead((prev) => !prev)}
+            selectedOrigin={selectedOrigin}
+            onSelectOrigin={handleSelectOrigin}
+            resultCount={filteredArticles.length}
             isFiltered={isFiltered}
-            activeFiltersCount={activeFiltersCount}
+            onResetFilters={handleResetAllFilters}
+            canListen={filteredArticles.length > 0}
+            onListen={handlePlayFilteredList}
+            queueCount={selectedQueueArticles.length}
+            onPlayQueue={handlePlaySelectedQueue}
+            onClearQueue={clearAudioQueue}
+            unreadCount={unreadCount}
+            onMarkAllRead={handleMarkAllRead}
           />
-
-          {/* Real-time Tech Radar & Developer Pulse Widget */}
-          <TechRadarWidget
-            radarData={radarData}
-            selectedTag={selectedTag}
-            onSelectTag={(tag) => {
-              if (tag && selectedCategory !== 'all') {
-                handleSelectCategory('all');
-              }
-              handleSelectTag(tag);
-            }}
-          />
-
-          {/* Section Header: Priority Tabs (Latest, Trending, Unread, Saved) & Layout Controls */}
-          <div
-            id="news-feed-container"
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200/80 dark:border-white/10 scroll-mt-20"
-          >
-            {/* Priority & Status Tabs — Swipable on mobile */}
-            <div className="w-full sm:w-auto overflow-x-auto scrollbar-none touch-pan-x pb-1 sm:pb-0">
-              <div className="inline-flex items-center gap-1 p-1 bg-white dark:bg-[#11141E] rounded-xl border border-slate-200 dark:border-white/10 text-xs shadow-xs shrink-0">
-                <button
-                  onClick={() => setSortOption('latest')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 shrink-0 ${
-                    sortOption === 'latest'
-                      ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{t.tabLatest}</span>
-                </button>
-
-                <button
-                  onClick={() => setSortOption('trending')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 shrink-0 ${
-                    sortOption === 'trending'
-                      ? 'bg-emerald-500 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Flame className="w-3.5 h-3.5" />
-                  <span>{t.tabTrending}</span>
-                </button>
-
-                <button
-                  onClick={() => setSortOption('forYou')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 shrink-0 ${
-                    sortOption === 'forYou'
-                      ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Compass className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
-                  <span>{t.tabForYou}</span>
-                </button>
-
-                <button
-                  onClick={() => setSortOption('unread')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 shrink-0 ${
-                    sortOption === 'unread'
-                      ? 'bg-emerald-500 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <EyeOff className="w-3.5 h-3.5" />
-                  <span>{t.tabUnread}</span>
-                  {unreadCount > 0 && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-mono font-bold">
-                      {unreadCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  onClick={() => setSortOption('saved')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 shrink-0 ${
-                    sortOption === 'saved'
-                      ? 'bg-indigo-500 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Bookmark className="w-3.5 h-3.5" />
-                  <span>{t.tabSaved}</span>
-                  {savedArticlesCount > 0 && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-mono font-bold">
-                      {savedArticlesCount}
-                    </span>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Layout Mode Controls & Quick Mark All Read */}
-            <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-              {unreadCount > 0 && (
-                <button
-                  onClick={handleMarkAllRead}
-                  className="px-2.5 py-1.5 text-xs rounded-xl font-medium border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors flex items-center gap-1.5"
-                  title={t.markAllRead}
-                >
-                  <CheckCheck className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="hidden sm:inline">{t.markAllRead}</span>
-                </button>
-              )}
-
-              <div className="flex items-center gap-1 p-1 bg-white dark:bg-[#11141E] rounded-xl border border-slate-200 dark:border-white/10 shadow-xs">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-lg transition-colors ${
-                    viewMode === 'grid'
-                      ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white shadow-xs'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                  title={t.gridView}
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode('compact')}
-                  className={`p-1.5 rounded-lg transition-colors ${
-                    viewMode === 'compact'
-                      ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white shadow-xs'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                  title={t.compactView}
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Subtle Loading Progress Bar during filter / page transitions */}
-          {(isPending || isLoading) && (
-            <div className="h-1 w-full bg-slate-200/60 dark:bg-white/10 overflow-hidden rounded-full mb-4">
-              <div className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 animate-pulse w-full" />
-            </div>
-          )}
-
-          {/* Audio Playlist & Quick Listen Action Bar */}
-          <div className="mb-6 p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-indigo-500/10 dark:from-emerald-950/30 dark:via-teal-950/20 dark:to-indigo-950/30 border border-emerald-500/20 dark:border-emerald-500/30 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                <Headphones className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5 font-display">
-                  <span>{lang === 'vi' ? 'Trải nghiệm nghe bản tin thông minh' : 'Smart Audio Digest Experience'}</span>
-                  <span className="hidden sm:inline-block px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                    AI Voice 0đ
-                  </span>
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[280px] sm:max-w-md">
-                  {lang === 'vi'
-                    ? 'Nghe liên tục theo bộ lọc hoặc chọn từng bài vào hàng đợi cá nhân'
-                    : 'Stream filtered articles continuously or curate your personal queue'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-start sm:justify-end">
-              {/* Play Filtered News List Button */}
-              {filteredArticles.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handlePlayFilteredList}
-                  className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs shadow-sm shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer min-h-[38px]"
-                  title={t.playFilteredList}
-                >
-                  <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                  <span className="truncate">{t.playFilteredList} ({filteredPlaylistCount})</span>
-                </button>
-              )}
-
-              {/* Play Selected Queue Button (if queue not empty) */}
-              {selectedQueueArticles.length > 0 && (
-                <div className="flex items-center gap-1.5 flex-1 sm:flex-initial">
-                  <button
-                    type="button"
-                    onClick={handlePlaySelectedQueue}
-                    className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-xs shadow-sm shadow-purple-600/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer animate-pulse min-h-[38px]"
-                    title={t.playSelectedQueue}
-                  >
-                    <ListMusic className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{t.playSelectedQueue} ({selectedQueueArticles.length})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={clearAudioQueue}
-                    className="p-2 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition-colors shrink-0 min-h-[38px] min-w-[38px] flex items-center justify-center"
-                    title={t.clearAudioQueue}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
 
           {/* Feed Content */}
-          {isLoading || isPending || isMonthLoading ? (
-            viewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <CardSkeleton key={i} />
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <RowSkeleton key={i} />
-                ))}
-              </div>
-            )
-          ) : paginatedArticles.length > 0 ? (
+          {paginatedArticles.length > 0 ? (
             viewMode === 'grid' ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {paginatedArticles.map((article, idx) => (
@@ -1185,165 +868,87 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
               </div>
             )
           ) : (
-            <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/[0.02]">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-400">
-                <SearchX className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">
-                {t.noResults}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">
-                {lang === 'vi'
-                  ? 'Thử thay đổi từ khóa, mở rộng khoảng thời gian hoặc chọn danh mục khác.'
-                  : 'Try searching with different keywords, widening your timeframe, or selecting another category.'}
-              </p>
+            <div className="rounded-2xl border border-dashed border-line px-4 py-16 text-center">
+              <SearchX className="mx-auto mb-3 h-6 w-6 text-faint" aria-hidden="true" />
+              <h3 className="mb-1 text-base font-semibold text-body">{t.noResults}</h3>
+              <p className="mx-auto mb-4 max-w-sm text-sm text-muted">{t.noResultsHint}</p>
               {isFiltered && (
                 <button
+                  type="button"
                   onClick={handleResetAllFilters}
-                  className="px-3 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition-all text-xs font-medium inline-flex items-center gap-1.5"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-line px-3 text-sm text-body hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                   {t.resetFilters}
                 </button>
               )}
             </div>
           )}
 
-          {/* Upgraded Pagination Bar with Linear / Daily.dev Aesthetic */}
-          {filteredArticles.length > 0 && totalPages > 1 && (
-            <div className="mt-10 pt-6 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
-                <div>
-                  {lang === 'vi' ? 'Hiển thị' : 'Showing'}{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                    {startIndex + 1}
-                  </span>{' '}
-                  -{' '}
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                    {Math.min(endIndex, filteredArticles.length)}
-                  </span>{' '}
-                  {lang === 'vi' ? 'trên' : 'of'}{' '}
-                  <span className="text-slate-900 dark:text-white font-bold">
-                    {filteredArticles.length}
-                  </span>{' '}
-                  {lang === 'vi' ? 'bản tin' : 'articles'}
-                </div>
+          {totalPages > 1 && (
+            <nav
+              aria-label={t.pagination}
+              className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row"
+            >
+              <p className="text-sm text-muted tabular-nums">
+                {startIndex + 1}–{Math.min(endIndex, filteredArticles.length)} / {filteredArticles.length}
+              </p>
 
-                {/* Items Per Page Switcher */}
-                <div className="hidden sm:flex items-center gap-1 pl-3 border-l border-slate-200 dark:border-white/10">
-                  <span className="text-[11px] text-slate-400">{t.itemsPerPage}:</span>
-                  {[12, 24].map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => setItemsPerPage(size)}
-                      className={`px-2 py-0.5 rounded-md font-mono text-[11px] transition-colors ${
-                        itemsPerPage === size
-                          ? 'bg-slate-900 text-white dark:bg-white/20 dark:text-white font-bold'
-                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Desktop Full Page Buttons */}
-              <div className="hidden sm:flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className={`p-2 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1 ${
-                    currentPage === 1
-                      ? 'border-slate-200 dark:border-white/5 text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-100 dark:bg-white/[0.02]'
-                      : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-emerald-500/50 bg-white dark:bg-white/[0.05]'
-                  }`}
-                  title={`${lang === 'vi' ? 'Trang trước' : 'Previous page'} (Phím [)`}
+                  className={`${pageButton} gap-1 px-3 text-muted hover:text-body hover:bg-surface-hover`}
+                  aria-label={t.prevPage}
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span className="sm:hidden">{t.prevPage}</span>
                 </button>
 
-                <div className="flex items-center gap-1">
-                  {pageNumbers.map((p, idx) => {
-                    if (p === '...') {
-                      return (
-                        <span
-                          key={`ellipsis-${idx}`}
-                          className="px-1.5 text-xs text-slate-400 font-mono"
-                        >
-                          ...
-                        </span>
-                      );
-                    }
-                    const pageNum = Number(p);
-                    return (
-                      <button
-                        key={pageNum}
-                        onClick={() => handlePageChange(pageNum)}
-                        className={`min-w-[34px] h-8 px-2 rounded-xl text-xs font-mono font-bold transition-all ${
-                          currentPage === pageNum
-                            ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20 font-extrabold'
-                            : 'bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20'
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className={`p-2 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1 ${
-                    currentPage === totalPages
-                      ? 'border-slate-200 dark:border-white/5 text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-100 dark:bg-white/[0.02]'
-                      : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-emerald-500/50 bg-white dark:bg-white/[0.05]'
-                  }`}
-                  title={lang === 'vi' ? 'Trang sau' : 'Next page'}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Mobile Compact Pagination (< sm:): Prev | Page X / Y | Next */}
-              <div className="flex sm:hidden items-center justify-between w-full pt-1">
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className={`px-3 py-2 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1 min-h-[40px] ${
-                    currentPage === 1
-                      ? 'border-slate-200 dark:border-white/5 text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-100 dark:bg-white/[0.02]'
-                      : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-white/[0.05]'
-                  }`}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>{lang === 'vi' ? 'Trước' : 'Prev'}</span>
-                </button>
-
-                <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10">
+                <span className="px-3 text-sm text-muted tabular-nums sm:hidden">
                   {currentPage} / {totalPages}
                 </span>
 
+                <div className="hidden items-center gap-1 sm:flex">
+                  {pageNumbers.map((p, idx) =>
+                    p === '...' ? (
+                      <span key={`ellipsis-${idx}`} className="px-1.5 text-sm text-faint" aria-hidden="true">
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => handlePageChange(Number(p))}
+                        aria-current={currentPage === p ? 'page' : undefined}
+                        className={`${pageButton} min-w-[36px] ${
+                          currentPage === p ? 'bg-body text-canvas font-semibold' : 'text-muted hover:text-body hover:bg-surface-hover'
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    )
+                  )}
+                </div>
+
                 <button
+                  type="button"
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className={`px-3 py-2 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1 min-h-[40px] ${
-                    currentPage === totalPages
-                      ? 'border-slate-200 dark:border-white/5 text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-100 dark:bg-white/[0.02]'
-                      : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-white/[0.05]'
-                  }`}
+                  className={`${pageButton} gap-1 px-3 text-muted hover:text-body hover:bg-surface-hover`}
+                  aria-label={t.nextPage}
                 >
-                  <span>{lang === 'vi' ? 'Sau' : 'Next'}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <span className="sm:hidden">{t.nextPage}</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </nav>
           )}
         </main>
       </div>
 
-      <Footer lastUpdated={initialData.lastUpdated} />
+      <Footer />
 
       <NewsDetailModal
         article={activeArticle}
@@ -1366,7 +971,7 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
         isOpen={isBookmarkDrawerOpen}
         onClose={() => setIsBookmarkDrawerOpen(false)}
         allArticles={activeArticlesPool}
-        onSelectArticle={(art) => setActiveArticle(art)}
+        onSelectArticle={(art) => handleOpenArticle(art, false)}
       />
 
       <ShortcutsModal
@@ -1378,29 +983,22 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({
         isOpen={isSpotlightOpen}
         onClose={() => setIsSpotlightOpen(false)}
         articles={activeArticlesPool}
-        onSelectArticle={(art) => setActiveArticle(art)}
+        onSelectArticle={(art) => handleOpenArticle(art, false)}
+        onSearchAll={(query) => {
+          setSearchQuery(query);
+          setCurrentPage(1);
+          focusFeed();
+        }}
       />
 
       <DailyBriefingPlayer
-        articles={briefingPlayer.playlistArticles && briefingPlayer.playlistArticles.length > 0 ? briefingPlayer.playlistArticles : topBriefingArticles}
+        articles={briefingPlayer.playlistArticles.length > 0 ? briefingPlayer.playlistArticles : briefingArticles}
         player={briefingPlayer}
         isOpen={isBriefingOpen}
         onClose={() => setIsBriefingOpen(false)}
         onOpenArticleDetail={(art) => handleOpenArticle(art, false)}
       />
 
-      {/* Floating Shortcuts Hint Pill (Bottom-Left) */}
-      <button
-        onClick={() => setIsShortcutsOpen(true)}
-        className="fixed bottom-5 left-4 sm:left-6 z-30 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-[#111522]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 shadow-lg shadow-slate-900/5 dark:shadow-black/20 text-xs font-semibold transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        title={`${t.shortcuts} (?)`}
-      >
-        <Keyboard className="w-3.5 h-3.5 text-emerald-500" />
-        <span className="hidden sm:inline">{t.shortcuts}</span>
-        <kbd className="px-1.5 py-0.2 text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 rounded border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400">
-          ?
-        </kbd>
-      </button>
     </div>
   );
 };

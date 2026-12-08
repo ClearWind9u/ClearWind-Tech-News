@@ -14,7 +14,7 @@
   --border-hover: rgba(16, 185, 129, 0.45);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-muted: #7C8BA1;
   --accent-emerald: #10B981;
   --accent-cyan: #06B6D4;
 }
@@ -31,7 +31,7 @@ html.light {
   --border-hover: rgba(16, 185, 129, 0.6);
   --text-primary: #0F172A;
   --text-secondary: #475569;
-  --text-muted: #94A3B8;
+  --text-muted: #5E6E84;
   --accent-emerald: #059669;
   --accent-cyan: #0891B2;
 }
@@ -76,24 +76,6 @@ body {
 ::selection {
   background-color: rgba(16, 185, 129, 0.3);
   color: inherit;
-}
-
-.ambient-glow {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 1200px;
-  height: 480px;
-  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.05) 40%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-html.light .ambient-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.03) 40%, transparent 70%);
 }
 
 /* Custom Minimalist Scrollbar */
