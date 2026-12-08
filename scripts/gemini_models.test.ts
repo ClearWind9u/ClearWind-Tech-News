@@ -234,3 +234,21 @@ describe('parseExtraModels', () => {
     expect(parseExtraModels('')).toEqual({ specs: [], invalid: [] });
   });
 });
+
+describe('reserve models', () => {
+  const workhorse: GeminiModelSpec = { id: 'w', rpm: 15, rpd: 500 };
+  const reserve: GeminiModelSpec = { id: 'r', rpm: 5, rpd: 20 };
+
+  test('includeReserves lets a reserve in while a workhorse is only resting', () => {
+    const p = new ModelPool([workhorse, reserve]);
+    p.recordFailure('w', 'overloaded');
+    expect(p.eligible().map((m) => m.id)).toEqual([]);
+    expect(p.eligible(true).map((m) => m.id)).toEqual(['r']);
+  });
+
+  test('a reserve spends at most its daily quota / 5 in one run', () => {
+    const p = new ModelPool([workhorse, reserve]);
+    for (let i = 0; i < 4; i++) p.reserve(reserve);
+    expect(p.eligible(true).map((m) => m.id)).toEqual(['w']); // 20 / 5 = 4 calls used up
+  });
+});

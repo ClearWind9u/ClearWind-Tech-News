@@ -19,7 +19,7 @@ Source of truth (never duplicate the prompt text here):
 
 ## Models and free-tier quota
 - The table mirrors the AI Studio dashboard (2026-12-08) **cross-checked against real calls**: the dashboard lists `gemini-2.5-flash-lite` but calls return 404 "no longer available to new users"; `gemini-3.5-flash` is missing from the dashboard but answered. Trust the Actions log over the dashboard.
-- Workhorses: the two Lite models (15 RPM, 500/day). Reserves (≤ 20/day): held back while a workhorse is only resting (overload, per-minute 429) so a Google spike cannot burn the daily quota; used only when every workhorse is out for the run.
+- Workhorses: the two Lite models (15 RPM, 500/day). Reserves (≤ 20/day): not used while a workhorse can answer; once both workhorses fail for an article (run #48102913530: both answered 503) the reserves take over, each limited to its daily quota ÷ 5 per run so later runs still have quota.
 - Each call is paced to 80% of the model's RPM. Per-call timeout 30 s through the SDK (**aborts the HTTP request**). 404 or per-day quota: model dropped for the run. 429 per minute: rests 60 s. 503/timeout: rests 20 s; after a full pass fails this way the call waits up to 25 s for a workhorse to recover and goes round once more. At most 90 s per article and 100 Gemini calls per run (4 runs/day + the audit stay under 500).
 - When every model is out of quota the crawl stops and resumes next run. With a key, a Gemini failure is **not** published as extractive text; the item is retried (strikes in `data/rejected_ids.json`).
 - At start the key's real model list is fetched; configured ids the key cannot call are skipped with a warning.
