@@ -23,11 +23,51 @@ export interface ExtractedPage {
   isAffiliate: boolean;
 }
 
+const NOISE_TAGS = ['script', 'style', 'noscript', 'svg', 'template', 'iframe', 'head', 'nav', 'header', 'footer', 'aside', 'form'];
+
+/**
+ * Finds `<tag ...>` ... `</tag>` blocks with indexOf scans instead of a lazy regex. The regex rescanned to the end
+ * of the page for every opener without a closer (quadratic: seconds on a hostile page, with every timer blocked);
+ * here a tag whose closer is missing is looked up once and never again.
+ */
+function blocksOf(html: string, tag: string): Array<{ start: number; end: number }> {
+  const lower = html.toLowerCase();
+  const opener = `<${tag}`;
+  const closer = `</${tag}>`;
+  const blocks: Array<{ start: number; end: number }> = [];
+  let from = 0;
+  while (from < lower.length) {
+    const start = lower.indexOf(opener, from);
+    if (start < 0) break;
+    const next = lower.charCodeAt(start + opener.length);
+    const isWordChar = (next >= 97 && next <= 122) || (next >= 48 && next <= 57);
+    if (isWordChar) {
+      from = start + opener.length; // e.g. <pre when looking for <p
+      continue;
+    }
+    const close = lower.indexOf(closer, start);
+    if (close < 0) break; // no closer anywhere after this point: later openers cannot have one either
+    blocks.push({ start, end: close + closer.length });
+    from = close + closer.length;
+  }
+  return blocks;
+}
+
+function removeBlocks(html: string, tag: string): string {
+  const blocks = blocksOf(html, tag);
+  if (blocks.length === 0) return html;
+  let out = '';
+  let cursor = 0;
+  for (const { start, end } of blocks) {
+    out += `${html.slice(cursor, start)} `;
+    cursor = end;
+  }
+  return out + html.slice(cursor);
+}
+
 /** Blocks that never hold article text. Non-greedy is safe here: these tags are not nested in practice. */
 function stripNoise(html: string): string {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|noscript|svg|template|iframe|head|nav|header|footer|aside|form)\b[\s\S]*?<\/\1>/gi, ' ');
+  return NOISE_TAGS.reduce(removeBlocks, html.replace(/<!--[\s\S]*?-->/g, ' '));
 }
 
 /** From the first <article> to the last </article>, or the whole page when there is none. */
@@ -42,7 +82,7 @@ function toText(fragment: string): string {
 }
 
 function paragraphsOf(fragment: string): string[] {
-  return (fragment.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) ?? []).map(toText);
+  return blocksOf(fragment, 'p').map(({ start, end }) => toText(fragment.slice(start, end)));
 }
 
 function isUsable(paragraph: string): boolean {

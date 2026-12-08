@@ -70,9 +70,9 @@ describe('extractArticleText', () => {
   });
 
   test('a huge page of unclosed tags is cut off instead of stalling the event loop', () => {
-    const hostile = '<aside>'.repeat(300_000) + '<p>' + 'x'.repeat(100) + '</p>';
+    const hostile = '<aside>'.repeat(300_000) + '<p>'.repeat(100_000) + '<form>'.repeat(100_000);
     const started = Date.now();
     extractArticleText(hostile, 6000);
-    expect(Date.now() - started).toBeLessThan(5000);
+    expect(Date.now() - started).toBeLessThan(1500);
   });
 });
