@@ -1,5 +1,7 @@
 # ClearWind Upgrade Plan
 
+> **Status: completed 2026-12-08** (PR #5 and follow-ups). Kept as history; the code and `docs/ai/` are the source of truth. Some details changed during the work (e.g. the feed has 3 sort modes and an unread toggle; the crawler gained a quota-aware model pool).
+
 Goal: make ClearWind trustworthy (real signals, no filler), fast (small home payload), simple (≤3 blocks above the feed) and maintainable (lint, tests, CI).
 Spec: review findings in `docs/ai/STATE.md` (2026-12-07) + decisions D-001, D-002 in `docs/ai/DECISIONS.md`.
 Stack: Next.js 14.2.35 App Router, React 18, TypeScript 5.7, Tailwind 3.4, Zod 3, tsx; Vercel + GitHub Actions.

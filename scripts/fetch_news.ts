@@ -931,7 +931,7 @@ export function parseRunOptions(argv: readonly string[]): RunOptions {
 }
 
 /** All sources that can be crawled; used to reject a --source that matches nothing. */
-export const KNOWN_SOURCES = ['Dev.to', 'Hacker News', ...RSS_FEEDS.map((feed) => feed.name)];
+const KNOWN_SOURCES = ['Dev.to', 'Hacker News', ...RSS_FEEDS.map((feed) => feed.name)];
 
 // Direct execution: npm run fetch-news [-- --dry-run --limit=5 --source=verge]
 if (require.main === module) {

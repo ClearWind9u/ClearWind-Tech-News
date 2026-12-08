@@ -19,7 +19,7 @@ const RelevantSchema = z.object({
 
 const NotRelevantSchema = z.object({ isITRelated: z.literal(false) });
 
-export type GeminiSummary = z.infer<typeof RelevantSchema>;
+type GeminiSummary = z.infer<typeof RelevantSchema>;
 export type GeminiResult = GeminiSummary | z.infer<typeof NotRelevantSchema>;
 
 /**

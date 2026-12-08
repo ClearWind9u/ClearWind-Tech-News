@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 /** Items stay in RSS feeds for days; remembering rejections stops paying Gemini to reject them again. */
-export const REJECTED_TTL_DAYS = 7;
+const REJECTED_TTL_DAYS = 7;
 
 export type RejectedCache = Record<string, string>; // article id -> ISO time it was rejected
 
