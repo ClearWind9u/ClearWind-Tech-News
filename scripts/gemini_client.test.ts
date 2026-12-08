@@ -163,3 +163,23 @@ describe('outage reporting', () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe('reserve fallback', () => {
+  const mixed: GeminiModelSpec[] = [
+    { id: 'm1', rpm: 6000, rpd: 500 },
+    { id: 'm2', rpm: 6000, rpd: 500 },
+    { id: 'r1', rpm: 6000, rpd: 20 },
+  ];
+
+  test('when both workhorses are overloaded the reserve answers instead of the crawl giving up', async () => {
+    behaviors = { m1: '503', m2: '503' };
+    const attempt = await callGeminiWithFallback('k', 'p', source, opts(new ModelPool(mixed)));
+    expect(attempt.model).toBe('r1');
+    expect(calls).toEqual(['m1', 'm2', 'r1']);
+  });
+
+  test('the reserve is not touched while a workhorse answers', async () => {
+    await callGeminiWithFallback('k', 'p', source, opts(new ModelPool(mixed)));
+    expect(calls).toEqual(['m1']);
+  });
+});

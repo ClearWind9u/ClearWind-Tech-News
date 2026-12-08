@@ -78,6 +78,8 @@ const TRANSIENT_COOLDOWN_MS = 20_000;
 /** A model that keeps failing the same way is treated as out for the rest of the run. */
 const MAX_RATE_HITS = 3;
 const MAX_TRANSIENT_HITS = 5;
+/** Crawls plus the audit per day; a reserve model may spend only its daily quota divided by this in one run. */
+const RUNS_PER_DAY = 5;
 /** Each article may cost several calls when the first model's answer is rejected; cap the run. */
 export const MAX_GEMINI_CALLS_PER_RUN = 100;
 
@@ -170,18 +172,24 @@ export class ModelPool {
   /** Models worth trying right now, best first. */
   usable(): GeminiModelSpec[] {
     const time = this.now();
-    return this.specs.filter((spec) => !this.dead.has(spec.id) && (this.blockedUntil.get(spec.id) ?? 0) <= time);
+    return this.specs.filter(
+      (spec) => !this.dead.has(spec.id) && (this.blockedUntil.get(spec.id) ?? 0) <= time && !this.overRunShare(spec)
+    );
+  }
+
+  /** A reserve model may only spend its share of the daily quota in one run, so later runs still have some. */
+  private overRunShare(spec: GeminiModelSpec): boolean {
+    return spec.rpd < ABUNDANT_RPD && (this.callCounts.get(spec.id) ?? 0) >= Math.max(1, Math.floor(spec.rpd / RUNS_PER_DAY));
   }
 
   /**
-   * Models to try now. A reserve model (under 100 requests/day) is held back while any workhorse is merely
-   * resting: a short overload of the Lite models must not burn the 20-per-day quota. Reserves come in only
-   * once every workhorse is out for the run (daily quota used up, or not available).
+   * Models to try now. A reserve model (under 100 requests/day) normally waits while a workhorse is alive;
+   * `includeReserves` (used once the workhorses have failed for the current article) lets them in too.
    */
-  eligible(): GeminiModelSpec[] {
+  eligible(includeReserves = false): GeminiModelSpec[] {
     const workhorseAlive = this.specs.some((spec) => spec.rpd >= ABUNDANT_RPD && !this.dead.has(spec.id));
     const usable = this.usable();
-    return workhorseAlive ? usable.filter((spec) => spec.rpd >= ABUNDANT_RPD) : usable;
+    return workhorseAlive && !includeReserves ? usable.filter((spec) => spec.rpd >= ABUNDANT_RPD) : usable;
   }
 
   /** True when every model is out for the run, so only lower-quality fallbacks remain. */

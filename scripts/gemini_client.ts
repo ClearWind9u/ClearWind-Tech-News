@@ -102,7 +102,8 @@ export async function callGeminiWithFallback(
   const kinds: FailureKind[] = [];
 
   for (let pass = 0; pass < MAX_PASSES && Date.now() < deadline; pass++) {
-    for (const spec of pool.eligible()) {
+    // First pass: workhorses. Once they have failed for this article, the reserve models take over.
+    for (const spec of pool.eligible(kinds.length > 0)) {
       if (Date.now() >= deadline || pool.fatalReason) break;
       const wait = pool.reserve(spec);
       if (wait > 0) await sleep(wait);
@@ -133,6 +134,8 @@ export async function callGeminiWithFallback(
     const capacityOnly = kinds.every((kind) => kind !== 'other' && kind !== 'fatal');
     const recoverIn = pool.nextAvailableInMs();
     // Nothing was even tried (every model is resting): waiting is the only way forward, up to the item deadline.
+    // Reserve models that can still answer make waiting pointless.
+    if (kinds.length > 0 && pass === 0 && pool.eligible(true).length > 0) continue;
     const maxWait = kinds.length === 0 ? Math.max(0, deadline - Date.now()) : MAX_RECOVERY_WAIT_MS;
     if (pool.fatalReason || !capacityOnly || recoverIn > maxWait || pass === MAX_PASSES - 1) break;
     if (recoverIn > 0) await sleep(recoverIn);
