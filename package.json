@@ -10,18 +10,17 @@
     "fetch-news": "tsx scripts/fetch_news.ts",
     "audit-links": "tsx scripts/audit_dead_links.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "probe-sources": "tsx scripts/probe_sources.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",
-    "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
     "mongodb": "^7.6.0",
     "next": "^15.5.29",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "rss-parser": "^3.13.0",
-    "tailwind-merge": "^3.0.1",
     "zod": "^3.24.2"
   },
   "devDependencies": {

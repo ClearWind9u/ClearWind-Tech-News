@@ -17,8 +17,9 @@ permissions:
 jobs:
   audit-and-revalidate:
     runs-on: ubuntu-latest
-    # Phase 1 (dead links) ~5 min + Phase 2 (Gemini re-validation of 30 articles) ~15 min
-    timeout-minutes: 25
+    # Phase 1 (dead links) ~5 min + Phase 2 (Gemini re-validation of 30 articles) ~15 min. The script exits by
+    # itself at 24 min; the commit step runs even when the audit step is cut off.
+    timeout-minutes: 35
 
     steps:
       - name: Checkout Repository
@@ -38,6 +39,7 @@ jobs:
         run: npm ci
 
       - name: Run Dead Link Audit + Content Re-Validation
+        timeout-minutes: 27
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
@@ -51,6 +53,7 @@ jobs:
         run: npm run audit-links
 
       - name: Commit & Sync Cleaned Database
+        if: ${{ !cancelled() }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"

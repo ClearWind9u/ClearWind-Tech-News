@@ -27,8 +27,13 @@ describe('parseGeminiResponse', () => {
     expect(parseGeminiResponse(fenced, source)).toMatchObject({ isITRelated: true, category: 'Software Engineering' });
   });
 
-  test('accepts a not-relevant verdict without other fields', () => {
-    expect(parseGeminiResponse('{"isITRelated": false}', source)).toEqual({ isITRelated: false });
+  test('a skipped article keeps its reason; empty placeholder fields are fine', () => {
+    const empty = { isITRelated: false, skipReason: 'too_thin', title_vi: '', title_en: '', summary_vi: [], summary_en: [], category: 'none', tags: [], readTimeMinutes: 1 };
+    expect(parseGeminiResponse(JSON.stringify(empty), source)).toEqual({ isITRelated: false, skipReason: 'too_thin' });
+  });
+
+  test('a skipped article without a valid reason is retryable (too_thin), never a final verdict', () => {
+    expect(parseGeminiResponse('{"isITRelated": false}', source)).toEqual({ isITRelated: false, skipReason: 'too_thin' });
   });
 
   test('rejects anything other than exactly 3 points', () => {

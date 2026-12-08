@@ -24,3 +24,10 @@ if (uri) {
 }
 
 export default clientPromise;
+
+/** Closes the connection so a script can end; the pool keeps the event loop (and a CI job) alive otherwise. */
+export async function closeMongo(): Promise<void> {
+  if (!clientPromise) return;
+  const connected = await clientPromise.catch(() => null);
+  await connected?.close();
+}
