@@ -1,46 +1,37 @@
 ---
 name: tasteful-modern-uiux
 description: >-
-  Quy chuẩn thiết kế UI/UX hiện đại (Linear, Daily.dev, Vercel): Hệ thống Dark/Light mode, Glassmorphism, Micro-animations, Typography chuẩn và components mẫu Tailwind CSS.
+  ClearWind's UI system — semantic color tokens, card/list/toolbar patterns, focus and contrast rules, and the anti-"AI look" list. Use before changing any component, page or copy in components/ or app/.
 ---
 
-# Tasteful Modern UI/UX Design System Skill
+# ClearWind UI system
 
-Skill này hướng dẫn xây dựng giao diện người dùng (UI) và trải nghiệm người dùng (UX) đạt chuẩn **Tasteful & Premium Design**, tối ưu cho cả Desktop và Mobile.
+Calm, editorial news reader. Content first; chrome recedes. For general craft (critique, audit, polish) use the `impeccable` and `frontend` skills; this file holds the project-specific decisions.
 
----
+## 1. Colors: semantic tokens only
+Defined as CSS variables in `app/globals.css` (`:root` = dark, `html.light` overrides) and mapped in `tailwind.config.js`.
 
-## 1. Triết Lý Thiết Kế Cốt Lõi
+| Token | Use |
+|---|---|
+| `bg-canvas` | page background |
+| `bg-surface` / `bg-surface-hover` | cards, panels, hover state |
+| `bg-subtle` | image placeholders, wells |
+| `border-line` / `border-line-strong` | dividers, card borders / hover border |
+| `text-body` / `text-muted` / `text-faint` | primary text / secondary / meta (all pass WCAG AA in both themes) |
 
-1. **Subtle Elegance & Full Theme Support**:
-   - 100% component hỗ trợ cả **Dark Mode và Light Mode** qua class `.dark` (`bg-slate-50 dark:bg-[#090A0F]`, `border-slate-200 dark:border-white/10`).
-   - Tránh các màu cơ bản chói gắt. Dùng các gam màu HSL tinh chỉnh: Emerald (`#10b981`), Indigo (`#6366f1`), Cyan (`#06b6d4`), Amber (`#f59e0b`).
-2. **Depth & Glassmorphism**:
-   - Sử dụng hiệu ứng kính mờ nhiều lớp: `backdrop-blur-xl bg-white/80 dark:bg-[#0B0E14]/80 border border-slate-200/80 dark:border-white/10 shadow-2xl`.
-3. **Micro-Interactions & Fluid Motion**:
-   - Phản hồi mượt mà: `transition-all duration-200 ease-out active:scale-[0.98]`.
-   - Card khi hover nhấc nhẹ 1-2px, viền sáng lên từ `border-slate-200 dark:border-white/10` thành `border-emerald-500/40`.
-4. **Zero Layout Shift (CLS = 0)**:
-   - Sử dụng Skeleton loaders (`CardSkeleton`, `RowSkeleton`, `HeroSkeleton`) mô phỏng đúng kích thước khối nội dung trong khi tải.
+- Never add hard-coded hex (`dark:bg-[#11141E]`) or `bg-white dark:bg-…` pairs; use the token.
+- Tokens are `var()` colors: **opacity modifiers do not work** (`bg-canvas/90` silently renders nothing).
+- Accent = emerald for state (unread dot, saved, active). Primary buttons: `bg-emerald-700 hover:bg-emerald-800 text-white` (emerald-500 + white fails contrast).
+- Focus ring everywhere: `focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400`.
 
----
+## 2. Patterns
+- **Card** (`NewsCard`): `ArticleMedia` 16:9 frame always (photo resized via `lib/thumbnail.ts`, or a neutral placeholder with the category icon + source) → source · category → title (3 lines) → first summary point (2 lines) → optional "N sources" line → time · read time + icon actions. Title is a `next/link` with a stretched `::after` hit area; plain click opens the in-app reader, modified click opens `/article/[id]`; action buttons sit above it with `relative z-10`.
+- **List row** (`NewsRowCompact`): same data, thumbnail variant.
+- **Feed controls** (`FeedToolbar`): sort (Mới nhất / Nổi bật / Dành cho bạn) + source select + time select (all / 24h / 7d) + "unread only" toggle. Category chips and topic chips live in `CategoryFilter`. Do not add more filter dimensions without a user request.
+- Touch targets ≥ 36px (icon buttons), ≥ 32px (chips). Test at 360px: no horizontal overflow.
 
-## 2. Bảng Màu & Design Tokens Chuẩn (Tailwind CSS)
+## 3. Avoid (reads as AI-generated)
+Glassmorphism / `backdrop-blur` on content, decorative gradients and gradient text, glow orbs, dot grids, hover lift/scale on cards, `animate-pulse` on static UI (use `motion-safe:` only for real playback state), uppercase mono letter-spaced labels on Vietnamese text, badges like "#1 Top Lead" / "AI Voice", raw score numbers ("Độ nóng 91/100").
 
-| Token | Class Light | Class Dark | Mục đích |
-|---|---|---|---|
-| **Background Base** | `bg-slate-50` | `dark:bg-[#090A0F]` | Nền tổng thể toàn trang web |
-| **Card Surface** | `bg-white` | `dark:bg-[#11141E]` | Nền thẻ bài viết, widget |
-| **Hover Surface** | `hover:bg-slate-100` | `dark:hover:bg-[#161B28]` | Trạng thái hover |
-| **Border Subtle** | `border-slate-200` | `dark:border-white/10` | Viền ngăn cách |
-| **Border Focus** | `border-emerald-500/40` | `dark:border-emerald-500/50` | Tiêu điểm / Viền khi hover |
-| **Text Primary** | `text-slate-900` | `dark:text-white` | Tiêu đề chính |
-| **Text Muted** | `text-slate-500` | `dark:text-slate-400` | Tóm tắt, metadata, tác giả |
-| **Brand Accent** | `from-emerald-500 to-teal-500` | `from-emerald-400 to-teal-400` | Điểm nhấn chính |
-
----
-
-## 3. Quy Chuẩn Icon & Thẩm Mỹ
-- **100% Lucide Icons**: Toàn bộ icon dùng từ thư viện `lucide-react`. **CẤM TUYỆT ĐỐI** dùng emoji thô trong JSX.
-- **Không Hiển Thị `pts`**: Điểm số (`hotScore`) chỉ hiển thị số nguyên kèm icon `<Flame className="w-3.5 h-3.5 text-orange-500" />`, không kèm chữ `pts`.
-- **Spotlight Search**: Tìm kiếm tập trung tại thanh `⌘K` trên Navbar.
+## 4. Copy
+Short, plain, both languages via `t.<key>` in `components/BilingualContext.tsx`. Vietnamese reads like a Vietnamese tech site wrote it; keep English IT terms devs actually say (API, framework, agent).
