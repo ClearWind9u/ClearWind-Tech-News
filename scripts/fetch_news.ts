@@ -274,10 +274,13 @@ BƯỚC 2 — Nếu isITRelated=true, điền đủ các trường:
 - readTimeMinutes: thời gian đọc bài gốc, 1–30.
 
 QUY TẮC CHÍNH XÁC (bắt buộc):
-1. Mọi tên, con số, phiên bản, ngày tháng, giá phải có nguyên văn trong bài. Không làm tròn, không đổi đơn vị, không tự tính.
+1. Mọi tên, con số, phiên bản, ngày tháng, giá phải có nguyên văn trong bài. Không làm tròn, không đổi đơn vị, không tự tính. Không chắc một con số có trong bài thì bỏ con số đó, đừng đoán.
 2. Không suy đoán, không thêm bối cảnh ngoài bài, không dùng từ "có thể", "dự kiến" nếu bài không nói vậy.
 3. Bài là tin đồn/rò rỉ/ý kiến cá nhân → nói rõ trong câu 1 ("theo tin rò rỉ", "theo tác giả").
-4. Viết thẳng vào sự kiện. Không mở đầu bằng "Bài viết…", "Tác giả…", "Trong bài…", "The article…", "The author…".
+4. Mỗi câu (cả 3 câu, cả hai ngôn ngữ) phải mở đầu bằng chủ thể của sự kiện: công ty, sản phẩm, người, hoặc cơ quan trong bài. Không bao giờ mở đầu bằng "Bài viết…", "Bài báo…", "Tác giả…", "Trong bài…", "The article…", "This post…", "The author…", kể cả ở câu 2 và câu 3.
+   Sai: "Bài viết giải thích cách Neovim dùng proxy công ty." → Đúng: "Neovim đọc biến HTTPS_PROXY để Mason và lazy.nvim tải được plugin sau proxy công ty."
+   Sai: "The author argues that hashCode must match equals." → Đúng: "Java requires equal objects to return equal hashCode values, or HashMap lookups can miss."
+   Câu 3 cũng vậy: viết điều người đọc cần làm ("Nhóm dùng Neovim sau proxy cần đặt…"), không viết "Bài viết khuyên…".
 5. Không dịch tên riêng: Apple, Google, Meta, OpenAI, Windows, iPhone… giữ nguyên (sai: "Quả Táo").
 6. Cấm câu chung chung đúng với mọi bài: "tối ưu hóa trải nghiệm người dùng", "nâng cao hiệu suất", "định hình xu hướng", "mở ra tiềm năng", "đóng vai trò quan trọng", "optimizes user experience", "reshapes the industry", "unlocks new possibilities".
 
