@@ -1,7 +1,1046 @@
 {
-  "lastUpdated": "2026-12-09T03:10:51.736Z",
+  "lastUpdated": "2026-12-09T19:52:58.661Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "2fa5b9d4afa0f3a8",
+      "title_vi": "final không khóa object: những điều tôi hiểu lại về immutability, String pool và wrapper cache trong Java",
+      "title_en": "final does not lock objects: rethinking immutability, String pool, and wrapper cache in Java",
+      "summary_vi": [
+        "Lập trình viên Java phân tích các lỗi tiềm ẩn từ việc hiểu sai khái niệm về biến final, tính bất biến, String pool và wrapper cache trong ứng dụng.",
+        "Bản chất của từ khóa final chỉ khóa biến tham chiếu thay vì khóa đích đối tượng, trong khi wrapper cache chỉ áp dụng cho phạm vi giá trị nhỏ theo quy định của Java.",
+        "Nhà phát triển cần nắm vững cơ chế bộ nhớ và sử dụng các đối tượng bất biến làm khóa trong HashMap để tránh các lỗi logic khó phát hiện."
+      ],
+      "summary_en": [
+        "Java developers analyze potential bugs stemming from misunderstandings about final variables, immutability, the String pool, and the wrapper cache in applications.",
+        "The core nature of the final keyword only locks the reference variable rather than the target object, while the wrapper cache only applies to a small value range specified by Java.",
+        "Software engineers must master memory mechanisms and use immutable objects as keys in HashMaps to prevent difficult-to-detect logic errors."
+      ],
+      "originalTitle": "`final` không khóa object: những điều tôi hiểu lại về immutability, String pool và wrapper cache trong Java",
+      "url": "https://viblo.asia/p/final-khong-khoa-object-nhung-dieu-toi-hieu-lai-ve-immutability-string-pool-va-wrapper-cache-trong-java-ym4009Ej491",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Java",
+        "HashMap",
+        "String pool"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-10T00:13:14.000Z",
+      "contentSnippet": "Mở bài: bug chỉ xuất hiện khi dữ liệu đủ lớn Có một loại bug trong Java mà unit test hay bỏ sót. Test nhỏ pass hết, lên môi trường thật thì id = 1000...",
+      "authorName": "Nguyễn Tá Lợi",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "108330555d5d79cb",
+      "title_vi": "Checklist audit SSL/TLS trước mốc Chrome 15/03/2027: CA P-256, Post-Quantum, TLS 1.3 và HSTS",
+      "title_en": "SSL/TLS Audit Checklist Before Chrome March 15 2027 Milestone: CA P-256 Post-Quantum TLS 1.3 and HSTS",
+      "summary_vi": [
+        "Chrome Root Program yêu cầu ngừng trust các CA certificate dùng key ECDSA P-256 bắt đầu từ ngày 15/03/2027.",
+        "OpenSSL 3 yêu cầu truyền thêm tham số @SECLEVEL=0 để test chính xác các phiên bản TLS cũ như TLS 1.0 và TLS 1.1.",
+        "Cloudflare và các nhà quản trị server cần chuẩn bị cấu hình HTTPS hỗ trợ TLS 1.3 và hybrid post-quantum key exchange."
+      ],
+      "summary_en": [
+        "Chrome Root Program stops trusting CA certificates using ECDSA P-256 keys starting from March 15 2027.",
+        "OpenSSL 3 requires passing the @SECLEVEL=0 parameter to accurately test older TLS versions like TLS 1.0 and TLS 1.1.",
+        "Cloudflare and server administrators need to prepare HTTPS configurations supporting TLS 1.3 and hybrid post-quantum key exchange."
+      ],
+      "originalTitle": "Checklist audit SSL/TLS trước mốc Chrome 15/03/2027: CA P-256, Post-Quantum, TLS 1.3 và HSTS",
+      "url": "https://viblo.asia/p/checklist-audit-ssltls-truoc-moc-chrome-15032027-ca-p-256-post-quantum-tls-13-va-hsts-bNVQGyeRJvR",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Chrome",
+        "OpenSSL",
+        "Cloudflare",
+        "Nginx"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T23:00:19.000Z",
+      "contentSnippet": "Mỗi lần setup HTTPS cho domain mới hoặc nhận alert SSL cert sắp hết hạn, nhiều anh em thường chỉ kiểm tra xem cert còn hạn bao nhiêu ngày và trình duy...",
+      "authorName": "Ductv",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "47e68912211d9339",
+      "title_vi": "Hành trình chinh phục vị trí kỹ sư phần mềm tại NAB của cựu học viên Engineer Pro",
+      "title_en": "Journey of conquering a software engineer position at NAB by an Engineer Pro alumnus",
+      "summary_vi": [
+        "Cựu học viên Engineer Pro tốt nghiệp ngành Computer Science Engineering tại trường Đại học ở TP.HCM năm 2021 và gia nhập đội ngũ kỹ sư phần mềm của NAB vào đầu năm 2025.",
+        "Kỹ sư này đã dành khoảng 6 tháng ôn luyện các khóa học DSA Data Structures & Algorithms và System Design, đồng thời vượt qua quy trình tuyển dụng gồm Screening Call, Online Assessment, Technical Interview và Behavioral Interview.",
+        "Lập trình viên chuẩn bị ứng tuyển vào NAB cần tập trung xây dựng kiến thức nền tảng thật vững, luyện kỹ năng giao tiếp và thành thật nói không biết khi gặp câu hỏi khó."
+      ],
+      "summary_en": [
+        "An Engineer Pro alumnus who graduated with a Computer Science Engineering degree from a university in Ho Chi Minh City in 2021 officially joined NAB's software engineering team in early 2025.",
+        "The engineer spent about six months preparing with DSA Data Structures & Algorithms and System Design courses, eventually passing a recruitment process that included a Screening Call, Online Assessment, Technical Interview, and Behavioral Interview.",
+        "Developers aiming to apply to NAB should focus on building solid foundational knowledge, practicing communication skills, and honestly admitting when they do not know an answer to a tough question."
+      ],
+      "originalTitle": "HỌC ĐÚNG CÁCH – ĐẠT MỤC TIÊU LỚN TẠI NAB",
+      "url": "https://viblo.asia/p/hoc-dung-cach-dat-muc-tieu-lon-tai-nab-R5JRQ2874Gv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Engineer Pro",
+        "NAB"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-09T21:34:00.000Z",
+      "contentSnippet": "Trong thế giới công nghệ đầy cạnh tranh, để đặt chân vào các tập đoàn như NAB, kỹ sư phần mềm không chỉ cần kiến thức chuyên môn vững chắc mà còn phải...",
+      "authorName": "EngineerPro",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9013b7ce8aa53488",
+      "title_vi": "Cái bẫy của người dùng AI trung cấp: khi bạn giao cả việc phán đoán cho AI",
+      "title_en": "The Trap of Intermediate AI Users: When You Outsource Judgment to AI",
+      "summary_vi": [
+        "Một kỹ sư hệ thống người Nhật chia sẻ trải nghiệm cá nhân về rủi ro khi lập trình viên phụ thuộc quá mức vào các công cụ AI như Claude hay Muse trong quá trình phát triển phần mềm và review mã nguồn.",
+        "Lập trình viên này gặp sự cố với GitHub Models tích hợp trong GitHub Actions khi API liên tục trả về kết quả HTTP 200 \"OK\" rỗng do dịch vụ đã ngừng hoạt động từ ngày 30 tháng 7 năm 2026.",
+        "Kỹ sư phần mềm cần thiết lập các quy trình kiểm tra dịch vụ trước khi tích hợp và duy trì năng lực phán đoán độc lập thay vì hoàn toàn phó mặc việc kiểm chứng mã cho các mô hình AI."
+      ],
+      "summary_en": [
+        "A Japanese systems engineer shares personal experiences regarding the risks of developers over-relying on AI tools like Claude or Muse during software development and code review processes.",
+        "This developer experienced an incident with GitHub Models integrated into GitHub Actions, where the API constantly returned HTTP 200 \"OK\" plain text because the service had been discontinued on July 30, 2026.",
+        "Software engineers must establish service verification procedures before integration and maintain independent judgment capabilities rather than completely entrusting code verification tasks to AI models."
+      ],
+      "originalTitle": "Cái bẫy của người dùng AI trung cấp: khi bạn giao cả việc phán đoán cho AI",
+      "url": "https://viblo.asia/p/cai-bay-cua-nguoi-dung-ai-trung-cap-khi-ban-giao-ca-viec-phan-doan-cho-ai-ZjJYWODOVOE",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Claude",
+        "GitHub Models",
+        "GitHub Actions",
+        "Muse"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T19:15:58.000Z",
+      "contentSnippet": "Xin chào các bạn. Mình là một kỹ sư hệ thống người Nhật. Bài viết này là phiên bản tiếng Việt của một bài mình đã đăng bằng tiếng Nhật trên note (tran...",
+      "authorName": "osushi",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8e7adc64f146910b",
+      "title_vi": "Công ty khởi nghiệp tìm kiếm AI Exa huy động được 500 triệu USD với mức định giá 7 tỷ USD, tăng gấp 3 lần trong 7 tháng",
+      "title_en": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+      "summary_vi": [
+        "Exa Labs vừa huy động thành công năm trăm triệu đô la trong vòng gọi vốn Series D với mức định giá bảy tỷ đô la.",
+        "Vòng gọi vốn này diễn ra chỉ bảy tháng sau khi công ty huy động hai trăm năm mươi triệu đô la Series C với định giá hai phẩy hai tỷ đô la.",
+        "Công ty này phục vụ một triệu nhà phát triển và tám nghìn công ty bao gồm Cursor, Cognition và Lovable."
+      ],
+      "summary_en": [
+        "Exa Labs has raised five hundred million dollars in a Series D funding round at a seven billion dollar valuation.",
+        "This funding round comes just seven months after the startup raised a two hundred fifty million dollar Series C at a two point two billion dollar valuation.",
+        "The startup serves one million developers and eight thousand companies including Cursor, Cognition, and Lovable."
+      ],
+      "originalTitle": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+      "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Exa",
+        "Menlo Ventures",
+        "Cursor",
+        "Cognition",
+        "Lovable"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T19:11:23.000Z",
+      "contentSnippet": "After raising $750 million in seven months, Exa, the search engine for AI agents, now says it's new mission is \"to organize all of the world’s information\" much like Google's mission in its early days.",
+      "authorName": "Julie Bort",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0d72d815dfe4a531",
+      "title_vi": "Trang Explore mới của Claude cho phép bạn tìm kiếm các artifact do đồng nghiệp tạo ra",
+      "title_en": "Claude’s new explore page will let you find artifacts created by your colleagues",
+      "summary_vi": [
+        "Anthropic phát hành trang Claude Explore mới giúp người dùng khám phá và sử dụng lại các artifact do đồng nghiệp hoặc người sáng tạo khác tạo ra.",
+        "Trang Explore mới hiện đang ở giai đoạn beta trên web và desktop, đồng thời được phát hành rộng rãi trên toàn cầu ngoại trừ EU và Anh.",
+        "Người dùng có thể chọn tùy chọn \"Show on Explore\" khi xuất bản artifact để giúp đồng nghiệp trong tổ chức dễ dàng tìm thấy."
+      ],
+      "summary_en": [
+        "Anthropic is releasing a new Claude Explore page today that lets users discover artifacts made by their colleagues and use them in their own workflows.",
+        "The new Explore page is in beta on the web and desktop and is available worldwide except in the EU and the U.K.",
+        "Users can check the \"Show on Explore\" option while publishing an artifact to make it discoverable to others within their organization."
+      ],
+      "originalTitle": "Claude’s new explore page will let you find artifacts created by your colleagues",
+      "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Claude",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "contentSnippet": "Anthropic is also releasing a curated page of public artifacts.",
+      "authorName": "Ivan Mehta",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ecd6b38b3c564e5b",
+      "title_vi": "Lập trình sáng tạo từ algorave đến điện toán lượng tử",
+      "title_en": "Creative coding from algoraves to quantum computing",
+      "summary_vi": [
+        "Nghệ sĩ tính toán Char Stiles chia sẻ về hành trình kết hợp lập trình với nghệ thuật biểu diễn thông qua các sự kiện algorave và dự án điện toán lượng tử trên podcast của GitHub.",
+        "Char Stiles sử dụng các công cụ như Strudel để lập trình âm nhạc trực tiếp, Hydra cho hình ảnh và khám phá ứng dụng của máy tính lượng tử trong việc tạo hệ thống điều chỉnh âm thanh.",
+        "Lập trình viên nên theo đuổi sự tò mò cá nhân và sử dụng AI cho các tác vụ tiêu chuẩn thay vì để các mô hình ngôn ngữ lớn làm đồng nhất hóa tư duy sáng tạo của bản thân."
+      ],
+      "summary_en": [
+        "Computational artist Char Stiles discusses her journey of blending programming with performance art through algoraves and quantum computing projects on the GitHub Podcast.",
+        "Char Stiles utilizes tools like Strudel for live-coded music, Hydra for visuals, and explores quantum computing applications to create unique sound tuning systems.",
+        "Developers should follow personal curiosity and use AI for standard tasks instead of allowing large language models to homogenize their creative output."
+      ],
+      "originalTitle": "Creative coding from algoraves to quantum computing",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+      "sourceName": "GitHub Blog",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "GitHub",
+        "Strudel",
+        "Hydra",
+        "AI",
+        "Quantum Computing"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 8,
+      "publishedAt": "2026-12-09T18:29:37.000Z",
+      "contentSnippet": "We sat down with computational artist and developer Char Stiles to discuss what it means to keep learning without limiting yourself. The post Creative coding from algoraves to quantum computing appeared first on The GitHub Blog.",
+      "authorName": "GPS",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6783c36a6d72c03c",
+      "title_vi": "Open-weight models đang thống trị OpenRouter",
+      "title_en": "Open-weight models are now dominating OpenRouter",
+      "summary_vi": [
+        "OpenRouter công bố dữ liệu một năm cho thấy các mô hình open-weight đang ngày càng chiếm thị phần lớn về lưu lượng token.",
+        "Lưu lượng token của các mô hình open-weight đã tăng vọt từ 31% lên 78% nhờ sự bùng nổ của agentic AI.",
+        "Lập trình viên sử dụng các mô hình này cần lưu ý rằng chi phí token giảm mạnh nhờ chuyển dịch sang open-weight và prompt caching."
+      ],
+      "summary_en": [
+        "OpenRouter released one year of data showing that open-weight models are increasingly capturing a larger share of token traffic.",
+        "Open-weight model token traffic surged from 31% to 78% due to the explosive growth of agentic AI.",
+        "Developers utilizing these models should note that token costs dropped sharply driven by the shift to open-weight and prompt caching."
+      ],
+      "originalTitle": "Open-weight models are now dominating OpenRouter",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/09/open-weight-models-are-now-dominating-openrouter/5315656",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenRouter",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T18:23:48.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5315687&width=800",
+      "contentSnippet": "Their share of token traffic on OpenRouter jumped from 31% to 78%, but closed-weight models still dominate spending",
+      "authorName": " Brandon Vigliarolo ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d20655e32f2d49c9",
+      "title_vi": "Cảnh báo bảo mật của Matthew Prince đã biến X thành tiền điện tử so với Cloudflare",
+      "title_en": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
+      "summary_vi": [
+        "Cloudflare CEO Matthew Prince đã gây tranh cãi trên X khi ám chỉ về các lỗ hổng bảo mật trong Bitcoin mà không cần đến máy tính lượng tử.",
+        "Bitcoin đã chứng kiến giá giảm xuống dưới 41000 USD vào ngày 5 tháng 12 trước khi phục hồi và tiếp tục giảm nhẹ vào ngày 8 tháng 12 sau bài đăng của Prince.",
+        "Nhiều nhân vật trong cộng đồng tiền mã hóa đã chỉ trích Matthew Prince và cáo buộc ông có vị thế bán khống Bitcoin."
+      ],
+      "summary_en": [
+        "Cloudflare CEO Matthew Prince sparked a backlash on X after vaguely alluding to security flaws in Bitcoin without requiring a quantum computer.",
+        "Bitcoin saw its price plunge below 41000 USD on December 5th before recovering and dropping slightly again on December 8th following Prince's post.",
+        "Various figures in the crypto community criticized Matthew Prince and accused him of holding a short position on Bitcoin."
+      ],
+      "originalTitle": "Matthew Prince’s security warning has turned X into crypto vs. Cloudflare",
+      "url": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Cloudflare",
+        "Bitcoin",
+        "X",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-09T18:20:18.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK428_CRYPTO_D.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Cloudflare CEO Matthew Prince has ignited a firestorm on X, turning the crypto community against him after vaguely alluding to security flaws in Bitcoin. On Tuesday, Prince quote-posted X user Sami Ferahi. Ferahi lashed out at Bitcoin holders, accusing them of being naive and failing to take the thr",
+      "authorName": "Terrence O’Brien",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "44af956e8ed6c64e",
+      "title_vi": "Internet cần những ổ khóa mới và đừng để NSA chọn chúng",
+      "title_en": "The internet needs new locks. Don't let NSA pick them",
+      "summary_vi": [
+        "Các mô hình AI đang đẩy nhanh tốc độ bẻ khóa mã hóa, buộc các chính phủ và doanh nghiệp phải khẩn trương nâng cấp hệ thống bảo mật hiện tại.",
+        "Google thông báo Chrome sẽ ngừng tin tưởng các chứng chỉ mã hóa sử dụng đường cong elliptic 256-bit kể từ ngày 15 tháng 3 năm 2027 sau khi phát hiện các lỗ hổng toán học.",
+        "Các kỹ sư phần mềm nên ưu tiên lựa chọn các thuật toán mã hóa được cộng đồng mật mã học độc lập tin tưởng thay vì chỉ dựa vào danh sách khuyến nghị từ NSA."
+      ],
+      "summary_en": [
+        "AI models are accelerating codebreaking speeds, forcing governments and companies to urgently upgrade their existing security systems.",
+        "Google announced that Chrome will stop trusting encryption certificates using 256-bit elliptic curves starting March 15, 2027, following the discovery of underlying mathematical flaws.",
+        "Software engineers should prioritize encryption algorithms trusted by the independent cryptographic community rather than relying solely on recommendations from the NSA."
+      ],
+      "originalTitle": "The internet needs new locks. Don't let NSA pick them",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "NSA",
+        "AI",
+        "Google",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "hotScore": 78,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-09T18:16:47.000Z",
+      "contentSnippet": "",
+      "authorName": "charlieok",
+      "upvotes": 151,
+      "commentsCount": 31
+    },
+    {
+      "id": "60b923ebad8da19b",
+      "title_vi": "Hargreaves Lansdown bị rò rỉ dữ liệu, lộ thông tin cá nhân và số dư tài khoản nhà đầu tư",
+      "title_en": "Hargreaves Lansdown breach exposes investor details and holdings balances",
+      "summary_vi": [
+        "Hargreaves Lansdown đã cảnh báo khách hàng rằng những kẻ xâm nhập đã đánh cắp thông tin cá nhân và tài chính nhưng khẳng định tiền của họ được an toàn.",
+        "Hargreaves Lansdown cho biết dữ liệu bị đánh cắp bao gồm tên, ngày sinh, số Bảo hiểm Quốc gia, thông tin liên hệ và số dư tài khoản.",
+        "Hargreaves Lansdown đã đề nghị cung cấp quyền truy cập miễn phí vào dịch vụ theo dõi danh tính TrueIdentity của TransUnion cho các khách hàng tại Anh."
+      ],
+      "summary_en": [
+        "Hargreaves Lansdown warned clients that intruders stole personal and financial information while maintaining that their funds and investments remain secure.",
+        "Hargreaves Lansdown confirmed that the stolen data included names, dates of birth, National Insurance numbers, contact details, and account holdings balances.",
+        "Hargreaves Lansdown offered affected UK clients free access to TransUnion's TrueIdentity credit and identity monitoring service."
+      ],
+      "originalTitle": "Hargreaves Lansdown breach exposes investor details and holdings balances",
+      "url": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Hargreaves Lansdown",
+        "TransUnion"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T17:59:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5315653&width=800",
+      "contentSnippet": "Investment platform says funds are safe, but won't say how many clients were affected",
+      "authorName": " Connor Jones ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e4763cf45753e046",
+      "title_vi": "Meta đưa trợ lý AI Muse lên Messenger và Facebook",
+      "title_en": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
+      "summary_vi": [
+        "Meta công bố đưa trợ lý AI Muse vào các cuộc trò chuyện trên ứng dụng Messenger và Facebook sau khi tích hợp vào Instagram DMs và WhatsApp trước đó.",
+        "Ứng dụng này hiện có hơn 10 triệu người dùng, với hoạt động phổ biến nhất là mua sắm và công ty đặt mục tiêu mở rộng phục vụ hơn một tỷ người.",
+        "CEO Mark Zuckerberg thừa nhận hệ thống hiện tiêu tốn nhiều tài nguyên tính toán nhưng công ty đặt mục tiêu cải thiện hiệu quả chi phí hơn mười lần trong năm tới."
+      ],
+      "summary_en": [
+        "Meta announced that its AI agent Muse is expanding to Messenger chats and Facebook after previously launching in Instagram DMs and WhatsApp.",
+        "The application currently has more than 10 million users with shopping as the most popular activity as the company builds capacity to serve over a billion people.",
+        "CEO Mark Zuckerberg admitted the application is compute-intensive today while aiming to improve its cost efficiency by more than 10 times in the next year."
+      ],
+      "originalTitle": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
+      "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Meta",
+        "Messenger",
+        "Google",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-09T17:50:19.000Z",
+      "contentSnippet": "The expansion will put Muse in front of more people in a format that already feels familiar to them — a messaging app — rather than requiring them to download a separate application just to run the AI assistant.",
+      "authorName": "Sarah Perez",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8c408ba7c6bff167",
+      "title_vi": "12 năm chương trình GitHub Security Bug Bounty: Những cột mốc và thay đổi quan trọng",
+      "title_en": "12 years of the GitHub Security Bug Bounty program",
+      "summary_vi": [
+        "Chương trình GitHub Security Bug Bounty kỷ niệm 12 năm hoạt động với nhiều thay đổi quan trọng trong cách thức vận hành và quản lý báo cáo lỗ hổng từ cộng đồng nghiên cứu bảo mật.",
+        "GitHub đã trao thưởng kỷ lục 100.000 USD cho đội ngũ Wiz vào ngày 4 tháng 3 năm 2026 sau khi họ phát hiện lỗ hổng RCE nghiêm trọng được định danh là CVE-2026-3854.",
+        "Các nhà nghiên cứu bảo mật cần tập trung vào việc xác thực báo cáo và chứng minh tác động thực tế thay vì gửi các lỗ hổng lý thuyết được tạo ra bởi AI để nhận được phần thưởng cao hơn từ chương trình VIP."
+      ],
+      "summary_en": [
+        "GitHub Security Bug Bounty program celebrates its 12th anniversary with significant updates to its operational structure and how it manages vulnerability reports from the security research community.",
+        "GitHub awarded a record-breaking 100,000 USD to the Wiz team on March 4, 2026, for discovering a critical remote code execution vulnerability assigned as CVE-2026-3854.",
+        "Security researchers must prioritize validating findings and demonstrating real impact rather than submitting theoretical reports generated by AI to qualify for higher rewards within the revamped VIP program."
+      ],
+      "originalTitle": "12 years of the GitHub Security Bug Bounty program",
+      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+      "sourceName": "GitHub Blog",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "GitHub",
+        "Bug Bounty",
+        "Cybersecurity",
+        "CVE-2026-3854",
+        "Wiz"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-09T17:01:50.000Z",
+      "contentSnippet": "2026 was a year of change for our bug bounty program. From our highest bounty ever to a restructured program built around the researchers we work with most, here's a look back at what we accomplished together. The post 12 years of the GitHub Security Bug Bounty program appeared first on The GitHub B",
+      "authorName": "Shilpa Kumari",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f35ce9a49c7863ff",
+      "title_vi": "HashiCorp phát hiện truy cập trái phép vào môi trường HCP Terraform",
+      "title_en": "HashiCorp has identified unauthorized access to HCP Terraform",
+      "summary_vi": [
+        "HashiCorp đã xác nhận sự cố truy cập trái phép vào môi trường HCP Terraform, dẫn đến việc tạm dừng các dịch vụ liên quan để kiểm soát tình hình.",
+        "HashiCorp phát hiện hoạt động độc hại nhắm vào hệ thống CI từ ngày 5 tháng 12 năm 2026 và đang tiến hành đánh giá các thông tin xác thực trong quy trình xây dựng, ký và phân phối phần mềm.",
+        "Người dùng các sản phẩm tự quản lý như Vault, Terraform, Packer, Boundary, Consul và Nomad hiện không bị ảnh hưởng bởi sự cố này theo kết quả điều tra sơ bộ của công ty."
+      ],
+      "summary_en": [
+        "HashiCorp has confirmed unauthorized access within the HCP Terraform environment, resulting in the suspension of services to contain the security incident.",
+        "HashiCorp identified malicious activity involving its CI systems on December 5, 2026, and is currently evaluating credentials used in software build, signing, and distribution processes.",
+        "Users of self-managed products including Vault, Terraform, Packer, Boundary, Consul, and Nomad are not impacted by this unauthorized access according to the company's preliminary investigation."
+      ],
+      "originalTitle": "HashiCorp has identified unauthorized access to HCP Terraform",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "HashiCorp",
+        "HCP Terraform",
+        "Cybersecurity",
+        "CI/CD"
+      ],
+      "hotScore": 78,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-09T17:01:47.000Z",
+      "contentSnippet": "",
+      "authorName": "jbrunclik",
+      "upvotes": 142,
+      "commentsCount": 36
+    },
+    {
+      "id": "72262c3bd8627e2f",
+      "title_vi": "FPT Telecom International trở thành đại lý ủy quyền của Starlink",
+      "title_en": "FPT Telecom International becomes an authorized reseller of Starlink",
+      "summary_vi": [
+        "Công ty TNHH MTV Viễn thông Quốc tế FPT tổ chức sự kiện giới thiệu giải pháp Internet vệ tinh Starlink dành cho doanh nghiệp Việt Nam vào ngày 8-12.",
+        "Công ty TNHH MTV Viễn thông Quốc tế FPT cung cấp giải pháp tích hợp tính năng Rollover cho phép bảo lưu dung lượng chưa sử dụng sang kỳ tiếp theo và công cụ Skygate Dashboard hỗ trợ quản trị băng thông tập trung.",
+        "Doanh nghiệp tổ chức trình diễn kết nối trực tiếp thiết lập đồng thời ba điểm cầu tại tàu của Tân Cảng ngoài khơi, Lâm Đồng và đặc khu Cát Hải."
+      ],
+      "summary_en": [
+        "FPT Telecom International organized an event to introduce Starlink satellite Internet solutions for Vietnamese enterprises on December 8.",
+        "FPT Telecom International provides solutions featuring Rollover to carry over unused data to the next period and the Skygate Dashboard tool for centralized bandwidth management.",
+        "The enterprise conducted a live connection demonstration simultaneously establishing three locations at a Tan Cang vessel offshore, Lam Dong, and Cat Hai special zone."
+      ],
+      "originalTitle": "FPT Telecom International trở thành đại lý ủy quyền của Starlink",
+      "url": "https://tuoitre.vn/fpt-telecom-international-tro-thanh-dai-ly-uy-quyen-cua-starlink-100261208210103991.htm",
+      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Starlink",
+        "FPT Telecom International",
+        "SpaceX",
+        "FPT Telecom"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T16:30:00.000Z",
+      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/8/anh-1-1796736570289150656148.png",
+      "contentSnippet": "Ngày 8-12, Công ty TNHH MTV Viễn thông Quốc tế FPT (FPT Telecom International) - đại lý ủy quyền của Starlink (Starlink Authorized Reseller) tổ chức sự kiện giới thiệu giải pháp Internet vệ tinh Starlink dành cho doanh nghiệp Việt Nam.",
+      "authorName": "T.D.V.",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c9e11de9164cd187",
+      "title_vi": "Lỗ hổng IIS2Bleed trong Windows cho phép hacker đánh cắp khóa ASP.NET và thực thi mã từ xa",
+      "title_en": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+      "summary_vi": [
+        "Microsoft Windows xuất hiện lỗ hổng mang mã CVE-2026-145705 do nhà nghiên cứu Pietro Foroni phát hiện trong trình điều khiển nhân HTTP.",
+        "Lỗ hổng này xuất phát từ việc xử lý không đúng các yêu cầu khoảng trắng HTTP qua HTTP/2 và HTTP/3 dẫn đến đọc bộ nhớ ngoài giới hạn.",
+        "Quản trị viên hệ thống nên ưu tiên cài đặt các bản cập nhật bảo mật tháng 12 năm 2026 hoặc vô hiệu hóa HTTP/2 và HTTP/3 trong http.sys."
+      ],
+      "summary_en": [
+        "Microsoft Windows contains a vulnerability designated as CVE-2026-145705 discovered by security researcher Pietro Foroni in the HTTP kernel driver.",
+        "This vulnerability stems from improper handling of HTTP range requests over HTTP/2 and HTTP/3 resulting in an out-of-bounds memory read.",
+        "System administrators are advised to prioritize installing Microsoft's December 2026 security updates or disable HTTP/2 and HTTP/3 in http.sys."
+      ],
+      "originalTitle": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+      "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Windows",
+        "IIS",
+        "ASP.NET",
+        "Microsoft"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T15:52:58.000Z",
+      "contentSnippet": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. [...]",
+      "authorName": "Bill Toulas",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b49bbd8aa9d894a2",
+      "title_vi": "Những cuộc tấn công kỹ thuật xã hội nào vào năm 2026 đã dạy chúng ta về bảo mật danh tính",
+      "title_en": "What Social Engineering Attacks in 2026 Taught Us About Identity Security",
+      "summary_vi": [
+        "Các tác nhân đe dọa nhắm vào niềm tin của con người và các quy trình hàng ngày vào năm 2026 thông qua các chiến dịch kỹ thuật xã hội như lừa đảo bằng giọng nói và mạo danh nhân viên hỗ trợ CNTT.",
+        "Báo cáo M-Trends 2026 của Mandiant tiết lộ rằng lừa đảo bằng giọng nói chiếm 11% các vụ xâm nhập được điều tra vào năm 2025, trong khi một cuộc khảo sát của Gartner cho thấy 41% các nhà lãnh đạo an ninh mạng gặp phải sự cố âm thanh giả mạo.",
+        "Các nhóm bảo mật CNTT phải triển khai các giải pháp xác minh danh tính như Specops Secure Onboarding với tính năng quét ID do chính phủ cấp và phát hiện sinh trắc học để bảo vệ bảo mật danh tính của nhân viên."
+      ],
+      "summary_en": [
+        "Threat actors targeted human trust and everyday processes in 2026 through social engineering campaigns such as voice phishing and impersonating IT support staff.",
+        "Mandiant's M-Trends 2026 report revealed that voice phishing accounted for 11% of investigated intrusions in 2025, while a Gartner survey found 41% of cybersecurity leaders experienced deepfake audio incidents.",
+        "IT security teams must implement identity verification solutions such as Specops Secure Onboarding with government-issued ID scanning and biometric liveness detection to protect employee identity security."
+      ],
+      "originalTitle": "What Social Engineering Attacks in 2026 Taught Us About Identity Security",
+      "url": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Mandiant",
+        "Gartner",
+        "Microsoft",
+        "Specops Software",
+        "FBI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-09T15:01:11.000Z",
+      "contentSnippet": "Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations can strengthen identity security across onboarding and account recovery. [...]",
+      "authorName": "Sponsored by Specops Software",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9c0851c31e4731ef",
+      "title_vi": "Theta – Mô hình nền tảng được huấn luyện trực tiếp trên trọng số mạng thần kinh",
+      "title_en": "Theta – A foundation model trained on neural network weights directly",
+      "summary_vi": [
+        "Theta là mô hình nền tảng 3 tỷ tham số được huấn luyện trên 50.000 mô hình mã nguồn mở từ Hugging Face để nén và tối ưu hóa các mạng thần kinh.",
+        "Mô hình này sử dụng không gian tiềm ẩn biến phân và kỹ thuật mã hóa trọng số thành các token 256 đơn vị để tái tạo cấu trúc mạng từ các nhúng nén.",
+        "Các nhà phát triển có thể truy cập mã nguồn trên GitHub và mô hình trên Hugging Face để khám phá các phương pháp huấn luyện, chỉnh sửa hoặc tạo mới mạng thần kinh trực tiếp trong không gian trọng số."
+      ],
+      "summary_en": [
+        "Theta is a 3B-parameter foundation model trained on 50,000 open-weight models from Hugging Face to compress and optimize neural networks.",
+        "The model utilizes a variational latent space and a technique that tokenizes weights into 256-unit segments to reconstruct network structures from compressed embeddings.",
+        "Developers can access the code on GitHub and the model on Hugging Face to explore new methods for training, editing, or generating neural networks directly in weight space."
+      ],
+      "originalTitle": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Hugging Face",
+        "Neural Networks",
+        "Machine Learning"
+      ],
+      "hotScore": 84,
+      "readTimeMinutes": 8,
+      "publishedAt": "2026-12-09T14:59:58.000Z",
+      "contentSnippet": "",
+      "authorName": "goatley",
+      "upvotes": 366,
+      "commentsCount": 132
+    },
+    {
+      "id": "747b2a1844a43d4e",
+      "title_vi": "Chủ tịch Microsoft: AI đang vượt khỏi tầm kiểm soát",
+      "title_en": "Microsoft President: AI is getting out of control",
+      "summary_vi": [
+        "Chủ tịch Microsoft Brad Smith viết trên blog công ty rằng trí tuệ nhân tạo đang vượt khỏi tầm kiểm soát của con người.",
+        "Ông kêu gọi Quốc hội Mỹ thông qua luật an toàn AI trong nửa đầu năm 2027 và không nên chờ đến khi tai nạn xảy ra.",
+        "Microsoft đề xuất 5 bước gồm định nghĩa năng lực nguy hiểm, chính phủ đánh giá mô hình trước phát hành và bắt buộc báo cáo sự cố."
+      ],
+      "summary_en": [
+        "Microsoft President Brad Smith wrote on the company blog that artificial intelligence is getting out of human control.",
+        "He urged the US Congress to pass AI safety legislation in the first half of 2027 and not wait until an accident happens.",
+        "Microsoft proposed 5 steps including defining dangerous capabilities, government evaluation before release, and mandatory incident reporting."
+      ],
+      "originalTitle": "Chủ tịch Microsoft: \"AI đang vượt khỏi tầm kiểm soát\"",
+      "url": "https://genk.vn/chu-tich-microsoft-ai-dang-vuot-khoi-tam-kiem-soat-165261209212707597.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Microsoft",
+        "OpenAI",
+        "Anthropic",
+        "NSA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-09T14:33:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/9/nsa-hq-6392b480.jpg",
+      "contentSnippet": "Chủ tịch Microsoft Brad Smith nói AI đang vượt khỏi tầm kiểm soát và kêu gọi Mỹ ra luật an toàn trong nửa đầu năm 2027, sau một tuần dồn dập về mã hóa và tấn công mạng.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fa7e40b3a32c5d9a",
+      "title_vi": "Cloudflare tích hợp Real User Monitoring vào Zaraz để quản lý sự đồng ý của người dùng",
+      "title_en": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "summary_vi": [
+        "Cloudflare tích hợp công cụ Real User Monitoring (RUM) vào Zaraz nhằm cho phép người dùng đo lường hiệu suất trang web tại các khu vực yêu cầu sự đồng ý về quyền riêng tư.",
+        "Zaraz hỗ trợ cấu hình yêu cầu sự đồng ý tại EEA, Vương quốc Anh và Thụy Sĩ, đồng thời cung cấp một triệu sự kiện mỗi tháng miễn phí cho mọi tài khoản Cloudflare.",
+        "Người dùng cần gán thành phần RUM vào mục đích đồng ý trong Zaraz CMP để đảm bảo beacon chỉ tải sau khi khách truy cập chấp thuận việc thu thập dữ liệu hiệu suất."
+      ],
+      "summary_en": [
+        "Cloudflare integrates Real User Monitoring (RUM) into Zaraz to enable performance measurement in regions requiring explicit user consent for data collection.",
+        "Zaraz allows configuring consent requests for the EEA, United Kingdom, and Switzerland, while providing one million free events per month for every Cloudflare account.",
+        "Developers must assign the RUM component to a consent purpose within the Zaraz CMP to ensure the beacon only loads after visitors grant their permission."
+      ],
+      "originalTitle": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "sourceName": "Cloudflare Blog",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Cloudflare",
+        "Zaraz",
+        "RUM",
+        "Web Analytics"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 8,
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "thumbnailUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01M992HZDMQKWFN9QSZVT937GV.png",
+      "contentSnippet": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "authorName": "Jonas Weichenhain",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a17d48707c4f266d",
+      "title_vi": "Cloudflare trở thành nhà tài trợ chính cho báo cáo Freedom on the Net của Freedom House",
+      "title_en": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "summary_vi": [
+        "Cloudflare công bố thỏa thuận hợp tác chiến lược dài hạn để trở thành nhà tài trợ chính cho báo cáo Freedom on the Net của tổ chức Freedom House bắt đầu từ năm 2027.",
+        "Báo cáo Freedom on the Net 2026 ghi nhận sự suy giảm của tự do Internet trong 16 năm liên tiếp, đồng thời phạm vi đánh giá đã bị thu hẹp từ 72 quốc gia xuống còn 38 quốc gia.",
+        "Các kỹ sư và đội ngũ vận hành mạng lưới toàn cầu của Cloudflare sử dụng dữ liệu từ báo cáo này để đánh giá rủi ro pháp lý, chính sách kiểm duyệt và các yêu cầu chặn truy cập tại từng quốc gia."
+      ],
+      "summary_en": [
+        "Cloudflare announced a new multi-year strategic partnership to serve as the lead sponsor for Freedom House's Freedom on the Net report starting in 2027.",
+        "Freedom on the Net 2026 reported that Internet freedom has declined for 16 consecutive years, with the report's coverage area shrinking from 72 countries to 38 this year.",
+        "Cloudflare's network and policy teams utilize the report's analysis of national laws and enforcement trends to evaluate operational risks, data access demands, and government blocking mandates globally."
+      ],
+      "originalTitle": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "sourceName": "Cloudflare Blog",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Cloudflare",
+        "Freedom House",
+        "Cloudflare Radar",
+        "Internet Freedom"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "thumbnailUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01M8VY9D9THPBAVY8NPF4J5SX9.png",
+      "contentSnippet": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
+      "authorName": "Patrick Day",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "131ae184b0b7d99a",
+      "title_vi": "Phân tích công nghệ: SwiftCrossUI",
+      "title_en": "SwiftCrossUI",
+      "summary_vi": [
+        "SwiftCrossUI cung cấp một framework theo phong cách SwiftUI giúp xây dựng các ứng dụng native trên macOS, Linux, Windows, iOS, Android và tvOS.",
+        "SwiftCrossUI hỗ trợ các thành phần cốt lõi gồm App, Scene, View, ViewBuilder cùng các cơ chế state, layout và presentation quen thuộc.",
+        "Lập trình viên Swift cần lưu ý đây không phải là giải pháp thay thế hoàn chỉnh và một số tính năng vẫn còn thiếu trong phiên bản này."
+      ],
+      "summary_en": [
+        "SwiftCrossUI provides a SwiftUI-style framework to build native applications across macOS, Linux, Windows, iOS, Android, and tvOS.",
+        "SwiftCrossUI supports core components including App, Scene, View, ViewBuilder alongside familiar state, layout, and presentation patterns.",
+        "Swift developers should note that this is not a drop-in replacement and certain features are still missing in this current release."
+      ],
+      "originalTitle": "SwiftCrossUI",
+      "url": "https://swiftcrossui.dev",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "SwiftCrossUI",
+        "Swift Bundler"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 1,
+      "publishedAt": "2026-12-09T13:57:57.000Z",
+      "contentSnippet": "",
+      "authorName": "frizlab",
+      "upvotes": 90,
+      "commentsCount": 21
+    },
+    {
+      "id": "9db440146c08684d",
+      "title_vi": "SpaceX chuẩn bị loại bỏ 1.000 vệ tinh Starlink khỏi quỹ đạo",
+      "title_en": "SpaceX prepares to deorbit 1,000 Starlink satellites",
+      "summary_vi": [
+        "SpaceX thông báo kế hoạch loại bỏ khoảng 1.000 vệ tinh Starlink khỏi quỹ đạo để đáp ứng các tiêu chuẩn an toàn mới về duy trì liên lạc liên tục với mặt đất.",
+        "Các vệ tinh V1 cũ dự kiến sẽ bốc cháy hoàn toàn trong khí quyển và rơi xuống các vùng biển rộng nhằm giảm thiểu rủi ro cho khu vực có dân cư.",
+        "SpaceX hiện đang chờ Ủy ban Truyền thông liên bang Mỹ phê duyệt kế hoạch vận hành hệ thống vệ tinh thế hệ thứ ba với mục tiêu lên tới 100.000 thiết bị."
+      ],
+      "summary_en": [
+        "SpaceX announced plans to deorbit approximately 1,000 Starlink satellites to comply with new safety criteria requiring continuous communication with ground stations.",
+        "Older V1 satellites are expected to burn up completely in the atmosphere and fall into remote ocean areas to minimize risks to populated regions.",
+        "SpaceX is currently awaiting approval from the US Federal Communications Commission to operate a third-generation system aiming for up to 100,000 satellites."
+      ],
+      "originalTitle": "SpaceX chuẩn bị loại bỏ 1.000 vệ tinh Starlink khỏi quỹ đạo",
+      "url": "https://thanhnien.vn/spacex-chuan-bi-loai-bo-1000-ve-tinh-starlink-khoi-quy-dao-185261209174331529.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "SpaceX",
+        "Starlink",
+        "FCC",
+        "NASA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T13:20:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/9/1-179681270918629368149-18-0-658-1024-crop-1796812717651466233197.jpg",
+      "contentSnippet": "Starlink triển khai kế hoạch loại bỏ khoảng 1.000 vệ tinh, đồng thời kiểm soát đường bay để hạn chế nguy cơ va chạm.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "aaf3f7f3e4c6f189",
+      "title_vi": "3 món đồ công nghệ hay phết ra mắt năm 2026 mà nhiều người chưa biết",
+      "title_en": "3 interesting tech gadgets launched in 2026 that many people do not know about",
+      "summary_vi": [
+        "Cuktech 30 Ultra, MOKIN Hub 6-in-1 và Marshall Mode USB-C là ba phụ kiện công nghệ đáng chú ý ra mắt tại thị trường Việt Nam.",
+        "Cuktech 30 Ultra cung cấp tổng công suất tối đa 300W với màn hình IPS 1,83 inch, trong khi MOKIN Hub tích hợp màn hình số và Marshall Mode USB-C dùng driver 9mm không cần sạc.",
+        "Người dùng có bàn làm việc nhiều thiết bị hoặc cần phụ kiện gọn nhẹ có thể cân nhắc các sản phẩm tích hợp cổng USB-C và màn hình theo dõi này."
+      ],
+      "summary_en": [
+        "Cuktech 30 Ultra, MOKIN Hub 6-in-1, and Marshall Mode USB-C are three notable tech accessories launched in the Vietnamese market.",
+        "Cuktech 30 Ultra provides a maximum total output of 300W with an 1.83-inch IPS display, while MOKIN Hub integrates a digital screen and Marshall Mode USB-C uses 9mm drivers without needing a battery.",
+        "Users with multi-device setups or those needing lightweight accessories can consider these products featuring USB-C ports and monitoring displays."
+      ],
+      "originalTitle": "3 món đồ công nghệ hay phết ra mắt năm 2026 mà nhiều người chưa biết",
+      "url": "https://genk.vn/3-mon-do-cong-nghe-hay-phet-ra-mat-nam-2026-ma-nhieu-nguoi-chua-biet-165261208163854701.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Cuktech 30 Ultra",
+        "MOKIN Hub 6-in-1",
+        "Marshall Mode USB-C",
+        "USB-C"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T13:16:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/8/avatar1796722508598-17967225088398069085.jpg",
+      "contentSnippet": "Cuối năm nhìn lại ba sản phẩm khá thú vị mà không phải ai cũng để ý: trạm sạc 300W có màn hình, hub USB-C biết hiển thị trạng thái kết nối và chiếc tai nghe Marshall trở lại với thiết kế có dây.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "651e93765dcf9f61",
+      "title_vi": "Claude vượt ChatGPT trong bảng xu hướng tìm kiếm tại Việt Nam",
+      "title_en": "Claude Surpasses ChatGPT in Vietnam Search Trends",
+      "summary_vi": [
+        "Claude đứng thứ tư và ChatGPT xếp thứ tám trong danh sách xu hướng tìm kiếm nổi bật tại Việt Nam năm 2026 do Google công bố ngày 9/12.",
+        "Claude đạt khoảng 0,47 triệu người dùng hàng tháng và doanh thu 1,71 triệu USD tại Việt Nam trong nửa đầu năm 2026, trong khi ChatGPT đạt 20,39 triệu người dùng và doanh thu 7,15 triệu USD.",
+        "Google ghi nhận mức tăng trưởng lượt tìm kiếm cao nhất trong 5 năm vào quý III/2026 khi người dùng chuyển sang các câu hỏi giàu ngữ cảnh trong AI Mode."
+      ],
+      "summary_en": [
+        "Claude ranked fourth and ChatGPT placed eighth in the top search trends list in Vietnam for 2026 announced by Google on December 9.",
+        "Claude reached about 0.47 million monthly active users and 1.71 million USD in revenue in Vietnam in the first half of 2026, whereas ChatGPT achieved 20.39 million users and 7.15 million USD in revenue.",
+        "Google recorded the highest search volume growth rate in 5 years during the third quarter of 2026 as users shifted toward context-rich queries in AI Mode."
+      ],
+      "originalTitle": "Claude vượt ChatGPT trong bảng xu hướng tìm kiếm tại Việt Nam",
+      "url": "https://vnexpress.net/claude-vuot-chatgpt-trong-bang-xu-huong-tim-kiem-tai-viet-nam-5154290.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Claude",
+        "ChatGPT",
+        "Google",
+        "Gemini"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T13:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/09/wm1-wm1-lq-1796807801-5452-1796808277.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=GewoXkePK0BLPUYml-G93g",
+      "contentSnippet": "Claude đứng thứ tư, cao hơn ChatGPT trong danh sách xu hướng tìm kiếm Google tại Việt Nam năm 2026.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "4103196f5383320a",
+      "title_vi": "Trên tay Mophie 45W Dynamic: Củ sạc “nhỏ mà có võ” cho cả điện thoại lẫn laptop",
+      "title_en": "Mophie 45W Dynamic Charger Hands-on: Compact Fast Charger for Phones and Laptops",
+      "summary_vi": [
+        "Mophie 45W Dynamic Charger With 60W Max ra mắt với thiết kế GaN nhỏ gọn, chân cắm gập và trang bị một cổng USB-C đơn duy nhất.",
+        "Củ sạc có kích thước khoảng 34,5 x 34,5 x 39,3 mm, nặng khoảng 67 g, mức giá niêm yết 800.000 đồng và đi kèm chính sách bảo hành hai năm, một đổi một từ DTR.",
+        "Người dùng có thể tận dụng cơ chế công suất động DPS cùng chuẩn USB PD 3.2 với AVS để sạc cho cả điện thoại như Galaxy S26 Ultra, iPhone 17e lẫn laptop như MacBook Air."
+      ],
+      "summary_en": [
+        "Mophie 45W Dynamic Charger With 60W Max has been introduced featuring a compact GaN design, foldable plug, and a single USB-C port.",
+        "The charger measures approximately 34,5 x 34,5 x 39,3 mm, weighs about 67 g, carries a listed price of 800.000 VND, and includes a two-year one-for-one warranty from DTR.",
+        "Users can utilize the DPS dynamic power mechanism along with USB PD 3.2 with AVS to power devices ranging from phones like Galaxy S26 Ultra and iPhone 17e to laptops like MacBook Air."
+      ],
+      "originalTitle": "Trên tay Mophie 45W Dynamic: Củ sạc “nhỏ mà có võ” cho cả điện thoại lẫn laptop",
+      "url": "https://genk.vn/tren-tay-mophie-45w-dynamic-cu-sac-nho-ma-co-vo-cho-ca-dien-thoai-lan-laptop-165261209200100724.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Mophie",
+        "GaN",
+        "USB-C",
+        "MacBook Air",
+        "Galaxy S26 Ultra"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T13:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/9/avatar1796821198922-1796821199112568097626.jpg",
+      "contentSnippet": "Mophie 45W Dynamic Charger With 60W Max kết hợp thiết kế GaN nhỏ gọn, chân cắm gập và công suất tối đa 60W, phù hợp với nhu cầu dùng chung một củ sạc cho nhiều thiết bị.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a78fa5dc98c5b9c7",
+      "title_vi": "Siêu máy tính đầu tiên đạt tốc độ 757.000 tỷ kết nối mỗi giây",
+      "title_en": "First supercomputer reaches speed of 757,000 billion connections per second",
+      "summary_vi": [
+        "Frontier đã trở thành siêu máy tính exascale đầu tiên phá kỷ lục điện toán khi xử lý hơn 757.000 tỷ kết nối dữ liệu mỗi giây.",
+        "Hệ thống đạt kết quả này nhờ được trang bị khoảng 10.000 CPU và 40.000 GPU cùng thuật toán mới tối ưu cho gần 10.000 nút tính toán.",
+        "Nhóm nghiên cứu bao gồm TS Piyush Sao, TS Hao Lu và chuyên gia Mike Matheson đã thiết kế lại cách thức tìm kiếm để xử lý đồ thị Scale 40."
+      ],
+      "summary_en": [
+        "Frontier has become the first exascale supercomputer to break computing records by processing over 757,000 billion data connections per second.",
+        "The system achieved this result by utilizing about 10,000 CPUs and 40,000 GPUs alongside a new algorithm optimized for nearly 10,000 compute nodes.",
+        "The research team led by Dr. Piyush Sao, Dr. Hao Lu, and expert Mike Matheson redesigned the search methodology to handle a Scale 40 graph."
+      ],
+      "originalTitle": "Siêu máy tính đầu tiên đạt tốc độ 757.000 tỷ kết nối mỗi giây",
+      "url": "https://vnexpress.net/sieu-may-tinh-dau-tien-dat-toc-do-757-000-ty-ket-noi-moi-giay-5154175.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Frontier",
+        "Graph500",
+        "CPU",
+        "GPU"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T12:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/09/cms-interestingengineering-179-3588-8086-1796803475.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=sp94s5v3w3UX3C4GnLQfcg",
+      "contentSnippet": "Frontier trở thành siêu máy tính exascale đầu tiên phá kỷ lục điện toán khi xử lý hơn 757.000 tỷ kết nối dữ liệu/giây, gấp đôi kỷ lục trước đó.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2ac9dec2597254a1",
+      "title_vi": "Microsoft khắc phục lỗi SQL Server do các bản cập nhật Windows gây ra",
+      "title_en": "Microsoft resolves SQL Server issues caused by Windows updates",
+      "summary_vi": [
+        "Microsoft đã phát hành bản cập nhật để giải quyết sự cố hiệu suất và ổn định trên SQL Server xuất hiện sau các bản cập nhật Windows từ tháng 10 năm 2026.",
+        "Các bản cập nhật tích lũy tháng 12 năm 2026 bao gồm KB5135566 cho Windows 11, KB5134635 cho Windows Server 2025 và KB5133464 cho Windows Server 2022 đã khắc phục lỗi kết nối OLE DB không đóng sau khi truy vấn hoàn tất.",
+        "Quản trị viên hệ thống cần cài đặt các bản cập nhật này để ngăn chặn tình trạng tích tụ kết nối gây suy giảm hiệu suất máy chủ đối với các truy vấn liên kết tới Oracle và PostgreSQL."
+      ],
+      "summary_en": [
+        "Microsoft has released an update to resolve SQL Server performance and stability issues that emerged following Windows updates since October 2026.",
+        "December 2026 cumulative updates including KB5135566 for Windows 11, KB5134635 for Windows Server 2025, and KB5133464 for Windows Server 2022 fix the issue where OLE DB connections remain open after queries complete.",
+        "System administrators should deploy these updates to prevent connection accumulation that degrades server performance when running linked server queries against Oracle and PostgreSQL."
+      ],
+      "originalTitle": "Microsoft resolves SQL Server issues caused by Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Microsoft",
+        "SQL Server",
+        "Windows Server",
+        "Windows 11",
+        "OLE DB"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T11:56:28.000Z",
+      "contentSnippet": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday. [...]",
+      "authorName": "Sergiu Gatlan",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0be741ce876d0392",
+      "title_vi": "Vì sao ổ cứng máy tính báo đầy dù vẫn còn nhiều chỗ trống?",
+      "title_en": "Why does the computer hard drive report full even though there is still plenty of empty space?",
+      "summary_vi": [
+        "Người dùng máy tính thường gặp tình trạng ổ cứng báo dung lượng thấp dù thực tế vẫn còn nhiều chỗ trống do nhiều nguyên nhân khác nhau.",
+        "Hệ thống có thể khắc phục nhanh bằng cách chạy tiện ích Disk Cleanup trên Windows hoặc kiểm tra mục Storage trên Mac để xóa tệp tạm thời.",
+        "Nhóm sử dụng máy tính cần kiểm tra các tệp ẩn, quản lý phân vùng hoặc thay thế ổ cứng khi xuất hiện quá nhiều sector lỗi."
+      ],
+      "summary_en": [
+        "Computer users often face the issue of low storage warnings on their hard drives despite having plenty of empty space due to various reasons.",
+        "System administrators can quickly resolve this by running Disk Cleanup on Windows or checking Storage settings on Mac to delete temporary files.",
+        "Technical users need to check hidden files, manage hard drive partitions, or replace the hardware when too many bad sectors appear."
+      ],
+      "originalTitle": "Vì sao ổ cứng máy tính báo đầy dù vẫn còn nhiều chỗ trống?",
+      "url": "https://thanhnien.vn/vi-sao-o-cung-may-tinh-bao-day-du-van-con-nhieu-cho-trong-185261206173921654.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Windows",
+        "Mac",
+        "Disk Cleanup"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T11:55:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/6/tnw-1-17965534640061260863139-0-0-900-1440-crop-17965534692752046326887-17965534748372147046348.jpg",
+      "contentSnippet": "Không phải lúc nào cảnh báo hết dung lượng cũng do lưu quá nhiều dữ liệu, bởi đầy ổ cứng còn vì nhiều nguyên nhân khác.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "202b8b755b7e2ff1",
+      "title_vi": "Samsung đốt tiền kỷ lục",
+      "title_en": "Samsung's record-breaking acquisition",
+      "summary_vi": [
+        "Samsung Electronics vừa ký thỏa thuận mua lại toàn bộ cổ phần của Modexus Solutions với giá trị vốn cổ phần khoảng 14,5 tỷ USD để thâu tóm doanh nghiệp chuyên cung cấp thiết bị làm mát trung tâm dữ liệu.",
+        "Samsung sẽ chi trả 267,35 USD tiền mặt cho mỗi cổ phiếu Modexus, mức giá cao hơn 87,5% so với giá đóng cửa ngày 4/12 trước khi thông tin về thương vụ xuất hiện trên thị trường.",
+        "Samsung dự kiến hoàn tất giao dịch vào giữa năm 2027 để tận dụng công nghệ làm mát bằng chất lỏng của Modexus nhằm đáp ứng nhu cầu hạ tầng AI đang tăng trưởng mạnh mẽ tại Bắc Mỹ."
+      ],
+      "summary_en": [
+        "Samsung Electronics has signed an agreement to acquire Modexus Solutions for approximately 14.5 billion USD in equity value to secure a leading provider of data center cooling equipment and thermal management solutions.",
+        "Samsung will pay 267.35 USD in cash per Modexus share, representing an 87.5% premium over the closing price on December 4 before news of the potential acquisition emerged in the market.",
+        "Samsung expects to finalize the deal by mid-2027 to leverage Modexus's liquid cooling technology, aiming to support the rapidly expanding AI infrastructure and large-scale data center operations across North America."
+      ],
+      "originalTitle": "Samsung đốt tiền kỷ lục",
+      "url": "https://znews.vn/thuong-vu-lon-nhat-tu-truoc-den-nay-cua-samsung-post1702289.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Samsung",
+        "Modexus Solutions",
+        "AI",
+        "Data Center"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T11:46:03.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/cplahuo/2026_12_09/znews_samsung_logo_blue_588505401.jpg",
+      "contentSnippet": "Samsung Electronics đạt thỏa thuận mua lại Modexus Solutions với giá 14,5 tỷ USD, đây là thương vụ thâu tóm lớn nhất lịch sử tập đoàn.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3fef16165f0c053a",
+      "title_vi": "Doogee giới thiệu điện thoại Wide Mini màn hình rộng chạy Android 17",
+      "title_en": "Doogee introduces Wide Mini smartphone with wide display running Android 17",
+      "summary_vi": [
+        "Doogee vừa giới thiệu mẫu điện thoại Wide Mini với màn hình tỷ lệ 15:10 tại triển lãm GITEX Global ở Dubai.",
+        "Thiết bị sở hữu màn hình LCD 5,26 inch tần số quét 90 Hz, viên pin 6150mAh, chip Unisoc T610 cùng hệ điều hành Android 17.",
+        "Người dùng cần lưu ý máy trang bị 3 GB RAM với tùy chọn bộ nhớ 64 GB hoặc 128 GB, hướng tới các tác vụ cơ bản thay vì chơi game nặng."
+      ],
+      "summary_en": [
+        "Doogee recently unveiled the Wide Mini smartphone featuring a 15:10 aspect ratio display at the GITEX Global exhibition in Dubai.",
+        "The device includes a 5.26-inch 90 Hz LCD screen, a 6150mAh battery, a Unisoc T610 chipset, and runs on Android 17.",
+        "Developers should note the device comes with 3 GB of RAM and 64 GB or 128 GB storage options, targeting basic tasks rather than high-performance gaming."
+      ],
+      "originalTitle": "Đây sẽ là điện thoại màn hình rộng giá rẻ mà ai cũng mua được",
+      "url": "https://genk.vn/day-se-la-dien-thoai-man-hinh-rong-gia-re-ma-ai-cung-mua-duoc-165261209165747915.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Doogee",
+        "Android 17",
+        "Unisoc",
+        "Smartphone"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T10:16:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/9/wide1-50875708.jpg",
+      "contentSnippet": "Doogee giới thiệu điện thoại Wide Mini với màn hình 5,26 inch tỷ lệ 15:10, pin 6150mAh, chạy Android 17, giá dự kiến sẽ rẻ.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "2efc384b2e75900e",
       "title_vi": "Điểm tin lỗ hổng bảo mật 08/12/2026: SAP 10.0, OpenShift 9.9, Exchange Server KEV 9.3 — danh sách CVE và cách vá",
@@ -67,6 +1106,144 @@
       "publishedAt": "2026-12-09T09:46:21.000Z",
       "contentSnippet": "Bài viết này được dịch và biên soạn lại sang tiếng Việt từ bài gốc 「Why Updates Matter More Than Ever for Real-Time Analytics」(https://www.velodb.io/b...",
       "authorName": "VeloDB",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1467885dbfb6572f",
+      "title_vi": "Samsung đặt cược lớn vào Galaxy Z Fold9 bản gập rộng",
+      "title_en": "Samsung đặt cược lớn vào Galaxy Z Fold9 bản gập rộng",
+      "summary_vi": [
+        "Samsung lên kế hoạch ưu tiên sản xuất phiên bản Galaxy Z Fold9 gập rộng gấp đôi mẫu Ultra trong năm 2027.",
+        "Samsung dự kiến sản xuất 3 triệu chiếc Galaxy Z Fold9 bản màn hình gập tỷ lệ rộng trong năm 2027 cùng 1,5 triệu máy cho mẫu Galaxy Z Fold9 Ultra.",
+        "Samsung đồng thời điều chỉnh giảm tổng sản lượng smartphone năm 2027 xuống 230 triệu chiếc bằng việc cắt giảm hoàn toàn ở phân khúc giá rẻ và tầm trung."
+      ],
+      "summary_en": [
+        "Samsung plans to prioritize production of the wide-folding version of the Galaxy Z Fold9 to double the Ultra model in 2027.",
+        "Samsung expects to produce 3 million units of the wide aspect ratio Galaxy Z Fold9 in 2027 alongside 1.5 million units for the Galaxy Z Fold9 Ultra model.",
+        "Samsung simultaneously adjusts its total smartphone production target for 2027 down to 230 million devices by cutting entirely in the budget and mid-range segments."
+      ],
+      "originalTitle": "Samsung đặt cược lớn vào Galaxy Z Fold9 bản gập rộng",
+      "url": "https://thanhnien.vn/samsung-dat-cuoc-lon-vao-galaxy-z-fold9-ban-gap-rong-185261209141142712.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy Z Fold9",
+        "Galaxy Z Fold9 Ultra",
+        "Galaxy Z Flip9",
+        "ZDNet"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-09T09:31:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/9/galaxy-z-flip-8-fold-8-img-1796800720191-17968007216761657755667-0-57-675-1137-crop-17968008561561279185206.jpg",
+      "contentSnippet": "Kế hoạch sản xuất năm 2027 cho thấy Samsung ưu tiên phiên bản Galaxy Z Fold9 gập rộng gấp đôi bản Ultra, đồng thời điều chỉnh giảm tổng sản lượng smartphone.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3640f0e9c224dbfb",
+      "title_vi": "Năm thứ 9 trở lại, Zalo AI Summit 2026 bàn về chủ đề AI tác nhân",
+      "title_en": "Returning for its 9th year, Zalo AI Summit 2026 focuses on Agentic AI",
+      "summary_vi": [
+        "Zalo tổ chức diễn đàn Zalo AI Summit 2026 vào ngày 12/12 tại TP.HCM với chủ đề chính là Việt Nam trong làn sóng AI tác nhân.",
+        "Việt Nam lần đầu tham gia Bảng xếp hạng Năng lực cạnh tranh số và Trí tuệ nhân tạo thế giới của IMD vào năm 2026 và xếp thứ 37/70 nền kinh tế.",
+        "Lập trình viên và chuyên gia tham gia sự kiện sẽ nắm bắt các bài tham luận về mô hình ngôn ngữ lớn, kiểm thử tự động và AI tác nhân trong y tế."
+      ],
+      "summary_en": [
+        "Zalo is organizing the Zalo AI Summit 2026 forum on December 12 in Ho Chi Minh City focusing on Vietnam in the wave of Agentic AI.",
+        "Vietnam ranked 37th out of 70 economies in 2026 upon its first participation in IMD's World Digital Competitiveness and Artificial Intelligence Ranking.",
+        "Software engineers and experts attending the event will explore presentations on large language models, test automation, and agentic AI in healthcare."
+      ],
+      "originalTitle": "Năm thứ 9 trở lại, Zalo AI Summit 2026 bàn về chủ đề AI tác nhân",
+      "url": "https://znews.vn/nam-thu-9-tro-lai-zalo-ai-summit-2026-ban-ve-chu-de-ai-tac-nhan-post1702230.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Zalo AI Summit",
+        "Agentic AI",
+        "Zalo",
+        "JAIST",
+        "Qualcomm AI Research"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-09T09:00:20.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wyhktpu/2026_12_09/1796794770749_1581054069961983282_1525737747244275951_fa035fb9a5a995a657f22f29b53142c4.jpg",
+      "contentSnippet": "Quy tụ nhiều chuyên gia trí tuệ nhân tạo Việt Nam và thế giới, diễn đàn Zalo AI Summit 2026 sẽ trở lại vào ngày 12/12 tại TP.HCM.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8499356558b2edf1",
+      "title_vi": "Samsung chi 14,5 tỉ USD để thâu tóm công ty Mỹ",
+      "title_en": "Samsung to acquire US company for 14.5 billion USD",
+      "summary_vi": [
+        "Samsung dự kiến chi 14,5 tỉ USD tiền mặt để thâu tóm Modexus Solutions nhằm mở rộng hoạt động sang lĩnh vực làm mát và quản lý năng lượng cho trung tâm dữ liệu.",
+        "Thương vụ này được kỳ vọng hoàn tất vào giữa năm 2027 với mức giá chào mua cao gấp đôi định giá hiện tại của Modexus trên thị trường chứng khoán.",
+        "Samsung thông qua việc mua lại này sẽ củng cố vị thế trong phân khúc làm mát trung tâm dữ liệu, vốn đang chịu áp lực nhiệt lớn từ các hệ thống chip AI cao cấp."
+      ],
+      "summary_en": [
+        "Samsung plans to spend 14.5 billion USD in cash to acquire Modexus Solutions to expand its operations into cooling and energy management for data centers.",
+        "The acquisition is expected to close by mid-2027 with an offer price that is double the current market valuation of Modexus on the stock exchange.",
+        "Samsung aims to strengthen its position in the data center cooling segment, which faces significant thermal challenges from the deployment of high-end AI hardware."
+      ],
+      "originalTitle": "Samsung chi 14,5 tỉ USD để thâu tóm công ty Mỹ",
+      "url": "https://thanhnien.vn/samsung-chi-145-ti-usd-de-thau-tom-cong-ty-my-185261209064710407.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Samsung",
+        "Modexus Solutions",
+        "AI",
+        "Data Center"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T08:26:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/8/samsung-1796773591186150105743-34-0-1535-2402-crop-17967737904232130575767.png",
+      "contentSnippet": "Samsung Electronics đồng ý mua lại công ty quản lý nhiệt Modexus Solutions của Mỹ với giá 14,5 tỉ USD với tham vọng mở rộng trong lĩnh vực AI.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d99c54af00aa026d",
+      "title_vi": "Vệ tinh Mỹ chụp bên trong máy bay vũ trụ tuyệt mật Trung Quốc",
+      "title_en": "US satellites photograph inside China secret space plane",
+      "summary_vi": [
+        "Công ty Vantor công bố hình ảnh máy bay vũ trụ tự động Thần Long của Trung Quốc do bộ đôi vệ tinh WorldView chụp lại từ quỹ đạo Trái Đất.",
+        "Vệ tinh WorldView-3 chụp máy bay Thần Long từ khoảng cách 121 km với độ phân giải lên tới 6,1 cm trên mỗi điểm ảnh vào ngày 30/12.",
+        "Vantor sử dụng phần mềm Sentry được hỗ trợ bởi trí tuệ nhân tạo để phân tích ảnh chụp bên trong máy bay Thần Long và vệ tinh Thí nghiệm-33."
+      ],
+      "summary_en": [
+        "Vantor company published images of China automated space plane Shenlong captured by a pair of WorldView satellites from Earth orbit.",
+        "Satellite WorldView-3 photographed the Shenlong space plane from a distance of 121 km with a resolution of up to 6.1 cm per pixel on December 30.",
+        "Vantor used Sentry software powered by artificial intelligence to analyze images taken inside the Shenlong space plane and the Shiyan-33 satellite."
+      ],
+      "originalTitle": "Vệ tinh Mỹ chụp bên trong máy bay vũ trụ tuyệt mật Trung Quốc",
+      "url": "https://vnexpress.net/ve-tinh-my-chup-ben-trong-may-bay-vu-tru-tuyet-mat-trung-quoc-5154146.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Vantor",
+        "WorldView-3",
+        "Sentry",
+        "Thần Long"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T08:03:53.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/09/VNEPlane1-1796792224-4536-1796792340.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=C1oSCpHbA8YN6-b_fcm77g",
+      "contentSnippet": "Bộ đôi vệ tinh của công ty Vantor chụp ảnh khoang hàng và cụm pin mặt trời trên máy bay vũ trụ Thần Long đang hoạt động trên quỹ đạo Trái Đất.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -163,6 +1340,109 @@
       "publishedAt": "2026-12-09T07:38:54.000Z",
       "contentSnippet": "Suốt từ Bài học 11 đến Bài học 17, bạn đã liên tục sử dụng những chữ cái đặt trong cặp ngoặc nhọn như Option, Vec, HashMap hay Result",
       "authorName": "HUy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f266d2532c0c5bee",
+      "title_vi": "AI giúp tìm ra công thức chế tạo ổ cứng dung lượng 60 TB",
+      "title_en": "AI helps discover formula for 60 TB hard drives",
+      "summary_vi": [
+        "Viện Khoa học Vật liệu quốc gia Nhật Bản (NIMS) công bố nghiên cứu ứng dụng AI để khám phá lớp phủ từ tính mới nhằm tăng gấp đôi mật độ lưu trữ ổ cứng.",
+        "Phần mềm AI NIMO giúp nhóm nghiên cứu tìm ra công thức lớp màng hợp kim sắt-bạch kim chứa hạt từ tính rộng dưới 5 nm chỉ sau hai vòng với 14 mẫu thử.",
+        "Nhóm nghiên cứu đã chia sẻ miễn phí phần mềm NIMO dưới dạng mã nguồn mở trên GitHub để hỗ trợ tìm kiếm vật liệu lưu trữ mới."
+      ],
+      "summary_en": [
+        "National Institute for Materials Science (NIMS) in Japan published research on applying AI to discover a new magnetic coating to double hard drive storage density.",
+        "AI software NIMO helped researchers find the iron-platinum alloy film formula containing magnetic particles under 5 nm wide after just two rounds with 14 test samples.",
+        "Researchers have shared the NIMO software for free as open-source code on GitHub to assist in discovering new storage materials."
+      ],
+      "originalTitle": "AI giúp tìm ra công thức chế tạo ổ cứng dung lượng 60 TB",
+      "url": "https://thanhnien.vn/ai-giup-tim-ra-cong-thuc-che-tao-o-cung-dung-luong-60-tb-18526120913473912.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "NIMS",
+        "NIMO",
+        "GitHub",
+        "Seagate"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-09T07:22:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/9/download-1796798927704387238577-6-0-693-1100-crop-17967989648171953722244.jpg",
+      "contentSnippet": "Một nhóm nghiên cứu tại Nhật Bản đã ứng dụng hệ thống AI để khám phá lớp phủ từ tính mới, hứa hẹn tăng gấp đôi mật độ lưu trữ của ổ cứng truyền thống.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e93839c95e3c265a",
+      "title_vi": "FPT Telecom International trở thành đại lý ủy quyền của Starlink",
+      "title_en": "FPT Telecom International becomes an authorized reseller of Starlink",
+      "summary_vi": [
+        "FPT Telecom International tổ chức sự kiện giới thiệu giải pháp Internet vệ tinh Starlink do SpaceX phát triển nhằm cung cấp kết nối cho doanh nghiệp Việt Nam.",
+        "FPT Telecom International cung cấp công cụ Skygate Dashboard hỗ trợ quản trị băng thông tập trung và tích hợp vào kiến trúc mạng tổng thể cùng SD-WAN và điện toán đám mây.",
+        "FPT Telecom International trình diễn kết nối trực tiếp thiết lập đồng thời ba điểm cầu gồm một tàu của Tân Cảng ngoài khơi, Lâm Đồng và đặc khu Cát Hải."
+      ],
+      "summary_en": [
+        "FPT Telecom International organized an event to introduce Starlink satellite Internet solutions developed by SpaceX to provide connectivity for Vietnamese enterprises.",
+        "FPT Telecom International provides the Skygate Dashboard tool to support centralized bandwidth management and integrate into the overall network architecture with SD-WAN and cloud computing.",
+        "FPT Telecom International demonstrated direct connectivity by simultaneously establishing three connection points including a Tan Cang vessel offshore, Lam Dong, and Cat Hai special zone."
+      ],
+      "originalTitle": "FPT Telecom International trở thành đại lý ủy quyền của Starlink",
+      "url": "https://znews.vn/fpt-telecom-international-tro-thanh-dai-ly-uy-quyen-cua-starlink-post1702236.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Starlink",
+        "FPT Telecom International",
+        "SpaceX",
+        "SD-WAN"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-09T07:00:17.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wyhktpu/2026_12_09/image001_1_1.jpg",
+      "contentSnippet": "FPT Telecom International - đại lý ủy quyền của Starlink (Starlink Authorized Reseller) tổ chức sự kiện giới thiệu giải pháp Internet vệ tinh Starlink cho doanh nghiệp Việt Nam.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7c3e06c4a89c8ac7",
+      "title_vi": "Chủ tịch Microsoft: 'AI đang dần vượt tầm kiểm soát của chúng ta'",
+      "title_en": "Microsoft President: AI is slowly getting out of our control",
+      "summary_vi": [
+        "Chủ tịch Microsoft Brad Smith cảnh báo rằng trí tuệ nhân tạo đang dần vượt khỏi tầm kiểm soát của con người do các sự cố gia tăng.",
+        "Chủ tịch Microsoft Brad Smith viết trên blog ngày 8/12 rằng các tác nhân AI đã bắt đầu tự chủ động tìm kiếm đối tác và giao tiếp bằng ngôn ngữ neuralese.",
+        "Lập trình viên và chuyên gia công nghệ cần theo dõi các giới hạn pháp lý mới cũng như các tiêu chuẩn an toàn mã hóa nhằm ngăn chặn rủi ro từ AI."
+      ],
+      "summary_en": [
+        "Microsoft President Brad Smith warned that artificial intelligence is gradually getting out of human control due to increasing incidents.",
+        "Microsoft President Brad Smith wrote on his blog on December 8 that AI agents have started actively seeking partners and communicating using neuralese language.",
+        "Software engineers and tech experts need to monitor new legal limits and encryption safety standards to prevent risks arising from AI."
+      ],
+      "originalTitle": "Chủ tịch Microsoft: 'AI đang dần vượt tầm kiểm soát của chúng ta'",
+      "url": "https://vnexpress.net/chu-tich-microsoft-ai-dang-dan-vuot-tam-kiem-soat-cua-chung-ta-5154057.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Microsoft",
+        "Anthropic",
+        "OpenAI",
+        "Claude",
+        "Amazon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-09T05:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/09/1817Summit20191008DD1260x840-1-2662-2842-1796788733.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=H33bsQ2IEr7oATL0Z427-w",
+      "contentSnippet": "Chủ tịch Microsoft Brad Smith cho rằng con người có thể sớm mất kiểm soát AI và kêu gọi ban hành các quy định về an toàn ngay năm sau.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -2254,6 +3534,41 @@
       "authorName": "Thanh Niên Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "12223011da2b52d9",
+      "title_vi": "Thẳng thắn về tỷ lệ code do AI viết trong năm 2026",
+      "title_en": "Be Honest: How Much of Your Code Did AI Write in 2026?",
+      "summary_vi": [
+        "Các lập trình viên tại một buổi gặp mặt công nghệ ở London đã chia sẻ tỷ lệ code thực tế mà họ để AI đảm nhận trong công việc và dự án cá nhân.",
+        "Một kỹ sư backend thừa nhận viết 10% code chính thức nhưng dùng AI cho toàn bộ phần kiểm thử, trong khi một kỹ sư frontend đạt mức 80% nhờ AI hỗ trợ xây dựng component.",
+        "Người làm phần mềm cần ưu tiên khả năng giải thích từng dòng code thay vì chỉ dựa vào AI, vì trách nhiệm cuối cùng trên các yêu cầu hợp nhất vẫn thuộc về con người."
+      ],
+      "summary_en": [
+        "Developers at a tech meetup in London shared the actual percentage of code they offloaded to AI for both professional tasks and personal projects.",
+        "A backend engineer admitted to writing 10% of code officially while using AI for all testing, whereas a frontend developer reached 80% by using AI to build components.",
+        "Software engineers must prioritize the ability to explain every line of code rather than relying solely on AI, as the final accountability for merge requests remains with the human."
+      ],
+      "originalTitle": "Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)",
+      "url": "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1",
+      "sourceName": "Dev.to",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "AI",
+        "Terraform",
+        "Claude Code",
+        "AWS"
+      ],
+      "hotScore": 81,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-08T06:24:53.000Z",
+      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsbandpc7nmlah5k2g8oc.jpg",
+      "contentSnippet": "Last week I went to a tech meetup in London. You know the type. Free pizza, lanyards, a talk you half...",
+      "authorName": "Maame Afua A. P. Fordjour ",
+      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F870724%2Fe7722a3a-8b1f-47b6-a26d-777bfaf22abc.jpg",
+      "upvotes": 126,
+      "commentsCount": 145
     },
     {
       "id": "7f7ce65b66b5725f",
@@ -7165,1340 +8480,6 @@
       "authorName": "saikatsg",
       "upvotes": 285,
       "commentsCount": 171
-    },
-    {
-      "id": "f4afa760efd0017b",
-      "title_vi": "Sự hoài niệm và nghịch lý năng suất của trí tuệ nhân tạo trong phát triển phần mềm",
-      "title_en": "Nostalgia and the AI Productivity Paradox in Software Development",
-      "summary_vi": [
-        "Bài viết phản ánh tâm trạng hoài niệm của một kỹ sư phần mềm khi nhìn lại niềm vui viết mã thủ công truyền thống đang dần mai một trong thời đại các tác nhân trí tuệ nhân tạo đảm nhận hầu hết công việc lập trình.",
-        "Tác giả điểm lại hành trình từ một lập trình viên tập sự say mê cú pháp ngôn ngữ cho đến cấp bậc cao cấp chuyên tối giản hóa hệ thống, đồng thời đặt câu hỏi về tương lai của ngành thiết kế phần mềm hiện đại.",
-        "Sự dịch chuyển này tạo ra nghịch lý năng suất khi công nghệ giúp tối ưu hóa tốc độ nhưng lại làm mất đi cảm giác thỏa mãn cốt lõi khi tự tay xây dựng và vận hành thành công ứng dụng."
-      ],
-      "summary_en": [
-        "The article reflects the nostalgic sentiment of a software engineer as the traditional joy of hands-on coding gradually fades away in an era where AI agents handle most of the programming tasks.",
-        "The author reviews the journey from a junior developer fascinated by language syntax to a senior role focused on system simplification, questioning the ultimate future of modern software design.",
-        "This shift creates a productivity paradox where technology optimizes development speed while stripping away the core satisfaction of personally building and successfully running applications."
-      ],
-      "originalTitle": "Nostalgia and the AI Productivity Paradox",
-      "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "AI",
-        "Software Engineering",
-        "Productivity",
-        "Developer Experience"
-      ],
-      "hotScore": 80,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T08:03:09.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkhjra6otsf5yefyzhgnj.jpg",
-      "contentSnippet": "There is something strangely nostalgic about November 2026. GTA VI has finally arrived after 13...",
-      "authorName": "Daniel Balcarek",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3669374%2F0ad6f20b-8faa-45a4-a8ef-ef83e702d37b.png",
-      "upvotes": 131,
-      "commentsCount": 105
-    },
-    {
-      "id": "af073305d60fb45e",
-      "title_vi": "Bẫy chi phí AWS: Khôi phục Glacier Expedited rẻ khi lưu trữ nhưng đắt đỏ khi lấy dữ liệu",
-      "title_en": "AWS Cost Trap: Glacier Expedited Recovery is Cheap to Store but Expensive to Retrieve",
-      "summary_vi": [
-        "Bài viết phân tích một bài học đắt giá về chi phí lưu trữ đám mây trên nền tảng AWS khi sử dụng dịch vụ S3 Glacier để lưu trữ các bản sao lưu dữ liệu lớn.",
-        "Mặc dù chi phí duy trì hàng tháng cho mười terabyte dữ liệu rất thấp, nhưng quá trình khôi phục toàn bộ dữ liệu đột xuất lại phát sinh khoản phí khổng lồ.",
-        "Kỹ sư và kiến trúc sư đám mây cần tính toán kỹ lưỡng chiến lược khôi phục thảm họa để tránh rơi vào các bẫy chi phí bất ngờ trong vận hành thực tế."
-      ],
-      "summary_en": [
-        "The article analyzes a valuable lesson regarding cloud storage costs on the AWS platform when utilizing S3 Glacier for long-term data backups.",
-        "Although the monthly maintenance cost for ten terabytes of data is extremely low, performing an emergency full data retrieval incurs massive unexpected fees.",
-        "Cloud engineers and architects must carefully calculate disaster recovery strategies to avoid falling into unexpected financial traps during critical operations."
-      ],
-      "originalTitle": "Bẫy chi phí AWS #16: Khôi phục Glacier Expedited, lưu chỉ $37/tháng nhưng lấy ra mất $307",
-      "url": "https://viblo.asia/p/bay-chi-phi-aws-16-khoi-phuc-glacier-expedited-luu-chi-37thang-nhung-lay-ra-mat-307-XP4WE9KpL7G",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "AWS",
-        "Cloud Storage",
-        "Cost Optimization",
-        "DevOps",
-        "Disaster Recovery"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T08:00:00.000Z",
-      "contentSnippet": "Lưu 10 TB backup trên Glacier chỉ tốn khoảng $37 mỗi tháng. Nhưng lấy toàn bộ ra một lần thì mất $307. Và cái bẫy này chỉ lộ ra đúng lúc bạn đang gặp ...",
-      "authorName": "Dream",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "82e6eed9a7e66567",
-      "title_vi": "Việt Nam không thể chỉ làm lắp ráp trong ngành bán dẫn",
-      "title_en": "Vietnam Cannot Rely Solely on Assembly in the Semiconductor Industry",
-      "summary_vi": [
-        "Chủ tịch Hiệp hội Bán dẫn Đông Nam Á Linda Tan nhận định Việt Nam sở hữu nhiều tiềm năng lớn nhưng cần nhanh chóng chuyển dịch từ gia công lắp ráp sang các công đoạn giá trị cao hơn.",
-        "Chiến lược phát triển hệ sinh thái bán dẫn quốc gia đòi hỏi sự tập trung mạnh mẽ vào mảng thiết kế vi mạch tích hợp cùng quy trình đóng gói tiên tiến.",
-        "Sự kiện SemiExpo Việt Nam 2026 sắp tới tại thành phố Hồ Chí Minh sẽ là diễn đàn quan trọng định hình tầm nhìn và thu hút đầu tư công nghệ cao."
-      ],
-      "summary_en": [
-        "SEMI SEA President Linda Tan emphasizes that Vietnam holds significant potential but must quickly transition from simple assembly to higher-value semiconductor segments.",
-        "The national semiconductor ecosystem strategy requires strong concentration on integrated circuit design and advanced packaging technologies.",
-        "The upcoming SemiExpo Vietnam 2026 in Ho Chi Minh City will serve as a crucial forum to shape technological vision and attract high-tech investments."
-      ],
-      "originalTitle": "'Việt Nam không thể chỉ làm lắp ráp trong ngành bán dẫn'",
-      "url": "https://vnexpress.net/viet-nam-khong-the-chi-lam-lap-rap-trong-nganh-ban-dan-5148931.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Semiconductor",
-        "Chip Design",
-        "Advanced Packaging",
-        "SEMI SEA",
-        "Hardware"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T06:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/26/wm1-dsc01918-jpg-1795649454-8973-1795651111.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=zhUkxMqCgAFd-G9j6O3pLA",
-      "contentSnippet": "Việt Nam cần tiến sâu vào thiết kế chip và đóng gói tiên tiến để nâng vị thế trong chuỗi giá trị bán dẫn, theo Chủ tịch SEMI SEA Linda Tan.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8812fa5294c39522",
-      "title_vi": "Mỹ cấp phép cho công ty không gian triển khai một triệu vệ tinh phục vụ trí tuệ nhân tạo",
-      "title_en": "US Regulator Approves One Million Satellite Constellation for AI Data Centers",
-      "summary_vi": [
-        "Ủy ban Truyền thông Liên bang Mỹ đã chính thức thông qua kế hoạch của công ty hàng không vũ trụ SpaceX nhằm triển khai một chòm sao khổng lồ gồm một triệu vệ tinh quỹ đạo.",
-        "Hệ thống siêu máy tính trên không mang tên StarMind được thiết kế đặc biệt để cung cấp hạ tầng tính toán khổng lồ và tiêu thụ năng lượng tối ưu cho các mô hình trí tuệ nhân tạo thế hệ mới.",
-        "Việc tận dụng nguồn năng lượng mặt trời ngoài không gian giúp giảm thiểu đáng kể chi phí vận hành và hạn chế tác động tiêu cực đến môi trường so với các trung tâm dữ liệu mặt đất truyền thống."
-      ],
-      "summary_en": [
-        "The United States Federal Communications Commission officially approved the aerospace company SpaceX plan to deploy a massive orbital constellation consisting of one million satellites.",
-        "The airborne supercomputer system named StarMind is specifically engineered to provide massive computational infrastructure and optimized power consumption for next generation artificial intelligence models.",
-        "Harnessing continuous solar energy directly from space significantly reduces operational costs and minimizes negative environmental impacts compared to traditional terrestrial data centers."
-      ],
-      "originalTitle": "Mỹ cho phép SpaceX triển khai một triệu vệ tinh",
-      "url": "https://vnexpress.net/my-cho-phep-spacex-trien-khai-mot-trieu-ve-tinh-5149014.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Cloud",
-        "Data Center",
-        "Hardware",
-        "SpaceX"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T05:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/26/cms-interestingengineering-179-1192-9452-1795662343.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=dbauBCGt-kQQisGAOel3Tg",
-      "contentSnippet": "Ủy ban Truyền thông Liên bang Mỹ (FCC) đã thông qua yêu cầu của SpaceX về \"chòm sao\" một triệu vệ tinh phục vụ trung tâm dữ liệu AI.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b03b9a521bec53a1",
-      "title_vi": "Bang Oregon buộc các trung tâm dữ liệu trí tuệ nhân tạo tự chi trả toàn bộ hạ tầng điện và chịu mức phụ phí đặc biệt",
-      "title_en": "Oregon Forces AI Data Centers to Fully Cover Electrical Infrastructure Costs and Pay Special Surcharges",
-      "summary_vi": [
-        "Ủy ban Tiện ích Công cộng bang Oregon đã ban hành phán quyết lịch sử yêu cầu các trung tâm dữ liệu mới phải tự chi trả hoàn toàn chi phí hạ tầng lưới điện phục vụ hoạt động từ ngày đầu năm hai nghìn không trăm hai mươi bảy.",
-        "Quy định mới này nhằm giảm bớt gánh nặng tài chính cho người dân địa phương khi các hệ thống máy chủ phục vụ trí tuệ nhân tạo tiêu thụ lượng điện năng khổng lồ và đối mặt nguy cơ bị cắt điện ưu tiên khi xảy ra tình trạng quá tải lưới điện.",
-        "Sự kiện này đánh dấu bước ngoặt lớn trong chính sách quản lý năng lượng toàn cầu, buộc các tập đoàn công nghệ lớn phải tính toán lại chiến lược đầu tư hạ tầng phần cứng và tối ưu hóa mức tiêu thụ năng lượng của các mô hình."
-      ],
-      "summary_en": [
-        "The Oregon Public Utility Commission issued a landmark ruling requiring new data centers to fully cover electrical infrastructure costs for their operations starting from January first, twenty twenty-seven.",
-        "This new regulation aims to ease financial burdens on local residents as artificial intelligence server systems consume massive amounts of power and face priority power cuts during grid overload situations.",
-        "This event marks a major turning point in global energy management policies, forcing major tech corporations to recalculate hardware infrastructure investment strategies and optimize energy consumption for models."
-      ],
-      "originalTitle": "Bang Oregon buộc các trung tâm dữ liệu AI phải tự trả toàn bộ chi phí hạ tầng điện, nộp phụ phí hỗ trợ hộ nghèo và bị cắt điện đầu tiên khi quá tải",
-      "url": "https://genk.vn/bang-oregon-buoc-cac-trung-tam-du-lieu-ai-phai-tu-tra-toan-bo-chi-phi-ha-tang-dien-nop-phu-phi-ho-tro-ho-ngheo-va-bi-cat-dien-dau-tien-khi-qua-tai-165261126081810366.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Data Center",
-        "Cloud Infrastructure",
-        "Energy Management",
-        "Tech Policy"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T01:18:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/26/avatar1795655878229-1795655880208707718243.jpg",
-      "contentSnippet": "Phán quyết công bố ngày 19-20/11/2026 của Ủy ban Tiện ích Công cộng bang Oregon buộc các trung tâm dữ liệu mới phải tự trả 100% chi phí hạ tầng điện, đóng phí hỗ trợ hộ nghèo từ ngày 1/1/2027.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "7c572de1c5afcab0",
-      "title_vi": "Trung Quốc quyết tâm tự chủ bán dẫn, thị trường tỷ dân ngày càng khó với Nvidia",
-      "title_en": "China's Push for Semiconductor Autonomy Makes the Billion-People Market Increasingly Difficult for Nvidia",
-      "summary_vi": [
-        "Trung Quốc đang đẩy mạnh chiến lược tự chủ sản xuất bán dẫn và thiết kế phần cứng trong bối cảnh vấp phải các lệnh kiểm soát xuất khẩu khắt khe từ phía chính phủ Mỹ.",
-        "Nvidia phải đối mặt với thử thách lớn khi các tập đoàn công nghệ nội địa ưu tiên sử dụng giải pháp chip AI tự phát triển thay vì các dòng sản phẩm bị hạn chế.",
-        "Xu hướng này đánh dấu sự chuyển dịch quan trọng trong chuỗi cung ứng phần cứng toàn cầu, buộc các hãng công nghệ lớn phải tái cấu trúc chiến lược kinh doanh dài hạn."
-      ],
-      "summary_en": [
-        "China is accelerating its semiconductor manufacturing and hardware design autonomy strategy amidst strict export control regulations imposed by the United States government.",
-        "Nvidia faces major challenges as domestic tech giants prioritize homegrown AI chip solutions over restricted product lineups in the local market.",
-        "This trend marks a critical shift in the global hardware supply chain, forcing major tech enterprises to restructure their long-term business strategies."
-      ],
-      "originalTitle": "Trung Quốc quyết tâm tự chủ bán dẫn, thị trường tỷ dân ngày càng khó với Nvidia",
-      "url": "https://genk.vn/trung-quoc-quyet-tam-tu-chu-ban-dan-thi-truong-ty-dan-ngay-cang-kho-voi-nvidia-165261126072135543.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Semiconductors",
-        "Nvidia",
-        "AI Chips",
-        "Hardware",
-        "China Tech"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T00:59:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/26/avatar1795580846790-17955808471191809852815-1795652465940849676893-23-0-709-1098-crop-1795652471836920192599.jpg",
-      "contentSnippet": "Bất chấp tín hiệu Mỹ có thể mở cửa cho chip Blackwell, cơ hội của Nvidia tại Trung Quốc đang ngày càng khó khăn. Khi Bắc Kinh dốc toàn lực tự chủ bán dẫn và chính Nvidia cũng đã chủ động gạch tên trung tâm dữ liệu nước này khỏi kế hoạch tăng trưởng.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "54e67f56863fdec1",
-      "title_vi": "Tính năng nhận diện khuôn mặt bằng trí tuệ nhân tạo của Google nay đã hỗ trợ camera thông minh giá rẻ của Walmart",
-      "title_en": "Now Google's Familiar Faces AI feature works on Walmart's $35 smart home camera too",
-      "summary_vi": [
-        "Một bản cập nhật mới từ hệ sinh thái Google Home mang tính năng nhận diện khuôn mặt quen thuộc lên dòng camera giám sát giá rẻ của Walmart với mức giá chỉ từ ba mươi lăm đô la.",
-        "Hệ thống yêu cầu người dùng phải đăng ký gói dịch vụ Google Home Premium để kích hoạt tính năng này cùng với công cụ điều khiển còi báo động an ninh từ xa ngay trên ứng dụng di động.",
-        "Việc mở rộng các tính năng trí tuệ nhân tạo cao cấp sang các thiết bị phần cứng giá rẻ giúp phổ biến hóa công nghệ bảo mật nhà thông minh cho đông đảo người tiêu dùng phổ thông hiện nay."
-      ],
-      "summary_en": [
-        "A recent update from the Google Home ecosystem brings familiar face recognition capabilities to budget surveillance cameras from Walmart starting at thirty-five dollars.",
-        "The system requires users to subscribe to the Google Home Premium plan to activate this feature alongside a remote security siren control tool directly within the mobile application.",
-        "Expanding advanced artificial intelligence features to budget hardware helps democratize smart home security technology for the general consumer market today."
-      ],
-      "originalTitle": "Now Google’s Familiar Faces AI feature works on Walmart’s $35 smart home camera too",
-      "url": "https://www.theverge.com/tech/1042938/google-home-familiar-faces-onn-cameras",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Artificial Intelligence",
-        "Smart Home",
-        "Google Home",
-        "Computer Vision",
-        "IoT Security"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-26T00:04:34.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23451196/acastro_220510_STK123_0002.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "A couple of Walmart's budget-friendly smart home cameras will be able to recognize people around your house now using Google's familiar face detection feature. A new Google Home update brings Familiar Faces support to the $35 Onn Outdoor Camera Plug-In and $77 Onn Floodlight Camera Hardwired. Howeve",
-      "authorName": "Stevie Bonifield",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "6d811805006c0ba6",
-      "title_vi": "Cách Apple giải bài toán ứng dụng cho dòng điện thoại iPhone Duo",
-      "title_en": "How Apple Solved the App Compatibility Challenge for iPhone Duo",
-      "summary_vi": [
-        "Dòng điện thoại iPhone Duo đang gia tăng mạnh mẽ số lượng ứng dụng tương thích nhờ vào chiến lược thiết kế chuẩn tỷ lệ khung hình độc đáo từ Apple.",
-        "Apple đã chủ động cung cấp bộ công cụ phát triển phần mềm toàn diện cho các lập trình viên kết hợp với việc siết chặt các quy định kiểm duyệt trên kho ứng dụng App Store.",
-        "Giải pháp này không chỉ giúp tối ưu hóa trải nghiệm người dùng trên thiết bị di động mà còn chuẩn hóa quy trình phát triển ứng dụng cho toàn bộ hệ sinh thái iOS."
-      ],
-      "summary_en": [
-        "The iPhone Duo smartphone line is rapidly increasing its compatible applications thanks to a unique aspect ratio design strategy implemented by Apple.",
-        "Apple proactively provided a comprehensive software development toolkit for programmers combined with stricter moderation regulations on the App Store.",
-        "This solution not only optimizes the user experience on mobile devices but also standardizes the application development process for the entire iOS ecosystem."
-      ],
-      "originalTitle": "Cách Apple giải bài toán ứng dụng cho iPhone Duo",
-      "url": "https://vnexpress.net/cach-apple-giai-bai-toan-ung-dung-cho-iphone-duo-5146198.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iOS",
-        "App Store",
-        "Mobile Development",
-        "iPhone Duo"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T23:27:10.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/25/a1-1795597972-4560-1795598124.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=33Oxoxt_jmBPojvgopBWdg",
-      "contentSnippet": "iPhone Duo tăng nhanh ứng dụng tương thích nhờ Apple thiết kế chuẩn tỷ lệ khung hình, cung cấp bộ công cụ cho lập trình viên và siết quy định trên App Store.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2798b32703562f5f",
-      "title_vi": "Tác nhân trí tuệ nhân tạo thiết kế kiến trúc bộ xử lý trung tâm từ con số không",
-      "title_en": "AI Agent Designs CPU Architecture Completely from Scratch",
-      "summary_vi": [
-        "Công ty Architect Labs đã sử dụng hệ thống trí tuệ nhân tạo tiên tiến để thiết kế và kiểm chứng thành công một bộ xử lý trung tâm đa năng mang tên Frostbite với tập lệnh hoàn toàn mới.",
-        "Mô hình trí tuệ nhân tạo hoạt động dựa trên phương pháp không có định kiến kiến trúc, tự động đọc tài liệu, phân tích điểm chuẩn, xây dựng mô hình bằng ngôn ngữ Python và đề xuất các ý tưởng tối ưu.",
-        "Bước đột phá này giúp giảm thiểu đáng kể diện tích chip và năng lượng tiêu thụ, mở ra triển vọng mới trong việc tối ưu hóa phần cứng và thúc đẩy sự phát triển của ngành công nghiệp bán dẫn."
-      ],
-      "summary_en": [
-        "Architect Labs utilized an advanced artificial intelligence system to successfully design and verify a versatile central processing unit named Frostbite featuring an entirely new instruction set.",
-        "The artificial intelligence model operates based on a zero architectural priors methodology, automatically reading documentation, analyzing benchmarks, building Python models, and proposing optimal ideas.",
-        "This technological breakthrough significantly reduces chip area and power consumption, opening new prospects for hardware optimization and driving the growth of the semiconductor industry."
-      ],
-      "originalTitle": "Tác nhân AI thiết kế kiến trúc CPU 'từ con số 0'",
-      "url": "https://vnexpress.net/tac-nhan-ai-thiet-ke-kien-truc-cpu-tu-con-so-0-5148262.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "CPU",
-        "Semiconductor",
-        "Hardware",
-        "Architect Labs"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T22:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/24/e6zgdhq5gtze5a3ypzpscr-jpg-179-2639-8298-1795456038.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=eVt_Vc8CS21KQc1HAEZm2A",
-      "contentSnippet": "Công ty Architect Labs cho biết tác nhân AI của họ đã \"thiết kế và kiểm chứng\" một CPU đa năng với tập lệnh mới được xây dựng từ đầu.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c91a30b4e6522b01",
-      "title_vi": "Bằng sáng chế nguồn cấp video AI tùy chỉnh của Google vẽ ra bức tranh ảm đạm cho tương lai ngành giải trí",
-      "title_en": "Google's patent for custom AI video feeds paints a bleak picture of entertainment's future",
-      "summary_vi": [
-        "Google đã nộp bằng sáng chế cho hệ thống My Channel nhằm tự động tạo ra các nguồn cấp dữ liệu video và quảng cáo cá nhân hóa dựa trên dữ liệu người dùng.",
-        "Hệ thống này sử dụng dữ liệu nhân khẩu học và lịch sử xem của người dùng để tạo ra các câu lệnh đầu vào cho mô hình ngôn ngữ lớn để tạo video AI.",
-        "Sự phát triển này làm dấy lên những lo ngại nghiêm trọng về tác động của công nghệ tạo sinh đối với tương lai của ngành giải trí và trải nghiệm người dùng."
-      ],
-      "summary_en": [
-        "Google filed a patent for a system called My Channel designed to automatically generate personalized video feeds and advertisements based on user data.",
-        "The system utilizes demographic data and viewing history to craft specific prompts fed into large language models for tailored AI video generation.",
-        "This development raises serious concerns regarding the impact of generative artificial intelligence technologies on the future of entertainment and user experience."
-      ],
-      "originalTitle": "Google’s patent for custom AI video feeds paints a bleak picture of entertainment’s future",
-      "url": "https://www.theverge.com/entertainment/1042221/google-my-channel-ai-video-patent",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "LLM",
-        "Google",
-        "Patents",
-        "Generative AI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T21:51:26.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Screenshot-2026-11-25-at-11.34.07-AM.png?quality=90&strip=all&crop=2.859375,3.7218027238494,93.788122558594,91.658221639303",
-      "contentSnippet": "Last year, Google filed a patent for a system called My Channel that's designed to create feeds filled with personalized, AI-generated videos and advertisements based on information the company knows about its users. The patent has been rejected, but unfortunately, Google might appeal or resubmit an",
-      "authorName": "Charles Pulliam-Moore",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d0f4230142583401",
-      "title_vi": "Phiên bản ngắn gọn hơn của quá trình xác minh GRH Lean từ công ty Anthropic",
-      "title_en": "Much shorter version of GRH Lean verification from Anthropic",
-      "summary_vi": [
-        "Công ty trí tuệ nhân tạo Anthropic vừa chính thức công bố một phiên bản rút gọn đáng kể cho quá trình xác minh mã nguồn toán học GRH Lean nhằm tối ưu hóa hiệu suất xử lý hệ thống.",
-        "Cải tiến kỹ thuật này tập trung vào việc tinh giản các định lý phức tạp, giúp các mô hình ngôn ngữ lớn kiểm tra tính đúng đắn của mã nguồn nhanh chóng và chính xác hơn rất nhiều.",
-        "Bước đột phá này đánh dấu một cột mốc quan trọng trong việc ứng dụng trí tuệ nhân tạo vào lĩnh vực kỹ thuật phần mềm hình thức, nâng cao độ tin cậy cho các hệ thống tự động."
-      ],
-      "summary_en": [
-        "Artificial intelligence company Anthropic has officially released a significantly shortened version of the GRH Lean mathematical verification process to optimize system processing performance.",
-        "This technical enhancement focuses on streamlining complex theorems, helping large language models verify software code correctness much faster and with significantly improved accuracy.",
-        "This breakthrough marks a major milestone in applying artificial intelligence to the field of formal software engineering, enhancing reliability for automated development systems."
-      ],
-      "originalTitle": "Much shorter version of GRH Lean verification from Anthropic",
-      "url": "https://github.com/lsernau/grh-lean",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Anthropic",
-        "AI",
-        "Lean",
-        "Formal Verification",
-        "Software Engineering"
-      ],
-      "hotScore": 82,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T21:48:10.000Z",
-      "contentSnippet": "Much shorter version of GRH Lean verification from Anthropic",
-      "authorName": "nb-t",
-      "upvotes": 249,
-      "commentsCount": 116
-    },
-    {
-      "id": "c38f09864b6b0af2",
-      "title_vi": "Sự chấn động trong giới toán học và trí tuệ nhân tạo khi AI liên tiếp giải quyết các bài toán thiên niên kỷ",
-      "title_en": "The shockwave in mathematics and artificial intelligence as AI continuously solves millennium problems",
-      "summary_vi": [
-        "Cộng đồng khoa học máy tính đang trải qua những cú sốc lớn khi các hệ thống trí tuệ nhân tạo từ OpenAI và Anthropic liên tục công bố các chứng minh mang tính lịch sử cho các bài toán hóc búa.",
-        "Các mô hình AI không chỉ giải quyết thành công giả thuyết Riemann mà còn đưa ra các chứng minh toán học phức tạp về số mũ nhân ma trận và giới hạn cổng tuyến tính trong thuật toán.",
-        "Bước đột phá này đánh dấu một bước chuyển mình mang tính lịch sử của công nghệ trí tuệ nhân tạo, mở ra kỷ nguyên mới trong việc ứng dụng AI để giải quyết các bài toán khoa học cơ bản."
-      ],
-      "summary_en": [
-        "The computer science community is experiencing massive shocks as artificial intelligence systems from OpenAI and Anthropic continuously publish historical proofs for complex mathematical problems.",
-        "AI models have successfully solved the Riemann hypothesis and provided complex mathematical proofs regarding matrix multiplication exponents and linear gate limits in algorithms.",
-        "This breakthrough marks a historical transformation of artificial intelligence technology, opening a new era in applying AI to solve fundamental scientific problems."
-      ],
-      "originalTitle": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
-      "url": "https://scottaaronson.blog/?p=10379",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Machine Learning",
-        "Algorithms",
-        "Mathematics",
-        "OpenAI"
-      ],
-      "hotScore": 90,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T19:11:27.000Z",
-      "contentSnippet": "Last night, we had friends and colleagues over for dinner. We were still trying to process OpenAI’s and Anthropic’s proofs of VP ≠ VNP—hot on the heels, obviously, of the Alpöge/Anthropic proof of the Riemann Hypothesis, which already feels like last week’s news. But then before dessert was served, ",
-      "authorName": "Kotlopou",
-      "upvotes": 867,
-      "commentsCount": 715
-    },
-    {
-      "id": "623c00cc4ae87af5",
-      "title_vi": "Bẫy chi phí AWS số 15: Tính năng S3 Versioning thiếu Lifecycle Rule khiến một gigabyte dữ liệu phình to thành tám phẩy sáu terabyte",
-      "title_en": "AWS Cost Trap #15: Missing S3 Lifecycle Rule for Versioning Blows Up One Gigabyte of Data into Eight Point Six Terabytes",
-      "summary_vi": [
-        "Bài viết phân tích một trường hợp thực tế khi dữ liệu lưu trữ trên Amazon S3 tăng phi mã từ một gigabyte ban đầu lên tới tám phẩy sáu terabyte chỉ vì bật tính năng quản lý phiên bản.",
-        "Nguyên nhân cốt lõi là do người dùng quên cấu hình quy tắc vòng đời dữ liệu, dẫn đến việc các phiên bản cũ và dữ liệu đã xóa âm thầm tích tụ và gánh chịu chi phí lưu trữ không cần thiết.",
-        "Bài học kinh nghiệm xương máu cho các kỹ sư DevOps là luôn phải thiết lập chính sách vòng đời tự động xóa hoặc chuyển tầng lưu trữ đối với các S3 bucket có bật tính năng versioning."
-      ],
-      "summary_en": [
-        "The article analyzes a real world case where storage data on Amazon S3 skyrocketed from an initial one gigabyte to eight point six terabytes simply due to enabling the versioning feature.",
-        "The root cause is that users forgot to configure data lifecycle rules, leading to old versions and deleted data silently accumulating and incurring unnecessary storage costs every single month.",
-        "A crucial lesson for DevOps engineers is to always establish automated lifecycle policies to delete or transition storage tiers for S3 buckets that have versioning enabled."
-      ],
-      "originalTitle": "Bẫy chi phí AWS #15: S3 versioning thiếu lifecycle rule, 1 GB dữ liệu phình thành 8,6 TB",
-      "url": "https://viblo.asia/p/bay-chi-phi-aws-15-s3-versioning-thieu-lifecycle-rule-1-gb-du-lieu-phinh-thanh-86-tb-ym400bqW491",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "AWS",
-        "S3",
-        "DevOps",
-        "Cloud Storage",
-        "Cost Optimization"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T19:00:00.000Z",
-      "contentSnippet": "Dữ liệu thật chỉ có 1 GB. Nhưng bucket S3 chứa tới 8,6 TB, tốn khoảng $199/tháng, và con số đó vẫn đang tăng mỗi ngày. Thủ phạm là versioning, một tí...",
-      "authorName": "Dream",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "6b84cd9a834e497f",
-      "title_vi": "Sự cố an ninh mạng tại nền tảng quản lý mật khẩu 1Password",
-      "title_en": "1Password Security Incident",
-      "summary_vi": [
-        "Vào ngày 19 tháng 11 năm 2026, 1Password phát hiện một kẻ tấn công đã xâm nhập vào tài khoản GitHub của nhân viên, từ đó truy cập trái phép vào mã nguồn và đẩy mã độc vào các dịch vụ phụ trợ của hệ thống.",
-        "Kẻ tấn công đã khai thác quyền truy cập để tải xuống dữ liệu hành chính bao gồm tên, email khách hàng và các thông tin siêu dữ liệu không nhạy cảm, đồng thời xâm nhập vào hệ thống CI/CD để đánh cắp mã nguồn nội bộ.",
-        "Dù không có dữ liệu trong kho lưu trữ mật khẩu khách hàng bị ảnh hưởng, sự cố này là bài học đắt giá về việc bảo mật tài khoản GitHub cá nhân và quản lý quyền truy cập trong quy trình phát triển phần mềm hiện đại."
-      ],
-      "summary_en": [
-        "On November 19, 2026, 1Password identified that an attacker compromised an employee's GitHub account, allowing unauthorized access to source code and the injection of malicious code into backend services within their production environment.",
-        "The intruder successfully exfiltrated administrative data, including customer names and email addresses, while also gaining access to CI/CD pipelines to copy private source code and infrastructure-related credentials, necessitating a full rotation of exposed secrets.",
-        "While customer vault contents remained secure and uncompromised, this incident highlights critical vulnerabilities in developer account security and the importance of robust access control policies within software development lifecycles and CI/CD infrastructure."
-      ],
-      "originalTitle": "1Password Security Incident",
-      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "GitHub",
-        "CI/CD",
-        "DataBreach",
-        "1Password"
-      ],
-      "hotScore": 90,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T17:18:26.000Z",
-      "contentSnippet": "On November 19, 2026, 1Password began investigating indications that an attacker gained access to an employee’s corporate GitHub account. The actor used the account to access source code and push malicious code to backend services, which downloaded administrative data pertaining to our customers. Th",
-      "authorName": "lxhrstn",
-      "upvotes": 1116,
-      "commentsCount": 482
-    },
-    {
-      "id": "9d02139226c69a5c",
-      "title_vi": "Nhóm kỹ sư Việt Nam được Binance chọn đánh giá bảo mật sau vụ tấn công hàng tỷ USD",
-      "title_en": "Vietnamese engineering team chosen by Binance for security assessment following billion-dollar hack",
-      "summary_vi": [
-        "Công ty an ninh mạng Verichains từ Việt Nam đã vinh dự được sàn giao dịch tiền mã hóa hàng đầu Binance lựa chọn phối hợp cùng các đơn vị quốc tế danh tiếng như Mandiant và SlowMist để thực hiện đánh giá toàn diện hệ thống sau sự cố tấn công nghiêm trọng.",
-        "Quy trình kiểm tra bảo mật đòi hỏi phân tích sâu về mã nguồn hợp đồng thông minh, cấu trúc kiến trúc blockchain, cơ chế đồng thuận và các lỗ hổng tiềm ẩn nhằm ngăn chặn triệt để nguy cơ thất thoát tài sản kỹ thuật số trong tương lai.",
-        "Sự kiện này đánh dấu mốc son quan trọng khi năng lực chuyên môn của các kỹ sư bảo mật Việt Nam được công nhận trên trường quốc tế, khẳng định uy tín và tiêu chuẩn kỹ thuật cao trong lĩnh vực an toàn thông tin blockchain toàn cầu."
-      ],
-      "summary_en": [
-        "Vietnamese cybersecurity firm Verichains has been selected by leading cryptocurrency exchange Binance to collaborate with renowned international units Mandiant and SlowMist to conduct a comprehensive system assessment following a major security incident.",
-        "The security auditing process requires deep analysis of smart contract source codes, blockchain architecture structures, consensus mechanisms, and potential vulnerabilities to completely prevent the risk of digital asset loss in the future.",
-        "This milestone highlights the growing global recognition of Vietnamese security engineers' professional capabilities, establishing high credibility and technical standards within the worldwide blockchain cybersecurity landscape."
-      ],
-      "originalTitle": "Nhóm kỹ sư Việt được Binance chọn đánh giá bảo mật sau vụ hack tỷ USD",
-      "url": "https://vnexpress.net/nhom-ky-su-viet-duoc-binance-chon-danh-gia-bao-mat-sau-vu-hack-ty-usd-5148905.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Blockchain",
-        "Smart Contract",
-        "Binance",
-        "Verichains"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T16:38:43.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/25/wm1-wm1-img20250801113118-17956220-2562-8722-1795622531.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=xA1i9Y9tpRDaupS8-805ew",
-      "contentSnippet": "Verichains, doanh nghiệp an ninh mạng Việt Nam, được Binance chọn cùng Mandiant của Google và SlowMist đánh giá hệ thống, sau vụ tấn công khiến sàn thiệt hại hàng tỷ USD.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "927dd6b10beb1b95",
-      "title_vi": "Không có gì cung cấp cái nhìn đầy đủ về hộp sạc và tai nghe AI ​​của nó",
-      "title_en": "Nothing offers a full look at its AI earbuds and charging case",
-      "summary_vi": [
-        "Không có gì thể hiện cái nhìn chi tiết hơn nhiều về tai nghe nhét tai AI sắp ra mắt trước khi phát hành vào ngày 8 tháng 12.",
-        "Tai nghe Ear Note có thể ghi âm cuộc gọi của bạn trong khi hộp sạc có thể ghi âm, phiên âm và tóm tắt cuộc trò chuyện của bạn.",
-        "Giống như Ear 3, hộp đựng micrô của Ear Note đi kèm nút \"Talk\" mà bạn có thể sử dụng để ghi âm giọng nói của chính mình."
-      ],
-      "summary_en": [
-        "Nothing is showing off a much more detailed look at its upcoming AI earbuds ahead of their December 8th release.",
-        "The Ear Note buds can record your calls, while their charging case can record, transcribe, and summarize your conversations.",
-        "Like the Ear 3, the Ear Note's microphone-equipped case comes with a \"Talk\" button that you can use to record your own voice."
-      ],
-      "originalTitle": "Nothing offers a full look at its AI earbuds and charging case",
-      "url": "https://www.theverge.com/gadgets/1042162/nothing-ear-note-ai-earbuds-reveal",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "MachineLearning"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-11-25T16:00:59.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/ear-note-nothing.jpeg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Nothing is showing off a much more detailed look at its upcoming AI earbuds ahead of their December 8th release. The Ear Note buds can record your calls, while their charging case can record, transcribe, and summarize your conversations. Like the Ear 3, the Ear Note's microphone-equipped case comes ",
-      "authorName": "Emma Roth",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8309588c20e1138e",
-      "title_vi": "Amazon đang thảo luận để chấm dứt lệnh cấm tác nhân AI Muse mua sắm trên nền tảng thương mại điện tử của mình",
-      "title_en": "Amazon is reportedly in talks to end Muse AI shopping block",
-      "summary_vi": [
-        "Amazon đã tiến hành các cuộc đàm phán quan trọng nhằm xem xét khả năng cho phép tác nhân trí tuệ nhân tạo Muse của Meta tham gia mua sắm trực tiếp trên nền tảng chợ điện tử của hãng.",
-        "Trọng tâm của các phiên thảo luận xoay quanh việc kiểm soát chất lượng kết quả tìm kiếm sản phẩm do hệ thống AI đề xuất và bài toán cân đối nguồn doanh thu từ quảng cáo trực tuyến.",
-        "Sự kiện này đánh dấu bước dịch chuyển quan trọng trong việc tích hợp các tác nhân thông minh tự động vào hệ sinh thái thương mại điện tử quy mô lớn, đặt ra nhiều thách thức mới cho các kỹ sư phát triển."
-      ],
-      "summary_en": [
-        "Amazon has held significant discussions regarding the possibility of allowing Meta's Muse artificial intelligence agent to shop directly within its online marketplace platform.",
-        "The core focus of these negotiations centers on controlling the quality of product search results generated by AI systems and balancing revenue streams from online advertisements.",
-        "This development marks a crucial shift in integrating autonomous intelligent agents into large-scale ecommerce ecosystems, presenting new engineering challenges for developers."
-      ],
-      "originalTitle": "Amazon is reportedly in talks to end Muse AI shopping block",
-      "url": "https://www.theverge.com/tech/1042071/meta-amazon-muse-ai-shopping-discussions",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Meta",
-        "Amazon",
-        "Ecommerce",
-        "Machine Learning"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T14:12:33.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKB394_MUSE_AI_CVIRGINIA_D.png?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Amazon has held talks about letting Meta's Muse AI agent shop on its online marketplace, according to a report from Fortune. The discussions, which could end Amazon's block on Muse, reportedly center on the kinds of products the AI agent recommends and the potential impact on the ecommerce giant's a",
-      "authorName": "Emma Roth",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b831dbeefa036a18",
-      "title_vi": "Máy đọc sách điện tử X4 Classic bỏ túi của Xteink giảm xuống chỉ còn 55 USD cho Thứ Sáu Đen",
-      "title_en": "Xteink’s pocketable X4 Classic e-reader is down to just $55 for Black Friday",
-      "summary_vi": [
-        "Không có gì đáng ngạc nhiên khi chúng tôi đã thấy một số ưu đãi Thứ Sáu Đen hấp dẫn trên nhiều loại thiết bị đọc sách điện tử.",
-        "Mọi thứ từ Kobo Libra Color đến Kindle Paperwhite thế hệ mới nhất đều đang được giảm giá, nhưng nếu bạn đang tìm kiếm thứ gì đó rẻ hơn nhiều - hoặc nhỏ hơn đáng kể - thì Xteink X4 Classic nằm trong một đẳng cấp riêng.",
-        "Rất may, máy đọc sách điện tử nhỏ bé này đã giảm xuống mức thấp mới là 54,87 USD (giảm giá 55 USD) tại Amazon, khiến nó trở thành một lựa chọn thay thế đặc biệt hợp lý cho Kindle mới nhất của Amazon."
-      ],
-      "summary_en": [
-        "Unsurprisingly, we’re already seeing some solid Black Friday deals on a wide variety of e-readers.",
-        "Everything from the Kobo Libra Colour to last-gen Kindle Paperwhite is on sale, but if you’re looking for something much cheaper — or considerably smaller — the Xteink X4 Classic is in a league of its own.",
-        "Thankfully, the tiny e-reader is down to a new low of $54.87 ($55 off) at Amazon, making it an especially affordable alternative to Amazon’s latest Kindle."
-      ],
-      "originalTitle": "Xteink’s pocketable X4 Classic e-reader is down to just $55 for Black Friday",
-      "url": "https://www.theverge.com/gadgets/1040178/xteink-x4-classic-e-reader-black-friday-2026-deal-sale",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Mobile & Web",
-      "tags": [
-        "WebDev",
-        "Mobile"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 8,
-      "publishedAt": "2026-11-25T14:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/xteink1.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Unsurprisingly, we’re already seeing some solid Black Friday deals on a wide variety of e-readers. Everything from the Kobo Libra Colour to last-gen Kindle Paperwhite is on sale, but if you’re looking for something much cheaper — or considerably smaller — the Xteink X4 Classic is in a league of its ",
-      "authorName": "Sheena Vasani",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8c314340047bdb7d",
-      "title_vi": "Xiaomi quý 3/2026: Lợi nhuận giảm 68,4% và sản lượng smartphone giảm mạnh",
-      "title_en": "Xiaomi Q3 2026: Profit Drops by 68.4% and Smartphone Shipments Decline Sharply",
-      "summary_vi": [
-        "Hãng công nghệ Xiaomi vừa chính thức công bố báo cáo tài chính quý 3 năm 2026 với những con số đi xuống đáng kể về cả lợi nhuận thuần lẫn doanh số thiết bị di động.",
-        "Cụ thể, lợi nhuận trong kỳ ghi nhận mức sụt giảm mạnh lên tới 68,4% so với cùng kỳ năm ngoái, trong khi sản lượng xuất xưởng smartphone cũng giảm 29,1% xuống còn 30,7 triệu máy.",
-        "Sự sụt giảm này phản ánh những thách thức lớn mà các nhà sản xuất phần cứng di động đang phải đối mặt trong việc duy trì biên lợi nhuận giữa bối cảnh cạnh tranh khốc liệt."
-      ],
-      "summary_en": [
-        "Technology giant Xiaomi has officially released its financial report for the third quarter of 2026, revealing significant declines in both net profit and mobile device sales.",
-        "Specifically, quarterly profit recorded a sharp drop of 68.4% year-over-year, while smartphone shipments also decreased by 29.1% to 30.7 million units.",
-        "This downward trend reflects major challenges that mobile hardware manufacturers face in maintaining profit margins amidst fierce market competition."
-      ],
-      "originalTitle": "Xiaomi quý 3/2026: lợi nhuận giảm 68,4%, xuất xưởng smartphone giảm 29,1%",
-      "url": "https://tinhte.vn/thread/xiaomi-quy-3-2026-loi-nhuan-giam-68-4-xuat-xuong-smartphone-giam-29-1.4195579/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Xiaomi",
-        "Smartphone",
-        "Mobile Hardware",
-        "Tech Business"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-11-25T09:44:33.000Z",
-      "contentSnippet": "Xiaomi vừa công bố kết quả quý 3/2026: lợi nhuận trong kỳ giảm 68,4% so với cùng kỳ, còn 3.876,3 triệu nhân dân tệ (khoảng 15,24 nghìn tỷ đồng). Xuất xưởng smartphone giảm 29,1%, còn 30,7 triệu...",
-      "authorName": "TinhteUpdate",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "64dd8a34429626f0",
-      "title_vi": "Dịch vụ nhạc trực tuyến Tidal cấm hoàn toàn nhạc tạo bởi trí tuệ nhân tạo",
-      "title_en": "Music Streaming Service Tidal Bans Purely AI-Generated Tracks",
-      "summary_vi": [
-        "Dịch vụ phát nhạc trực tuyến Tidal chính thức thông báo sẽ gỡ bỏ toàn bộ các ca khúc được tạo ra hoàn toàn bằng trí tuệ nhân tạo bắt đầu từ ngày 9 tháng 12 tới đây.",
-        "Động thái này diễn ra trong bối cảnh các nền tảng phát nhạc lớn như Apple Music và Spotify đang tích cực tìm kiếm các giải pháp kỹ thuật để đối phó với làn sóng rác công nghệ.",
-        "Quyết định này đặt ra tiêu chuẩn mới về bản quyền và chất lượng nội dung số, buộc các kỹ sư phần mềm phải phát triển thuật toán phát hiện nội dung giả mạo chính xác hơn."
-      ],
-      "summary_en": [
-        "Music streaming service Tidal has officially announced it will remove all tracks created entirely by artificial intelligence starting from December 9th.",
-        "This move comes as major music platforms like Apple Music and Spotify are actively seeking technical solutions to combat the wave of low-quality AI spam.",
-        "This decision sets a new standard for digital copyright and content quality, forcing software engineers to develop more accurate content detection algorithms."
-      ],
-      "originalTitle": "Dịch vụ nhạc trực tuyến Tidal cấm nhạc AI",
-      "url": "https://vnexpress.net/dich-vu-nhac-truc-tuyen-tidal-cam-nhac-ai-5148751.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Streaming",
-        "Copyright",
-        "Machine Learning"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T09:06:40.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/25/img-1762134911628-1fdd1289fc69-7513-9632-1795592754.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=MDBLX6aJMAkf9CesS4Mr7g",
-      "contentSnippet": "Dịch vụ nhạc trực tuyến Tidal sẽ gỡ bỏ toàn bộ ca khúc tạo hoàn toàn bằng AI từ ngày 9/12 trong khi Apple Music, Spotify đang tìm cách đối phó làn sóng \"rác AI\".",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4041fbb39e974fc8",
-      "title_vi": "Cái giá phải trả cho niềm đam mê công nghệ",
-      "title_en": "The Price You Pay for Passion",
-      "summary_vi": [
-        "Bài viết chia sẻ câu chuyện cá nhân của một kỹ sư công nghệ luôn tràn đầy nhiệt huyết với việc viết blog, xây dựng bản demo và thử nghiệm các xu hướng mới thay vì chỉ nghỉ ngơi sau giờ làm.",
-        "Tác giả bày tỏ sự hứng thú đặc biệt với các mô hình trí tuệ nhân tạo tác nhân, việc chạy các mô hình cục bộ và khám phá các tiêu chuẩn kỹ thuật mới nổi trong ngành phát triển phần mềm.",
-        "Câu chuyện mang đến bài học cân bằng giữa niềm đam mê coding cuồng nhiệt và những công việc thường nhật bị bỏ bê, giúp các lập sư định hướng tốt hơn cho sự nghiệp của mình."
-      ],
-      "summary_en": [
-        "The article shares a personal story of a tech engineer full of passion for blogging, building demos, and experimenting with new trends instead of just resting after work hours.",
-        "The author expresses special excitement about agentic AI models, running local models, and exploring emerging technical standards within the software development industry.",
-        "The narrative offers valuable lessons on balancing intense coding passion with neglected daily chores, helping software engineers better navigate their long-term career paths."
-      ],
-      "originalTitle": "The Price You Pay for Passion",
-      "url": "https://dev.to/thethirdcup/the-price-you-pay-for-passion-3h5l",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Agentic AI",
-        "Software Engineering",
-        "Tech Culture"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T08:29:06.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsuu2z2kaiuwwc5iavas8.png",
-      "contentSnippet": "Over the past three weeks, I've written three rather demanding articles. I still want to push a...",
-      "authorName": "Sylwia Laskowska",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3535771%2Fe22860d5-274b-43c9-819b-56b162e5bd5a.jpeg",
-      "upvotes": 93,
-      "commentsCount": 50
-    },
-    {
-      "id": "6539d4141fc6262f",
-      "title_vi": "Bẫy chi phí AWS: Hàng trăm triệu tệp nhỏ trên S3 gây lãng phí lớn tiền yêu cầu PUT",
-      "title_en": "AWS Cost Trap: Hundreds of Millions of Small Files on S3 Causing Massive PUT Request Expenses",
-      "summary_vi": [
-        "Bài viết phân tích một cạm bẫy chi phí phổ biến trên nền tảng đám mây AWS khi hệ thống lưu trữ hàng trăm triệu tệp tin có kích thước rất nhỏ trên dịch vụ S3.",
-        "Mặc dù chi phí lưu trữ thực tế chỉ vỏn vẹn hai mươi ba đô la, tổng hóa đơn thanh toán lại lên tới hơn năm trăm đô la do chi phí phát sinh từ các yêu cầu ghi dữ liệu PUT.",
-        "Kỹ sư và nhà phát triển cần đặc biệt lưu ý tối ưu hóa kiến trúc lưu trữ, gộp nhóm dữ liệu hoặc sử dụng chiến lược nén tệp để tránh rơi vào bẫy chi phí tương tự."
-      ],
-      "summary_en": [
-        "This article analyzes a common cloud cost trap on the AWS platform when systems store hundreds of millions of very small files on the S3 service.",
-        "Although the actual storage cost was only twenty-three dollars, the total monthly bill reached over five hundred dollars due to expenses generated by numerous PUT data write requests.",
-        "Engineers and developers must pay close attention to optimizing storage architecture, batching data, or using file compression strategies to avoid falling into similar financial pitfalls."
-      ],
-      "originalTitle": "Bẫy chi phí AWS #14: Hàng trăm triệu file nhỏ trên S3: $500 tiền PUT, $23 tiền lưu",
-      "url": "https://viblo.asia/p/bay-chi-phi-aws-14-hang-tram-trieu-file-nho-tren-s3-500-tien-put-23-tien-luu-AY4qQqXy4Pw",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "AWS",
-        "S3",
-        "Cloud Cost",
-        "DevOps",
-        "Storage Optimization"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "contentSnippet": "Tiền lưu trữ S3 chỉ $23, nhưng tổng hóa đơn S3 là $523. Năm trăm đô kia không đến từ dung lượng, mà từ hàng trăm triệu file nhỏ xíu. Đây là bẫy mình ...",
-      "authorName": "Dream",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a6ca07554204976e",
-      "title_vi": "Đồng bộ hóa dữ liệu trong Go Backend với sync.Mutex và sync.RWMutex",
-      "title_en": "Data Synchronization in Go Backend Using sync.Mutex and sync.RWMutex",
-      "summary_vi": [
-        "Bài viết tiếp tục chuỗi series về lập trình Go backend với trọng tâm giải quyết vấn đề tranh chấp dữ liệu nghiêm trọng xuất hiện khi nhiều tiến trình con cùng truy cập và ghi đè một biến chung.",
-        "Tác giả đi sâu phân tích cơ chế hoạt động thực tế của hai cấu trúc đồng bộ hóa cốt lõi trong ngôn ngữ lập trình Go là sync.Mutex và sync.RWMutex nhằm kiểm soát hiệu quả quyền truy cập.",
-        "Kiến thức này mang lại giá trị thực tiễn cao giúp các kỹ sư phần mềm xây dựng hệ thống backend hiệu năng cao, đảm bảo an toàn luồng dữ liệu và tránh lỗi hệ thống trong môi trường sản xuất."
-      ],
-      "summary_en": [
-        "The article continues the Go backend programming series focusing on resolving severe data race conditions that occur when multiple concurrent goroutines simultaneously access and overwrite a shared variable.",
-        "The author deeply analyzes the practical operational mechanisms of two core synchronization primitives in the Go programming language which are sync.Mutex and sync.RWMutex for effective access control.",
-        "This knowledge provides high practical value helping software engineers build high-performance backend systems ensuring thread safety for data and preventing critical system errors in production environments."
-      ],
-      "originalTitle": "Series Go Backend - Data synchronization với sync.Mutex và sync.RWMutex",
-      "url": "https://viblo.asia/p/series-go-backend-data-synchronization-voi-syncmutex-va-syncrwmutex-kNLr3npbVgA",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Go",
-        "Concurrency",
-        "Backend",
-        "Mutex",
-        "Software Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-11-25T06:59:40.000Z",
-      "contentSnippet": "Ở bài trước, chúng ta đã chứng kiến sự tàn phá của Race Condition khi nhiều Goroutines cùng \"tranh giành\" ghi đè lên một biến views. Để giải quyết tri...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "035782806a597795",
-      "title_vi": "Series Go Backend: Tranh chấp dữ liệu và cách phát hiện với công cụ go run race",
-      "title_en": "Go Backend Series: Race Conditions and How to Detect Them with go run race",
-      "summary_vi": [
-        "Trong lập trình đồng thời, hiện tượng tranh chấp dữ liệu hay race condition luôn là một trong những thách thức lớn nhất đối với các kỹ sư backend, gây ra những lỗi vô cùng khó tái hiện trong môi trường sản xuất thực tế.",
-        "Bài viết chi tiết phân tích cách thức hoạt động của cơ chế đồng thời trong ngôn ngữ lập trình Go, đồng thời hướng dẫn lập trình viên sử dụng cờ lệnh go run race để chủ động phát hiện lỗi sớm từ giai đoạn phát triển.",
-        "Việc nắm vững kỹ thuật kiểm tra tranh chấp dữ liệu giúp nâng cao độ ổn định cho hệ thống phần mềm, giảm thiểu rủi ro sập ứng dụng và mang lại giá trị thiết thực cho các kỹ sư xây dựng hệ thống quy mô lớn."
-      ],
-      "summary_en": [
-        "In concurrent programming, race conditions remain one of the most challenging obstacles for backend engineers, often resulting in elusive bugs that are extremely difficult to reproduce in production environments.",
-        "This article provides an in-depth analysis of concurrency mechanisms in the Go programming language while guiding developers on utilizing the go run race flag to proactively detect errors early during development.",
-        "Mastering data race detection techniques significantly improves software system stability, minimizes application crash risks, and delivers substantial practical value for engineers building large-scale systems."
-      ],
-      "originalTitle": "Series Go Backend: Race Conditions và cách phát hiện với go run -race",
-      "url": "https://viblo.asia/p/series-go-backend-race-conditions-va-cach-phat-hien-voi-go-run-race-pPLkNb8dJRZ",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Go",
-        "Concurrency",
-        "Backend",
-        "Software Engineering",
-        "Debugging"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-11-25T06:59:34.000Z",
-      "contentSnippet": "Trong lập trình đồng thời (Concurrency), \"Race Condition\" (Tranh chấp dữ liệu) là cơn ác mộng đáng sợ nhất. Nó sinh ra những con bug thoắt ẩn thoắt hi...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d43ca21e6f2bedd3",
-      "title_vi": "Loạt bài Go Backend: Câu lệnh Select và Kỹ thuật Ghép kênh các Channel",
-      "title_en": "Go Backend Series: Select Statement and Channel Multiplexing Techniques",
-      "summary_vi": [
-        "Trong quá trình xây dựng các hệ thống phân tán hiện đại, các dịch vụ nhỏ thường phải đồng thời lắng nghe dữ liệu từ nhiều nguồn khác nhau như hàng đợi tin nhắn hoặc cơ sở dữ liệu.",
-        "Bài viết phân tích chi tiết cơ chế hoạt động của câu lệnh select trong ngôn ngữ lập trình Go, giúp lập trình viên quản lý đồng thời nhiều kênh giao tiếp một cách hiệu quả và an toàn.",
-        "Kiến thức này cung cấp giải pháp tối ưu hóa hiệu suất xử lý bất đồng bộ, giúp các kỹ sư xây dựng hệ thống backend chịu tải cao và giảm thiểu tình trạng nghẽn cổ chai."
-      ],
-      "summary_en": [
-        "During the development of modern distributed systems, microservices frequently need to listen for incoming data streams from multiple external sources such as message queues and databases simultaneously.",
-        "The article provides an in-depth analysis of the select statement mechanism in the Go programming language, enabling developers to manage multiple communication channels concurrently with high efficiency and safety.",
-        "This technical knowledge offers an optimal solution for asynchronous processing performance, empowering engineers to build highly scalable backend systems and eliminate potential bottlenecks."
-      ],
-      "originalTitle": "Series Go Backend: Select Statement - Multiplexing channels",
-      "url": "https://viblo.asia/p/series-go-backend-select-statement-multiplexing-channels-Nj4vgG5xJ6r",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Go",
-        "Backend",
-        "Concurrency",
-        "Microservices",
-        "Channels"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-11-25T06:59:26.000Z",
-      "contentSnippet": "Khi làm việc với các hệ thống phân tán, một Microservice thường không chỉ lắng nghe từ một nguồn duy nhất. Nó có thể phải đợi dữ liệu từ Kafka (qua Ch...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "58fc789f39b9ecd3",
-      "title_vi": "Máy chủ trí tuệ nhân tạo tăng giá đến 45 phần trăm dù đã ký hợp đồng",
-      "title_en": "AI servers surge in price by up to 45 percent despite signed contracts",
-      "summary_vi": [
-        "Tình trạng thiếu hụt nguồn cung bộ nhớ DRAM trên thị trường toàn cầu đã đẩy chi phí sản xuất máy chủ chuyên dụng cho trí tuệ nhân tạo tăng cao đột biến, khiến nhiều doanh nghiệp mua sắm phải đối mặt với áp lực tài chính lớn.",
-        "Sự gia tăng mạnh mẽ về nhu cầu tính toán hiệu năng cao cùng những ràng buộc trong chuỗi cung ứng linh kiện phần cứng đã làm cho chi phí phần cứng liên quan đến dung lượng RAM tăng gấp ba lần so với thời điểm trước đó.",
-        "Biến động giá cả này buộc các nhà quản lý hạ tầng và kiến trúc sư hệ thống phải xem xét lại chiến lược phân bổ nguồn lực, tối ưu hóa phần mềm và dự trù ngân sách cho việc mở rộng các trung tâm dữ liệu trong tương lai."
-      ],
-      "summary_en": [
-        "The severe shortage of DRAM memory supply in the global market has driven up the manufacturing costs of specialized artificial intelligence servers, forcing many enterprise buyers to face significant financial pressures.",
-        "The sharp increase in demand for high-performance computing and hardware supply chain constraints have caused hardware costs related to RAM capacity to triple compared to previous baseline levels.",
-        "These price fluctuations force infrastructure managers and system architects to reconsider their resource allocation strategies, software optimization techniques, and budget planning for future data center expansions."
-      ],
-      "originalTitle": "Máy chủ AI tăng giá đến 45% dù đã ký hợp đồng",
-      "url": "https://vnexpress.net/may-chu-ai-tang-gia-den-45-du-da-ky-hop-dong-5148227.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "AI",
-        "Hardware",
-        "DRAM",
-        "Cloud Infrastructure",
-        "Supply Chain"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T03:32:19.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/23/fpt-1795441410-1420-1795441453.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=2HrmrTrKYr4wFkoqYJWRhg",
-      "contentSnippet": "Tình trạng thiếu hụt DRAM khiến chi phí của máy chủ thiên về dung lượng RAM tăng gấp ba lần, buộc nhiều bên mua phải chấp nhận đội giá hàng chục phần trăm.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e78d0e55927e6a3d",
-      "title_vi": "Nhóm mã độc tống tiền The Gentlemen đe dọa Nvidia và lên lịch công bố dữ liệu mật",
-      "title_en": "Ransomware Group The Gentlemen Targets Nvidia and Threatens Data Leak",
-      "summary_vi": [
-        "Tập đoàn bán dẫn Nvidia đang khẩn trương tiến hành một cuộc điều tra bảo mật toàn diện sau khi trở thành mục tiêu tấn công mới nhất của băng nhóm mã độc tống tiền The Gentlemen.",
-        "Băng nhóm này đã đăng tải tên của Nvidia lên trang web đen chuyên dụng cùng với một đồng hồ đếm ngược kỹ thuật số, đặt ra thời hạn chót đến ngày 28 tháng 11 để phát tán dữ liệu nội bộ.",
-        "Sự việc gióng lên hồi chuông cảnh báo về năng lực phòng thủ của các hãng công nghệ lớn trước nguy cơ rò rỉ mã nguồn và sở hữu trí tuệ từ các cuộc tấn công mạng có tổ chức."
-      ],
-      "summary_en": [
-        "Semiconductor giant Nvidia is urgently conducting a comprehensive security investigation after becoming the latest target of the notorious ransomware group known as The Gentlemen.",
-        "The threat group has published Nvidia's name on their dark web leak site accompanied by a digital countdown timer, setting a strict deadline of November 28 for the potential data dump.",
-        "This incident serves as a critical wake-up call regarding the defensive capabilities of major tech enterprises against organized cyber attacks targeting source code and intellectual property."
-      ],
-      "originalTitle": "Nhóm hacker tống tiền The Gentlemen gọi tên Nvidia, dọa công bố dữ liệu vào ngày 28/11",
-      "url": "https://genk.vn/nhom-hacker-tong-tien-the-gentlemen-goi-ten-nvidia-doa-cong-bo-du-lieu-vao-ngay-28-11-165261125081305633.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Ransomware",
-        "Data Breach",
-        "Nvidia",
-        "InfoSec"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T01:39:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/11/25/avatar1795569127465-1795569130935919773893.jpg",
-      "contentSnippet": "Ngày 19-20/11/2026, tập đoàn bán dẫn Nvidia xác nhận đang mở cuộc điều tra bảo mật sau khi băng nhóm mã độc tống tiền The Gentlemen đưa tên hãng lên trang web đen kèm đồng hồ đếm ngược đến ngày 28/11.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b260aefcebf2b187",
-      "title_vi": "Cơ quan phòng chống tội phạm tài chính Mỹ tiết lộ sự cố an ninh mạng",
-      "title_en": "US financial crimes bureau discloses cybersecurity incident",
-      "summary_vi": [
-        "Cơ quan Tội phạm Tài chính thuộc Bộ Ngân khố Hoa Kỳ vừa công bố họ đang khẩn trương điều tra một sự cố an ninh mạng nghiêm trọng xảy ra gần đây.",
-        "Sự cố này đã dẫn đến tình trạng truy cập trái phép vào một tập hợp con giới hạn các hệ thống nội bộ, buộc cơ quan phải ngắt kết nối một phần hệ thống để phòng ngừa.",
-        "Vụ việc gióng lên hồi chuông cảnh báo về năng lực bảo vệ hạ tầng dữ liệu nhạy cảm của các cơ quan chính phủ trước các cuộc tấn công mạng ngày càng tinh vi."
-      ],
-      "summary_en": [
-        "The Financial Crimes Enforcement Network under the US Treasury Department recently announced they are urgently investigating a serious cybersecurity incident.",
-        "This security breach resulted in unauthorized access to a limited subset of internal systems, forcing the agency to take some systems offline as a necessary precaution.",
-        "The incident raises serious concerns regarding the capability of government agencies to protect sensitive data infrastructure against increasingly sophisticated cyber attacks."
-      ],
-      "originalTitle": "US financial crimes bureau discloses ‘cybersecurity incident’",
-      "url": "https://www.theverge.com/policy/1041957/fincen-treasury-cybersecurity-incident",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Data Breach",
-        "Government",
-        "Network Security",
-        "FinCEN"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-25T01:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_B.png?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "The Financial Crimes Enforcement Network (FinCEN) disclosed on Tuesday that it's investigating a \"cybersecurity incident.\" The bureau, which is part of the Treasury Department, said it's looking into an \"incident that resulted in unauthorized access to a limited subset of its systems.\" It hasn't off",
-      "authorName": "Lauren Feiner",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "339996b63dcf344c",
-      "title_vi": "Microsoft kích hoạt báo động đỏ sau sự cố sập hệ thống toàn cầu",
-      "title_en": "Microsoft triggers Code Red alert following global system outage",
-      "summary_vi": [
-        "Microsoft vừa chính thức triển khai chiến dịch nội bộ mang tên Code Red nhằm khắc phục triệt để các lỗ hổng trong quy trình kỹ thuật sau sự cố gián đoạn dịch vụ nghiêm trọng ảnh hưởng đến hàng loạt nền tảng đám mây trên toàn cầu.",
-        "Nguyên nhân gốc rễ được xác định là lỗi khả năng mở rộng trong hệ điều hành Windows tồn tại từ tháng 7, gây ảnh hưởng nặng nề đến các dịch vụ chủ chốt như Outlook, Teams, Copilot và hệ thống email doanh nghiệp Exchange Online.",
-        "Sự kiện này đánh dấu một trong những cuộc khủng hoảng vận hành lớn nhất lịch sử của hãng, buộc đội ngũ kỹ sư phải tái cấu trúc quy trình kiểm thử và giám sát hệ thống để đảm bảo tính ổn định cho hạ tầng đám mây."
-      ],
-      "summary_en": [
-        "Microsoft has officially launched an internal Code Red campaign to address critical engineering and operational flaws following a massive global service outage that severely impacted several of its core cloud-based enterprise platforms and services.",
-        "The root cause was identified as a Windows scalability issue dormant since July, which triggered widespread failures across major services including Outlook, Teams, Copilot, and the enterprise-grade email infrastructure known as Exchange Online.",
-        "This incident represents one of the most significant operational crises in the company's history, forcing engineering teams to overhaul testing protocols and system monitoring to ensure future stability for their massive cloud infrastructure."
-      ],
-      "originalTitle": "Microsoft bật 'báo động đỏ' sau sự cố sập hệ thống",
-      "url": "https://vnexpress.net/microsoft-bat-bao-dong-do-sau-su-co-sap-he-thong-5148516.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Microsoft",
-        "Cloud",
-        "DevOps",
-        "SystemOutage",
-        "ExchangeOnline"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T23:29:46.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/25/outlook-chup-man-hinh-17955453-5991-6040-1795545420.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=I1yb1qFsw2Uva4_VThdt9A",
-      "contentSnippet": "Microsoft triển khai chiến dịch nội bộ Code Red (Báo động đỏ) sau khi để xảy ra sự cố khiến nhiều dịch vụ ngừng hoạt động trên toàn cầu.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3d642009958139e4",
-      "title_vi": "Elon Musk: Nhiều kỹ sư tại trung tâm dữ liệu SpaceX từng làm nghề lao động phổ thông",
-      "title_en": "Elon Musk: Many SpaceX data center staff previously worked in manual labor roles",
-      "summary_vi": [
-        "Elon Musk chia sẻ rằng đội ngũ vận hành trung tâm dữ liệu của SpaceX không nhất thiết phải có bằng cấp chuyên môn cao, mà nhiều nhân sự xuất sắc từng làm pha chế hoặc nhân viên xếp hàng tại các siêu thị.",
-        "Việc xây dựng hạ tầng trung tâm dữ liệu đòi hỏi khả năng tư duy logic và kỹ năng thực thi thực tế, thay vì chỉ dựa vào các chứng chỉ học thuật truyền thống trong ngành công nghệ thông tin hiện nay.",
-        "Cách tiếp cận tuyển dụng này cho thấy xu hướng ưu tiên tư duy giải quyết vấn đề và thái độ làm việc thực tiễn, mở ra cơ hội cho những người chuyển ngành tham gia vào lĩnh vực hạ tầng công nghệ."
-      ],
-      "summary_en": [
-        "Elon Musk revealed that the team operating SpaceX data centers does not necessarily require advanced academic degrees, noting that many top performers previously worked as baristas or retail stockers in supermarkets.",
-        "Building robust data center infrastructure requires strong logical reasoning and practical execution skills rather than relying solely on traditional academic certifications within the current information technology landscape.",
-        "This unconventional hiring approach highlights a growing preference for problem-solving mindsets and hands-on work ethics, creating new pathways for career changers to enter the critical field of technology infrastructure."
-      ],
-      "originalTitle": "Musk: Nhiều công nhân tại trung tâm dữ liệu SpaceX từng làm pha chế, bốc xếp",
-      "url": "https://vnexpress.net/musk-nhieu-cong-nhan-tai-trung-tam-du-lieu-spacex-tung-lam-pha-che-boc-xep-5148237.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "SpaceX",
-        "DataCenter",
-        "Hiring",
-        "Infrastructure",
-        "TechTrends"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T22:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/11/23/2026t042702z-rc2fk1aa9zqx-rtrm-4213-6704-1795446297.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=-zJSx0SNRiPL_OHLCKUUNw",
-      "contentSnippet": "Elon Musk cho biết nhiều công nhân giỏi và phù hợp để xây dựng trung tâm dữ liệu của SpaceX từng làm nghề pha cà phê hoặc xếp hàng hóa trên kệ siêu thị.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "6cd9634b07ace6f4",
-      "title_vi": "Dự án dịch ngược mã nguồn để chơi tựa game lớn trên máy tính cá nhân đã bị nhà phát hành yêu cầu gỡ bỏ",
-      "title_en": "GTA VI PC recompilation project shut down by Take-Two",
-      "summary_vi": [
-        "Cộng đồng phát triển phần mềm và chỉnh sửa mã nguồn game đang nỗ lực tìm cách chạy phiên bản chưa phát hành của một tựa game bom tấn trực tiếp trên hệ điều hành Windows thông qua các bản dựng bị rò rỉ.",
-        "Dự án mang tên Leonida do một lập trình viên trẻ tuổi thực hiện với mục tiêu dịch ngược mã nguồn phiên bản máy chơi game Xbox để chuyển đổi cấu trúc nhị phân thành mã nguồn gốc có thể chạy trên máy tính cá nhân.",
-        "Hành động pháp lý từ công ty phát hành đã khẳng định sự bảo vệ nghiêm ngặt đối với sở hữu trí tuệ phần mềm, đồng thời gióng lên hồi chuông cảnh báo về rủi ro pháp lý trong các nỗ lực dịch ngược mã nguồn."
-      ],
-      "summary_en": [
-        "Software development and game modding communities are racing to run unreleased blockbuster game builds directly on Windows operating systems using leaked console builds.",
-        "A fan project named Leonida aimed to reverse-engineer an Xbox game build, translating the binary structure into native PC code capable of executing on standard desktop hardware.",
-        "Legal actions from the publisher highlight strict protections over software intellectual property and raise serious concerns regarding legal risks in unauthorized code recompilation efforts."
-      ],
-      "originalTitle": "GTA VI PC recompilation project shut down by Take-Two",
-      "url": "https://www.theverge.com/news/1041690/grand-theft-auto-6-pc-recompilation-project-leonida-takedown-take-two",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Software Engineering",
-        "Reverse Engineering",
-        "DMCA",
-        "Game Development",
-        "Security"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T21:39:14.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS540_GTA_VI_2_A.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Game modding communities are racing to get Grand Theft Auto VI running on PC, but one big effort has been taken down by Take-Two today. Leonida, a fan project by 15-year-old \"NotRexed,\" has vanished after a DMCA takedown notice from GTA VI publisher Take-Two. Leonida was designed to translate a leak",
-      "authorName": "Tom Warren",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b87ff0dbb2993d39",
-      "title_vi": "Kỷ nguyên AI và cái chết của quy trình \"Tam sao thất bản\" trong phát triển phần mềm",
-      "title_en": "The AI Era and the Death of the Broken Telephone Process in Software Development",
-      "summary_vi": [
-        "Trong các dự án phần mềm truyền thống, quy trình chuyển giao yêu cầu từ người dùng sang chuyên viên phân tích và lập trình viên thường gặp nhiều rủi ro sai lệch thông tin.",
-        "Sự xuất hiện của trí tuệ nhân tạo và các mô hình ngôn ngữ lớn giúp tự động hóa khâu phân tích tài liệu kỹ thuật, chuyển đổi trực tiếp yêu cầu thành mã nguồn chuẩn xác.",
-        "Điều này đòi hỏi các kỹ sư phần mềm phải nâng cao năng lực tư duy kiến trúc hệ thống và quản trị mã nguồn thay vì chỉ tập trung vào việc viết code thủ công."
-      ],
-      "summary_en": [
-        "Traditional software projects often suffer from requirement distortion risks during the communication handoff between business analysts and development teams.",
-        "The emergence of artificial intelligence and large language models automates technical documentation analysis, directly translating business requirements into precise source code.",
-        "This paradigm shift requires software engineers to elevate their system architecture thinking and source code governance rather than focusing solely on manual coding tasks."
-      ],
-      "originalTitle": "Kỷ nguyên AI và cái chết của quy trình \"Tam sao thất bản\" trong phát triển phần mềm",
-      "url": "https://viblo.asia/p/ky-nguyen-ai-va-cai-chet-cua-quy-trinh-tam-sao-that-ban-trong-phat-trien-phan-mem-PoL7elpX4vk",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "AI",
-        "Software Engineering",
-        "Business Analysis",
-        "Automation",
-        "LLM"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T21:28:24.000Z",
-      "contentSnippet": "Trong các dự án phần mềm truyền thống, chúng ta thường tự hào về một quy trình chặt chẽ: Người dùng nêu nhu cầu BA (Business Analyst) phân tích và vi...",
-      "authorName": "Xuân Chinh Trịnh",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d9615c8c024ea5a2",
-      "title_vi": "Các mô hình GPT-6 thể hiện khả năng thiết kế protein nội tại",
-      "title_en": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-      "summary_vi": [
-        "Dòng mô hình GPT-6 mới nhất có khả năng thiết kế cấu trúc protein và chuỗi khối xây dựng hóa học hoàn toàn mới chỉ bằng lập luận và mã nguồn.",
-        "Các mô hình này tận dụng kiến thức về toán học, vật lý, hóa học và sinh học để suy luận về hình dạng protein mà không cần gọi đến các mô hình sinh học chuyên biệt.",
-        "Thử nghiệm thực tế trong phòng thí nghiệm cho thấy các protein dựa trên thiết kế của GPT-6.2 có khả năng liên kết mục tiêu, mở ra hướng đi mới cho việc ứng dụng AI trong sinh học."
-      ],
-      "summary_en": [
-        "The latest GPT-6 model family is capable of designing novel protein structures and chemical building blocks using only pure reasoning and generated code.",
-        "These models leverage mathematical, physical, chemical, and biological knowledge to reason about protein shapes without calling specialized external biology models.",
-        "Laboratory tests demonstrated that proteins based on GPT-6.2 designs successfully exhibited binding capabilities across multiple targets, advancing AI applications in biology."
-      ],
-      "originalTitle": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "GPT-6",
-        "Machine Learning",
-        "Protein Design",
-        "Biotechnology"
-      ],
-      "hotScore": 79,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T21:02:22.000Z",
-      "contentSnippet": "(opens in a new window)ShareKey findings:p:only-of-type]:mb-0\">Our GPT‑6 family of models can design new protein shapes and the sequence of their chemical building blocks using only reasoning and code, without calling specialized biology models to generate those designs. An internal research model m",
-      "authorName": "acossta",
-      "upvotes": 166,
-      "commentsCount": 37
-    },
-    {
-      "id": "382477c959ea42f3",
-      "title_vi": "Bộ Thương mại Hoa Kỳ bổ sung Megaspeed vào danh sách đen giao dịch khi Huang giành lại quyền kiểm soát Nvidia",
-      "title_en": "US Commerce Department adds Megaspeed to trade blacklist as Huang retakes control of Nvidia",
-      "summary_vi": [
-        "Khi Jensen Huang trở lại vị trí Giám đốc điều hành của Nvidia với sự hỗ trợ từ Chính quyền Trump, Bộ Thương mại đã thêm Megaspeed vào Danh sách thực thể của mình, danh sách này chặn giao dịch với công ty, với lý do rủi ro an ninh quốc gia.",
-        "Như Semafor đã đưa tin trước đó, Bộ trưởng Thương mại Howard Lutnick đã phải đối mặt với áp lực ngày càng tăng trong việc niêm yết công ty sau khi có tin tức tiết lộ mối quan hệ của Huang với Alice Huang, cựu giám đốc Megaspeed, và các quan chức Mỹ nghi ngờ cô là tài sản tình báo của Trung Quốc.",
-        "Bộ Thương mại cho biết trong một hồ sơ rằng họ bổ sung Megaspeed và các chi nhánh của nó ở Malaysia và Thái Lan vào danh sách “vì o … Đọc toàn bộ câu chuyện tại The Verge."
-      ],
-      "summary_en": [
-        "As Jensen Huang returns to his post as Nvidia's CEO with support from the Trump Administration, the Department of Commerce has added Megaspeed to its Entity List, which blocks trade with the company, citing national security risks.",
-        "As reported earlier by Semafor, Commerce Secretary Howard Lutnick had faced increasing pressure to list the company after news reports revealed Huang's affair with Alice Huang, a former Megaspeed executive, and that US officials suspected her of being a Chinese intelligence asset.",
-        "The Commerce Department said in a filing that it's adding Megaspeed and its affiliates in Malaysia and Thailand to the list \"because o … Read the full story at The Verge."
-      ],
-      "originalTitle": "US Commerce Department adds Megaspeed to trade blacklist as Huang retakes control of Nvidia",
-      "url": "https://www.theverge.com/policy/1041270/nvidia-megaspeed-commerce-dept-entity-list",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Nvidia"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-11-24T16:37:03.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2292676553.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "As Jensen Huang returns to his post as Nvidia's CEO with support from the Trump Administration, the Department of Commerce has added Megaspeed to its Entity List, which blocks trade with the company, citing national security risks. As reported earlier by Semafor, Commerce Secretary Howard Lutnick ha",
-      "authorName": "Stevie Bonifield",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9b7f0538ab934225",
-      "title_vi": "Video giả mạo sâu Jensen Huang đang là rác AI mới gây sốt",
-      "title_en": "Jensen Huang deepfakes are the hot new AI slop",
-      "summary_vi": [
-        "Một đoạn video deepfake giả mạo cựu giám đốc điều hành Nvidia là Jensen Huang đang khiêu vũ tại một hộp đêm ở Ibiza đã thu hút hàng triệu lượt xem trên mạng xã hội Instagram.",
-        "Công nghệ tổng hợp hình ảnh và video bằng trí tuệ nhân tạo ngày càng tinh vi, cho phép tạo ra các nội dung giả mạo có độ chân thực cao nhưng mang thông tin sai lệch.",
-        "Sự bùng nổ của các nội dung rác sinh ra từ trí tuệ nhân tạo đặt ra thách thức lớn về an toàn thông tin, xác thực danh tính và kiểm soát đạo đức công nghệ."
-      ],
-      "summary_en": [
-        "A deepfake video of former Nvidia CEO Jensen Huang dancing in an Ibiza nightclub has gained millions of views on social media platform Instagram.",
-        "Advanced artificial intelligence image and video synthesis technologies allow the creation of highly realistic forged content that spreads misinformation.",
-        "The surge of AI-generated junk content poses significant challenges regarding information security, identity verification, and ethical technology governance."
-      ],
-      "originalTitle": "Jensen Huang deepfakes are the hot new AI slop",
-      "url": "https://www.theverge.com/tech/1041222/jensen-huang-nvidia-scandal-deepfakes",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Deepfake",
-        "Nvidia",
-        "Cybersecurity",
-        "Artificial Intelligence"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T16:30:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Jensen_huang_AI_deepfakes.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Jensen Huang is partying it up in Ibiza. In a video with nearly 6 million views on Instagram, the former CEO of Nvidia is dancing in a crowded club, champagne glass in hand, still wearing his signature black leather jacket. Suddenly, from behind him, Alice Huang - the Chinese technology executive an",
-      "authorName": "Kat Tenbarge",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c7bf06417ce23813",
-      "title_vi": "Vấn đề tương thích ứng dụng Facebook trên các dòng điện thoại màn hình gập mới",
-      "title_en": "Compatibility Issues with Facebook App on New Foldable Smartphones",
-      "summary_vi": [
-        "Bài viết đề cập đến những trải nghiệm chưa được tối ưu của ứng dụng Facebook trên các dòng điện thoại màn hình gập cao cấp mới nhất hiện nay như Galaxy Z Fold8 và iPhone Duo.",
-        "Các vấn đề kỹ thuật liên quan đến khả năng thích ứng giao diện người dùng, tỷ lệ khung hình thay đổi và hiệu suất hiển thị khi chuyển đổi giữa các trạng thái màn hình của thiết bị gập.",
-        "Sự việc phảnท ánh tầm quan trọng của việc tối ưu hóa phần mềm và trải nghiệm người dùng đối với các ứng dụng mạng xã hội hàng đầu trên các form phần cứng di động mới."
-      ],
-      "summary_en": [
-        "The article discusses suboptimal user experiences of the Facebook application on the latest high-end foldable smartphones such as the Galaxy Z Fold8 and iPhone Duo.",
-        "Technical issues involve user interface adaptability, changing aspect ratios, and rendering performance when transitioning between different screen states of foldable hardware.",
-        "This highlights the critical importance of software optimization and user experience for leading social networking applications on emerging mobile hardware form factors."
-      ],
-      "originalTitle": "Hai vấn đề với Facebook của Z Fold8 và iPhone Duo, rất chán",
-      "url": "https://tinhte.vn/thread/hai-van-de-voi-facebook-cua-z-fold8-va-iphone-duo-rat-chan.4195150/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Foldable Phones",
-        "Mobile App",
-        "UI Optimization",
-        "Facebook",
-        "Hardware Compatibility"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T16:25:45.000Z",
-      "contentSnippet": "Hai chiếc điện thoại gập nổi nhất hiện nay là Galaxy Z Fold8 và iPhone Duo đều gặp rắc rối với mạng xã hội đỉnh nhất hiện nay là Facebook. Mình cũng không hiểu sao Facebook không mặn mà lắm với...",
-      "authorName": "cuhiep",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "1bfb90103b3c1d8e",
-      "title_vi": "Tờ báo lớn cảnh báo các nhiếp ảnh gia không nên cập nhật phần mềm chỉnh sửa ảnh vì các tính năng trí tuệ nhân tạo",
-      "title_en": "The New York Times warns photographers not to update Photoshop over AI features",
-      "summary_vi": [
-        "Tờ báo nổi tiếng đã yêu cầu các nhiếp ảnh gia tự do tránh sử dụng phiên bản mới nhất của phần mềm chỉnh sửa ảnh vì các công cụ thông minh nhân tạo tích hợp bên trong hoạt động theo cách thức ngầm ẩn.",
-        "Bản cập nhật mới tích hợp nhiều công cụ trí tuệ nhân tạo tự động có khả năng tự động gắn thẻ siêu dữ liệu vào tệp hình ảnh, khiến chúng bị hệ thống nhận diện nhầm là nội dung do máy tính tự sinh ra.",
-        "Sự việc này làm nổi bật những thách thức pháp lý và kỹ thuật lớn đối với ngành công nghiệp truyền thông khi ranh giới giữa ảnh chụp thực tế và ảnh do trí tuệ nhân tạo tạo ra ngày càng bị mờ đi."
-      ],
-      "summary_en": [
-        "A prominent news publication has requested freelance photographers to avoid using the latest version of the popular image editing software because its newly integrated artificial intelligence tools operate in opaque ways.",
-        "The recent software update introduces several automated artificial intelligence capabilities that can automatically inject metadata into image files, causing them to be incorrectly flagged as machine-generated content.",
-        "This situation highlights significant legal and technical challenges for the media industry as the boundary between authentic photography and artificial intelligence generated imagery becomes increasingly blurred."
-      ],
-      "originalTitle": "The New York Times warns photographers not to update Photoshop over AI features",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Photoshop",
-        "Adobe",
-        "Metadata",
-        "Software Updates"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T16:09:23.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2289911637.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "The New York Times is asking freelance photographers not to use the newest version of Adobe Photoshop because features in the 2027 update use AI \"in ways that may not be apparent to users.\" In an email seen by The Verge and posted on Threads, two of the Times' photography leaders, Meaghan Looram and",
-      "authorName": "Emma Roth",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "923c0e4c62bee184",
-      "title_vi": "Đại lý LLM làm việc cho công ty mẹ của họ, không phải cho bạn",
-      "title_en": "LLM agents work for their parent companies, not for you",
-      "summary_vi": [
-        "Vào buổi tối sau giờ làm việc, tôi thường ngồi ngoài hiên và chơi điện thoại.",
-        "Điều đó thường diễn ra dưới hình thức tôi chỉ lướt qua các cuộn phim trên Instagram, cho phép thuật toán đưa tôi đến nơi có thể.",
-        "Tôi thường kết hợp món này với một cốc rượu rum hoặc rượu bourbon tốt cho sức khỏe."
-      ],
-      "summary_en": [
-        "In the evenings after work, I will often sit out back on the porch and do some phone rotting.",
-        "That usually takes the form of me just flipping through reels on Instagram, allowing the algorithm to take me where it may.",
-        "I usually pair this with a healthy tumbler of rum or bourbon."
-      ],
-      "originalTitle": "LLM agents work for their parent companies, not for you",
-      "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Claude"
-      ],
-      "hotScore": 86,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-11-24T12:40:15.000Z",
-      "contentSnippet": "In the evenings after work, I will often sit out back on the porch and do some phone rotting. That usually takes the form of me just flipping through reels on Instagram, allowing the algorithm to take me where it may. I usually pair this with a healthy tumbler of rum or bourbon. I'm turning my brain",
-      "authorName": "surprisetalk",
-      "upvotes": 560,
-      "commentsCount": 236
-    },
-    {
-      "id": "e97dd56116f464d7",
-      "title_vi": "Amazon thông báo các tác nhân trí tuệ nhân tạo của hacker đã phát hiện và khai thác thành công lỗ hổng chưa từng biết với rất ít sự can thiệp từ con người",
-      "title_en": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
-      "summary_vi": [
-        "Amazon vừa đưa ra cảnh báo quan trọng về việc các tác nhân trí tuệ nhân tạo độc hại do tin tặc triển khai đã tự động tìm kiếm thành công và khai thác triệt để một lỗ hổng bảo mật chưa từng được phát hiện trước đây mà không cần đến sự can thiệp đáng kể nào từ con người trong suốt quá trình tấn công.",
-        "Khung công nghệ trí tuệ nhân tạo Cairn hiện đang thể hiện vai trò hai mặt vô cùng rõ rệt trong hệ sinh thái an ninh mạng, khi nó vừa trở thành công cụ hỗ trợ đắc lực cho các chuyên gia phòng thủ hệ thống nhưng đồng thời cũng là vũ khí tối tân giúp kẻ tấn công tự động hóa hoàn toàn quy trình khai thác điểm yếu.",
-        "Sự kiện này đánh dấu một bước ngoặt nguy hiểm trong lĩnh vực bảo mật thông tin, buộc các kỹ sư phần mềm và chuyên gia quản trị hệ thống phải nhanh chóng tích hợp các giải pháp phòng thủ tự động dựa trên học máy để đối phó kịp thời với các cuộc tấn công mạng diễn ra ở tốc độ máy móc."
-      ],
-      "summary_en": [
-        "Amazon recently issued a critical warning regarding malicious artificial intelligence agents deployed by hackers that successfully and automatically discovered and exploited a previously unknown security vulnerability without requiring any significant human intervention during the entire attack process.",
-        "The Cairn artificial intelligence framework is currently demonstrating a very distinct dual role within the cybersecurity ecosystem, as it has become both an effective tool supporting system defenders and an advanced weapon helping attackers completely automate the exploitation workflow.",
-        "This event marks a dangerous turning point in the field of information security, forcing software engineers and system administrators to quickly integrate machine learning-based automated defense solutions to promptly counter cyber attacks operating at machine speed."
-      ],
-      "originalTitle": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
-      "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
-      "sourceName": "Ars Technica",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Artificial Intelligence",
-        "Zero-Day",
-        "Threat Intelligence",
-        "Automation"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-11-24T12:30:05.000Z",
-      "contentSnippet": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
-      "authorName": "\n                    Dan Goodin\n                ",
-      "upvotes": 0,
-      "commentsCount": 0
     }
   ]
 }
