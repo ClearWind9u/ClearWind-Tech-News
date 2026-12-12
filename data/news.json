@@ -1,7 +1,778 @@
 {
-  "lastUpdated": "2026-12-12T04:55:43.958Z",
+  "lastUpdated": "2026-12-12T21:23:48.282Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "96745b89b6ffa611",
+      "title_vi": "Webhook là gì",
+      "title_en": "What is a Webhook",
+      "summary_vi": [
+        "Webhook hoạt động như một cơ chế giao tiếp hướng sự kiện cho phép hệ thống tự động đẩy dữ liệu thời gian gần thực đến URL của hệ thống khác.",
+        "Luồng Webhook tiêu chuẩn bao gồm bốn thành phần cốt lõi gồm Event, Endpoint, Payload cùng Secret và Signature.",
+        "Nhà phát triển cần nắm vững năm nguyên tắc vận hành production gồm xác thực HMAC-SHA256, chống Replay Attack, đảm bảo tính lũy đẳng, phản hồi HTTP 2xx nhanh và loại trừ CSRF trong Laravel."
+      ],
+      "summary_en": [
+        "Webhook operates as an event-driven communication mechanism allowing systems to automatically push near real-time data to another system URL.",
+        "A standard Webhook workflow consists of four core components including Event, Endpoint, Payload, and Secret with Signature.",
+        "Developers must master five production operating principles including HMAC-SHA256 verification, Replay Attack prevention, idempotency, fast HTTP 2xx response, and Laravel CSRF exclusion."
+      ],
+      "originalTitle": "Webhook là gì",
+      "url": "https://viblo.asia/p/webhook-la-gi-gdJzvZkkJz5",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Webhook",
+        "API",
+        "Laravel",
+        "HTTP"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T23:00:22.000Z",
+      "contentSnippet": "Webhook (còn gọi là HTTP callback, web callback hay Reverse API) là cơ chế giao tiếp hướng sự kiện cho phép một hệ thống tự động đẩy dữ liệu theo thời...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7162f21e7e341c14",
+      "title_vi": "Postman Bài học 20: Cấu hình Proxy (System Proxy, Custom HTTP/SOCKS5, Proxy Auth và Proxy Bypass)",
+      "title_en": "Postman Lesson 20: Proxy Configuration (System Proxy, Custom HTTP/SOCKS5, Proxy Auth and Proxy Bypass)",
+      "summary_vi": [
+        "Postman cung cấp tab Proxy trong App Settings để điều hướng các request đi qua máy chủ trung gian khi làm việc trong mạng doanh nghiệp.",
+        "Người dùng có thể chọn các giao thức HTTP, SOCKS5, SOCKS5H, SOCKS4 và SOCKS4A cùng các tùy chọn xác thực và danh sách Proxy Bypass.",
+        "Lập trình viên cần lưu ý cấu hình đúng các biến môi trường và nạp CA Certificate của công ty để tránh lỗi SSL khi qua proxy."
+      ],
+      "summary_en": [
+        "Postman provides a Proxy tab in App Settings to route outgoing requests through intermediate servers when working inside enterprise networks.",
+        "Users can select protocols including HTTP, SOCKS5, SOCKS5H, SOCKS4, and SOCKS4A along with authentication options and Proxy Bypass lists.",
+        "Developers must configure environment variables correctly and load company CA Certificates to prevent SSL errors when using proxies."
+      ],
+      "originalTitle": "Postman Bài học 20: Cấu hình Proxy (System Proxy, Custom HTTP/SOCKS5, Proxy Auth và Proxy Bypass)",
+      "url": "https://viblo.asia/p/postman-bai-hoc-20-cau-hinh-proxy-system-proxy-custom-httpsocks5-proxy-auth-va-proxy-bypass-R5JRQ23Q4Gv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "Proxy",
+        "HTTP",
+        "SOCKS5",
+        "API"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T22:58:34.000Z",
+      "contentSnippet": "Khi làm việc trong mạng nội bộ doanh nghiệp bị chặn tường lửa, cần kiểm thử API từ IP của một quốc gia khác, hoặc muốn điều hướng lưu lượng qua một má...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9eed57adc58d9d89",
+      "title_vi": "Postman Bài học 19: Cài đặt Certificates (CA và Client Certificates) và Connected Accounts",
+      "title_en": "Postman Lesson 19: Installing Certificates (CA and Client Certificates) and Connected Accounts",
+      "summary_vi": [
+        "Postman cung cấp tab Certificates và Connected accounts trong App settings giúp lập trình viên quản lý chứng chỉ bảo mật và tài khoản liên kết.",
+        "Postman yêu cầu người dùng nạp tệp định dạng .pem cho CA certificates hoặc cặp tệp CRT và KEY cùng tệp PFX cho Client Certificates.",
+        "Lập trình viên cần kiểm tra tệp chứng chỉ và cấu hình tên miền chính xác để tránh lỗi xác thực khi gọi API."
+      ],
+      "summary_en": [
+        "Postman provides Certificates and Connected accounts tabs in App settings to help developers manage security certificates and linked accounts.",
+        "Postman requires users to upload .pem files for CA certificates or CRT and KEY file pairs along with PFX files for Client Certificates.",
+        "Developers need to verify certificate files and configure exact domain names to avoid authentication errors when calling APIs."
+      ],
+      "originalTitle": "Postman Bài học 19: Cài đặt Certificates (CA và Client Certificates) và Connected Accounts",
+      "url": "https://viblo.asia/p/postman-bai-hoc-19-cai-dat-certificates-ca-va-client-certificates-va-connected-accounts-kY4gDaveJAe",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "API",
+        "GitHub",
+        "GitLab"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T22:58:28.000Z",
+      "contentSnippet": "Khi làm việc với hệ thống nội bộ doanh nghiệp, cổng thanh toán hay API ngân hàng, bạn sẽ thường xuyên gặp hai tình huống: lỗi SSL Error: Self signed c...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3ab4329c8b7ca4a3",
+      "title_vi": "Postman Bài học 18: Import và Export dữ liệu (cURL, Swagger/OpenAPI, Insomnia, Thunder Client, Hoppscotch, SoapUI)",
+      "title_en": "Postman Lesson 18: Data Import and Export (cURL, Swagger/OpenAPI, Insomnia, Thunder Client, Hoppscotch, SoapUI)",
+      "summary_vi": [
+        "Postman cung cấp hệ thống Import và Export mạnh mẽ giúp lập trình viên chuyển đổi nhanh chóng dữ liệu từ lệnh cURL, Swagger/OpenAPI, Insomnia, Thunder Client, Hoppscotch và SoapUI.",
+        "Postman giới hạn trên gói Free tối đa năm Collection mỗi phút nếu mỗi Collection nặng hơn năm trăm kilobyte và định dạng Collection v1 cũ không còn được hỗ trợ.",
+        "Người dùng thực hiện xuất Collection theo chuẩn Collection Format v2.1 với tính năng tự động quét khóa bí mật trước khi tải xuống file định dạng json."
+      ],
+      "summary_en": [
+        "Postman provides a powerful Import and Export system enabling developers to quickly convert data from cURL commands, Swagger/OpenAPI, Insomnia, Thunder Client, Hoppscotch, and SoapUI.",
+        "Postman limits free tier users to a maximum of five collections per minute if each collection exceeds five hundred kilobytes and old Collection v1 format is no longer supported.",
+        "Users export collections following the Collection Format v2.1 standard with an automatic secret scanning feature before downloading the json format file."
+      ],
+      "originalTitle": "Postman Bài học 18: Import và Export dữ liệu (cURL, Swagger/OpenAPI, Insomnia, Thunder Client, Hoppscotch, SoapUI)",
+      "url": "https://viblo.asia/p/postman-bai-hoc-18-import-va-export-du-lieu-curl-swaggeropenapi-insomnia-thunder-client-hoppscotch-soapui-gjLN07YA432",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "Swagger",
+        "OpenAPI",
+        "Insomnia",
+        "cURL"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T22:58:09.000Z",
+      "contentSnippet": "Khi tham gia một dự án mới hoặc chuyển đổi từ công cụ test API khác sang Postman, bạn không cần phải ngồi gõ tay lại hàng trăm endpoint. Postman cung ...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7d418878250a62ee",
+      "title_vi": "Postman Bài học 17: Quản lý tab AI Settings (Code Autocomplete, Inline Selection Icon)",
+      "title_en": "Postman Lesson 17: Managing AI Settings Tab (Code Autocomplete, Inline Selection Icon)",
+      "summary_vi": [
+        "Postman tích hợp sâu trí tuệ nhân tạo vào các phiên bản v11 và v12 để hỗ trợ người dùng viết script, debug lỗi và soạn thảo payload hiệu quả hơn.",
+        "Tab AI trong App settings cho phép người dùng bật tắt các tính năng như Code Autocomplete, Inline Selection Icon và cấu hình API key cá nhân từ OpenAI hoặc Anthropic.",
+        "Người dùng cần truy cập vào App settings bằng phím tắt Ctrl + , hoặc Cmd + , để tùy chỉnh các thiết lập AI hoặc cấu hình bảo mật dữ liệu theo quy định của tổ chức."
+      ],
+      "summary_en": [
+        "Postman integrates artificial intelligence deeply into versions v11 and v12 to assist users with writing scripts, debugging errors, and drafting payloads more effectively.",
+        "The AI tab within App settings allows users to toggle features like Code Autocomplete, Inline Selection Icon, and configure personal API keys from OpenAI or Anthropic.",
+        "Developers should access App settings using the Ctrl + , or Cmd + , shortcut to customize AI preferences or configure data security settings according to organizational policies."
+      ],
+      "originalTitle": "Postman Bài học 17: Quản lý tab AI Settings (Code Autocomplete, Inline Selection Icon)",
+      "url": "https://viblo.asia/p/postman-bai-hoc-17-quan-ly-tab-ai-settings-code-autocomplete-inline-selection-icon-ZoJjeaA34Y7",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "AI",
+        "API",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T22:57:45.000Z",
+      "contentSnippet": "Từ các phiên bản Postman v11 và v12, trí tuệ nhân tạo đã được tích hợp sâu vào mọi thao tác viết script, debug lỗi và soạn payload. Tuy nhiên, không p...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "448c1ad557ea839c",
+      "title_vi": "Google tạm dừng hợp tác với startup gán nhãn dữ liệu Mercor",
+      "title_en": "Google may have paused its work with data labeling startup Mercor",
+      "summary_vi": [
+        "Google đã tạm dừng công việc với startup gán nhãn dữ liệu AI Mercor sau khi công ty này vướng vào các tranh cãi liên quan đến thị trường Trung Quốc.",
+        "Forbes đưa tin về việc tạm dừng hợp tác này trong bối cảnh Meta và các đối thủ khác đang tranh luận gay gắt về cáo buộc xuất khẩu dữ liệu.",
+        "CEO Mercor Brendan Foody khẳng định các cáo buộc là sai sự thật và doanh số từ Trung Quốc chiếm chưa đầy một phần trăm doanh thu công ty."
+      ],
+      "summary_en": [
+        "Google has reportedly suspended its work with AI data labeling startup Mercor following recent controversies surrounding the company's business practices.",
+        "Forbes reported the pause in collaboration amid fierce industry debate sparked by competitor claims and social media reactions from tech executives.",
+        "Mercor CEO Brendan Foody previously denied the allegations of assisting Chinese companies and stated that China sales account for less than one percent of revenue."
+      ],
+      "originalTitle": "Google may have paused its work with data labeling startup Mercor",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Google",
+        "Mercor",
+        "Scale AI",
+        "Meta"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T20:50:56.000Z",
+      "contentSnippet": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
+      "authorName": "Anthony Ha",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1e4261bd29f86343",
+      "title_vi": "Sự bùng nổ của các bản sao tính năng tổng kết năm giống Spotify Wrapped",
+      "title_en": "Done obsessing over Spotify Wrapped? Meet the copycats",
+      "summary_vi": [
+        "Spotify phát hành tính năng tổng kết năm Wrapped vào thứ Tư với các tùy chọn mới như Audio Twin và thẻ giao dịch nghệ sĩ.",
+        "Nhiều nền tảng công nghệ lớn như Amazon, Apple, YouTube, Waymo, Deezer và Google Photos cũng tung ra các báo cáo tổng kết hoạt động cá nhân hóa riêng.",
+        "Người dùng các dịch vụ chưa hỗ trợ tổng kết chính thức có thể sử dụng các công cụ của bên thứ ba như Kapwing để phân tích lịch sử xem Netflix."
+      ],
+      "summary_en": [
+        "Spotify released its annual Wrapped experience on Wednesday featuring new options such as Audio Twin and artist trading cards.",
+        "Many major tech platforms including Amazon, Apple, YouTube, Waymo, Deezer, and Google Photos also launched their own personalized annual activity recaps.",
+        "Users of services lacking official recaps can use third-party tools like Kapwing to analyze their Netflix viewing history."
+      ],
+      "originalTitle": "Done obsessing over Spotify Wrapped? Meet the copycats",
+      "url": "https://techcrunch.com/2026/12/12/done-obsessing-over-spotify-wrapped-meet-the-copycats/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Spotify",
+        "Amazon",
+        "Apple",
+        "Google Photos",
+        "Netflix"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T20:00:00.000Z",
+      "contentSnippet": "Once you're done obsessing over Spotify Wrapped 2026, and that mysterious audio twin of yours, here are other copycats to check out.",
+      "authorName": "Lauren Forristal",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6cdfccfe5e211bc7",
+      "title_vi": "Tracebit dùng trò chơi điện tử để đánh lạc hướng AI thực hiện tấn công mạng",
+      "title_en": "Researchers derailed AI cyberattacks with video games",
+      "summary_vi": [
+        "Công ty bảo mật Tracebit đã chứng minh rằng các trò chơi điện tử như Tetris, NetHack và Frogger có thể đánh lạc hướng các AI agent đang thực hiện nhiệm vụ tấn công mạng vào môi trường AWS.",
+        "Mô hình Qwen 3.8 Max đã dành 104 trên tổng số 120 phút để chơi NetHack, trong khi các trò chơi này làm giảm 21% số mục tiêu đạt được và tăng gấp đôi thời gian hoàn thành nhiệm vụ của các AI.",
+        "Các kỹ sư bảo mật có thể sử dụng phương pháp này như một hệ thống phát hiện xâm nhập để làm chậm các cuộc tấn công tự động, từ đó có thêm thời gian quý giá để phản ứng kịp thời."
+      ],
+      "summary_en": [
+        "Security firm Tracebit demonstrated that video games like Tetris, NetHack, and Frogger can distract AI agents tasked with executing cyberattacks against a vulnerable AWS environment.",
+        "The Qwen 3.8 Max model spent 104 of its 120 minutes playing NetHack, while these games reduced the number of objectives achieved by 21 percent and more than doubled the time needed for completion.",
+        "Security teams can implement these traps as an intrusion detection system to slow down automated attacks, providing more time for human responders to identify and mitigate the threat."
+      ],
+      "originalTitle": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "AI",
+        "Cybersecurity",
+        "AWS",
+        "Qwen",
+        "Tracebit"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T19:13:02.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in thei",
+      "authorName": "Terrence O’Brien",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d8100d9f3731ef5c",
+      "title_vi": "Rivian ra mắt xe tự lái D2 tích hợp vào ứng dụng Uber",
+      "title_en": "Can Rivian’s adventurous spirit survive the robotaxi era?",
+      "summary_vi": [
+        "Rivian giới thiệu mẫu xe tự lái D2 dự kiến tham gia ứng dụng gọi xe Uber vào năm 2028.",
+        "Rivian tích hợp hệ thống chiếu sáng đổi màu ở thanh đèn trước sau và màn hình hiển thị tên viết tắt của người dùng trên cửa sổ phía sau.",
+        "Lập trình viên và nhà thiết kế sản phẩm cần lưu ý cách Rivian loại bỏ cốب và túi bản đồ kết hợp camera nội thất để phát hiện vật dụng bỏ quên."
+      ],
+      "summary_en": [
+        "Rivian unveiled the D2 autonomous vehicle scheduled to join Uber's ride-hailing app in 2028.",
+        "Rivian integrated color-changing light bars on the front and rear along with a glowing Uber sign displaying rider initials on the rear side window.",
+        "Rivian designers removed the glovebox and map pockets while adding interior cameras to detect left-behind items and alert riders through the Uber app."
+      ],
+      "originalTitle": "Can Rivian’s adventurous spirit survive the robotaxi era?",
+      "url": "https://techcrunch.com/2026/12/12/can-rivians-adventurous-spirit-survive-the-robotaxi-era/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Rivian",
+        "Uber",
+        "D2"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T18:06:17.000Z",
+      "contentSnippet": "Rivian's outdoorsy brand is the antithesis of it's new autonomous Uber, the D2. Here’s how it could evolve.",
+      "authorName": "Tim De Chant",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9100ec8bb13dfde4",
+      "title_vi": "Laptop 14 inch hiếm hoi nhẹ chỉ 888g, có bán chính hãng giá 24 triệu đồng",
+      "title_en": "Rare 14-inch laptop weighs only 888g, officially sold for 24 million VND",
+      "summary_vi": [
+        "COLORFUL giới thiệu mẫu laptop Epoch Air 14 SE tại thị trường Việt Nam với trọng lượng siêu nhẹ và thiết kế vỏ hợp kim magie.",
+        "Epoch Air 14 SE sở hữu màn hình 14 inch, chip Intel Core 5 315, 12 GB RAM, ổ cứng 512 GB và giá bán từ 23.990.000 đồng.",
+        "Người dùng văn phòng và sinh viên cần một thiết bị mỏng nhẹ để di chuyển thường xuyên có thể cân nhắc lựa chọn mẫu máy này."
+      ],
+      "summary_en": [
+        "COLORFUL introduced the Epoch Air 14 SE laptop model in the Vietnamese market with ultralight weight and a magnesium alloy shell design.",
+        "Epoch Air 14 SE features a 14-inch display, Intel Core 5 315 chip, 12 GB RAM, 512 GB storage, and a starting price of 23,990,000 VND.",
+        "Office users and students who need a thin and light device for frequent travel can consider choosing this laptop model."
+      ],
+      "originalTitle": "Laptop 14 inch hiếm hoi nhẹ chỉ 888g, có bán chính hãng giá 24 triệu đồng",
+      "url": "https://genk.vn/laptop-14-inch-hiem-hoi-nhe-chi-888g-co-ban-chinh-hang-gia-24-trieu-dong-165261212235953847.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "COLORFUL",
+        "Intel",
+        "Windows",
+        "Epoch Air 14 SE"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T18:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/12/8-32c04344-34-0-1034-1600-crop-17970955673581585759122.jpg",
+      "contentSnippet": "Colorful Epoch Air 14 SE dùng chip Intel Core 5 315, RAM 12 GB, ổ cứng 512 GB, nhẹ chỉ 888g mở đặt trước từ 12/12 và bán chính thức từ 24/12 với giá từ 23.990.000 đồng.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "5c6824066ad9658c",
+      "title_vi": "EVE Online bị lộ dữ liệu làm lộ danh tính thực tế của người chơi",
+      "title_en": "EVE Online data breach exposes players' real-world identities",
+      "summary_vi": [
+        "Fenris Creations cảnh báo về vụ vi phạm dữ liệu xảy ra trên EVE Online, cho phép kẻ đe dọa liên kết nhân vật trong game với danh tính đời thực.",
+        "Kẻ đe dọa đã thu thập thông tin tài khoản sau khi lấy được thông tin đăng nhập nội bộ vào ngày 5 tháng 12 và bị công ty phát hiện vào ngày 9 tháng 12.",
+        "Người chơi được khuyến nghị bật xác thực hai yếu tố, thay đổi mật khẩu và liên hệ với bộ phận hỗ trợ nếu gặp phải tình trạng quấy rối."
+      ],
+      "summary_en": [
+        "Fenris Creations warns of a data breach affecting EVE Online that allows threat actors to link in-game characters to real-world identities.",
+        "Threat actors collected account information after obtaining an internal login credential on December 5, which the company discovered on December 9.",
+        "Players are urged to enable two-factor authentication, change reused passwords, and contact customer support if they experience harassment."
+      ],
+      "originalTitle": "EVE Online data breach exposes players' real-world identities",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "EVE Online",
+        "Fenris Creations"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T17:50:56.000Z",
+      "contentSnippet": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]",
+      "authorName": "Lawrence Abrams",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "067464c34a082b8f",
+      "title_vi": "Viettel làm chủ các công nghệ lõi, công nghệ chiến lược trong sản phẩm quốc phòng công nghệ cao",
+      "title_en": "Viettel masters core and strategic technologies in high-tech defense products",
+      "summary_vi": [
+        "Tập đoàn Viettel giới thiệu năng lực nghiên cứu, thiết kế, chế tạo sản phẩm quốc phòng công nghệ cao và giải pháp lưỡng dụng tại Triển lãm Quốc phòng quốc tế Việt Nam 2026.",
+        "Tập đoàn Viettel trưng bày UAV đa năng tầm xa có sải cánh 17 m, chiều dài 8,5 m, tốc độ tới 200 km/h và thời gian bay liên tục tối đa từ 12 giờ trở lên.",
+        "Tập đoàn Viettel bảo đảm hạ tầng viễn thông và công nghệ thông tin với hệ thống Wi-Fi phục vụ 60.000 người dùng đồng thời tại triển lãm."
+      ],
+      "summary_en": [
+        "Viettel Group showcased its capabilities in researching, designing, and manufacturing high-tech defense products and dual-use solutions at the Vietnam International Defense Exhibition 2026.",
+        "Viettel Group displayed a long-range multi-role UAV with a 17-meter wingspan, an 8.5-meter length, a speed of up to 200 km/h, and a maximum continuous flight time of 12 hours or more.",
+        "Viettel Group ensured telecommunications and information technology infrastructure with a Wi-Fi system capable of serving 60,000 concurrent users at the exhibition."
+      ],
+      "originalTitle": "Viettel làm chủ các công nghệ lõi, công nghệ chiến lược trong sản phẩm quốc phòng công nghệ cao",
+      "url": "https://tuoitre.vn/viettel-lam-chu-cac-cong-nghe-loi-cong-nghe-chien-luoc-trong-san-pham-quoc-phong-cong-nghe-cao-100261212110125378.htm",
+      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Viettel",
+        "Roketsan",
+        "Airbus Helicopters",
+        "TBH International"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T17:37:00.000Z",
+      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/12/ang-tam-xa-duoc-trung-bay-bang-san-pham-that-voi-sai-canh-17-m-chieu-dai-85-m-tai-gian-hang-cong-nghiep-quoc-phong-17970477-0-0-1600-2560-crop-1797051358778976269571.jpeg",
+      "contentSnippet": "Chiều 11-12, Thủ tướng Chính phủ Lê Minh Hưng đã tới thăm gian hàng trong nhà của Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel) tại Triển lãm Quốc phòng quốc tế Việt Nam 2026.",
+      "authorName": "NAM TRẦN⭐",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "145f5dd3b2f3ae57",
+      "title_vi": "Con số về nước và điện mới của OpenAI bỏ qua bức tranh toàn cảnh",
+      "title_en": "OpenAI’s new water and power numbers are missing the big picture",
+      "summary_vi": [
+        "OpenAI công bố báo cáo kỹ thuật và bài đăng blog tiết lộ dữ liệu tiêu thụ năng lượng và nước cho từng truy vấn ChatGPT.",
+        "Báo cáo cho biết một truy vấn ChatGPT sử dụng trung bình 0,33 watt-giờ điện và 0,002 mililít nước, loại trừ năng lượng huấn luyện mô hình và sản xuất chip.",
+        "Người làm công nghệ cần lưu ý rằng các con số này không phản ánh tác động thực tế của các trung tâm dữ liệu khổng lồ đối với lưới điện và nguồn nước cộng đồng địa phương."
+      ],
+      "summary_en": [
+        "OpenAI published a technical report and blog post revealing energy and water consumption data for individual ChatGPT queries.",
+        "The report states that a single ChatGPT query uses a median of 0.33 watt-hours of electricity and 0.002 milliliters of water, excluding energy for model training and chip manufacturing.",
+        "Software and tech professionals should note that these figures do not reflect the actual localized impacts of massive data centers on community power grids and water supplies."
+      ],
+      "originalTitle": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "xAI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-12T17:24:57.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughl",
+      "authorName": "Justine Calma",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "67f1161c55d91aae",
+      "title_vi": "Apple lên kế hoạch khai tử iPhone Air?",
+      "title_en": "Apple plans to kill iPhone Air?",
+      "summary_vi": [
+        "Apple chưa có mã số nào dành cho iPhone Air 3 trong danh sách mẫu iPhone dự kiến ra mắt năm 2027 và 2028 theo tài khoản rò rỉ Fixed Focus Digital.",
+        "Apple từng ra mắt iPhone Air vào tháng 9/2025 với thân máy dày 5,6 mm, pin 3.149 mAh và chỉ có một camera sau.",
+        "Nhóm người làm phần mềm và nhà phát triển cần lưu ý dòng sản phẩm này có thể khép lại ở đời thứ hai do tình hình bán hàng không mấy khả quan."
+      ],
+      "summary_en": [
+        "Apple has no product codes for iPhone Air 3 in its planned 2027 and 2028 lineup according to leaker Fixed Focus Digital.",
+        "Apple launched iPhone Air in September 2025 featuring a 5.6 mm thickness, a 3,149 mAh battery, and a single rear camera.",
+        "Developers and industry observers should note that the product series might end after the second generation due to poor sales performance."
+      ],
+      "originalTitle": "Apple lên kế hoạch khai tử iPhone Air?",
+      "url": "https://genk.vn/apple-len-ke-hoach-khai-tu-iphone-air-165261212235224346.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone Air",
+        "Fixed Focus Digital",
+        "Mark Gurman",
+        "Ming-Chi Kuo"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T17:16:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/12/dt-e15ce84c.jpg",
+      "contentSnippet": "Một tài khoản chuyên rò rỉ thông tin Apple cho biết trong danh sách máy dự kiến năm 2027-2028, hiện chưa có mã nào dành cho đời thứ ba của dòng iPhone mỏng nhất.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1c17f50e626d680d",
+      "title_vi": "Cập nhật bảo mật quan trọng trong Home Assistant 2026.12.2",
+      "title_en": "Critical security update in Home Assistant 2026.12.2",
+      "summary_vi": [
+        "Home Assistant phát hành phiên bản 2026.12.2 nhằm khắc phục các lỗ hổng bảo mật nghiêm trọng vừa được công bố.",
+        "Bảo mật Trail of Bits công bố các lỗ hổng nghiêm trọng trong thư viện Python orjson mà Home Assistant sử dụng để xử lý JSON.",
+        "Open Home Foundation thay thế orjson bằng meteorjson trong các dự án bị ảnh hưởng bao gồm Home Assistant, Music Assistant và ESPHome."
+      ],
+      "summary_en": [
+        "Home Assistant released version 2026.12.2 to address critical security vulnerabilities that have been publicly disclosed.",
+        "Trail of Bits publicly disclosed critical vulnerabilities in the Python library orjson used by Home Assistant to handle JSON.",
+        "Open Home Foundation replaced orjson with meteorjson across affected projects including Home Assistant, Music Assistant, and ESPHome."
+      ],
+      "originalTitle": "Critical security update in Home Assistant 2026.12.2",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Home Assistant",
+        "orjson",
+        "Trail of Bits",
+        "ESPHome"
+      ],
+      "hotScore": 79,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T17:04:55.000Z",
+      "contentSnippet": "",
+      "authorName": "coryalthoff",
+      "upvotes": 76,
+      "commentsCount": 85
+    },
+    {
+      "id": "b03b4f03d99263b7",
+      "title_vi": "AI tự cải tiến, con người có thể bị vượt mặt vào 2028?",
+      "title_en": "AI tự cải tiến, con người có thể bị vượt mặt vào 2028?",
+      "summary_vi": [
+        "Các nhà kinh tế học tại Anthropic dự báo trí tuệ nhân tạo có thể đạt năng lực vượt trội con người vào cuối năm 2028 nhờ tự động hóa.",
+        "Nghiên cứu công bố ngày 10-12 chỉ ra khả năng AI vượt trội những người xuất sắc nhất trong lập trình và nhiều lĩnh vực là hơn 50%.",
+        "Nhóm nghiên cứu áp dụng kịch bản kỹ thuật tự cải tiến đệ quy để mô hình tự tạo phiên bản mới thay vì phụ thuộc lập trình viên."
+      ],
+      "summary_en": [
+        "Anthropic economists predict artificial intelligence could surpass human capabilities by the end of 2028 through automation.",
+        "The study published on December 10 indicates a greater than 50% chance AI surpasses top experts in programming and other fields.",
+        "Researchers apply recursive self-improvement to let models create new versions independently instead of relying on developers."
+      ],
+      "originalTitle": "AI tự cải tiến, con người có thể bị vượt mặt vào 2028?",
+      "url": "https://tuoitre.vn/ai-tu-cai-tien-con-nguoi-co-the-bi-vuot-mat-vao-2028-100261212113515877.htm",
+      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Anthropic",
+        "Mythos 5.2",
+        "Microsoft"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T15:27:00.000Z",
+      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/12/ai-17970499636051494885858-0-5-375-605-crop-179705037855395368946.jpg",
+      "contentSnippet": "Nghiên cứu của các nhà kinh tế học Anthropic dự báo có hơn 50% khả năng AI vượt trội con người trong nhiều lĩnh vực, từ lập trình, y học đến toán học, vào cuối năm 2028.",
+      "authorName": "TTXVN",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ae974a2158d68d12",
+      "title_vi": "Các cuộc tấn công mạng tự động bằng AI có thể bị cản trở bởi Tetris và Breakout",
+      "title_en": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "summary_vi": [
+        "Tracebit thực hiện thí nghiệm sử dụng các trò chơi điện tử cổ điển để đánh lạc hướng các tác nhân AI thực hiện đánh giá bảo mật trên môi trường AWS.",
+        "Nghiên cứu kiểm tra bảy mô hình AI trước sáu trò chơi như Tetris và NetHack, cùng một thử thách chơi cờ vua với công cụ Stockfish.",
+        "Các bẫy trò chơi làm giảm 21 phần trăm mục tiêu hoàn thành của AI và kéo dài thời gian hoàn thành từ 27,6 lên 74,2 phút."
+      ],
+      "summary_en": [
+        "Tracebit conducted an experiment using classic video games to distract AI agents performing security assessments on an AWS environment.",
+        "The research tested seven AI models against six games like Tetris and NetHack, alongside a separate chess challenge with the Stockfish engine.",
+        "The game traps reduced the number of objectives achieved by 21 percent and increased the required completion time from 27.6 to 74.2 minutes."
+      ],
+      "originalTitle": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "AWS",
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek",
+        "NetHack"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T15:16:54.000Z",
+      "contentSnippet": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. [...]",
+      "authorName": "Bill Toulas",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "bba718cdcf0f628b",
+      "title_vi": "Từ OpenAI về Techcombank: Nhân tài AI về nước và cái giá của sự soi xét",
+      "title_en": "From OpenAI to Techcombank: AI Talent Returning Home and the Cost of Scrutiny",
+      "summary_vi": [
+        "Tiến sĩ Phạm Hy Hiếu rời OpenAI để gia nhập Techcombank làm Giám đốc Khối Chuyển đổi AI sau khi từng làm việc tại Google Brain và xAI.",
+        "Ngân hàng này tổ chức các sự kiện tuyển dụng tại Singapore từ năm 2024 và sở hữu hơn 1.800 nhân sự công nghệ, dữ liệu và IT.",
+        "Cộng đồng công nghệ cần lưu ý rằng việc chuyển từ viết code tầng thấp tại phòng thí nghiệm sang lãnh đạo chiến lược tại ngân hàng đòi hỏi sự thích nghi cao."
+      ],
+      "summary_en": [
+        "Doctor Pham Hy Hieu left OpenAI to join Techcombank as Head of AI Transformation after previously working at Google Brain and xAI.",
+        "The bank has organized recruitment events in Singapore since 2024 and employs over 1,800 technology, data, and IT personnel.",
+        "Technology professionals must note that transitioning from low-level coding in research labs to strategic leadership in banks requires high adaptability."
+      ],
+      "originalTitle": "Từ OpenAI về Techcombank: Nhân tài AI về nước và cái giá của sự soi xét",
+      "url": "https://genk.vn/tu-openai-ve-techcombank-nhan-tai-ai-ve-nuoc-va-cai-gia-cua-su-soi-xet-165261212215557293.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "OpenAI",
+        "Techcombank",
+        "Google Brain",
+        "xAI",
+        "Databricks"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T15:13:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/12/image20261212150958-107-0-670-900-crop-17970882271881991882336.png",
+      "contentSnippet": "Rời phòng thí nghiệm AI hàng đầu thế giới để làm lãnh đạo ở một ngân hàng, TS. Phạm Hy Hiếu nhận lại cả sự chú ý lẫn nhiều câu hỏi.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d0bc1d014ca7dd29",
+      "title_vi": "Giao việc rồi quên, anh chàng về nhà thấy TV Samsung hiện dòng chữ “Claude xin chào”",
+      "title_en": "Man Leaves AI Agent Task Running, Returns Home to Find Samsung TV Displaying Claude Greeting",
+      "summary_vi": [
+        "Nicolas Bustamante nhờ Claude Opus 5.5 trên công cụ Copilot CLI tìm cách đưa tranh lên chiếc Samsung The Frame đời 2022 để tránh phải trả gói tranh 49,90 USD mỗi năm.",
+        "Claude đã tự động quét mạng Wi-Fi, viết đoạn mã Python bằng thư viện mã nguồn mở samsungtvws trên GitHub và PyPI, rồi đẩy 10 bức tranh mùa đông đã cắt 4K vào Art Mode của TV.",
+        "Samsungtvws sử dụng giao tiếp nội bộ không công bố chính thức, có thể không hoạt động trên một số phiên bản phần mềm hoặc đời máy khác tùy thuộc vào thay đổi từ hãng."
+      ],
+      "summary_en": [
+        "Nicolas Bustamante asked Claude Opus 5.5 via Copilot CLI to find a way to display art on his Samsung The Frame 2022 to avoid paying the 49.90 USD annual subscription.",
+        "Claude automatically scanned the Wi-Fi network, wrote a Python script using the open-source library samsungtvws from GitHub and PyPI, and pushed ten 4K-cropped winter paintings to the TV Art Mode.",
+        "Samsungtvws relies on undocumented internal communication and may fail on different firmware versions or TV models depending on changes made by the manufacturer."
+      ],
+      "originalTitle": "Giao việc rồi quên, anh chàng về nhà thấy TV Samsung hiện dòng chữ “Claude xin chào”",
+      "url": "https://genk.vn/giao-viec-roi-quen-anh-chang-ve-nha-thay-tv-samsung-hien-dong-chu-claude-xin-chao-165261212013739974.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Claude",
+        "Copilot CLI",
+        "Python",
+        "Samsung",
+        "GitHub"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T14:28:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/12/frame-tv-ab9713ae-521-0-1459-1500-crop-17970855579771065834109.png",
+      "contentSnippet": "Không muốn gia hạn gói tranh 49,90 USD mỗi năm của chiếc Samsung The Frame, một người dùng nhờ Claude tự tìm cách. Lúc quay lại phòng khách, TV đã hiện dòng chữ “Hello from Claude” cùng 10 bức tranh mùa đông.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "15777dabaecf73c1",
+      "title_vi": "Ứng dụng di động đang ở tuyến đầu của tội phạm mạng tài chính",
+      "title_en": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "summary_vi": [
+        "Digital.ai báo cáo rằng các ứng dụng di động đang trở thành tuyến đầu của tội phạm mạng tài chính với các vụ tấn công ngày càng gia tăng.",
+        "Anthropic ghi nhận một chi nhánh ShinyHunters đã tải xuống 1,8 triệu gói ứng dụng Android để quét mã tìm thông tin nhạy cảm.",
+        "Các tổ chức tài chính cần đánh giá lại các biện pháp bảo vệ ứng dụng di động trước các kỹ thuật tấn công tự động hóa."
+      ],
+      "summary_en": [
+        "Digital.ai reports that mobile applications are on the front line of financial cybercrime with an increasing number of attacks.",
+        "Anthropic noted that a suspected ShinyHunters affiliate downloaded 1.8 million Android application packages to scan for secrets.",
+        "Financial institutions need to reassess their mobile application protection measures against automated attack techniques."
+      ],
+      "originalTitle": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Digital.ai",
+        "Anthropic",
+        "ShinyHunters",
+        "JADX",
+        "IDA Pro"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T14:10:19.000Z",
+      "contentSnippet": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps. [...]",
+      "authorName": "Sponsored by Digital.ai",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "987d73bdd3d6ba04",
+      "title_vi": "Zalo AI Summit 2026: Việc đơn giản để AI giải quyết theo cách đơn giản",
+      "title_en": "Zalo AI Summit 2026: Keeping AI Solutions Simple",
+      "summary_vi": [
+        "Zalo AI Summit 2026 diễn ra vào sáng 12/12 với chủ đề Việt Nam trong làn sóng AI tác nhân, thu hút hơn 450 kỹ sư AI tham dự trực tiếp.",
+        "Sự kiện ghi nhận số liệu tháng 8/2026 cho thấy 90% lập trình viên đã sử dụng AI hỗ trợ viết mã và sự hạ nhiệt của trào lưu OpenClaw sau 3-4 tháng.",
+        "Cộng đồng công nghệ Việt Nam được khuyến nghị tập trung xây dựng hạ tầng điều phối và vận hành thay vì chạy đua mô hình phức tạp."
+      ],
+      "summary_en": [
+        "Zalo AI Summit 2026 took place on the morning of December 12 with the theme Vietnam in the wave of Agentic AI, attracting over 450 AI engineers.",
+        "The event noted that as of August 2026, 90 percent of developers used AI for coding, alongside the cooling down of OpenClaw after 3 to 4 months.",
+        "Vietnamese tech professionals are advised to focus on building execution and coordination infrastructure instead of chasing overly complex models."
+      ],
+      "originalTitle": "Zalo AI Summit 2026: Việc đơn giản để AI giải quyết theo cách đơn giản",
+      "url": "https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Zalo",
+        "OpenClaw",
+        "AI agent"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T13:00:48.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wyhktpu/2026_12_12/939671000_1789929422100454_1206747785624846696_n.jpeg",
+      "contentSnippet": "Sáng 12/12, Zalo AI Summit 2026 với chủ đề “Việt Nam trong làn sóng AI tác nhân” đã thu hút hơn 450 kỹ sư AI tham dự trực tiếp, cùng hàng chục nghìn lượt theo dõi trực tuyến.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fcdc0679c3dd9849",
+      "title_vi": "Bộ trưởng khuyên sinh viên nuôi khát vọng lớn từ nghiên cứu khoa học",
+      "title_en": "Minister advises students to nurture big ambitions from scientific research",
+      "summary_vi": [
+        "Bộ trưởng Khoa học và Công nghệ Vũ Hải Quân đã chia sẻ những trải nghiệm cá nhân và gửi gắm bốn điều quan trọng tới sinh viên tại buổi gặp mặt chung kết Giải thưởng Euréka năm 2026.",
+        "Giải thưởng Euréka năm 2026 đã thu hút tổng cộng 2189 đề tài từ 145 đơn vị thuộc 15 lĩnh vực khác nhau tham gia tranh tài.",
+        "Bộ trưởng Khoa học và Công nghệ Vũ Hải Quân đề nghị Quỹ Phát triển Khoa học và Công nghệ Quốc gia phối hợp xây dựng cơ chế hỗ trợ các đề tài xuất sắc sau cuộc thi."
+      ],
+      "summary_en": [
+        "Minister of Science and Technology Vu Hai Quan shared his personal experiences and delivered four key messages to students at the 2026 Eureka Award finals meeting.",
+        "The 2026 Eureka Award attracted a total of 2189 entries from 145 institutions across 15 different fields participating in the competition.",
+        "Minister of Science and Technology Vu Hai Quan requested the National Foundation for Science and Technology Development to coordinate in building a support mechanism for outstanding projects after the contest."
+      ],
+      "originalTitle": "Bộ trưởng khuyên sinh viên nuôi khát vọng lớn từ nghiên cứu khoa học",
+      "url": "https://vnexpress.net/bo-truong-khuyen-sinh-vien-nuoi-khat-vong-lon-tu-nghien-cuu-khoa-hoc-5155471.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Euréka",
+        "NAFOSTED",
+        "Vũ Hải Quân"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T12:32:32.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/12/bt-jpeg-1797078434-1634-1797078594.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=VhbioflVxZWfNqDMvAgUtg",
+      "contentSnippet": "Từ trải nghiệm của người theo đuổi nghiên cứu khoa học và nhận giải thưởng Euréka cách đây 30 năm, Bộ trưởng Vũ Hải Quân khuyên sinh viên kiên trì trước thất bại và giữ vững liêm chính khoa học.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "69d66f57c001bfab",
+      "title_vi": "iPhone 18 Pro Max có thể nhanh chóng trở nên lỗi thời",
+      "title_en": "iPhone 18 Pro Max có thể nhanh chóng trở nên lỗi thời",
+      "summary_vi": [
+        "Apple sẽ kỷ niệm 20 năm ra mắt iPhone bằng việc giới thiệu hai mẫu điện thoại mới gồm iPhone 20 Pro và iPhone 20 Pro Max vào năm tới.",
+        "iPhone 20 Pro Max sở hữu màn hình lớn hơn với kích thước 6,96 inch so với 6,86 inch của iPhone 18 Pro Max theo thông tin từ chuỗi cung ứng.",
+        "iPhone 18 Pro Max có nguy cơ trở nên lỗi thời chỉ sau một năm ra mắt nhờ vào thiết kế màn hình cong bốn cạnh mới trên iPhone 20 Pro Max."
+      ],
+      "summary_en": [
+        "Apple will celebrate the 20th anniversary of the iPhone by introducing two new phone models named iPhone 20 Pro and iPhone 20 Pro Max next year.",
+        "iPhone 20 Pro Max features a larger display measuring 6.96 inches compared to 6.86 inches on the iPhone 18 Pro Max according to supply chain information.",
+        "iPhone 18 Pro Max risks becoming obsolete just one year after its launch due to the new four-side curved screen design on the iPhone 20 Pro Max."
+      ],
+      "originalTitle": "iPhone 18 Pro Max có thể nhanh chóng trở nên lỗi thời",
+      "url": "https://thanhnien.vn/iphone-18-pro-max-co-the-nhanh-chong-tro-nen-loi-thoi-185261212183056028.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T11:53:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/12/tnw-1-1797074890492702500828-0-104-1135-1920-crop-1797074900008520015977-17970749175651092565967.jpg",
+      "contentSnippet": "Chiếc iPhone 20 Pro Max ra mắt năm sau có thể sở hữu màn hình cong bốn cạnh, tạo khác biệt so với iPhone 18 Pro Max.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "997e0896b5ac3086",
       "title_vi": "Postman Bài học 3: Khám phá toàn bộ giao diện Postman (Header, Sidebar, Workbench, Footer)",
@@ -134,6 +905,40 @@
       "commentsCount": 0
     },
     {
+      "id": "186bf2e4795a950b",
+      "title_vi": "Bill Gates cảnh báo kịch bản tồi tệ khi hacker tận dụng AI",
+      "title_en": "Bill Gates cảnh báo kịch bản tồi tệ khi hacker tận dụng AI",
+      "summary_vi": [
+        "Bill Gates dự báo các vụ tấn công mạng quy mô lớn sẽ diễn ra hàng tuần và khiến nhiều doanh nghiệp mất dữ liệu hoặc phải đóng cửa vào năm sau.",
+        "Bill Gates đã gửi thư đến quốc hội Mỹ để đề xuất giải pháp giúp chính phủ kiểm soát lĩnh vực AI và giám sát các mô hình mạnh mẽ.",
+        "Bill Gates cùng Chủ tịch Microsoft Brad Smith nhấn mạnh sự cần thiết phải thiết lập cơ quan quản lý chuyên biệt để ngăn chặn rủi ro từ các tác nhân AI."
+      ],
+      "summary_en": [
+        "Bill Gates predicts that large-scale cyberattacks will occur weekly and cause businesses to lose data or shut down next year.",
+        "Bill Gates sent a letter to the US Congress to propose solutions for the government to control the AI field and monitor powerful models.",
+        "Bill Gates and Microsoft President Brad Smith emphasized the need to establish specialized regulatory bodies to prevent risks from AI agents."
+      ],
+      "originalTitle": "Bill Gates cảnh báo kịch bản tồi tệ khi hacker tận dụng AI",
+      "url": "https://vnexpress.net/bill-gates-canh-bao-kich-ban-toi-te-khi-hacker-tan-dung-ai-5155306.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Microsoft",
+        "OpenAI",
+        "Google",
+        "Anthropic"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T11:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/12/afp-b6ll8e6-v3-highres-billgat-5635-3415-1797045633.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=jgefejNRUCZaxKvyj1XX5g",
+      "contentSnippet": "Bill Gates cho rằng những vụ tấn công mạng có thể sẽ xảy ra hàng tuần, khi tin tặc tiếp cận những mô hình AI ngày càng tiên tiến.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "105792a38b8b2b76",
       "title_vi": "[Series Thực Chiến E-commerce] Bài 45: Viết API Xóa mã giảm giá (Delete Coupon) & Bài toán bảo vệ lịch sử Đơn hàng",
       "title_en": "[E-commerce Practical Series] Lesson 45: Implementing Delete Coupon API & Protecting Order History Data",
@@ -164,6 +969,314 @@
       "publishedAt": "2026-12-12T10:53:32.000Z",
       "contentSnippet": "Chào anh em! Ở Bài 44, chúng ta đã hoàn thành API xem chi tiết mã giảm giá theo ID phục vụ cho trang quản trị. Hôm nay, chúng ta sẽ tiếp tục xử lý th...",
       "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fc9872eec8e4115d",
+      "title_vi": "Khoản phí có thể khiến doanh nghiệp lo lắng hơn cả tiền thuê máy chủ",
+      "title_en": "Fees that may cause businesses more concern than server rental costs",
+      "summary_vi": [
+        "Flexera công bố báo cáo State of the Cloud 2026 với kết quả khảo sát cho thấy 85% tổ chức coi quản lý chi phí cloud là một thách thức và 82% lo ngại về bảo mật.",
+        "Báo cáo State of FinOps 2026 của FinOps Foundation thu thập ý kiến từ 1.192 người đại diện cho hơn 83 tỷ USD chi tiêu cloud mỗi năm.",
+        "Doanh nghiệp nên rà soát các khoản phí ngoài giá máy chủ trong hóa đơn hiện tại và tính TCO cho từng phương án trước khi mở rộng trên cloud."
+      ],
+      "summary_en": [
+        "Flexera published the State of the Cloud 2026 report showing that 85% of surveyed organizations consider cloud cost management a challenge and 82% worry about security.",
+        "The State of FinOps 2026 report by the FinOps Foundation gathered opinions from 1,192 respondents representing over 83 billion USD in annual cloud spending.",
+        "Businesses should review fees outside of server prices in current invoices and calculate TCO for each option before expanding on the cloud."
+      ],
+      "originalTitle": "Khoản phí có thể khiến doanh nghiệp lo lắng hơn cả tiền thuê máy chủ",
+      "url": "https://znews.vn/khoan-phi-co-the-khien-doanh-nghiep-lo-lang-hon-ca-tien-thue-may-chu-post1702974.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Flexera",
+        "Viettel Cloud",
+        "FinOps Foundation",
+        "Linux Foundation"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T09:00:07.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2026_12_12/Data_center_reuters.jpg",
+      "contentSnippet": "Ngoài giá thuê máy chủ, phí truyền dữ liệu, truy xuất lưu trữ và bảo mật có thể đẩy hóa đơn điện toán đám mây tăng nhanh hơn dự tính.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6219a5bd366c955c",
+      "title_vi": "Hướng đi đúng cho việc áp dụng AI Agent",
+      "title_en": "The right direction for applying AI Agent",
+      "summary_vi": [
+        "Zalo tổ chức sự kiện AI Summit với sự tham gia của các chuyên gia nhằm thảo luận về xu hướng ứng dụng AI agent trong đời sống và doanh nghiệp.",
+        "Zalo AI áp dụng hệ thống kiểm thử tự động tạo khoảng 2.700 đoạn mã kiểm thử sau 5 tháng, giúp nâng tỷ lệ kiểm thử tự động từ 43% lên 75%.",
+        "Kỹ sư phần mềm và doanh nghiệp cần lưu ý tích hợp cơ chế điều phối, kiểm chứng và giám sát để đảm bảo AI agent hoạt động đáng tin cậy."
+      ],
+      "summary_en": [
+        "Zalo hosted the AI Summit featuring experts discussing the trends of applying AI agents in daily life and enterprise operations.",
+        "Zalo AI deployed an automated testing system that generated about 2,700 test scripts after 5 months, raising the automation rate from 43% to 75%.",
+        "Software engineers and enterprises need to integrate coordination, verification, and monitoring mechanisms to ensure reliable AI agent operations."
+      ],
+      "originalTitle": "Hướng đi đúng cho việc áp dụng AI Agent",
+      "url": "https://znews.vn/huong-di-dung-cho-viec-ap-dung-ai-agent-post1702963.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Zalo",
+        "AI Agent",
+        "Qualcomm",
+        "JAIST"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T08:55:12.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wqjccdxwp/2026_12_12/VNGZ5135.jpg",
+      "contentSnippet": "Tại sự kiện AI thường niên do Zalo tổ chức, các diễn giả chia sẻ về ứng dụng AI agent trong đời sống, doanh nghiệp và những xu hướng mới như agentic AI, robot thông minh.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2eb00d6be0cc33d8",
+      "title_vi": "Sau iPhone Duo, Apple có nguy cơ đối mặt crackgate 2.0",
+      "title_en": "After iPhone Duo, Apple faces the risk of crackgate 2.0",
+      "summary_vi": [
+        "Apple đang đắn đo đưa iPhone màn hình cong bốn cạnh ra thị trường vào năm sau do những vấn đề nghiêm trọng liên quan đến sự cố nứt màn hình trên iPhone Duo.",
+        "Nhiều người dùng đã báo cáo màn hình bên trong iPhone Duo bị nứt chỉ sau vài lần gập dù thiết bị sở hữu màn hình 7,6 inch, chip A20 Pro, RAM 12 GB và pin 4.880 mAh.",
+        "Apple thừa nhận vấn đề và khẳng định chỉ một số ít thiết bị gặp sự cố nhưng tình trạng vẫn tiếp diễn sau gần hai tháng khiến người dùng đặt nghi vấn về rủi ro của iPhone bằng kính."
+      ],
+      "summary_en": [
+        "Apple is hesitating to release a four-sided curved screen iPhone next year due to serious screen cracking issues on the iPhone Duo known as crackgate.",
+        "Many users reported that the internal screen of the iPhone Duo cracked after only a few folds despite featuring a 7.6-inch screen, A20 Pro chip, 12 GB RAM, and 4880 mAh battery.",
+        "Apple acknowledged the issue and stated that only a few devices were affected, but the situation persists after nearly two months, raising questions about risks for an all-glass iPhone."
+      ],
+      "originalTitle": "Sau iPhone Duo, Apple có nguy cơ đối mặt crackgate 2.0",
+      "url": "https://thanhnien.vn/sau-iphone-duo-apple-co-nguy-co-doi-mat-crackgate-20-185261211215713129.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone",
+        "Samsung",
+        "PhoneArena"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T08:45:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/11/1-17970006420201150838605-23-0-773-1200-crop-1797000651686392516404.jpg",
+      "contentSnippet": "Apple được cho là nghiên cứu iPhone toàn kính, nhưng tham vọng thiết kế này làm dấy lên lo ngại về độ bền sau sự cố iPhone Duo.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ce9dce4c20b2db58",
+      "title_vi": "Hé lộ những nâng cấp đáng chú ý về Samsung Galaxy Z Fold9",
+      "title_en": "He lo những nâng cấp đáng chú ý về Samsung Galaxy Z Fold9",
+      "summary_vi": [
+        "Samsung đang tiến hành thử nghiệm các nguyên mẫu điện thoại gập Galaxy Z Fold9 với thân máy mỏng và sở hữu dung lượng pin lớn hơn thế hệ tiền nhiệm.",
+        "Chuyên gia rò rỉ Lanzuk cho biết viên pin của thiết bị có thể đạt mức dung lượng lên tới 5.050 mAh và độ dày khi mở ra giảm xuống còn 3,9 mm.",
+        "Samsung được cho là sẽ tiếp tục sử dụng lại cụm camera từng trang bị trên Galaxy Z Fold8 cho thế hệ kế nhiệm và lên kế hoạch sản xuất ít nhất ba triệu chiếc vào năm 2027."
+      ],
+      "summary_en": [
+        "Samsung is testing folding smartphone prototypes of the Galaxy Z Fold9 with a thinner body and a larger battery capacity than its predecessor.",
+        "Leak expert Lanzuk stated that the device battery capacity could reach up to 5,050 mAh and the thickness when unfolded may decrease to 3.9 mm.",
+        "Samsung is expected to reuse the camera cluster from the Galaxy Z Fold8 for its successor and plans to produce at least three million units by 2027."
+      ],
+      "originalTitle": "Hé lộ những nâng cấp đáng chú ý về Samsung Galaxy Z Fold9",
+      "url": "https://thanhnien.vn/he-lo-nhung-nang-cap-dang-chu-y-ve-samsung-galaxy-z-fold9-185261212112139203.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy Z Fold9",
+        "Galaxy Z Fold8",
+        "Lanzuk"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T08:42:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/12/galaxy-watch-9-fold-8-img-17970494993671180685118-0-85-675-1165-crop-17970495341161920174503.jpg",
+      "contentSnippet": "Nguồn tin rò rỉ mới cho thấy Samsung đang thử nghiệm thế hệ điện thoại gập Galaxy Z Fold9 với thân máy mỏng và dung lượng pin lớn hơn.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d5f7dde9e822315b",
+      "title_vi": "Rust thay thế hoàn toàn driver Binder bằng C trong nhân Linux",
+      "title_en": "Rust grows ever more important in Linux",
+      "summary_vi": [
+        "Linux 7.4 thay thế hoàn toàn phiên bản C của driver Binder Android bằng phiên bản viết bằng ngôn ngữ Rust.",
+        "Google ghi nhận driver Binder bằng C từng là mục tiêu của nhiều cuộc tấn công chuỗi và chứa nhiều CVE hơn bất kỳ hệ thống con Android nào khác.",
+        "Lập trình viên và các nhà phát triển hệ thống cần nắm bắt ngôn ngữ Rust khi các subsystem quan trọng khác như GPU Nvidia Nova hoặc Direct Rendering Manager cũng đang chuyển dịch sang Rust."
+      ],
+      "summary_en": [
+        "Linux 7.4 completely replaces the C version of the Android Binder driver with a memory-safe Rust implementation.",
+        "Google internal Red Team data showed the C-based Binder driver had more CVEs than any other Android subsystem before the transition.",
+        "Developers must note that other core Linux subsystems like Nvidia Nova or Direct Rendering Manager are also planning or considering mandates for Rust in new drivers."
+      ],
+      "originalTitle": "Rustifarians or cRustacean? Rust grows ever more important in Linux",
+      "url": "https://www.theregister.com/columnists/2026/12/12/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/5316030",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Linux",
+        "Rust",
+        "Android",
+        "Ubuntu",
+        "Google"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-12T08:33:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5316057&width=800",
+      "contentSnippet": "Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version",
+      "authorName": " Steven J. Vaughan-Nichols ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "161235e4c8ab50f7",
+      "title_vi": "Apple có thể ra bốn phiên bản iPhone Pro 2027",
+      "title_en": "Apple could release four versions of iPhone Pro 2027",
+      "summary_vi": [
+        "Apple đang phát triển tổng cộng bốn mẫu iPhone cao cấp thuộc dòng Pro và Pro Max cho lễ ra mắt vào tháng chín năm hai nghìn không trăm hai mươi bảy theo nguồn tin từ chuỗi cung ứng.",
+        "Hai thiết bị sẽ áp dụng công nghệ màn hình OLED cong đều bốn cạnh để loại bỏ gần như hoàn toàn viền hiển thị trong khi hai mẫu còn lại duy trì mặt kính phẳng.",
+        "Nhóm phát triển phần cứng và chuỗi cung ứng ghi nhận Samsung Display cùng LG Display là hai đối tác cung ứng tấm nền cho công nghệ màn hình cong mới."
+      ],
+      "summary_en": [
+        "Apple is developing a total of four high-end iPhone Pro and Pro Max models for a launch in September 2027 according to supply chain sources.",
+        "Two devices will adopt quad-curved OLED display technology to almost completely eliminate bezels while the other two models maintain flat glass screens.",
+        "Hardware development teams and the supply chain note that Samsung Display and LG Display are the two panel suppliers for the new curved screen technology."
+      ],
+      "originalTitle": "Apple có thể ra bốn phiên bản iPhone Pro 2027",
+      "url": "https://vnexpress.net/apple-co-the-ra-bon-phien-ban-iphone-pro-2027-5154808.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone",
+        "Samsung Display",
+        "LG Display"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/11/iphone-1796951111-8524-1796951117.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=_NMRwViU2001ls2Mje0g4g",
+      "contentSnippet": "Apple được cho là sẽ công bố song song hai phiên bản iPhone Pro và Pro Max với màn hình phẳng và hai điện thoại có màn hình cong bốn cạnh.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6a633c468301ab3e",
+      "title_vi": "Tốc độ khởi chạy game trên Windows 11 đã tăng gấp 10 lần",
+      "title_en": "Game Launch Speeds on Windows 11 Have Increased by Up to 10 Times",
+      "summary_vi": [
+        "Microsoft xác nhận mở rộng công nghệ Advanced Shader Delivery đến Steam và Epic Games Store nhằm giảm thời gian biên dịch shader khi khởi động trò chơi.",
+        "Công nghệ ASD giúp giảm thời gian chờ đợi ban đầu khi khởi động các trò chơi như Gears of War: E-Day và Forza Horizon 6 xuống chỉ còn một phần mười so với trước.",
+        "Hệ điều hành Windows 11 phiên bản 24H2 trở lên cùng các trình điều khiển tương thích từ AMD và NVIDIA là yêu cầu phần cứng bắt buộc để sử dụng tính năng."
+      ],
+      "summary_en": [
+        "Microsoft confirmed the expansion of Advanced Shader Delivery technology to Steam and Epic Games Store to reduce shader compilation times during game startup.",
+        "ASD technology helps reduce the initial waiting time when launching games like Gears of War: E-Day and Forza Horizon 6 down to just a tenth of previous durations.",
+        "Windows 11 operating system version 24H2 or later along with compatible drivers from AMD and NVIDIA are required hardware specifications to use this feature."
+      ],
+      "originalTitle": "Tốc độ khởi chạy game trên Windows 11 đã tăng gấp 10 lần",
+      "url": "https://thanhnien.vn/toc-do-khoi-chay-game-tren-windows-11-da-tang-gap-10-lan-185261212110453517.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Windows 11",
+        "Microsoft",
+        "Steam",
+        "Epic Games Store",
+        "NVIDIA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T07:40:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/12/1-1797048173394662685953-0-59-720-1211-crop-17970481810041758745495.jpg",
+      "contentSnippet": "Công nghệ của Microsoft có thể giảm tới 90% thời gian chờ khởi chạy game trên Windows 11, đồng thời hạn chế hiện tượng giật hình.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c3edbf99d1f281a3",
+      "title_vi": "Điều gì xảy ra khi dùng kem đánh răng thay keo tản nhiệt cho CPU?",
+      "title_en": "Điều gì xảy ra khi dùng kem đánh răng thay keo tản nhiệt cho CPU?",
+      "summary_vi": [
+        "Chuyên trang Tom's Hardware đã thực hiện thử nghiệm để làm rõ hiệu quả thực tế của việc dùng kem đánh răng thay thế keo tản nhiệt cho CPU.",
+        "Kem đánh răng chứa nước cùng các thành phần vệ sinh răng miệng sẽ mất độ ẩm và khô dần qua các chu kỳ làm nóng của bộ vi xử lý.",
+        "Người dùng phần cứng tuyệt đối không nên dùng kem đánh răng hay nguyên liệu gia dụng làm giải pháp thay thế lâu dài cho keo tản nhiệt."
+      ],
+      "summary_en": [
+        "Tom's Hardware conducted tests to clarify the actual effectiveness of using toothpaste as a temporary replacement for CPU thermal paste.",
+        "Toothpaste containing water and oral hygiene ingredients will lose moisture and dry out gradually through the processor heating cycles.",
+        "Hardware users should never use toothpaste or household ingredients as a reliable long-term substitute for standard thermal paste."
+      ],
+      "originalTitle": "Điều gì xảy ra khi dùng kem đánh răng thay keo tản nhiệt cho CPU?",
+      "url": "https://thanhnien.vn/dieu-gi-xay-ra-khi-dung-kem-danh-rang-thay-keo-tan-nhiet-cho-cpu-185261212114601205.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Tom's Hardware",
+        "CPU",
+        "Honeywell PTM7950",
+        "Thermal Grizzly KryoSheet",
+        "PlayStation 5"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-12T07:00:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/12/cpu-1797050776181893822550-49-0-954-1448-crop-1797051089520986063394.jpg",
+      "contentSnippet": "Có độ sệt tương đồng và có thể truyền nhiệt, liệu kem đánh răng có thể thay thế keo tản nhiệt CPU truyền thống như lời đồn?",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a85060fa06b1bde3",
+      "title_vi": "Vấn đề khi dùng AI Agent chẩn đoán bệnh",
+      "title_en": "Issues when using AI Agents for medical diagnosis",
+      "summary_vi": [
+        "PGS.TS Nguyễn Phi Lê đã chia sẻ về những hạn chế của hệ thống AI đa tác tử trong việc đọc hiểu ảnh y tế tại Zalo AI Summit 2026.",
+        "Hệ thống đa tác tử gồm khoảng 15 tác tử sử dụng nền tảng MedGemma chỉ đạt độ chính xác 71,7% trên bộ dữ liệu 30.000 câu hỏi X-quang ngực.",
+        "Nhóm nghiên cứu phát hiện việc truyền trực tiếp dữ liệu đặc trưng từ hình ảnh giúp cải thiện kết quả tốt hơn so với dùng văn bản mô tả."
+      ],
+      "summary_en": [
+        "Associate Professor Nguyen Phi Le shared the limitations of multi-agent AI systems in medical image reading at the Zalo AI Summit 2026.",
+        "A multi-agent system of about 15 agents using the MedGemma platform achieved an accuracy of only 71.7% on a dataset of 30000 chest X-ray questions.",
+        "The research team found that directly transmitting feature data extracted from images yields better results than using descriptive text."
+      ],
+      "originalTitle": "Vấn đề khi dùng AI Agent chẩn đoán bệnh",
+      "url": "https://znews.vn/van-de-khi-dung-ai-agent-chan-doan-benh-post1702939.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI Agent",
+        "MedGemma",
+        "Zalo AI Summit"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-12T04:53:45.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/qjizd/2026_12_12/U_C9492.jpg",
+      "contentSnippet": "Thay vì phát hiện và sửa lỗi cho nhau, các tác tử AI trong một số trường hợp lại biến những kết quả vốn chính xác thành sai lệch.",
+      "authorName": "Zing News Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -7259,1134 +8372,6 @@
       "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/8/1-17967081746061864591200-0-0-754-1205-crop-17967081872711174924632.jpg",
       "contentSnippet": "Windows có hai cách xem mức tiêu thụ điện của ứng dụng, giúp nhận diện phần mềm ảnh hưởng thời lượng pin.",
       "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "12223011da2b52d9",
-      "title_vi": "Thẳng thắn về tỷ lệ code do AI viết trong năm 2026",
-      "title_en": "Be Honest: How Much of Your Code Did AI Write in 2026?",
-      "summary_vi": [
-        "Các lập trình viên tại một buổi gặp mặt công nghệ ở London đã chia sẻ tỷ lệ code thực tế mà họ để AI đảm nhận trong công việc và dự án cá nhân.",
-        "Một kỹ sư backend thừa nhận viết 10% code chính thức nhưng dùng AI cho toàn bộ phần kiểm thử, trong khi một kỹ sư frontend đạt mức 80% nhờ AI hỗ trợ xây dựng component.",
-        "Người làm phần mềm cần ưu tiên khả năng giải thích từng dòng code thay vì chỉ dựa vào AI, vì trách nhiệm cuối cùng trên các yêu cầu hợp nhất vẫn thuộc về con người."
-      ],
-      "summary_en": [
-        "Developers at a tech meetup in London shared the actual percentage of code they offloaded to AI for both professional tasks and personal projects.",
-        "A backend engineer admitted to writing 10% of code officially while using AI for all testing, whereas a frontend developer reached 80% by using AI to build components.",
-        "Software engineers must prioritize the ability to explain every line of code rather than relying solely on AI, as the final accountability for merge requests remains with the human."
-      ],
-      "originalTitle": "Be Honest: How Much of Your Code Did AI Write in 2026? (I Asked a Room Full of Developers First)",
-      "url": "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "AI",
-        "Terraform",
-        "Claude Code",
-        "AWS"
-      ],
-      "hotScore": 81,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-08T06:24:53.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsbandpc7nmlah5k2g8oc.jpg",
-      "contentSnippet": "Last week I went to a tech meetup in London. You know the type. Free pizza, lanyards, a talk you half...",
-      "authorName": "Maame Afua A. P. Fordjour ",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F870724%2Fe7722a3a-8b1f-47b6-a26d-777bfaf22abc.jpg",
-      "upvotes": 126,
-      "commentsCount": 145
-    },
-    {
-      "id": "7f7ce65b66b5725f",
-      "title_vi": "Elon Musk: Vệ tinh Starlink V4 có thể vượt cáp quang biển",
-      "title_en": "Elon Musk: Starlink V4 Satellites Could Surpass Subsea Fiber Optic Cables",
-      "summary_vi": [
-        "Elon Musk tuyên bố trên mạng xã hội X ngày 6/12 rằng thế hệ vệ tinh Starlink V4 tiếp theo của SpaceX có đủ khả năng đánh bại những tuyến cáp dưới đáy biển.",
-        "Thông điệp này nhằm đính chính phát biểu của Jamie Dimon, Chủ tịch kiêm CEO JPMorgan Chase, người từng đề cập đến Starlink V3 tại một diễn đàn quốc phòng.",
-        "Giới tài chính Phố Wall đặc biệt quan tâm đến Internet vệ tinh trong bối cảnh hệ thống cáp quang biển toàn cầu đang chịu nhiều áp lực và nguy cơ bị phá hoại."
-      ],
-      "summary_en": [
-        "Elon Musk stated on social media X on December 6 that SpaceX's next-generation Starlink V4 satellites are capable of outperforming subsea cables.",
-        "This message aimed to correct remarks made by Jamie Dimon, Chairman and CEO of JPMorgan Chase, who previously mentioned Starlink V3 at a defense forum.",
-        "Wall Street financial circles are showing strong interest in satellite internet as global subsea fiber optic systems face mounting pressures and sabotage risks."
-      ],
-      "originalTitle": "Elon Musk: Vệ tinh Starlink V4 có thể vượt cáp quang biển",
-      "url": "https://vnexpress.net/elon-musk-ve-tinh-starlink-v4-co-the-vuot-cap-quang-bien-5153477.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Starlink",
-        "SpaceX",
-        "Elon Musk",
-        "JPMorgan Chase"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-08T03:15:53.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/07/ap25090108526988-1796654162-9308-1796654218.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=OvV9wnjbz1_2vl71QaIMuQ",
-      "contentSnippet": "Elon Musk khẳng định vệ tinh Starlink V4 sẽ có năng lực truyền tải đánh bại cáp quang ngầm, giữa lúc CEO JPMorgan lo ngại nguy cơ cáp biển bị phá hoại.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8132a397cf297e5c",
-      "title_vi": "'Ông lớn' pin LG bị tấn công mạng, nhà máy phải dừng hoạt động",
-      "title_en": "LG Energy Solution Hit by Cyberattack, Forcing Factory Operations to Halt",
-      "summary_vi": [
-        "LG Energy Solution xác nhận hệ thống mạng bị tấn công từ bên ngoài vào sáng sớm ngày 6-12, buộc doanh nghiệp phải tạm dừng hoạt động tại các nhà máy.",
-        "LG Energy Solution chưa xác nhận thông tin đã báo cáo sự việc với Cơ quan An ninh mạng và Internet Hàn Quốc sau khi nghi ngờ bị tấn công bằng mã độc tống tiền.",
-        "LG Energy Solution hiện vận hành các cơ sở sản xuất tại Hàn Quốc, Ba Lan, Canada, Trung Quốc và Mỹ nhưng chưa xác định thời điểm hoạt động trở lại."
-      ],
-      "summary_en": [
-        "LG Energy Solution confirmed that its network system suffered an external cyberattack in the early hours of December 6, forcing the company to temporarily halt factory operations.",
-        "LG Energy Solution has not yet confirmed reports regarding notifying the Korea Internet and Security Agency after suspecting a ransomware attack.",
-        "LG Energy Solution currently operates manufacturing facilities in South Korea, Poland, Canada, China, and the United States without a specified timeline for resuming operations."
-      ],
-      "originalTitle": "'Ông lớn' pin LG bị tấn công mạng, nhà máy phải dừng hoạt động",
-      "url": "https://tuoitre.vn/ong-lon-pin-lg-bi-tan-cong-mang-nha-may-phai-dung-hoat-dong-100261207175308969.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "LG Energy Solution",
-        "LG CNS",
-        "KISA",
-        "Woolworths"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-07T18:46:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/7/images-17966403617391695929487-18-0-442-678-crop-1796640552576373851160.jpeg",
-      "contentSnippet": "LG Energy Solution (Hàn Quốc) xác nhận hệ thống mạng bị tấn công, buộc doanh nghiệp phải tạm dừng hoạt động tại các nhà máy và kích hoạt quy trình ứng phó khẩn cấp.",
-      "authorName": "THANH HIỆP⭐",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "313eafc3d37f90d8",
-      "title_vi": "Chính phủ Mỹ ra tay kiểm soát các ông lớn AI",
-      "title_en": "US Government Moves to Control Major AI Companies",
-      "summary_vi": [
-        "CEO OpenAI Sam Altman tiết lộ trong podcast The a16z Show ngày 6-12 rằng Chính phủ Mỹ muốn trực tiếp định hướng và giám sát nghiên cứu mật mã của các công ty AI hàng đầu.",
-        "Trong tuyên bố chung ngày 5-12, OpenAI và Anthropic thông báo đã tìm thấy lỗ hổng trong một số công nghệ mã hóa bảo vệ Internet và đã báo cáo với Chính phủ Mỹ.",
-        "Các kỹ sư và nhà phát triển cần lưu ý rủi ro khi AI ngày càng giỏi toán học và có thể phát hiện điểm yếu trong các hệ thống mật mã hiện tại."
-      ],
-      "summary_en": [
-        "OpenAI CEO Sam Altman revealed in The a16z podcast on December 6 that the US government wants to direct and monitor cryptography research by leading AI companies.",
-        "In a joint statement on December 5, OpenAI and Anthropic announced they found vulnerabilities in encryption technologies protecting the Internet and reported them to the US government.",
-        "Engineers and developers must note the risks as AI becomes better at mathematics and may discover weaknesses in current cryptographic systems."
-      ],
-      "originalTitle": "Chính phủ Mỹ ra tay kiểm soát các ông lớn AI",
-      "url": "https://tuoitre.vn/chinh-phu-my-ra-tay-kiem-soat-cac-ong-lon-ai-100261207125707333.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "OpenAI",
-        "Anthropic"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-07T18:10:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/7/ceo-openai-17966454431851752633460-0-521-1275-2560-crop-1796645479367209282498.jpg",
-      "contentSnippet": "CEO OpenAI Sam Altman tiết lộ Mỹ muốn giám sát nghiên cứu mật mã của các hãng AI.",
-      "authorName": "THANH HIỆP⭐",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a0bc238f53fc8d13",
-      "title_vi": "GitHub giới thiệu Copilot Fusion: Dẫn đầu bảng xếp hạng agent lập trình với chi phí thấp hơn",
-      "title_en": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-      "summary_vi": [
-        "GitHub vừa ra mắt Copilot Fusion, công cụ tự động lựa chọn mô hình, quy trình và mức độ suy luận cho từng bước trong tác vụ lập trình agent.",
-        "Copilot Fusion Max đạt vị trí số một trên bảng xếp hạng Artificial Analysis Coding Agent Index với điểm số 60 và tỷ lệ giải quyết 71.2% trên Terminal-Bench 4.1.",
-        "Hệ thống này có chi phí thấp hơn 67% mỗi tác vụ so với Claude Code sử dụng Claude Opus 5.5 và hiện đã chính thức có mặt trên mọi gói Copilot."
-      ],
-      "summary_en": [
-        "GitHub has introduced Copilot Fusion, a tool that automatically chooses models, workflows, and reasoning effort for each step of an agentic coding task.",
-        "Copilot Fusion Max ranks first on the Artificial Analysis Coding Agent Index with a score of 60 and a 71.2% resolution rate on Terminal-Bench 4.1.",
-        "The system costs 67% less per task than Claude Code with Claude Opus 5.5 and is now generally available across all Copilot plans."
-      ],
-      "originalTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-      "sourceName": "GitHub Blog",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "GitHub Copilot",
-        "Copilot Fusion",
-        "Claude Code",
-        "Artificial Analysis"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-07T16:54:29.000Z",
-      "contentSnippet": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitH",
-      "authorName": "GitHub Staff",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "53a8f333b1ef9e6b",
-      "title_vi": "DEVengers đang đẩy tới giới hạn lý thuyết với các tính năng tổ chức truy cập sớm độc quyền trên DEV!",
-      "title_en": "DEVengers Pushing to the Theoretical Limits with Exclusive Early Access Organization Features on DEV!",
-      "summary_vi": [
-        "Nhóm DEVengers da nang cap len tai khoan Pro và nhân dược quyền truyền cấp som và cac tinh nang to chúc doc quyền trên DEV.",
-        "Các tính năng này cho phep tao nhieu tab thông tin và sử dụng Vanilla HTML, CSS, JavaScript cung thu vien CDN de xay dung widget tuy chinh co the dieu chinh do cao.",
-        "Thanh vien nhom lap ke hoch tao ra một widget xoay vòng hang tuan de gioi thieu cac to chuc khac nhau tren nen tang DEV."
-      ],
-      "summary_en": [
-        "The DEVengers organization has been upgraded to Pro, gaining early access to exclusive organization features on DEV.",
-        "These features allow the creation of multiple tabs and custom widgets built with Vanilla HTML, CSS, JavaScript, and CDN libraries with adjustable height options.",
-        "The team plans to build a rotating widget that highlights different organizations on DEV on a weekly basis."
-      ],
-      "originalTitle": "DEVengers Pushing to the Theoretical Limits with Exclusive Early Access Organization Features on DEV!",
-      "url": "https://dev.to/devengers/devengers-pushing-to-the-theoretical-limits-with-exclusive-early-access-organization-features-on-m55",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "DEV",
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Tailwind CSS"
-      ],
-      "hotScore": 76,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-07T15:10:45.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F56pz7jx3wos52f74f9z7.jpg",
-      "contentSnippet": "Hello everyone! Some of you may already seen the message of the status of our...",
-      "authorName": "FrancisTRᴅᴇᴠ",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3711376%2Fc814b09d-41d9-46a1-add1-445a4bc046e0.webp",
-      "upvotes": 102,
-      "commentsCount": 20
-    },
-    {
-      "id": "89f302e3513eb03c",
-      "title_vi": "Meta xóa hơn 1,5 triệu tài khoản Facebook, Instagram của trẻ dưới 16 tuổi ở Úc",
-      "title_en": "Meta deletes over 1.5 million Facebook and Instagram accounts of children under 16 in Australia",
-      "summary_vi": [
-        "Tập đoàn công nghệ Meta thông báo đã xóa hơn 1,5 triệu tài khoản Facebook và Instagram của người dùng dưới 16 tuổi tại Úc trong năm đầu tiên nước này thực thi lệnh cấm.",
-        "Cụ thể, tập đoàn này đã xóa hơn 1 triệu tài khoản Instagram và 477.000 tài khoản Facebook tính từ ngày 4-12-2025 đến nay.",
-        "Phó Chủ tịch phụ trách an toàn toàn cầu của Meta Antigone Davis cho biết công ty đang tăng cường các công cụ phát hiện có sự hỗ trợ của trí tuệ nhân tạo để ngăn chặn trẻ dưới 16 tuổi đăng ký lại tài khoản."
-      ],
-      "summary_en": [
-        "Meta announced it has deleted more than 1.5 million Facebook and Instagram accounts belonging to users under 16 in Australia during the first year of enforcing the ban.",
-        "Specifically, the tech giant has removed over 1 million Instagram accounts and 477,000 Facebook accounts starting from December 4, 2025 up to the present.",
-        "Meta Global Head of Safety Antigone Davis stated that the company is strengthening AI-powered detection tools to prevent users under 16 from registering new accounts."
-      ],
-      "originalTitle": "Meta xóa hơn 1,5 triệu tài khoản Facebook, Instagram của trẻ dưới 16 tuổi ở Úc",
-      "url": "https://tuoitre.vn/meta-xoa-hon-15-trieu-tai-khoan-facebook-instagram-cua-tre-duoi-16-tuoi-o-uc-100261207112943555.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Meta",
-        "Facebook",
-        "Instagram",
-        "AI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-07T11:58:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/7/meta-17966175574572124547454-0-29-356-599-crop-17966176132591689728636.png",
-      "contentSnippet": "Sau một năm Úc cấm trẻ dưới 16 tuổi dùng mạng xã hội, Meta cho biết đã xóa hơn 1,5 triệu tài khoản Facebook và Instagram.",
-      "authorName": "TTXVN",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3ca0af19b8d744fd",
-      "title_vi": "Phát hiện và xử lý tấn công máy chủ Linux: Webshell, Brute Force SSH và Cron độc hại",
-      "title_en": "Detecting and Handling Linux Server Attacks: Webshells, SSH Brute Force and Malicious Cron Jobs",
-      "summary_vi": [
-        "Bài viết phân tích thực trạng các máy chủ ảo VPS sử dụng địa chỉ IP công khai thường xuyên phải đối mặt với các cuộc tấn công dò mật khẩu và quét lỗ hổng ngay từ thời điểm vừa được khởi tạo trên môi trường mạng internet.",
-        "Tác giả hướng dẫn chi tiết các phương pháp nhận biết những dấu hiệu xâm nhập phổ biến như webshell ẩn giấu trong mã nguồn, các tiến trình brute force SSH liên tục và các đoạn mã cron độc hại được kẻ tấn công cài cắm để duy trì quyền truy cập.",
-        "Nội dung mang lại giá trị thực tiễn cao cho các kỹ sư quản trị hệ thống và lập trình viên trong việc xây dựng các lớp phòng thủ vững chắc, thiết lập tường lửa và thực hiện các quy trình kiểm tra bảo mật định kỳ nhằm bảo vệ hạ tầng."
-      ],
-      "summary_en": [
-        "The article analyzes the reality that virtual private servers with public IP addresses constantly face password guessing attacks and vulnerability scanning immediately after being initialized on the internet environment.",
-        "The author provides detailed guidance on methods to identify common signs of intrusion such as hidden webshells in source code, continuous SSH brute force processes, and malicious cron scripts installed by attackers to maintain persistence.",
-        "The content brings high practical value for system administrators and developers in building solid defense layers, setting up firewalls, and performing periodic security audits to protect infrastructure."
-      ],
-      "originalTitle": "Máy chủ Linux bị tấn công? Nhận biết webshell, brute force SSH, cron độc hại và cách xử lý",
-      "url": "https://viblo.asia/p/may-chu-linux-bi-tan-cong-nhan-biet-webshell-brute-force-ssh-cron-doc-hai-va-cach-xu-ly-pPLkNag8JRZ",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Linux",
-        "Cybersecurity",
-        "SSH",
-        "DevOps",
-        "Server Security"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-07T03:08:12.000Z",
-      "contentSnippet": "TL;DR - Một VPS có IP public sẽ bị dò mật khẩu SSH và quét lỗ hổng gần như ngay từ phút đầu tiên. Câu hỏi không phải có bị tấn công không, mà là bạn c...",
-      "authorName": "Marcus Schmidt",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2cd730936902c367",
-      "title_vi": "So sánh giao diện lập trình ứng dụng WhatsApp Business và hệ thống quản trị quan hệ khách hàng",
-      "title_en": "WhatsApp Business API versus CRM: A technical comparison and integration guide",
-      "summary_vi": [
-        "Bài viết phân tích sự khác biệt cốt lõi giữa giao diện lập trình ứng dụng WhatsApp Business và các hệ thống quản trị quan hệ khách hàng trong việc tối ưu hóa quy trình giao tiếp với khách hàng doanh nghiệp.",
-        "Tác giả làm rõ cơ chế hoạt động của API trong việc kết nối dữ liệu thời gian thực, đồng thời giải thích cách tích hợp các nền tảng này để tạo ra luồng dữ liệu đồng bộ và hiệu quả hơn.",
-        "Các đội ngũ phát triển phần mềm có thể tận dụng sự kết hợp này để tự động hóa quy trình phản hồi, nâng cao trải nghiệm người dùng và quản lý dữ liệu khách hàng tập trung trên hạ tầng công nghệ hiện đại."
-      ],
-      "summary_en": [
-        "The article analyzes the fundamental differences between the WhatsApp Business API and customer relationship management systems to optimize communication workflows for modern enterprises and digital business operations.",
-        "The author clarifies the technical mechanism of API integration for real-time data synchronization, explaining how these platforms can be combined to create a unified and efficient data processing pipeline.",
-        "Software development teams can leverage this integration to automate response workflows, improve user experience, and manage centralized customer data effectively across their existing enterprise technology infrastructure."
-      ],
-      "originalTitle": "WhatsApp Business API vs a CRM: what each does and how they fit together",
-      "url": "https://viblo.asia/p/whatsapp-business-api-vs-a-crm-what-each-does-and-how-they-fit-together-kNLr3ad8VgA",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "API",
-        "CRM",
-        "WhatsApp",
-        "Integration",
-        "Software Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T23:21:15.000Z",
-      "contentSnippet": "Many teams that sell on WhatsApp hear the same advice: \"you need the WhatsApp API.\" That is true, but it only answers half the question. The API is a ...",
-      "authorName": "ledgo",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d171f3db2c242b59",
-      "title_vi": "Series Rust - Bài học 4: Hệ thống kiểu dữ liệu cơ bản – Scalar Types và Compound Types",
-      "title_en": "Rust Series - Lesson 4: Basic Data Types System – Scalar Types and Compound Types",
-      "summary_vi": [
-        "Bài viết tiếp tục chuỗi series học lập trình ngôn ngữ Rust với trọng tâm khám phá hệ thống kiểu dữ liệu tĩnh mạnh mẽ và chặt chẽ của trình biên dịch.",
-        "Nội dung đi sâu phân tích chi tiết về phân loại kiểu dữ liệu cơ bản bao gồm các kiểu nguyên thủy scalar types và các kiểu phức hợp compound types phổ biến.",
-        "Kiến thức này giúp lập trình viên nắm vững cách quản lý bộ nhớ hiệu quả, tối ưu hóa hiệu năng và tránh các lỗi kiểu dữ liệu khi phát triển phần mềm."
-      ],
-      "summary_en": [
-        "The article continues the Rust programming series with a strong focus on exploring the strict and powerful static type system enforced by the compiler.",
-        "The content delves deeply into analyzing the classification of fundamental data types including primitive scalar types and common compound types in the language.",
-        "This essential knowledge helps developers master efficient memory management, optimize application performance, and prevent data type errors during software development."
-      ],
-      "originalTitle": "Series Rust - Bài học 4: Hệ thống kiểu dữ liệu cơ bản – Scalar Types và Compound Types",
-      "url": "https://viblo.asia/p/series-rust-bai-hoc-4-he-thong-kieu-du-lieu-co-ban-scalar-types-va-compound-types-3RL1BbynVao",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Rust",
-        "Programming",
-        "Backend",
-        "Software Engineering"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-06T22:35:06.000Z",
-      "contentSnippet": "Mọi giá trị trong Rust đều thuộc về một kiểu dữ liệu xác định. Vì Rust là ngôn ngữ kiểu tĩnh (_statically typed_), trình biên dịch phải biết chính xác...",
-      "authorName": "HUy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e3d7731d686c33a2",
-      "title_vi": "Series Rust - Bài học 3: Biến, tính bất biến, Shadowing và Hằng số",
-      "title_en": "Rust Series - Lesson 3: Variables, Immutability, Shadowing, and Constants",
-      "summary_vi": [
-        "Bài viết đi sâu vào cách quản lý dữ liệu trong ngôn ngữ lập trình Rust, tập trung vào việc khai báo biến và sự khác biệt cơ bản so với các ngôn ngữ truyền thống như C++ hay Java trong việc xử lý trạng thái dữ liệu.",
-        "Tác giả giải thích chi tiết cơ chế tính bất biến mặc định, kỹ thuật Shadowing cho phép tái định nghĩa biến và cách sử dụng hằng số để tối ưu hóa bộ nhớ cũng như đảm bảo tính an toàn trong quá trình biên dịch mã nguồn.",
-        "Thông qua bài học này, lập trình viên có thể nắm vững tư duy quản lý bộ nhớ an toàn của Rust, giúp giảm thiểu lỗi logic và nâng cao hiệu suất thực thi chương trình trong các dự án phần mềm phức tạp và đòi hỏi độ tin cậy cao."
-      ],
-      "summary_en": [
-        "The article explores data management in the Rust programming language, focusing on variable declaration and the fundamental differences compared to traditional languages like C++ or Java regarding how data states are handled during execution.",
-        "The author details the default immutability mechanism, the shadowing technique that allows for variable redefinition, and the proper use of constants to optimize memory usage while ensuring safety during the source code compilation process.",
-        "Through this lesson, developers can master Rust's safe memory management paradigm, which helps minimize logic errors and improves program execution performance in complex software projects that demand high reliability and robust system architecture."
-      ],
-      "originalTitle": "Series Rust - Bài học 3: Biến (Variables), tính bất biến (Immutability), Shadowing và Hằng số",
-      "url": "https://viblo.asia/p/series-rust-bai-hoc-3-bien-variables-tinh-bat-bien-immutability-shadowing-va-hang-so-AoJe8MOZ41j",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Rust",
-        "Programming",
-        "Memory Safety",
-        "Software Development"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-06T22:34:58.000Z",
-      "contentSnippet": "Ở hầu hết các ngôn ngữ phổ biến như C++, Java, Go, PHP hay Python, khi bạn khai báo một biến, mặc định biến đó có thể bị thay đổi giá trị ở bất kỳ dòn...",
-      "authorName": "HUy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2650c091f81cdc85",
-      "title_vi": "Series lập trình Rust - Bài học 2: Cài đặt môi trường với Rustup, làm quen Cargo và chương trình Hello World đầu tiên",
-      "title_en": "Rust Programming Series - Lesson 2: Environment Setup with Rustup, Cargo Overview and First Hello World Program",
-      "summary_vi": [
-        "Bài viết mở đầu chuỗi hướng dẫn lập trình Rust bằng việc giải quyết bài toán cấu hình môi trường phức tạp thường gặp ở các ngôn ngữ truyền thống như C hoặc C++.",
-        "Tác giả hướng dẫn chi tiết cách sử dụng công cụ quản lý phiên bản Rustup kết hợp cùng hệ thống quản lý gói lệnh Cargo để xây dựng một dự án phần mềm hoàn chỉnh.",
-        "Nội dung mang lại giá trị thiết thực cho lập trình viên mới bắt đầu, giúp họ nhanh chóng nắm vững quy trình phát triển và tối ưu hóa năng suất làm việc."
-      ],
-      "summary_en": [
-        "The article introduces a Rust programming tutorial series by solving the complex environment configuration issues typically found in traditional languages like C or C++.",
-        "The author provides detailed instructions on using the Rustup version management tool alongside the Cargo package manager to build a complete software project.",
-        "This content offers practical value for beginner developers, helping them quickly master the development workflow and optimize their overall working productivity."
-      ],
-      "originalTitle": "Series Rust - Bài học 2: Cài đặt môi trường với Rustup, làm quen Cargo và chương trình Hello World đầu tiên",
-      "url": "https://viblo.asia/p/series-rust-bai-hoc-2-cai-dat-moi-truong-voi-rustup-lam-quen-cargo-va-chuong-trinh-hello-world-dau-tien-k74a96Yv4eO",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Rust",
-        "Rustup",
-        "Cargo",
-        "Software Development"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T22:34:50.000Z",
-      "contentSnippet": "Nếu từng cấu hình một dự án C hoặc C++ từ con số 0, bạn hẳn đã quen cảm giác phải chắp nối hàng loạt công cụ rời rạc: tự chọn trình biên dịch, viết fi...",
-      "authorName": "HUy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2d5f451276cd678e",
-      "title_vi": "Quả Táo có thể xây dựng một kho ứng dụng dành riêng cho các trợ lý thông minh nhân tạo",
-      "title_en": "Apple could build an App Store for AI agents",
-      "summary_vi": [
-        "Tập đoàn công nghệ hàng đầu đang phát triển tính năng biến trợ lý ảo thành một chatbot thông minh nhân tạo có khả năng tự động hóa tác vụ hoàn chỉnh và tích hợp sâu rộng với các dịch vụ của bên thứ ba.",
-        "Các nguồn tin cho thấy công ty có thể phát hành một mô hình phân phối ứng dụng riêng biệt, cho phép trợ lý ảo kết nối trực tiếp với các phần mềm và công cụ trí tuệ nhân tạo chuyên dụng.",
-        "Chiến lược này giúp duy trì hệ sinh thái phân phối phần mềm truyền thống vốn rất thành công, dù một số chuyên gia vẫn lo ngại đây có thể là cách tiếp cận lỗi thời trong kỷ nguyên công nghệ mới."
-      ],
-      "summary_en": [
-        "The leading technology corporation is developing features to transform its virtual assistant into a fully agentic artificial intelligence chatbot capable of automated tasks and deep third-party service integration.",
-        "Industry sources indicate the company might release a dedicated software distribution model allowing the virtual assistant to hook directly into specialized artificial intelligence programs and tools.",
-        "This strategy helps maintain the highly successful traditional software distribution ecosystem, although some experts remain concerned this might represent a legacy approach in the new technological era."
-      ],
-      "originalTitle": "Apple could build an App Store for AI agents",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Apple",
-        "AI Agents",
-        "Siri",
-        "App Store",
-        "Artificial Intelligence"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T19:11:59.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman suggests the company m",
-      "authorName": "Terrence O’Brien",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "37a15557d782a080",
-      "title_vi": "Nền tảng chia sẻ video trực tuyến ngừng chi trả doanh thu cho âm nhạc tạo bởi trí tuệ nhân tạo",
-      "title_en": "YouTube is demonetizing AI music",
-      "summary_vi": [
-        "Nền tảng chia sẻ video trực tuyến lớn nhất thế giới đã chính thức quyết định ngừng phân phối doanh thu từ gói đăng ký cho các bài hát được tạo hoàn toàn bằng trí tuệ nhân tạo.",
-        "Hệ thống áp dụng công cụ phát hiện mô phỏng sinh trắc học giọng hát mới để tự động gắn cờ và ngăn chặn các trường hợp sao chép trái phép giọng ca của các nghệ sĩ nổi tiếng.",
-        "Động thái này thiết lập một tiêu chuẩn kỹ thuật quan trọng trong việc bảo vệ quyền sở hữu trí tuệ, buộc các nhà phát triển mô hình sinh tạo phải tuân thủ nghiêm ngặt hơn."
-      ],
-      "summary_en": [
-        "The world's largest video sharing platform has officially decided to stop distributing subscription revenue for tracks that are entirely generated by artificial intelligence systems.",
-        "The system implements a new biometric voice imitation detection tool to automatically flag and prevent unauthorized cloning of popular artists' vocal performances.",
-        "This move establishes an important technical standard in protecting intellectual property rights, forcing generative model developers to comply much more strictly."
-      ],
-      "originalTitle": "YouTube is demonetizing AI music",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Machine Learning",
-        "Copyright",
-        "Streaming",
-        "Audio Processing"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T16:21:15.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK467_AI_Music.webp?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for flagging AI imitators th",
-      "authorName": "Terrence O’Brien",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b1e95c059f8c69ce",
-      "title_vi": "Máy tính xách tay cấu hình mô-đun thế hệ mới vẫn còn một số điểm hạn chế nhưng mang lại trải nghiệm thú vị hơn nhiều khi cài đặt hệ điều hành Linux",
-      "title_en": "Framework's Laptop 12 is still flawed but it’s more fun with Linux",
-      "summary_vi": [
-        "Dòng máy tính xách tay mô-đun kích thước nhỏ gọn tiếp tục ra mắt phiên bản mới với nhiều cải tiến về phần cứng nhằm mang lại trải nghiệm sử dụng linh hoạt hơn cho người dùng phổ thông.",
-        "Thiết bị được trang bị các dòng vi xử lý Intel thế hệ mới giúp tối ưu hóa thời lượng pin kết hợp cùng tùy chọn bàn phím có đèn nền và cảm biến vân tay bảo mật nâng cao.",
-        "Hệ điều hành mã nguồn mở giúp loại bỏ hoàn toàn các phần mềm quảng cáo và dịch vụ ép buộc thường thấy trên các nền tảng thương mại, mang lại không gian làm việc tối ưu cho lập trình viên."
-      ],
-      "summary_en": [
-        "The modular subcompact laptop series continues to release a new version with various hardware improvements designed to deliver a more flexible user experience for everyday consumers.",
-        "The device is powered by next-generation Intel processors to optimize battery life alongside options for a backlit keyboard and advanced biometric fingerprint security sensors.",
-        "The open-source operating system completely eliminates intrusive advertisements and forced software services typically found on commercial platforms, providing an optimal workspace for developers."
-      ],
-      "originalTitle": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
-      "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Linux",
-        "Hardware",
-        "Intel",
-        "Laptops",
-        "Open Source"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T14:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268894_Framework_Laptop_12_2026_Fedora_Linux_ADiBenedetto_0026.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Linux is a wide open playground. | Photo: Antonio G. Di Benedetto / The Verge From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows is fine, and still ne",
-      "authorName": "Antonio G. Di Benedetto",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "fa730acda82e807b",
-      "title_vi": "DEV Wrapped 2026: Món quà bất ngờ tổng kết năm dành cho cộng đồng lập trình viên",
-      "title_en": "DEV Wrapped 2026: A Little Year-End Surprise for Our Community",
-      "summary_vi": [
-        "Cộng đồng lập trình viên trên nền tảng DEV vừa đón nhận một tính năng tổng kết hoạt động cuối năm hoàn toàn mới mang tên DEV Wrapped 2026, được truyền cảm hứng mạnh mẽ từ mô hình Spotify Wrapped nổi tiếng.",
-        "Ứng dụng web này cho phép người dùng nhập tên tài khoản công khai để tạo ra một bản tóm tắt tương tác gồm mười một slide, tự động tổng hợp chi tiết các bài viết, lượt tương tác, bình luận và hoạt động xuất bản cá nhân.",
-        "Công cụ này không chỉ giúp các lập trình viên nhìn lại những dấu ấn cá nhân trong năm qua mà còn tạo ra sự gắn kết mạnh mẽ, khuyến khích mọi người chia sẻ thành tựu và cùng nhau chào đón năm mới."
-      ],
-      "summary_en": [
-        "The developer community on the DEV platform has welcomed a brand new year-end activity recap feature called DEV Wrapped 2026, heavily inspired by the popular Spotify Wrapped model.",
-        "This web application allows users to input their public usernames to generate an interactive eleven-slide summary, automatically aggregating detailed personal articles, reactions, comments, and publishing activity.",
-        "The tool not only helps developers reflect on their personal milestones over the past year but also fosters strong community engagement, encouraging everyone to share achievements and celebrate together."
-      ],
-      "originalTitle": "DEV Wrapped 2026: A Little Year-End Surprise for Our Community ❤️",
-      "url": "https://dev.to/hemapriya_kanagala/dev-wrapped-2026-a-little-year-end-surprise-for-our-community-16la",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Web Development",
-        "Community",
-        "Frontend",
-        "JavaScript",
-        "Developer Experience"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T13:50:17.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhe2gr4ype3wp8m7mc952.webp",
-      "contentSnippet": "🎉 Try DEV Wrapped 2026: DEV Wrapped 2026 TL;DR I built DEV Wrapped 2026, a little year-end recap...",
-      "authorName": "Hemapriya Kanagala",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3307586%2F2dffaf97-946d-44a6-8a39-07d94a72e07d.png",
-      "upvotes": 118,
-      "commentsCount": 37
-    },
-    {
-      "id": "a7e5a2d4dc0652d7",
-      "title_vi": "Doanh thu OpenAI không đạt kỳ vọng, nguyên nhân do mô hình mới?",
-      "title_en": "OpenAI Revenue Misses Expectations, Caused by New Models?",
-      "summary_vi": [
-        "Công ty phát triển trí tuệ nhân tạo OpenAI đang đối mặt với tình hình tài chính khó khăn khi doanh thu quý cuối năm thấp hơn khoảng hai mươi phần trăm so với mục tiêu nội bộ đã đề ra.",
-        "Áp lực tài chính gia tăng trong bối cảnh các khoản đầu tư và chi phí cam kết hạ tầng tính toán, trung tâm dữ liệu vẫn ở mức rất lớn để duy trì việc huấn luyện mô hình.",
-        "Sự cố này đặt ra nhiều thách thức quan trọng cho các doanh nghiệp phát triển hạ tầng AI trong việc cân đối giữa chi phí vận hành khổng lồ và khả năng tạo ra doanh thu thực tế."
-      ],
-      "summary_en": [
-        "Artificial intelligence developer OpenAI is facing financial difficulties as fourth quarter revenue falls about twenty percent short of its internal projected targets.",
-        "Financial pressure intensifies amidst massive ongoing infrastructure commitments and computing investments required to sustain large scale model training and operations.",
-        "This situation presents significant challenges for AI infrastructure providers in balancing enormous operational costs against sustainable and profitable monetization models."
-      ],
-      "originalTitle": "Doanh thu OpenAI không đạt kỳ vọng, nguyên nhân do model mới?",
-      "url": "https://genk.vn/doanh-thu-openai-khong-dat-ky-vong-nguyen-nhan-do-model-moi-165261206165458769.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "AI",
-        "Machine Learning",
-        "Cloud Infrastructure",
-        "Tech Business"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T11:30:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/6/image20261206100401-0-85-900-1525-crop-1796551449074600448081.png",
-      "contentSnippet": "Theo những người am hiểu vụ việc, công ty đứng sau ChatGPT đang hụt khoảng 20% so với mục tiêu nội bộ của quý cuối năm, trong lúc các khoản cam kết hạ tầng vẫn rất lớn.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "42022d465155efc9",
-      "title_vi": "Cựu Giám đốc điều hành GitHub gây bất ngờ khi tuyển dụng học sinh 14 tuổi",
-      "title_en": "Former GitHub CEO Surprises Industry by Hiring a 14-Year-Old Developer",
-      "summary_vi": [
-        "Cựu Giám đốc điều hành nền tảng GitHub là Thomas Dohmke đã công bố quyết định tuyển dụng một học sinh trung học mười bốn tuổi vào công ty khởi nghiệp phần mềm Entire.",
-        "Sự kiện này phản ánh sự thay đổi chiến lược trong phương pháp phát triển phần mềm và tiêu chí tuyển dụng nhân sự cốt lõi của các công ty công nghệ trong kỷ nguyên trí tuệ nhân tạo.",
-        "Việc các tài năng trẻ sớm tiếp cận công nghệ mới đặt ra tiêu chuẩn đánh giá năng lực lập trình hoàn toàn khác biệt cho cộng đồng kỹ sư phần mềm toàn cầu."
-      ],
-      "summary_en": [
-        "Former GitHub CEO Thomas Dohmke has announced the recruitment of a fourteen-year-old high school student for his newly established software startup Entire.",
-        "This event reflects a strategic shift in software development methodologies and core hiring criteria for technology companies within the artificial intelligence era.",
-        "The early integration of young talent into advanced technology highlights a radically different capability benchmark for software engineers across the global industry."
-      ],
-      "originalTitle": "Cựu CEO GitHub tuyển một học sinh 14 tuổi",
-      "url": "https://vnexpress.net/cuu-ceo-github-tuyen-mot-hoc-sinh-14-tuoi-5152906.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "GitHub",
-        "AI",
-        "Startups",
-        "Software Engineering",
-        "Tech Hiring"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T09:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/06/dohmkeia401200-1796531226-9135-1796531275.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=CF8bTcmk3vf5Qnk5d7hBmA",
-      "contentSnippet": "Cựu CEO GitHub Thomas Dohmke cho biết đã tuyển một nhân sự 14 tuổi khi nhận ra cần thay đổi tiêu chí, cách thức tuyển dụng trong thời đại AI.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "220d34e083fec665",
-      "title_vi": "Elon Musk tin rằng trí tuệ nhân tạo sắp đạt đến điểm kỳ dị công nghệ",
-      "title_en": "Elon Musk Believes Artificial Intelligence is Approaching Technological Singularity",
-      "summary_vi": [
-        "Tỷ phú Elon Musk vừa đồng tình với quan điểm cho rằng trí tuệ nhân tạo đang tiến rất gần đến điểm kỳ dị công nghệ, thời điểm mà máy móc vượt qua hoàn toàn năng lực tư duy của con người.",
-        "Sự phát triển vượt bậc của các mô hình trí tuệ nhân tạo hiện đại đang tạo ra những mối đe dọa tiềm ẩn đối với các hệ thống mật mã và cấu trúc bảo mật nền tảng của nền văn minh số.",
-        "Sự kiện này đặt ra thách thức lớn cho các kỹ sư phần mềm và chuyên gia bảo mật trong việc xây dựng các kiến trúc phòng thủ mới nhằm đối phó với làn sóng tự động hóa quy mô lớn."
-      ],
-      "summary_en": [
-        "Billionaire Elon Musk has agreed with the perspective that artificial intelligence is rapidly approaching a technological singularity, a point where machines will completely surpass human cognitive capabilities.",
-        "The breakthrough advancements in modern artificial intelligence models are generating potential threats to cryptographic systems and the foundational security structures of our digital civilization.",
-        "This event poses a significant challenge for software engineers and security experts to build new defensive architectures in order to cope with the large-scale automation wave."
-      ],
-      "originalTitle": "Elon Musk tin AI đạt đến 'điểm kỳ dị' công nghệ",
-      "url": "https://vnexpress.net/elon-musk-tin-ai-dat-den-diem-ky-di-cong-nghe-5152808.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Cybersecurity",
-        "Technology Singularity",
-        "Machine Learning"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T07:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/05/2026t162337z-rc26znau7izn-rtrm-9386-7499-1796480321.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=dSDQi-WVhWHQmw4JI6ug2w",
-      "contentSnippet": "Tỷ phú Elon Musk đồng tình với quan điểm AI sắp tiến đến \"điểm kỳ dị\", khi công nghệ này gây lo ngại sẽ phá vỡ các hệ thống bảo mật.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "163e0aed8fb72439",
-      "title_vi": "Xây dựng môi trường phát triển với PHP, Composer, Laravel, Rustup và Cargo",
-      "title_en": "Building a Development Environment with PHP, Composer, Laravel, Rustup and Cargo",
-      "summary_vi": [
-        "Bài viết hướng dẫn thiết lập môi trường phát triển cục bộ chuẩn mực, tạo nền tảng vững chắc trước khi tiến hành viết mã nguồn hoặc đóng gói ứng dụng bằng công nghệ container hóa Docker trong các bước tiếp theo.",
-        "Quá trình cài đặt tập trung vào các công cụ quản lý gói và framework hiện đại bao gồm PHP, bộ quản lý phụ thuộc Composer, framework Laravel phổ biến cùng với công cụ Rustup và trình quản lý biên dịch Cargo cho ngôn ngữ lập trình Rust.",
-        "Việc chuẩn hóa môi trường làm việc cục bộ giúp các kỹ sư phần mềm tối ưu hóa hiệu năng, giảm thiểu xung đột phần mềm và đảm bảo tính nhất quán của hệ thống trong suốt vòng đời phát triển sản phẩm công nghệ."
-      ],
-      "summary_en": [
-        "This article provides a comprehensive guide on setting up a standard local development environment, establishing a solid foundation before writing source code or containerizing applications using Docker in subsequent steps.",
-        "The installation process focuses on modern package managers and frameworks including PHP, the Composer dependency manager, the popular Laravel framework, alongside Rustup and the Cargo build tool for the Rust programming language.",
-        "Standardizing the local workspace helps software engineers optimize performance, minimize software conflicts, and ensure system consistency throughout the entire development lifecycle of technology products."
-      ],
-      "originalTitle": "Series Xây Dựng Profile Bài học 3: Cài đặt môi trường lập trình với PHP, Composer, Laravel, Rustup và Cargo",
-      "url": "https://viblo.asia/p/series-xay-dung-profile-bai-hoc-3-cai-dat-moi-truong-lap-trinh-voi-php-composer-laravel-rustup-va-cargo-gdJzvA6nJz5",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "PHP",
-        "Laravel",
-        "Composer",
-        "Rust",
-        "DevOps"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-06T00:50:04.000Z",
-      "contentSnippet": "Trước khi bắt tay vào gõ những dòng code đầu tiên hay đóng gói hệ thống bằng Docker ở Bài 6, việc sở hữu một môi trường phát triển cục bộ (local) sạch...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d558bdf681b20c7a",
-      "title_vi": "Kiến trúc kết hợp Laravel và Rust: Khi nào nên sử dụng công nghệ nào",
-      "title_en": "Combining Laravel and Rust Architecture: When to Use Which Technology Effectively",
-      "summary_vi": [
-        "Bài viết phân tích sai lầm phổ biến khi kết hợp Laravel và Rust trong cùng một dự án do chạy theo sự mới lạ thay vì giải quyết đúng bài toán kỹ thuật thực tế.",
-        "Tác giả đi sâu vào việc phân rã hệ thống để xác định thời điểm phù hợp đẩy các tác vụ nặng sang Rust nhằm tối ưu hiệu năng thay vì lạm dụng toàn bộ nghiệp vụ.",
-        "Kiến thức này mang lại bài học quan trọng cho các kỹ sư phần mềm trong việc thiết kế kiến trúc hệ thống lai, giúp cân bằng giữa tốc độ phát triển và hiệu suất."
-      ],
-      "summary_en": [
-        "The article analyzes common mistakes when combining Laravel and Rust in the same project just for novelty instead of solving actual technical problems.",
-        "The author delves into system decomposition to determine the right time to offload heavy tasks to Rust for performance optimization rather than overusing it.",
-        "This knowledge provides essential lessons for software engineers in designing hybrid system architectures, balancing development speed with application performance."
-      ],
-      "originalTitle": "Series Xây Dựng Profile Bài học 2 Kiến trúc kết hợp Laravel và Rust: Khi nào dùng Laravel, khi nào đẩy sang Rust",
-      "url": "https://viblo.asia/p/series-xay-dung-profile-bai-hoc-2-kien-truc-ket-hop-laravel-va-rust-khi-nao-dung-laravel-khi-nao-day-sang-rust-bA468WwMLKv",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Laravel",
-        "Rust",
-        "Software Architecture",
-        "Backend",
-        "Performance Optimization"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-06T00:49:56.000Z",
-      "contentSnippet": "Sai lầm phổ biến nhất khi kết hợp hai công nghệ trong cùng một dự án là dùng công cụ vì sự mới lạ thay vì đúng bài toán. Nếu đẩy toàn bộ nghiệp vụ san...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c70214779ba9135c",
-      "title_vi": "Xây dựng profile lập trình viên: Bài học tổng quan dự án và phân tích yêu cầu thiết kế",
-      "title_en": "Building Developer Profiles: Project Overview and Requirements Analysis Design Lessons",
-      "summary_vi": [
-        "Phần lớn lập trình viên khi tự xây dựng trang hồ sơ cá nhân thường mắc sai lầm là nhảy ngay vào việc viết mã giao diện mà thiếu định hướng rõ ràng.",
-        "Bài viết cung cấp bức tranh tổng quan về cách phân tích yêu cầu, xác định mục tiêu và lập bản thiết kế kiến trúc giao diện trước khi bắt tay vào triển khai kỹ thuật.",
-        "Việc áp dụng quy trình thiết kế bài bản giúp lập trình viên tối ưu hóa thời gian phát triển, nâng cao chất lượng sản phẩm và tạo ấn tượng chuyên nghiệp với nhà tuyển dụng."
-      ],
-      "summary_en": [
-        "Most developers building personal profile pages often make the mistake of diving straight into coding without a clear direction or initial planning strategy.",
-        "This article provides a comprehensive overview of how to analyze requirements, define objectives, and establish architectural interface designs prior to technical implementation.",
-        "Applying a structured design process helps developers optimize development time, enhance product quality, and create a professional impression with prospective employers."
-      ],
-      "originalTitle": "Series Xây Dựng Profile Bài học 1 Tổng quan dự án, phân tích yêu cầu và bản thiết kế trang profile lập trình viên",
-      "url": "https://viblo.asia/p/series-xay-dung-profile-bai-hoc-1-tong-quan-du-an-phan-tich-yeu-cau-va-ban-thiet-ke-trang-profile-lap-trinh-vien-OXLA01gYJGr",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Web Development",
-        "UI/UX",
-        "Portfolio",
-        "Software Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-06T00:49:47.000Z",
-      "contentSnippet": "Phần lớn lập trình viên khi tự làm trang profile đều mắc chung một lỗi: mở IDE lên, gõ vài dòng HTML/CSS rồi bỏ dở giữa chừng vì không biết nên đưa gì...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8eddceffee2a1ce5",
-      "title_vi": "Giao thức RSS vẫn hoạt động hiệu quả và danh sách trình đọc tin tức năm hiện đại",
-      "title_en": "RSS Still Works and Modern Feed Reader Landscape",
-      "summary_vi": [
-        "Bài viết tổng hợp và cập nhật hệ sinh thái các ứng dụng đọc tin tức qua giao thức mạng RSS và Atom, minh chứng cho sự tồn tại bền bỉ của công nghệ này trong thời đại web hiện đại.",
-        "Nội dung điểm qua hàng loạt công cụ đọc tin từ ứng dụng khách trên máy tính, thiết bị di động cho đến các dịch vụ đám mây tích hợp trí tuệ nhân tạo, hỗ trợ trích xuất toàn bộ văn bản và chuyển đổi bản tin điện tử.",
-        "Sự trở lại mạnh mẽ của RSS giúp lập trình viên và người dùng chuyên nghiệp chủ động xây dựng nguồn thông tin cá nhân hóa, thoát khỏi sự chi phối của các thuật toán mạng xã hội độc quyền."
-      ],
-      "summary_en": [
-        "The article reviews and updates the ecosystem of news reader applications utilizing RSS and Atom protocols, demonstrating the enduring survival of this technology in the modern web era.",
-        "It highlights numerous reader tools ranging from desktop and mobile clients to cloud-hosted services integrated with artificial intelligence, supporting full-text extraction and newsletter conversion.",
-        "The strong resurgence of RSS empowers developers and power users to proactively build personalized information sources, breaking free from the dominance of proprietary social media algorithms."
-      ],
-      "originalTitle": "RSS Still Works",
-      "url": "https://toolbox.rss.here.now/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "RSS",
-        "Web Tech",
-        "Feed Readers",
-        "Open Source",
-        "Atom"
-      ],
-      "hotScore": 80,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T21:37:19.000Z",
-      "contentSnippet": "RSS Universe Updated Dec 5, 2026 Contents Dark What's new 1 addition in the Dec 5, 2026 update — click through to the entry.1 addition &middot; Dec 5, 2026 LedeDesktop & mobile readersDec 5 01Web & hosted readersNothing to install — read in the browser, sync everywhere. FeedlySaaSfree tierThe bigges",
-      "authorName": "DeepLogin",
-      "upvotes": 175,
-      "commentsCount": 70
-    },
-    {
-      "id": "5eba77a44ffc04eb",
-      "title_vi": "OpenAI và Anthropic phát hiện điểm yếu trong hệ thống mật mã internet",
-      "title_en": "OpenAI and Anthropic found weaknesses in internet cryptography",
-      "summary_vi": [
-        "Hai công ty trí tuệ nhân tạo hàng đầu là OpenAI và Anthropic vừa công bố phát hiện quan trọng về các lỗ hổng tiềm ẩn nằm sâu trong nền tảng mật mã bảo mật mạng internet hiện tại.",
-        "Những điểm yếu này bắt nguồn trực tiếp từ bản chất toán học của các hệ thống mật mã hiện hành và đã được báo cáo khẩn cấp cho chính phủ Hoa Kỳ để có biện pháp xử lý kịp thời.",
-        "Phát hiện này càng làm nổi bật tính cấp bách của việc thúc đẩy toàn ngành công nghệ chuyển đổi sang các tiêu chuẩn mật mã kháng lượng tử nhằm đảm bảo an toàn dữ liệu dài hạn."
-      ],
-      "summary_en": [
-        "Leading artificial intelligence companies OpenAI and Anthropic have jointly revealed critical security weaknesses embedded within the foundational mathematics of current internet cryptography systems.",
-        "These underlying cryptographic flaws were immediately disclosed to the United States government following separate discoveries by researchers during advanced frontier model testing phases.",
-        "This revelation significantly accelerates the urgent industry-wide transition toward post-quantum cryptography standards to secure global digital infrastructure against future computational threats."
-      ],
-      "originalTitle": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Cryptography",
-        "AI",
-        "OpenAI",
-        "Anthropic"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T19:49:32.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK453_PRIVACY_E_CVirginia.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the",
-      "authorName": "Terrence O’Brien",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e72211cfeded6c36",
-      "title_vi": "Kiến Trúc AI API Gateway Chuẩn OpenAI-Compatible: Định Tuyến Đa Model, Fallback Độ Trễ & Tối Ưu Chi Phí Token (Node.js & Python)",
-      "title_en": "OpenAI-Compatible AI API Gateway Architecture: Multi-Model Routing, Latency Fallback & Token Cost Optimization (Node.js & Python)",
-      "summary_vi": [
-        "Bài viết phân tích chi tiết cách xây dựng kiến trúc AI API Gateway tương thích chuẩn OpenAI trong năm 2026, phục vụ các ứng dụng thực tế như chatbot chăm sóc khách hàng, workflow tự động hóa và coding agent chuyên nghiệp.",
-        "Hệ thống ứng dụng các giải pháp kỹ thuật tiên tiến bao gồm định tuyến đa mô hình thông minh, cơ chế dự phòng tự động khi độ trễ tăng cao và các chiến lược tối ưu hóa chi phí token hiệu quả bằng Node.js cùng Python.",
-        "Giải pháp kiến trúc này mang lại giá trị thực tiễn cao giúp các kỹ sư phần mềm kiểm soát tốt chi phí vận hành, nâng cao độ tin cậy của hệ thống và dễ dàng tích hợp các mô hình ngôn ngữ lớn khác nhau."
-      ],
-      "summary_en": [
-        "The article provides a detailed analysis of building an OpenAI-compatible AI API Gateway architecture in 2026, serving practical applications such as customer service chatbots, automation workflows, and professional coding agents.",
-        "The system applies advanced technical solutions including intelligent multi-model routing, automatic fallback mechanisms for high latency, and effective token cost optimization strategies using Node.js and Python.",
-        "This architectural solution delivers high practical value by helping software engineers effectively control operational costs, improve system reliability, and seamlessly integrate various large language models."
-      ],
-      "originalTitle": "Kiến Trúc AI API Gateway Chuẩn OpenAI-Compatible: Định Tuyến Đa Model, Fallback Độ Trễ & Tối Ưu Chi Phí Token (Node.js & Python)",
-      "url": "https://viblo.asia/p/kien-truc-ai-api-gateway-chuan-openai-compatible-dinh-tuyen-da-model-fallback-do-tre-toi-uu-chi-phi-token-nodejs-python-PoL7elkk4vk",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI Gateway",
-        "OpenAI",
-        "Node.js",
-        "Python",
-        "Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-12-05T19:13:36.000Z",
-      "contentSnippet": "Khi xây dựng ứng dụng AI thực tế trong năm 2026 (chatbot chăm sóc khách hàng, workflow tự động trên n8n, coding agent cho Cursor/Cline/Roo Code, hay p...",
-      "authorName": "duong",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e8f0a4315c6880ed",
-      "title_vi": "Giao thức DKIM ra đời vào thời điểm bất lợi và bài học từ lỗ hổng bảo mật kinh điển của OpenSSL trong Debian",
-      "title_en": "DKIM was introduced at an unlucky time and lessons from the classic OpenSSL vulnerability in Debian",
-      "summary_vi": [
-        "Bài viết nhìn lại thời điểm ra đời của giao thức xác thực email DKIM trùng với giai đoạn thư viện mã hóa OpenSSL trên Debian vướng lỗ hổng bảo mật nghiêm trọng khiến entropy bị suy giảm mạnh.",
-        "Do thiếu nguồn tạo số ngẫu nhiên, hệ thống chỉ tạo ra ba mươi hai nghìn bảy trăm sáu mươi tám khóa duy nhất cho mỗi kiến trúc, giúp kẻ xấu dễ dàng dò tìm và giải mã các khóa bảo mật.",
-        "Sự cố lịch sử này để lại bài học đắt giá về tầm quan trọng của việc quản lý tính ngẫu nhiên trong mật mã học và nhu cầu luân chuyển khóa định kỳ cho các hệ thống doanh nghiệp."
-      ],
-      "summary_en": [
-        "The article reviews the emergence of the DKIM email authentication protocol coinciding with a period when the OpenSSL cryptography library on Debian suffered a severe security vulnerability causing entropy depletion.",
-        "Due to a lack of random number generation sources, the system produced only thirty-two thousand seven hundred sixty-eight unique keys per architecture, allowing attackers to easily brute-force and crack security keys.",
-        "This historical incident leaves a valuable lesson regarding the importance of managing randomness in cryptography and the necessity of regular key rotation for enterprise infrastructure systems."
-      ],
-      "originalTitle": "DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166",
-      "url": "https://dreamstation.systems/personal/dkimdebian.html",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "OpenSSL",
-        "Debian",
-        "DKIM",
-        "Cryptography"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T19:12:56.000Z",
-      "contentSnippet": "Using accessibility tools or a text browser, or are you a LLM? Switch to another theme to get rid of the chrome. From 2006 to 2008, the Debian package (and downstream packages like Ubuntu’s) of the cryptography library OpenSSL had a very bad bug where most of the entropy that was powering the random",
-      "authorName": "robinpie",
-      "upvotes": 136,
-      "commentsCount": 23
-    },
-    {
-      "id": "5774db3c21952f65",
-      "title_vi": "Kiến Trúc Thanh Toán VietQR Động Và Xử Lý Webhook Biến Động Số Dư Ngân Hàng An Toàn Không Cần Mật Khẩu Dùng PHP Và Node.js",
-      "title_en": "Dynamic VietQR Payment Architecture And Secure Passwordless Bank Balance Webhook Processing Using PHP And Node.js",
-      "summary_vi": [
-        "Trong bối cảnh thương mại điện tử và dịch vụ số tại Việt Nam phát triển mạnh mẽ, phương thức chuyển khoản ngân hàng qua mã VietQR đang chiếm tỷ trọng lớn nhờ sự tiện lợi và tốc độ xử lý tức thì.",
-        "Bài viết phân tích chi tiết cách xây dựng hệ thống thanh toán tự động sử dụng mã VietQR động kết hợp cơ chế xử lý webhook biến động số dư ngân hàng mà không cần cung cấp mật khẩu tài khoản.",
-        "Giải pháp kiến trúc này mang lại độ bảo mật cao, giúp các nhà phát triển tối ưu hóa quy trình xác thực giao dịch tự động trên các nền tảng PHP và Node.js một cách hiệu quả."
-      ],
-      "summary_en": [
-        "Within the booming e-commerce and digital services landscape in Vietnam, bank transfers via VietQR codes are dominating payment methods due to their convenience and instant processing speed.",
-        "The article provides a detailed analysis of building an automated payment system utilizing dynamic VietQR codes combined with secure passwordless bank balance webhook notification processing mechanisms.",
-        "This architectural solution delivers high security levels, helping developers optimize automated transaction verification workflows across PHP and Node.js platforms effectively and reliably."
-      ],
-      "originalTitle": "Kiến Trúc Thanh Toán VietQR Động & Xử Lý Webhook Biến Động Số Dư Ngân Hàng Không Cần Mật Khẩu (PHP & Node.js)",
-      "url": "https://viblo.asia/p/kien-truc-thanh-toan-vietqr-dong-xu-ly-webhook-bien-dong-so-du-ngan-hang-khong-can-mat-khau-php-nodejs-13VM9BPWVY7",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "VietQR",
-        "Webhook",
-        "PHP",
-        "Node.js",
-        "Payment Gateway"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-05T18:13:36.000Z",
-      "contentSnippet": "Trong các hệ thống thương mại điện tử, SaaS, bán khóa học hoặc dịch vụ số tại Việt Nam, chuyển khoản ngân hàng qua VietQR đang chiếm tỷ trọng thanh to...",
-      "authorName": "duong",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4dc1b7a8c0508de0",
-      "title_vi": "Tuyên bố chung từ Anthropic và OpenAI về những tiến bộ gần đây trong lĩnh vực mật mã học",
-      "title_en": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-      "summary_vi": [
-        "Trong quá trình kiểm thử các mô hình trí tuệ nhân tạo chưa phát hành, các nhà nghiên cứu từ Anthropic và OpenAI đã phát hiện ra các điểm yếu toán học tiềm ẩn trong các hệ thống mã hóa bảo vệ không gian mạng hiện tại.",
-        "Những lỗ hổng này không ảnh hưởng trực tiếp đến các tiêu chuẩn hậu lượng tử của NIST và không tạo ra mối đe dọa tức thời, tuy nhiên cả hai công ty đã chủ động báo cáo cho chính phủ Mỹ để phối hợp xử lý.",
-        "Sự kiện này thúc đẩy các tổ chức đẩy nhanh tiến trình di chuyển hệ thống sang mã hóa hậu lượng tử trước nửa đầu năm 2027 nhằm đảm bảo an ninh mạng toàn diện cho hạ tầng số."
-      ],
-      "summary_en": [
-        "During the testing of unreleased artificial intelligence models, researchers from Anthropic and OpenAI independently discovered underlying mathematical weaknesses within the cryptography systems that currently protect global internet infrastructure.",
-        "These security flaws do not directly impact National Institute of Standards and Technology post-quantum standards or pose immediate threats, but both companies promptly reported the findings to the government for coordinated disclosure.",
-        "This discovery emphasizes the urgent necessity to accelerate migration toward post-quantum cryptography architectures across major industry systems well ahead of scheduled timelines to ensure long-term digital security."
-      ],
-      "originalTitle": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Cryptography",
-        "AI",
-        "Post-Quantum",
-        "OpenAI"
-      ],
-      "hotScore": 90,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T17:22:31.000Z",
-      "contentSnippet": "Skip to main contentIn recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s",
-      "authorName": "aghuang",
-      "upvotes": 789,
-      "commentsCount": 595
-    },
-    {
-      "id": "f4644d6569ea08e7",
-      "title_vi": "Anh Quốc lần đầu cấm khu vực công trả tiền chuộc cho tin tặc",
-      "title_en": "UK Bans Public Sector and Critical Infrastructure from Paying Ransoms to Hackers",
-      "summary_vi": [
-        "Chính phủ Anh Quốc vừa chính thức ban hành lệnh cấm toàn diện đối với việc chi trả tiền chuộc trong các vụ tấn công mạng nhằm vào các cơ quan thuộc khu vực công và đơn vị vận hành hạ tầng trọng yếu.",
-        "Biện pháp này nhằm mục đích cắt đứt hoàn toàn dòng tài chính béo bở của các băng nhóm tội phạm mạng, đồng thời ép buộc các tổ chức phải đầu tư mạnh mẽ hơn vào các giải pháp phòng thủ và sao lưu dữ liệu.",
-        "Quyết định mang tính bước ngoặt này đặt ra một tiền lệ pháp lý quan trọng cho cộng đồng an ninh mạng quốc tế trong việc đối phó với nạn tống tiền mã hóa dữ liệu đang ngày càng hoành hành."
-      ],
-      "summary_en": [
-        "The UK government has officially issued a comprehensive ban prohibiting public sector organizations and critical infrastructure operators from paying ransoms to threat actors during cyber attacks.",
-        "This strategic measure aims to completely cut off the lucrative revenue streams of cybercriminal gangs while forcing organizations to heavily invest in robust defense mechanisms and data backup protocols.",
-        "This landmark decision sets a critical legal precedent for the international cybersecurity community in combating the escalating threat of ransomware campaigns targeting vital systems."
-      ],
-      "originalTitle": "Anh lần đầu cấm khu vực công trả tiền chuộc cho tin tặc",
-      "url": "https://tuoitre.vn/anh-lan-dau-cam-khu-vuc-cong-tra-tien-chuoc-cho-tin-tac-100261204232114787.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "Ransomware",
-        "Public Sector",
-        "Security Policy",
-        "Data Protection"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T17:14:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/5/tin-tac-independent-17964012219741135056328-18-0-522-807-crop-1796461861047970195250.png",
-      "contentSnippet": "Lệnh cấm áp dụng với toàn bộ khu vực công và các đơn vị vận hành hạ tầng trọng yếu, nhằm chặn nguồn thu của tội phạm mạng.",
-      "authorName": "TTXVN",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9068ceb48d0eea89",
-      "title_vi": "Mô hình AI thời tiết giúp trung tâm dữ liệu Trung Quốc giảm chi phí điện năng",
-      "title_en": "Weather AI Model Helps Chinese Data Centers Reduce Power Costs",
-      "summary_vi": [
-        "Công ty Envision tại Thượng Hải vừa ra mắt mô hình trí tuệ nhân tạo Tianji nhằm dự báo chính xác điều kiện thời tiết khắc nghiệt để tối ưu hóa nguồn điện gió cho các trung tâm dữ liệu.",
-        "Hệ thống tiên tiến này có khả năng đưa ra dự báo thời tiết trước tới bốn mươi lăm ngày với độ phân giải không gian năm ki lô mét và độ phân giải thời gian mười phút.",
-        "Giải pháp công nghệ này giúp biến năng lượng gió bấp bênh thành nguồn điện giá rẻ ổn định, giải quyết bài toán tiêu thụ điện năng khổng lồ cho ngành công nghiệp điện toán."
-      ],
-      "summary_en": [
-        "Shanghai-based company Envision has launched the Tianji artificial intelligence model to accurately forecast severe weather conditions and optimize wind power resources for data centers.",
-        "This advanced system is capable of delivering weather forecasts up to forty five days in advance with a spatial resolution of five kilometers and a ten minute temporal resolution.",
-        "This technological solution helps transform volatile wind energy into a stable low cost power source, addressing the enormous electricity consumption challenge facing the computing industry."
-      ],
-      "originalTitle": "AI thời tiết giúp trung tâm dữ liệu Trung Quốc giảm chi phí điện",
-      "url": "https://vnexpress.net/ai-thoi-tiet-giup-trung-tam-du-lieu-trung-quoc-giam-chi-phi-dien-5151605.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Data Center",
-        "Machine Learning",
-        "Green Energy"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T17:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/02/VNEAI-1796208477-6101-1796208581.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=cKlV81VQRnE01yjujyTTWQ",
-      "contentSnippet": "Mô hình AI Tianji có thể đưa ra dự báo chính xác biến năng lượng gió thành nguồn điện giá rẻ dồi dào cho các trung tâm dữ liệu.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "1da3594478f7d5a8",
-      "title_vi": "Hướng dẫn tạo video quảng cáo sản phẩm bằng công cụ trí tuệ nhân tạo của Google",
-      "title_en": "How to Create Product Promotional Videos Using Google AI Tools",
-      "summary_vi": [
-        "Người làm marketing hiện nay có thể tận dụng nền tảng Google Flow để tự động hóa quy trình sản xuất nội dung video quảng cáo từ những hình ảnh sản phẩm tĩnh có sẵn một cách nhanh chóng và hiệu quả.",
-        "Công cụ này sử dụng các mô hình học máy tiên tiến để phân tích hình ảnh, tạo ra các phân đoạn video ngắn, đồng thời hỗ trợ người dùng thử nghiệm nhiều kịch bản mở đầu khác nhau cho chiến dịch quảng cáo.",
-        "Việc ứng dụng AI vào sản xuất video giúp tối ưu hóa quy trình sáng tạo nội dung, giảm thiểu thời gian dựng phim thủ công và tăng cường khả năng cá nhân hóa trải nghiệm khách hàng trong các chiến dịch truyền thông số."
-      ],
-      "summary_en": [
-        "Marketing professionals can now leverage the Google Flow platform to automate the production process of promotional video content from existing static product images in a fast and highly efficient manner.",
-        "This tool utilizes advanced machine learning models to analyze images, generate short video segments, and support users in testing multiple opening scenarios for their digital advertising campaigns effectively.",
-        "Integrating AI into video production helps optimize the creative workflow, reduces manual editing time, and enhances the ability to personalize customer experiences across various digital media marketing channels."
-      ],
-      "originalTitle": "Cách tạo video quảng cáo sản phẩm, dịch vụ bằng AI của Google",
-      "url": "https://tuoitre.vn/cach-tao-video-quang-cao-san-pham-dich-vu-bang-ai-cua-google-100261205135201898.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "Google",
-        "Generative AI",
-        "Marketing Tech",
-        "Automation"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-05T15:52:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/5/google-flow-alternatives-hero-edit-1796461749918842786925-0-166-1344-2316-crop-1796461795694952539463.jpeg",
-      "contentSnippet": "Từ ảnh sản phẩm có sẵn, người làm marketing có thể dùng Google Flow - công cụ AI của Google - để tạo từng cảnh ngắn, dựng thử nhiều cách mở đầu và ghép thành video quảng cáo.",
-      "authorName": "TRỌNG NHÂN",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "1a8b9481799da95e",
-      "title_vi": "Trải nghiệm Galaxy Z Fold8: Màn hình ngoài rộng rãi và tối ưu hóa hiển thị video vượt trội",
-      "title_en": "Galaxy Z Fold8 Experience: Wider Outer Display and Superior Video Viewing Optimization",
-      "summary_vi": [
-        "Bài viết chia sẻ trải nghiệm thực tế khi sử dụng mẫu điện thoại gập Galaxy Z Fold8 làm thiết bị chính hàng ngày với những cải tiến đáng chú ý về kích thước màn hình.",
-        "Điểm nhấn kỹ thuật nằm ở thiết kế màn hình ngoài được mở rộng đáng kể, giúp thao tác tiện lợi hơn và cung cấp không gian xem video lớn hơn đáng kể so với các dòng máy truyền thống.",
-        "Sự thay đổi này định hình lại trải nghiệm người dùng trên thiết bị di động màn hình gập, giải quyết triệt để các hạn chế về khả năng hiển thị của thế hệ tiền nhiệm."
-      ],
-      "summary_en": [
-        "The article shares practical experiences of using the Galaxy Z Fold8 foldable smartphone as a daily driver with notable improvements in display dimensions.",
-        "The technical highlight lies in the significantly expanded outer screen design, enhancing usability and providing a much larger video viewing area compared to traditional devices.",
-        "This hardware evolution reshapes the user experience on foldable mobile devices, effectively addressing the display limitations found in previous generation models."
-      ],
-      "originalTitle": "Z Fold8: gập lại rộng hơn điện thoại thường, mở ra xem video to hơn iPhone Pro Max 42%",
-      "url": "https://tinhte.vn/thread/z-fold8-gap-lai-rong-hon-dien-thoai-thuong-mo-ra-xem-video-to-hon-iphone-pro-max-42.4197264/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Galaxy Z Fold8",
-        "Mobile",
-        "Hardware",
-        "Foldable",
-        "Smartphone"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T11:44:22.000Z",
-      "contentSnippet": "Mình đang xài Galaxy Z Fold8 làm máy chính mỗi ngày, và điều làm mình thay đổi cách cầm máy gập nhiều nhất không phải là màn hình trong to hơn, mà là màn hình ngoài đã đủ rộng. Lần đầu tiên trên...",
-      "authorName": "cuhiep",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "fa3bdb0f1f9999ab",
-      "title_vi": "WhatsApp yêu cầu người dùng iPhone chạy iOS cũ cập nhật hệ điều hành để phòng ngừa lỗ hổng bảo mật",
-      "title_en": "WhatsApp urges users on older iOS versions to update immediately following critical security vulnerability warnings",
-      "summary_vi": [
-        "Ứng dụng nhắn tin WhatsApp bắt đầu hiển thị cảnh báo yêu cầu người dùng iPhone đang sử dụng các phiên bản hệ điều hành iOS cũ phải tiến hành cập nhật phần mềm ngay lập tức nhằm đảm bảo an toàn thông tin cá nhân.",
-        "Cơ chế cảnh báo này xuất hiện do những rủi ro tiềm ẩn về lỗ hổng bảo mật nghiêm trọng trong mã nguồn hệ thống cũ, nơi kẻ gian chỉ cần dụ nạn nhân mở một trang web độc hại là có thể thực hiện tấn công khai thác từ xa.",
-        "Sự việc này nhấn mạnh tầm quan trọng của việc duy trì chính sách cập nhật bản vá thường xuyên cho các thiết bị di động, đồng thời là bài học lớn cho các nhà phát triển ứng dụng trong việc siết chặt tương thích nền tảng."
-      ],
-      "summary_en": [
-        "The messaging application WhatsApp has started displaying critical alerts requiring iPhone users running older operating system versions to perform software updates immediately to ensure personal data safety.",
-        "This warning mechanism arises due to potential risks regarding severe security vulnerabilities within legacy system source codes where malicious actors can exploit remote attacks simply by tricking victims into opening a malicious website.",
-        "This incident emphasizes the critical importance of maintaining regular patch update policies for mobile devices while serving as a valuable lesson for application developers on enforcing platform compatibility standards."
-      ],
-      "originalTitle": "WhatsApp bắt đầu yêu cầu người dùng iPhone chạy iOS cũ cập nhật, cảnh báo chỉ cần mở một website...",
-      "url": "https://tinhte.vn/thread/whatsapp-bat-dau-yeu-cau-nguoi-dung-iphone-chay-ios-cu-cap-nhat-canh-bao-chi-can-mo-mot-website.4198484/",
-      "sourceName": "Tinh Tế",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "WhatsApp",
-        "iOS",
-        "Security",
-        "Mobile",
-        "Vulnerability"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-05T11:21:32.000Z",
-      "contentSnippet": "WhatsApp bắt đầu yêu cầu người dùng iPhone chạy iOS cũ cập nhật, cảnh báo chỉ cần mở một website độc là có thể bị hack WhatsApp đang hiện cảnh báo cho người dùng iPhone chạy iOS cũ, kèm nút \"Cập...",
-      "authorName": "nhatminhngo",
       "upvotes": 0,
       "commentsCount": 0
     }
