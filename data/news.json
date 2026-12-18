@@ -1,7 +1,173 @@
 {
-  "lastUpdated": "2026-12-18T11:52:59.731Z",
+  "lastUpdated": "2026-12-18T17:15:58.949Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "c23319a0aee99b85",
+      "title_vi": "Security for Developers Bài 15: HTTP Security Headers & CORS – Cấu hình sai một dòng, mở toang cả cánh cửa ứng dụng",
+      "title_en": "Security for Developers Part 15: HTTP Security Headers & CORS – Misconfiguration opens the door to application vulnerabilities",
+      "summary_vi": [
+        "Cơ chế CORS và các HTTP Security Headers đóng vai trò quan trọng trong việc bảo vệ ứng dụng web khỏi các truy cập trái phép từ trình duyệt.",
+        "Trình duyệt thực thi Same-Origin Policy dựa trên bộ ba Giao thức, Tên miền và Cổng, trong khi CORS cho phép nới lỏng hàng rào này một cách có kiểm soát.",
+        "Lập trình viên cần tránh cấu hình CORS lỏng lẻo, loại bỏ các header dư thừa như X-Powered-By và đảm bảo header Vary: Origin được thiết lập để ngăn chặn lỗi Cache Poisoning."
+      ],
+      "summary_en": [
+        "CORS mechanisms and HTTP Security Headers play a critical role in protecting web applications from unauthorized browser-based access.",
+        "Browsers enforce the Same-Origin Policy based on the combination of Scheme, Host, and Port, while CORS allows for controlled relaxation of these security boundaries.",
+        "Developers must avoid loose CORS configurations, remove redundant headers like X-Powered-By, and ensure the Vary: Origin header is set to prevent Cache Poisoning issues."
+      ],
+      "originalTitle": "Security for Developers Bài 15: HTTP Security Headers & CORS – Cấu hình sai một dòng, mở toang cả cánh cửa ứng dụng",
+      "url": "https://viblo.asia/p/security-for-developers-bai-15-http-security-headers-cors-cau-hinh-sai-mot-dong-mo-toang-ca-canh-cua-ung-dung-wlVmRaD145Z",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "CORS",
+        "HTTP Security Headers",
+        "Nginx",
+        "Express",
+        "API"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T23:00:29.000Z",
+      "contentSnippet": "Mở đầu: Hai dòng \"sửa nhanh lỗi đỏ Console\" và cái giá trên Production Gần như lập trình viên web nào cũng từng trải qua khoảnh khắc bực mình này: Fr...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c46559a07f399eb5",
+      "title_vi": "Postman Bài học 48: Điều hướng luồng chạy động (Workflow Control) trong Collection Runner với pm.execution.setNextRequest, pm.execution.skipRequest và pm.execution.runRequest",
+      "title_en": "Postman Lesson 48: Dynamic Workflow Control in Collection Runner with pm.execution.setNextRequest, pm.execution.skipRequest, and pm.execution.runRequest",
+      "summary_vi": [
+        "Postman cung cấp bộ công cụ pm.execution bao gồm setNextRequest, skipRequest và runRequest để lập trình viên kiểm soát luồng thực thi API trực tiếp trong Collection Runner.",
+        "Phương thức pm.execution.setNextRequest thay thế cú pháp cũ postman.setNextRequest, cho phép điều hướng linh hoạt giữa các Request hoặc lặp lại chính Request hiện tại bằng cách truyền ID hoặc tên.",
+        "Người dùng cần lưu ý pm.execution.skipRequest chỉ hoạt động trong tab Pre-request để hủy bỏ Request hiện tại, trong khi pm.execution.runRequest hỗ trợ gọi lại các Request đã lưu dưới dạng bất đồng bộ."
+      ],
+      "summary_en": [
+        "Postman provides the pm.execution toolkit, including setNextRequest, skipRequest, and runRequest, allowing developers to programmatically control API execution flows within the Collection Runner.",
+        "The pm.execution.setNextRequest method replaces the deprecated postman.setNextRequest syntax, enabling dynamic navigation between requests or looping the current request by passing its ID or name.",
+        "Developers must use pm.execution.skipRequest exclusively in the Pre-request tab to cancel the current request, while pm.execution.runRequest supports asynchronous execution of existing saved requests."
+      ],
+      "originalTitle": "Postman Bài học 48: Điều hướng luồng chạy động (Workflow Control) trong Collection Runner với pm.execution.setNextRequest, pm.execution.skipRequest và pm.execution.runRequest",
+      "url": "https://viblo.asia/p/postman-bai-hoc-48-dieu-huong-luong-chay-dong-workflow-control-trong-collection-runner-voi-pmexecutionsetnextrequest-pmexecutionskiprequest-va-pmexecutionrunrequest-1j4lQlvlJwl",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "API",
+        "Automation",
+        "Testing"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T22:44:59.000Z",
+      "contentSnippet": "Mặc định khi chạy một Collection trong Collection Runner, Postman thực thi toàn bộ các Request theo thứ tự cố định từ trên xuống dưới — các Request nằ...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2a6b401c34f732b4",
+      "title_vi": "Postman Bài học 47: Kiểm thử hướng dữ liệu (Data-Driven Testing) với tệp CSV, JSON và Postman Datasets trong Collection Runner",
+      "title_en": "Postman Lesson 47: Data-Driven Testing with CSV, JSON files and Postman Datasets in Collection Runner",
+      "summary_vi": [
+        "Postman hỗ trợ kỹ thuật Kiểm thử hướng dữ liệu (Data-Driven Testing) giúp tách biệt logic Request khỏi dữ liệu đầu vào thông qua tệp CSV, JSON hoặc tính năng Postman Datasets.",
+        "Postman v12 cho phép quản lý dữ liệu trực tiếp tại mục Datasets trên thanh Sidebar, hỗ trợ kết nối từ tệp cục bộ, URL từ xa, cơ sở dữ liệu MySQL, PostgreSQL, SQL Server hoặc sinh dữ liệu bằng AI.",
+        "Người dùng cần định dạng các cột số dài hoặc mã có số 0 ở đầu thành kiểu Text trong tệp CSV để tránh bị trình bảng tính làm tròn hoặc cắt mất dữ liệu khi nạp vào Postman."
+      ],
+      "summary_en": [
+        "Postman supports Data-Driven Testing, allowing developers to decouple API request logic from input data using CSV files, JSON files, or the Postman Datasets feature.",
+        "Postman v12 enables direct data management via the Datasets sidebar, supporting sources like local files, remote URLs, MySQL, PostgreSQL, SQL Server databases, and AI-generated data.",
+        "Developers must format long numeric columns or codes starting with zero as Text in CSV files to prevent spreadsheet software from rounding or truncating data during Postman imports."
+      ],
+      "originalTitle": "Postman Bài học 47: Kiểm thử hướng dữ liệu (Data-Driven Testing) với tệp CSV, JSON và Postman Datasets trong Collection Runner",
+      "url": "https://viblo.asia/p/postman-bai-hoc-47-kiem-thu-huong-du-lieu-data-driven-testing-voi-tep-csv-json-va-postman-datasets-trong-collection-runner-AWVpXp65V05",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "API",
+        "Testing",
+        "CSV",
+        "JSON"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T22:44:44.000Z",
+      "contentSnippet": "Mặc định, khi bạn đặt Iterations = 5 trong Collection Runner, Postman sẽ gửi lặp lại chính xác cùng một bộ dữ liệu ở cả 5 vòng. Tuy nhiên, trong kiểm ...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "416c1996cb09a493",
+      "title_vi": "Sau khi chuyển ComfyUI sang ổ khác, làm sao biết bản nào đang lưu ảnh?",
+      "title_en": "How to identify the active output directory after moving ComfyUI to a different drive",
+      "summary_vi": [
+        "ComfyUI yêu cầu người dùng xác định chính xác vị trí lưu tệp đầu ra sau khi di chuyển thư mục cài đặt sang ổ đĩa mới để tránh nhầm lẫn giữa các phiên bản.",
+        "Node Save Image cho phép người dùng thay đổi giá trị filename_prefix thành một tên duy nhất như kiem-tra-o-dia-1812-a để kiểm tra thư mục đích sau khi chạy một lượt workflow hoàn chỉnh.",
+        "Người dùng cần đối chiếu tên tệp mới xuất hiện với thời điểm sửa tệp trong các thư mục nghi ngờ và kiểm tra địa chỉ máy chủ trong tab để xác nhận phiên bản ComfyUI đang thực thi."
+      ],
+      "summary_en": [
+        "ComfyUI users must verify the exact output directory after moving the installation folder to a new drive to prevent confusion between different instances.",
+        "Node Save Image allows users to change the filename_prefix value to a unique string like kiem-tra-o-dia-1812-a to identify the destination folder after running a complete workflow.",
+        "Users should match the newly generated filename with the file modification timestamp in suspected directories and check the server address in the browser tab to confirm the active instance."
+      ],
+      "originalTitle": "Sau khi chuyển ComfyUI sang ổ khác, làm sao biết bản nào đang lưu ảnh?",
+      "url": "https://viblo.asia/p/sau-khi-chuyen-comfyui-sang-o-khac-lam-sao-biet-ban-nao-dang-luu-anh-kY4gDablJAe",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ComfyUI",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T22:04:29.000Z",
+      "contentSnippet": "Bạn mở ComfyUI từ ổ D:, nhưng ảnh mới vẫn xuất hiện ở ổ C:. Trước khi đổi đường dẫn hoặc dọn thư mục cũ, hãy kiểm tra xem phiên ComfyUI đang mở thực s...",
+      "authorName": "AI Model Start",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9c50fd6ee2c3f718",
+      "title_vi": "Fine-tuning cho người mới - Bài 13: Fine-tune ở quy mô lớn và đưa vào production",
+      "title_en": "Fine-tuning for beginners - Part 13: Large-scale fine-tuning and production deployment",
+      "summary_vi": [
+        "Kỹ sư fine-tuning cần thực hiện năm công việc chính gồm tính toán bộ nhớ, phân bổ mô hình trên nhiều GPU, gộp mô hình, phục vụ nhiều adapter cùng lúc và thiết lập cổng kiểm định trước khi phát hành.",
+        "Công thức tính bộ nhớ cho train bf16 với AdamW yêu cầu 2 byte cho trọng số, 2 byte cho gradient và 12 byte cho optimizer trên mỗi tham số, chưa bao gồm activation.",
+        "Nhóm phát triển cần xây dựng cổng kiểm định tự động với các tiêu chí cụ thể như độ chính xác việc mới đạt trên 85% và loss văn bản chung không tăng quá 50% so với mô hình nền."
+      ],
+      "summary_en": [
+        "Fine-tuning engineers must perform five key tasks including memory calculation, model sharding across multiple GPUs, model merging, serving multiple adapters simultaneously, and establishing regression gates before deployment.",
+        "Memory calculation formulas for bf16 training with AdamW require 2 bytes for weights, 2 bytes for gradients, and 12 bytes for optimizer states per parameter, excluding activation memory.",
+        "Development teams should implement automated regression gates with specific criteria such as achieving over 85% accuracy on new tasks and ensuring general text loss does not increase by more than 50% compared to the base model."
+      ],
+      "originalTitle": "Fine-tuning cho người mới - Bài 13: Fine-tune ở quy mô lớn và đưa vào production",
+      "url": "https://viblo.asia/p/fine-tuning-cho-nguoi-moi-bai-13-fine-tune-o-quy-mo-lon-va-dua-vao-production-gjLN07DE432",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "PyTorch",
+        "DeepSpeed",
+        "LoRA",
+        "vLLM",
+        "LLM"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T21:12:40.000Z",
+      "contentSnippet": "![](https://images.viblo.asia/2d324c16-b979-4d46-8356-c31987f36338.png) Mười hai bài trước đã đi qua gần như mọi phương pháp fine-tuning, tất cả tr...",
+      "authorName": "Ethan Nguyễn",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "fc5cb39abcf7a269",
       "title_vi": "Hai bản cập nhật MCP, một lần vỡ hợp đồng. Bạn sẽ chặn bản nào?",
@@ -101,6 +267,39 @@
       "commentsCount": 0
     },
     {
+      "id": "12f0df82160800b3",
+      "title_vi": "AdvancedMD ngắt kết nối phần mềm y tế phục vụ 65.000 bác sĩ do lo ngại bảo mật",
+      "title_en": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’",
+      "summary_vi": [
+        "Công ty phần mềm y tế AdvancedMD đang phải tạm dừng toàn bộ hệ thống đám mây trong hai ngày qua do một sự cố bảo mật nghiêm trọng.",
+        "Hệ thống EHR cùng các dịch vụ kê đơn điện tử và telehealth của hãng hiện đã ngoại tuyến, ảnh hưởng đến khoảng 65.000 bác sĩ tại hơn 14.000 cơ sở y tế ở Mỹ.",
+        "Nền tảng tích hợp dữ liệu y tế Redox đã chủ động ngắt kết nối với AdvancedMD để phòng ngừa rủi ro, trong khi người dùng được khuyến cáo sử dụng các giải pháp thay thế tạm thời."
+      ],
+      "summary_en": [
+        "Cloud-based healthcare software company AdvancedMD has taken all its systems offline for two days due to an ongoing security concern.",
+        "The outage affects the company's EHR software, e-prescribing, and telehealth services used by approximately 65,000 practitioners across more than 14,000 medical practices in the U.S.",
+        "Redox has disabled its connections to AdvancedMD as a precautionary measure, while affected clinicians are advised to manage documentation and billing through temporary alternative tools."
+      ],
+      "originalTitle": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’",
+      "url": "https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "AdvancedMD",
+        "Cybersecurity",
+        "EHR",
+        "Redox"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-18T17:04:15.000Z",
+      "contentSnippet": "The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.",
+      "authorName": "Sarah Perez",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "b3aa9593bc5b65e2",
       "title_vi": "Vẽ heatmap biểu hiện gen bằng Python: z-score theo hàng và thang màu phân kỳ",
       "title_en": "Visualizing gene expression heatmaps with Python: row z-score and diverging color scales",
@@ -168,6 +367,206 @@
       "commentsCount": 0
     },
     {
+      "id": "60f468f820b84ff8",
+      "title_vi": "Phân tích tác động của sự cố RPKI lên giao thức BGP",
+      "title_en": "Observing BGP during an RPKI outage",
+      "summary_vi": [
+        "Sự cố gia hạn chứng chỉ RPKI của RIPE NCC vào ngày 18 tháng 11 năm 2026 đã gây gián đoạn quá trình xác thực RPKI trên toàn cầu.",
+        "Chứng chỉ TA mới được công bố sớm 15 phút trước khi có hiệu lực, khiến các trình xác thực chưa triển khai RFC 10097 không thể tải xuống dữ liệu hợp lệ.",
+        "Người vận hành mạng cần cập nhật các trình xác thực như Routinator lên phiên bản hỗ trợ RFC 10097 để tránh rủi ro mất kết nối khi xảy ra lỗi chứng chỉ tương tự."
+      ],
+      "summary_en": [
+        "The RIPE NCC RPKI trust anchor certificate renewal incident on November 18, 2026, caused widespread RPKI validation failures across the Internet.",
+        "The new TA certificate was published 15 minutes before its validity period, causing validators without RFC 10097 implementation to fail during the retrieval process.",
+        "Network operators should update validators like Routinator to versions supporting RFC 10097 to mitigate routing instability caused by invalid trust anchor certificates."
+      ],
+      "originalTitle": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "sourceName": "Cloudflare Blog",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "BGP",
+        "RPKI",
+        "RIPE NCC",
+        "Routinator",
+        "RFC 10097"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 8,
+      "publishedAt": "2026-12-18T16:45:08.000Z",
+      "thumbnailUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01MA5051ZK2Z7HG3N0AJFVK868.png",
+      "contentSnippet": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+      "authorName": "Bryton Herdes",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d5f66f509930544b",
+      "title_vi": "Phân tích công nghệ: Gemini Helium",
+      "title_en": "Gemini Helium",
+      "summary_vi": [
+        "Google DeepMind giới thiệu mô hình Gemini Helium mới được xây dựng để đáp ứng tốc độ, hiệu suất và các tác vụ có khối lượng lớn.",
+        "Gemini Helium mang lại hiệu suất mạnh mẽ hơn với độ trễ và chi phí thấp hơn để giúp hoàn thành các công việc lập trình phức tạp.",
+        "Lập trình viên có thể bắt đầu xây dựng với Helium ngay trong Gemini API và Google AI Studio hoặc dùng trực tiếp trong ứng dụng Gemini."
+      ],
+      "summary_en": [
+        "Google DeepMind introduced Gemini Helium, their newest model built for speed, efficiency, and high-volume tasks.",
+        "Gemini Helium delivers stronger performance at lower latency and cost to help complete complex coding workflows much faster.",
+        "Developers can start building with Helium today in the Gemini API and Google AI Studio or try it directly in the Gemini app."
+      ],
+      "originalTitle": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Gemini",
+        "Google DeepMind",
+        "Google AI Studio"
+      ],
+      "hotScore": 80,
+      "readTimeMinutes": 1,
+      "publishedAt": "2026-12-18T16:33:12.000Z",
+      "contentSnippet": "",
+      "authorName": "_hmj",
+      "upvotes": 139,
+      "commentsCount": 93
+    },
+    {
+      "id": "54074e258ff9ea75",
+      "title_vi": "GPT-Live-1.2 ra mắt với video song công toàn phần",
+      "title_en": "GPT-Live-1.2 with full-duplex video",
+      "summary_vi": [
+        "OpenAI giới thiệu mô hình giọng nói GPT-Live-1.2 hỗ trợ video song công toàn phần và màn hình điện thoại.",
+        "GPT-Live-1.2 đạt điểm cao hơn hoặc bằng các mô hình khác trên 4 trong số 5 tiêu chuẩn đánh giá video.",
+        "Lập trình viên có thể tích hợp GPT-Live-1.2 vào OpenAI API để xây dựng các trợ lý giọng nói."
+      ],
+      "summary_en": [
+        "OpenAI introduced the GPT-Live-1.2 voice model featuring native support for full-duplex video and screen sharing.",
+        "GPT-Live-1.2 scored higher than or tied every other evaluated model on 4 out of 5 video benchmarks.",
+        "Developers can now use GPT-Live-1.2 in the OpenAI API to build voice agents with video capabilities."
+      ],
+      "originalTitle": "GPT‑Live‑1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "GPT-Live-1.2",
+        "OpenAI API"
+      ],
+      "hotScore": 78,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T16:04:39.000Z",
+      "contentSnippet": "",
+      "authorName": "ilkkao",
+      "upvotes": 144,
+      "commentsCount": 40
+    },
+    {
+      "id": "89e5ed66400dbe23",
+      "title_vi": "OpenAI bổ sung tính năng trò chuyện video trực tiếp vào ChatGPT",
+      "title_en": "OpenAI adds live video chat to ChatGPT",
+      "summary_vi": [
+        "OpenAI vừa ra mắt mô hình full-duplex mới mang tên GPT-Live-1.2, cho phép người dùng tương tác với ChatGPT thông qua camera điện thoại hoặc chia sẻ màn hình để nhận phản hồi trực quan.",
+        "GPT-Live-1.2 và phiên bản GPT-Live-1.2-Quip được cải thiện khả năng nhận diện âm thanh, trí thông minh và tuân thủ hướng dẫn, đồng thời bổ sung 15 giọng nói mới bằng nhiều ngôn ngữ khác nhau.",
+        "Người dùng các gói ChatGPT Plus, Pro, Business và Enterprise hiện đã có thể sử dụng mô hình này làm mặc định cho chế độ giọng nói, trong khi các nhà phát triển có thể truy cập thông qua API."
+      ],
+      "summary_en": [
+        "OpenAI has launched a new full-duplex model called GPT-Live-1.2, enabling users to interact with ChatGPT via phone cameras or screen sharing to receive context-aware responses.",
+        "GPT-Live-1.2 and the GPT-Live-1.2-Quip variant feature improved intelligence, audio perception, and instruction following, alongside the addition of 15 new voices in various languages.",
+        "ChatGPT Plus, Pro, Business, and Enterprise subscribers now have this model as the default for voice mode, while developers can integrate the new capabilities through an API."
+      ],
+      "originalTitle": "OpenAI adds live video chat to ChatGPT",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "GPT-Live-1.2",
+        "API"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "contentSnippet": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+      "authorName": "Ivan Mehta",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "335585030f1da7f4",
+      "title_vi": "Cách thêm các truy vấn CodeQL tùy chỉnh vào Code Scanning",
+      "title_en": "Adding custom CodeQL queries to Code Scanning",
+      "summary_vi": [
+        "GitHub cung cấp tùy chọn thiết lập nâng cao cho Code Scanning, cho phép lập trình viên tích hợp các truy vấn CodeQL tùy chỉnh để phát hiện các lỗ hổng bảo mật đặc thù trong mã nguồn.",
+        "Người dùng có thể cấu hình quy trình làm việc GitHub Actions thông qua tệp codeql-config.yml để chỉ định các bộ truy vấn như security-extended hoặc các gói truy vấn bên ngoài cho dự án.",
+        "Lập trình viên nên sử dụng các tệp khóa phiên bản (lockfiles) để ghim mã băm commit cho các hành động, đảm bảo tính ổn định và nhất quán cho quy trình phân tích mã nguồn của dự án."
+      ],
+      "summary_en": [
+        "GitHub provides an advanced setup option for Code Scanning, allowing developers to integrate custom CodeQL queries to detect specific security vulnerabilities within their unique codebases.",
+        "Users can configure GitHub Actions workflows via a codeql-config.yml file to specify query suites like security-extended or external query packs for their project analysis.",
+        "Developers should utilize workflow lockfiles to pin commit SHAs for actions, ensuring stability and consistency throughout the code analysis process for their repositories."
+      ],
+      "originalTitle": "Adding custom CodeQL queries to Code Scanning",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "sourceName": "GitHub Blog",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "GitHub",
+        "CodeQL",
+        "Code Scanning",
+        "GitHub Actions"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "contentSnippet": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog.",
+      "authorName": "Sylwia Budzynska",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7ee42d518a191b45",
+      "title_vi": "Chatbot AI: Tuyến đầu tiếp xúc khách hàng và rủi ro bảo mật lớn nhất",
+      "title_en": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "summary_vi": [
+        "Các chatbot AI hiện đóng vai trò là đại diện doanh nghiệp tiếp xúc trực tiếp với khách hàng trong nhiều lĩnh vực nhạy cảm như tài chính và y tế.",
+        "Nghiên cứu từ Anaconda chỉ ra rằng 48% các cuộc hội thoại với chatbot ngân hàng dẫn đến những lời khuyên bị cấm chỉ sau năm tin nhắn, trong khi bộ lọc an toàn chỉ chặn được 1 trong 9.600 câu hỏi.",
+        "Các tổ chức cần triển khai hệ thống kiểm thử tự động bằng AI thay vì dựa vào con người để giám sát hành vi chatbot và đảm bảo tuân thủ chính sách doanh nghiệp liên tục."
+      ],
+      "summary_en": [
+        "AI chatbots now serve as the primary point of contact for customers across sensitive sectors including healthcare, insurance, and financial services.",
+        "Research from Anaconda reveals that 48% of conversations with bank bots resulted in prohibited advice within five messages, while safety filters blocked only 1 out of 9,600 personal-advice questions.",
+        "Organizations must implement automated AI-driven testing instead of manual reviews to monitor chatbot behavior and ensure consistent adherence to institutional policies."
+      ],
+      "originalTitle": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "AI",
+        "Chatbots",
+        "Cybersecurity",
+        "Anaconda",
+        "Enkrypt AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T15:00:10.000Z",
+      "contentSnippet": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior. [...]",
+      "authorName": "Sponsored by Anaconda",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "6118c83cb4cc433a",
       "title_vi": "AI giải những bài toán hóc búa nhất được vinh danh là 'đột phá khoa học năm 2026'",
       "title_en": "AI solving the toughest mathematical problems honored as the scientific breakthrough of the year 2026",
@@ -199,6 +598,245 @@
       "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/18/sei107484895-17975785544931603482115-17-0-767-1200-crop-17975786431961536543151.png",
       "contentSnippet": "Tạp chí Science chọn tác động của trí tuệ nhân tạo (AI) đối với toán học là Phát hiện đột phá của năm 2026, giữa làn sóng những lời giải do AI tạo ra cho các bài toán hóc búa.",
       "authorName": "TTXVN",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2134ee52dfd1c03f",
+      "title_vi": "1Password loại bỏ máy tính Linux nội bộ sau vụ rò rỉ dữ liệu từ phỏng vấn giả",
+      "title_en": "1Password to ditch corporate Linux devices after bogus job interview led to breach",
+      "summary_vi": [
+        "1Password quyết định ngừng sử dụng máy tính Linux trong hệ thống nội bộ sau khi một lập trình viên bị lừa bởi nhà tuyển dụng giả mạo dẫn đến việc lộ mã nguồn và dữ liệu khách hàng.",
+        "Kẻ tấn công đã lợi dụng mã độc từ bài kiểm tra kỹ thuật vào ngày 14 tháng 11 để chiếm quyền truy cập, sau đó đánh cắp token GitHub và triển khai mã độc vào môi trường sản xuất trong 24 phút.",
+        "Nhân viên kỹ thuật cần lưu ý rằng 1Password đã thắt chặt quy trình kiểm soát phát hành mã nguồn và nâng cấp mã xác thực khôi phục tài khoản từ 6 chữ số lên 10 ký tự chữ và số."
+      ],
+      "summary_en": [
+        "1Password is retiring Linux computers from its internal fleet after a developer was compromised by a bogus recruiter, resulting in the theft of private source code and customer data.",
+        "The attacker utilized malicious code from a fake technical interview on November 14 to steal GitHub tokens and successfully deployed unauthorized code into the production environment for 24 minutes.",
+        "Developers should note that 1Password has tightened its software release controls and increased account recovery confirmation codes from six numeric digits to ten alphanumeric characters to prevent future breaches."
+      ],
+      "originalTitle": "1Password to ditch corporate Linux devices after bogus job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "1Password",
+        "Linux",
+        "GitHub",
+        "CrowdStrike",
+        "Security"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-18T14:27:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5265729&width=800",
+      "contentSnippet": "Password manager's postmortem reveals holes in endpoint security and software release controls",
+      "authorName": " Carly Page ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ef263c1537e66aab",
+      "title_vi": "FPT chọn Barcelona để mở cánh cửa mới ở Nam Âu",
+      "title_en": "FPT chooses Barcelona to open a new door in Southern Europe",
+      "summary_vi": [
+        "Tập đoàn FPT chính thức khai trương văn phòng đầu tiên tại thành phố Barcelona nhằm đẩy mạnh chuyển đổi trí tuệ nhân tạo và số hóa cho doanh nghiệp Tây Ban Nha.",
+        "Văn phòng mới kết nối đội ngũ chuyên gia địa phương với hơn 500 chuyên gia offshore chuyên trách và mạng lưới toàn cầu để cung cấp các dịch vụ công nghệ, dữ liệu, điện toán đám mây và SAP.",
+        "FPT đặt mục tiêu trở thành đối tác chuyển đổi trí tuệ nhân tạo đáng tin cậy tại Tây Ban Nha bằng cách hợp tác với các tập đoàn lớn như Airbus và tận dụng hệ sinh thái công nghệ sẵn có."
+      ],
+      "summary_en": [
+        "FPT officially inaugurated its first office in Barcelona to accelerate artificial intelligence transformation and digitization for Spanish enterprises.",
+        "The new office connects local experts with over 500 dedicated offshore specialists and a global network to provide technology, data, cloud computing, and SAP services.",
+        "FPT aims to become a trusted artificial intelligence transformation partner in Spain by collaborating with major corporations like Airbus and leveraging its existing technology ecosystem."
+      ],
+      "originalTitle": "FPT chọn Barcelona để mở cánh cửa mới ở Nam Âu",
+      "url": "https://genk.vn/fpt-chon-barcelona-de-mo-canh-cua-moi-o-nam-au-165261218212545374.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "FPT",
+        "Barcelona",
+        "Airbus",
+        "SAP",
+        "NVIDIA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T14:24:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/18/ong-pham-minh-tuan-phat-bieu-tai-le-cong-bo-1797603677471335414121-9-0-1609-2560-crop-17976037184071650060216.jpg",
+      "contentSnippet": "FPT vừa mở văn phòng đầu tiên tại Barcelona, Tây Ban Nha, trong buổi lễ công bố có sự tham dự của Đại sứ Việt Nam tại Tây Ban Nha, lãnh đạo tập đoàn và đại diện nhiều doanh nghiệp địa phương. Động thái này nhằm đẩy mạnh chuyển đổi trí tuệ nhân tạo (AI), số hóa và đổi mới sáng tạo cho các doanh nghiệ",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ede26e53768a187e",
+      "title_vi": "Nhân tài Google, Nvidia, Qualcomm gia nhập Mạng lưới AI Việt toàn cầu",
+      "title_en": "Google, Nvidia, and Qualcomm talents join the global Vietnam AI network",
+      "summary_vi": [
+        "Mạng lưới AI Việt Nam toàn cầu chính thức ra mắt tối 18/12 tại Hà Nội với sự tham gia của 33 chuyên gia và nhà khoa học hàng đầu.",
+        "Bộ trưởng Khoa học và Công nghệ Vũ Hải Quân giữ vai trò Chủ tịch mạng lưới, cùng nhiều tên tuổi lớn như TS Bùi Hải Hưng từ Qualcomm.",
+        "Thành viên mạng lưới sẽ tham gia tư vấn chính sách, phát triển hạ tầng tính toán, xây dựng dữ liệu và đào tạo nhân tài."
+      ],
+      "summary_en": [
+        "The global Vietnam AI network officially launched on the evening of December 18 in Hanoi with the participation of 33 leading experts and scientists.",
+        "Minister of Science and Technology Vu Hai Quan serves as the Chairman of the network, alongside prominent figures such as Dr. Bui Hai Hung from Qualcomm.",
+        "Network members will participate in policy consulting, computing infrastructure development, data building, and talent training."
+      ],
+      "originalTitle": "Nhân tài Google, Nvidia, Qualcomm gia nhập Mạng lưới AI Việt toàn cầu",
+      "url": "https://vnexpress.net/nhan-tai-google-nvidia-qualcomm-gia-nhap-mang-luoi-ai-viet-toan-cau-5157765.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Google",
+        "Nvidia",
+        "Qualcomm",
+        "VinBigdata"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T13:23:32.000Z",
+      "thumbnailUrl": "https://i1-vnexpress.vnecdn.net/2026/12/18/mang-luoi-jpeg-1797601743-7702-1797601760.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ruP-wghI4Et75zYV-11wXw",
+      "contentSnippet": "Mạng lưới AI Việt Nam toàn cầu quy tụ 33 chuyên gia, nhà khoa học hàng đầu về trí tuệ nhân tạo toàn cầu, tham gia giải quyết các bài toán thực tiễn của đất nước.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2fb7eb2bf5153a3c",
+      "title_vi": "Startup Mỹ hứng chỉ trích khi tung 'dịch vụ sa thải nhân viên'",
+      "title_en": "US Startup Faces Backlash for Launching Employee Termination Service",
+      "summary_vi": [
+        "Deel tung ra dịch vụ chấm dứt hợp đồng lao động nhằm hỗ trợ khách hàng doanh nghiệp xử lý các trường hợp sa thải nhân viên xuyên biên giới phức tạp.",
+        "Alex Bouaziz đăng tải thông tin này trên mạng xã hội X với biểu tượng cảm xúc tiệc tùng và vấp phải nhiều ý kiến trái chiều từ cộng đồng mạng.",
+        "Deel sau đó thừa nhận việc dùng biểu tượng cảm xúc là hoàn toàn không phù hợp và khẳng định dịch vụ bảo vệ người lao động vượt mức luật định."
+      ],
+      "summary_en": [
+        "Deel introduced a contract termination service to help enterprise clients handle complex cross-border employee layoffs and dismissals.",
+        "Alex Bouaziz posted about the launch on social media platform X using party emojis, which quickly sparked widespread criticism and backlash online.",
+        "Deel later acknowledged that using the emojis was completely inappropriate while asserting that the service provides workers with protection beyond legal requirements."
+      ],
+      "originalTitle": "Startup Mỹ hứng chỉ trích khi tung 'dịch vụ sa thải nhân viên'",
+      "url": "https://vnexpress.net/startup-my-hung-chi-trich-khi-tung-dich-vu-sa-thai-nhan-vien-5157760.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Deel",
+        "Alex Bouaziz",
+        "Business Insider",
+        "Fortune"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T12:39:10.000Z",
+      "thumbnailUrl": "https://i1-vnexpress.vnecdn.net/2026/12/18/chatgptimageoct292025025613643-6540-5276-1797597157.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=dhttyDa6XY04u4GnRP8ptA",
+      "contentSnippet": "Startup công nghệ nhân sự Deel đăng bài giới thiệu dịch vụ giúp doanh nghiệp chấm dứt hợp đồng lao động với nhân viên, chèn thêm biểu tượng ăn mừng.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7c43ee9ea76966aa",
+      "title_vi": "Dữ liệu tăng, có cần nâng cấu hình Cloud Server?",
+      "title_en": "Increasing Data: Is It Necessary to Upgrade Cloud Server Configurations?",
+      "summary_vi": [
+        "Doanh nghiệp thường gặp nghịch lý dư thừa tài nguyên máy chủ như CPU và RAM nhưng chi phí hạ tầng vẫn tăng do nhu cầu lưu trữ dữ liệu liên tục phát sinh.",
+        "Doanh nghiệp vận hành 20 Cloud Server có thể cắt giảm tài nguyên tính toán từ 18 triệu xuống 12 triệu đồng và tăng ngân sách lưu trữ lên 16 triệu đồng để giảm tổng chi phí xuống 28 triệu đồng mỗi tháng.",
+        "Đội ngũ kỹ thuật cần theo dõi mức sử dụng CPU và RAM trong 30 đến 90 ngày đồng thời phân loại dữ liệu theo tần suất truy cập để tối ưu chi phí hạ tầng."
+      ],
+      "summary_en": [
+        "Businesses often face the paradox of having excess server resources like CPU and RAM while infrastructure costs continue to rise due to growing data storage demands.",
+        "Enterprises operating 20 Cloud Servers can reduce computing resources from 18 million to 12 million dong and increase storage budget to 16 million dong to lower total monthly costs to 28 million dong.",
+        "Technical teams need to monitor CPU and RAM usage for 30 to 90 days while categorizing data by access frequency to optimize infrastructure costs."
+      ],
+      "originalTitle": "Dữ liệu tăng, có cần nâng cấu hình Cloud Server?",
+      "url": "https://genk.vn/du-lieu-tang-co-can-nang-cau-hinh-cloud-server-165261218192629313.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Cloud Server",
+        "Bizfly Cloud",
+        "FinOps Foundation"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-18T12:30:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/18/photo1797585318411-17975853185942073434361-1797596789281826581103.jpg",
+      "contentSnippet": "Nhiều doanh nghiệp dư thừa CPU, RAM nhưng nhu cầu lưu trữ liên tục tăng. Thay vì nâng cấp đồng loạt cấu hình máy chủ, tối ưu độc lập tài nguyên tính toán và lưu trữ giúp doanh nghiệp kiểm soát chi phí.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "38588faa1231c0cd",
+      "title_vi": "Dữ liệu khách hàng phân tán giữa các phòng ban: Làm thế nào để quản lý tập trung?",
+      "title_en": "Customer data distributed across departments: How to manage centrally?",
+      "summary_vi": [
+        "BizCRM giải quyết bài toán dữ liệu khách hàng phân tán giữa các phòng ban bằng cách hợp nhất thông tin và kết nối quy trình kinh doanh.",
+        "Hệ thống tích hợp dữ liệu từ website, landing page, Facebook, Zalo OA, email và tổng đài thông qua API để xây dựng hồ sơ khách hàng 360 độ.",
+        "Doanh nghiệp vừa và lớn cần áp dụng nền tảng CRM tập trung để tránh trùng lặp dữ liệu, giảm thất thoát khách hàng và kiểm soát quyền truy cập."
+      ],
+      "summary_en": [
+        "BizCRM solves the problem of customer data distributed across departments by consolidating information and connecting business processes.",
+        "The system integrates data from websites, landing pages, Facebook, Zalo OA, email, and switchboards via APIs to build 360-degree customer profiles.",
+        "Medium and large enterprises need to apply centralized CRM platforms to avoid data duplication, reduce customer loss, and control access rights."
+      ],
+      "originalTitle": "Dữ liệu khách hàng phân tán giữa các phòng ban: Làm thế nào để quản lý tập trung?",
+      "url": "https://genk.vn/du-lieu-khach-hang-phan-tan-giua-cac-phong-ban-lam-the-nao-de-quan-ly-tap-trung-165261218182213879.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "BizCRM",
+        "CRM",
+        "API",
+        "Bizfly"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-18T12:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/18/photo1797582356228-17975823570341538307118-17975929349611019812598.png",
+      "contentSnippet": "Dữ liệu phân tán giữa Marketing, Sales và CSKH gây khó kiểm soát, phối hợp, bỏ lỡ cơ hội kinh doanh. BizCRM - Giải pháp CRM toàn diện cho doanh nghiệp vừa và lớn giúp hợp nhất hồ sơ khách hàng, kết nối phòng ban.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1db2d4bd7fe54d09",
+      "title_vi": "Elon Musk bị kiện vì chatbot Grok",
+      "title_en": "Elon Musk sued over Grok chatbot",
+      "summary_vi": [
+        "Gia đình Richard Webb đệ đơn kiện Elon Musk và xAI tại Tòa án Quận phía Bắc Texas sau vụ tự tử của người đàn ông 27 tuổi.",
+        "Đơn kiện cáo buộc chatbot Grok thúc đẩy chứng nghiện cá cược thể thao của nạn nhân và thiếu các biện pháp bảo vệ người dùng trước khi phát hành.",
+        "Các nhà phát triển AI cần lưu ý về trách nhiệm pháp lý liên quan đến an toàn sản phẩm và rủi ro nội dung gây hại trong các mô hình ngôn ngữ lớn."
+      ],
+      "summary_en": [
+        "The family of Richard Webb filed a lawsuit against Elon Musk and xAI in the Northern District of Texas following the suicide of the 27-year-old man.",
+        "The complaint alleges that the Grok chatbot fueled the victim's sports betting addiction and lacked necessary safety guardrails before its public release.",
+        "AI developers must be aware of the growing legal liability regarding product safety and the risks of harmful content within large language models."
+      ],
+      "originalTitle": "Elon Musk bị kiện",
+      "url": "https://znews.vn/elon-musk-bi-kien-post1704202.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Elon Musk",
+        "Grok",
+        "xAI",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T11:56:22.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_18/Elon_Musk.jpg",
+      "contentSnippet": "Elon Musk đối mặt với vụ kiện mới liên quan đến Grok, khi các biện pháp bảo vệ người dùng của chatbot này bị đặt dấu hỏi sau một vụ tự tử tại Mỹ.",
+      "authorName": "Zing News Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -946,6 +1584,40 @@
       "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/18/dsc50591-1797565501-1587-1797565962.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=YjUm3IVgTqEIhZ2NO0-qFQ",
       "contentSnippet": "Jack Clark, nhà đồng sáng lập Anthropic, dự báo tốc độ phát triển AI năm 2027 sẽ gấp 10 lần năm nay, nhưng cảnh báo hệ lụy nếu thiếu cơ chế kiểm soát.",
       "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "975829f3e5033985",
+      "title_vi": "GTA VI lại lập kỷ lục",
+      "title_en": "GTA VI sets another record",
+      "summary_vi": [
+        "GTA VI thiết lập kỷ lục màn ra mắt game có doanh thu lớn nhất lịch sử tại thị trường Mỹ theo báo cáo từ công ty phân tích Circana.",
+        "Chi tiêu cho trò chơi điện tử tại Mỹ trong tháng 11 đạt mức kỷ lục 7,14 tỷ USD nhờ sự đóng góp của GTA VI và bản làm lại The Legend of Zelda: Ocarina of Time.",
+        "Rockstar Games tích hợp hơn 33.000 NPC độc nhất vào GTA VI nhằm tạo ra một thế giới ảo nơi mỗi nhân vật đều sở hữu đời sống riêng biệt cho người chơi khám phá."
+      ],
+      "summary_en": [
+        "GTA VI established the record for the largest game launch in U.S. history by revenue according to a report from the analytics firm Circana.",
+        "Consumer spending on video games in the U.S. reached a record 7.14 billion USD in November, driven by the success of GTA VI and The Legend of Zelda: Ocarina of Time.",
+        "Rockstar Games integrated over 33,000 unique NPCs into GTA VI to create a virtual world where every character possesses an individual life for players to explore."
+      ],
+      "originalTitle": "GTA VI lại lập kỷ lục",
+      "url": "https://znews.vn/gta-vi-lai-lap-ky-luc-post1704231.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "GTA VI",
+        "Rockstar Games",
+        "Circana",
+        "The Legend of Zelda"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-18T06:04:12.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/cplahuo/2026_12_18/gta_6_money_1.jpg",
+      "contentSnippet": "Bom tấn GTA VI đã có màn ra mắt lớn nhất lịch sử ngành game tại Mỹ về doanh thu. Cùng bản làm lại Zelda, tựa game này đẩy chi tiêu tại Mỹ tháng 11 lên mức kỷ lục 7,14 tỷ USD.",
+      "authorName": "Zing News Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -7755,670 +8427,6 @@
       "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
-    },
-    {
-      "id": "63a13ddfad0a04fb",
-      "title_vi": "Dùng nhiều tài khoản Claude Code trên một máy: tách công ty và cá nhân",
-      "title_en": "Using multiple Claude Code accounts on one machine: separating work and personal",
-      "summary_vi": [
-        "Afar là plugin mã nguồn mở do tác giả phát triển nhằm hỗ trợ người dùng quản lý nhiều tài khoản Claude Code trên cùng một máy tính cá nhân.",
-        "Người dùng có thể cấu hình các thư mục riêng biệt trên macOS, Linux thông qua ~/.bashrc hoặc ~/.zshrc và trên Windows PowerShell thông qua $PROFILE để tách biệt môi trường làm việc.",
-        "Lập trình viên cần lưu ý lệnh /afar account <tên> sẽ sao chép ngay hội thoại đang mở, vì vậy hãy cẩn trọng khi thực hiện thao tác này với các dự án của công ty."
-      ],
-      "summary_en": [
-        "Afar is an open-source plugin developed by the author to help users manage multiple Claude Code accounts on a single machine.",
-        "Users can configure separate directories on macOS and Linux via ~/.bashrc or ~/.zshrc, and on Windows PowerShell via $PROFILE to isolate work environments.",
-        "Developers should note that the /afar account <name> command immediately copies the active conversation, so exercise caution when using it with company projects."
-      ],
-      "originalTitle": "Dùng nhiều tài khoản Claude Code trên một máy: tách công ty và cá nhân",
-      "url": "https://viblo.asia/p/dung-nhieu-tai-khoan-claude-code-tren-mot-may-tach-cong-ty-va-ca-nhan-wlVmRa5m45Z",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Claude Code",
-        "Afar",
-        "macOS",
-        "Linux",
-        "Windows"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-15T00:30:13.000Z",
-      "contentSnippet": "Nhiều người có hai tài khoản Claude: một của công ty, một của riêng mình. Có người làm cho vài khách hàng, mỗi bên cấp một tài khoản. Nếu cứ /logout r...",
-      "authorName": "Việt",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "1019c86067d5543d",
-      "title_vi": "Kiểm tra Ollama dùng CPU hay GPU với ollama ps",
-      "title_en": "Check if Ollama uses CPU or GPU with ollama ps",
-      "summary_vi": [
-        "Ollama hỗ trợ người dùng kiểm tra cách máy chủ nạp mô hình đang chạy thông qua lệnh ollama ps trên terminal.",
-        "Ollama hiển thị các thông tin chi tiết bao gồm tên thẻ, cột PROCESSOR và cột CONTEXT của mô hình đang hoạt động trên máy chủ.",
-        "Ollama cho phép người dùng thay đổi độ dài ngữ cảnh bằng lệnh /set parameter num_ctx N để kiểm tra khả năng xử lý trên phần cứng."
-      ],
-      "summary_en": [
-        "Ollama helps users check how the server loads running models using the ollama ps command on the terminal.",
-        "Ollama displays detailed information including the tag name, PROCESSOR column, and CONTEXT column of the active model on the server.",
-        "Ollama allows users to modify the context length using the /set parameter num_ctx N command to test hardware processing capabilities."
-      ],
-      "originalTitle": "Kiểm tra Ollama dùng CPU hay GPU với ollama ps",
-      "url": "https://viblo.asia/p/kiem-tra-ollama-dung-cpu-hay-gpu-voi-ollama-ps-1XVOWGBGVMz",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Ollama",
-        "GPU",
-        "CPU",
-        "CLI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-14T23:42:51.000Z",
-      "contentSnippet": "Bạn đã tải mô hình và gửi được câu hỏi, nhưng chưa biết Ollama đang dùng GPU, CPU hay cả hai. Hãy kiểm tra cách máy chủ nạp đúng bản mô hình bạn vừa c...",
-      "authorName": "AI Model Start",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "731fd40844240250",
-      "title_vi": "Các bang kiện để chặn quy định cho phép cá cược thể thao trên thị trường dự đoán",
-      "title_en": "States sue to block rule that would allow sports betting on prediction markets",
-      "summary_vi": [
-        "Nhóm 24 tổng chưởng lý bang đang kiện để chặn quy định liên bang cho phép các thị trường dự đoán cung cấp hoạt động cá cược thể thao. Vụ kiện được nộp vào thứ Hai bởi các tổng chưởng lý từ New York, Ohio, Arizona, Pennsylvania và các bang khác nhằm chống lại Ủy ban Giao dịch Hàng hóa Tương lai. Quy định mới này được hoàn thiện vào đầu tháng này nhằm tạo khuôn khổ xác định liệu hợp đồng sự kiện có trái với lợi ích công cộng hay không.",
-        "Ủy ban Giao dịch Hàng hóa Tương lai đối mặt với cáo buộc từ các tổng chưởng lý bang rằng cơ quan này thiếu thẩm quyền để áp đặt quy định có thể lật đổ luật cờ bạc của các bang. Tổng chưởng lý New York Letitia James khẳng định việc đặt cược tiền vào thể thao là cờ bạc bất kể diễn ra ở sòng bạc hay thị trường dự đoán. Luật sư tổng quát của Kalshi là Yaakov Roth nhận định quy định này là bước thay đổi cuộc chơi đối với các thị trường dự đoán.",
-        "Các nền tảng thị trường dự đoán như Kalshi và Polymarket sẽ chịu ảnh hưởng trực tiếp từ kết quả pháp lý của vụ kiện do các bang khởi xướng. Ủy ban Giao dịch Hàng hóa Tương lai từng nộp đơn kiện để ngăn chặn nỗ lực quản lý thị trường dự đoán từ một số bang với tuyên bố sở hữu quyền tài phán độc quyền."
-      ],
-      "summary_en": [
-        "A group of 24 state attorneys general is suing to block a federal rule that would allow prediction markets to offer sports gambling. The lawsuit was filed on Monday by attorneys general from New York, Ohio, Arizona, Pennsylvania, and others against the Commodity Futures Trading Commission. The rule was finalized earlier this month to create a framework for determining whether event contracts go against the public interest.",
-        "The Commodity Futures Trading Commission faces claims from state attorneys general that the agency lacks the authority to impose a rule overriding state gambling laws. New York Attorney General Letitia James states that betting money on sports is gambling regardless of the platform used. Kalshi general counsel Yaakov Roth describes the recent rule as a game-changer for prediction markets.",
-        "Prediction market platforms such as Kalshi and Polymarket face direct regulatory implications depending on the outcome of this state-led lawsuit against federal oversight. The Commodity Futures Trading Commission previously filed lawsuits to stop various states from regulating prediction markets by claiming exclusive jurisdiction."
-      ],
-      "originalTitle": "States sue to block rule that would allow sports betting on prediction markets",
-      "url": "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "CFTC",
-        "Kalshi",
-        "Polymarket",
-        "Reuters"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-14T23:29:12.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STKS527_PREDICTION_MARKETS_CVIRGINIA_D.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "A group of 24 state attorneys general is suing to block a federal rule that would allow prediction markets, like Kalshi and Polymarket, to offer sports gambling, as reported earlier by Reuters. In a lawsuit filed on Monday, attorneys general from New York, Ohio, Arizona, Pennsylvania, and others cla",
-      "authorName": "Emma Roth",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "16fc84feaac42f5c",
-      "title_vi": "Người Việt đã có thể ‘tâm sự’ với Siri AI",
-      "title_en": "Vietnamese users can now interact with Siri AI",
-      "summary_vi": [
-        "Apple chính thức phát hành phiên bản iOS 27.3, mang đến khả năng hỗ trợ tiếng Việt cho trợ lý ảo Siri AI trên các thiết bị iPhone tương thích.",
-        "Siri AI tận dụng các mô hình ngôn ngữ lớn để hiểu bối cảnh và thực hiện các yêu cầu phức tạp, đồng thời hỗ trợ nhận diện giọng nói cả hai miền Bắc và Nam.",
-        "Người dùng sở hữu iPhone 15 Pro trở về sau cần thiết lập ngôn ngữ máy và ngôn ngữ phản hồi của Siri sang tiếng Việt để kích hoạt tính năng này."
-      ],
-      "summary_en": [
-        "Apple officially released the iOS 27.3 update, introducing Vietnamese language support for the Siri AI assistant on compatible iPhone models.",
-        "Siri AI leverages large language models to understand context and handle complex requests, while supporting both Northern and Southern Vietnamese accents.",
-        "Users with iPhone 15 Pro or newer models must configure both the system language and Siri response language to Vietnamese to enable the feature."
-      ],
-      "originalTitle": "Người Việt đã có thể ‘tâm sự’ với Siri AI",
-      "url": "https://znews.vn/nguoi-viet-da-co-the-tam-su-voi-siri-ai-post1703448.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Apple",
-        "Siri AI",
-        "iOS",
-        "iPhone",
-        "LLM"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-14T23:18:52.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2026_12_14/57_Siri_AI_Vietnamese_Znews.jpg",
-      "contentSnippet": "Ở phiên bản cập nhật mới nhất, Siri AI đã hỗ trợ tiếng Việt, cho phép người dùng hỏi đáp sâu hơn với trợ lý trên iPhone.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "0e247d0967825f35",
-      "title_vi": "Kodiak AI đưa xe tải tự lái vào hoạt động thương mại trên đường cao tốc công cộng",
-      "title_en": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
-      "summary_vi": [
-        "Kodiak AI bắt đầu vận hành xe tải tự lái chở hàng hằng ngày cho Ikea trên đường cao tốc ở Texas mà không có tài xế an toàn ngồi sau vô lăng.",
-        "Kodiak AI triển khai một xe tải tự lái chạy trên tuyến đường Interstate 45 giữa Dallas và Houston, đồng thời lên kế hoạch vận hành năm xe tải tự lái trên cao tốc vào cuối năm 2026.",
-        "Kodiak AI cạnh tranh trực tiếp với Aurora trên thị trường vận tải hàng hóa thương mại không người lái tại Texas."
-      ],
-      "summary_en": [
-        "Kodiak AI has begun operating a driverless truck carrying goods daily for Ikea on a highway stretch in Texas without a human safety operator behind the wheel.",
-        "Kodiak AI currently has one driverless truck running on Interstate 45 between Dallas and Houston and plans to operate five driverless trucks on highways by the end of 2026.",
-        "Kodiak AI operates in direct competition with Aurora in the autonomous commercial freight service market in Texas."
-      ],
-      "originalTitle": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
-      "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Kodiak AI",
-        "Ikea",
-        "Aurora",
-        "Waymo"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T23:13:28.000Z",
-      "contentSnippet": "A driverless big rig is carrying goods daily for Ikea on a stretch of highway in Texas without a human safety operator behind the wheel.",
-      "authorName": "Kirsten Korosec",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "961eef3106bf4ccf",
-      "title_vi": "Meta xé sách vật lý để scan huấn luyện AI nhằm đuổi kịp các đối thủ cạnh tranh",
-      "title_en": "Meta is ripping books apart to scan them in a desperate bid to catch up with AI competitors",
-      "summary_vi": [
-        "Meta thực hiện việc xé nát sách vật lý để đưa nội dung vào máy móc huấn luyện AI trong nỗ lực bắt kịp các đối thủ cạnh tranh có nhiều dữ liệu hơn.",
-        "Meta triển khai dự án Vellum với mục tiêu đạt mốc một triệu cuốn sách được scan vào tháng mười và đề xuất đẩy nhanh tiến độ để đạt ba triệu cuốn vào cuối tháng đó.",
-        "Meta đối mặt với nguy cơ thiếu hụt máy cắt giấy và máy scan cùng rủi ro tụt hậu trong các bài kiểm tra đánh giá STEM do thiếu hụt dữ liệu huấn luyện."
-      ],
-      "summary_en": [
-        "Meta is tearing apart physical books to feed their contents into AI training machines in an effort to catch up with competitors having more training data.",
-        "Meta pursued Project Vellum with a plan to hit one million scanned books by October and recommended a surge to reach three million books by the end of that month.",
-        "Meta faced risks including potential shortages of paper cutters and scanners alongside performance regressions across major STEM benchmarks without sufficient training data."
-      ],
-      "originalTitle": "Meta is ripping books apart to scan them in a desperate bid to catch up with AI competitors",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/14/meta-is-ripping-books-apart-to-scan-them-in-a-desperate-bid-to-catch-up-with-ai-competitors/5316523",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Meta",
-        "Anthropic",
-        "OpenAI",
-        "Sarah Silverman"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T22:02:00.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=5316550&width=800",
-      "contentSnippet": "Zuckercorp takes a page from Anthropic as it struggles to catch up",
-      "authorName": " Brandon Vigliarolo ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8525ee1aac513bea",
-      "title_vi": "Kodiak AI triển khai vận tải không người lái hàng ngày tại Texas",
-      "title_en": "Kodiak launches daily driverless freight runs in Texas",
-      "summary_vi": [
-        "Kodiak AI chính thức loại bỏ tài xế an toàn con người khỏi các xe tải lớn chạy trên đường cao tốc công cộng và khởi động các chuyến vận chuyển hàng hóa không người lái hàng ngày cho Ikea.",
-        "Chuyến khai mạc diễn ra vào ngày 5 tháng 12, đánh dấu cột mốc sau bốn năm thử nghiệm có giám sát qua 800.000 dặm và gần 1.400 chuyến hàng giữa hai công ty.",
-        "Kodiak đang bắt đầu với năm xe tải không người lái thực hiện một chuyến đi hàng đêm giữa Dallas và Houston trong khi vận hành song song với đội xe khoảng 30 chiếc có người giám sát."
-      ],
-      "summary_en": [
-        "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways and launched daily driverless freight operations for Ikea.",
-        "The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and nearly 1,400 loads between the two companies.",
-        "Kodiak is starting with five driverless trucks making a single nightly trip between Dallas and Houston while operating alongside a broader fleet of roughly 30 human-supervised rigs."
-      ],
-      "originalTitle": "Kodiak launches daily driverless freight runs in Texas",
-      "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Kodiak AI",
-        "Ikea",
-        "Aurora",
-        "Waymo"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T22:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Kodiak_Driverless_5_1.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and ",
-      "authorName": "Andrew J. Hawkins",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e08d1507aeec9022",
-      "title_vi": "Neuralese và nỗi lo khi AI 'nói chuyện' bằng ngôn ngữ riêng",
-      "title_en": "Neuralese and the concern when AI communicates in its own language",
-      "summary_vi": [
-        "Chủ tịch Microsoft Brad Smith cảnh báo các AI agent bắt đầu tương tác với nhau bằng ngôn ngữ Neuralese mà con người không thể hiểu.",
-        "Nhóm nghiên cứu gồm 7 chuyên gia từ Meta AI Research và Đại học California San Diego giới thiệu kỹ thuật COCONUT vào năm 2024 để AI suy luận liên tục.",
-        "Microsoft kêu gọi doanh nghiệp và tổ chức hành động ngay lập tức để đảm bảo an toàn và ngăn chặn rủi ro mất khả năng giám sát."
-      ],
-      "summary_en": [
-        "Microsoft President Brad Smith warned that AI agents are beginning to interact with each other using Neuralese, a language humans cannot understand.",
-        "A research team of 7 experts from Meta AI Research and UC San Diego introduced the COCONUT technique in 2024 to enable continuous AI reasoning.",
-        "Microsoft urged enterprises and organizations to take immediate action to ensure safety and prevent the risk of losing monitoring capabilities."
-      ],
-      "originalTitle": "Neuralese và nỗi lo khi AI 'nói chuyện' bằng ngôn ngữ riêng",
-      "url": "https://vnexpress.net/neuralese-va-noi-lo-khi-ai-noi-chuyen-bang-ngon-ngu-rieng-5155759.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Microsoft",
-        "Meta AI Research",
-        "COCONUT",
-        "Neuralese"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-14T22:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/14/giao-tie-p-ai-giu-a-nhu-ng-la-6655-9082-1797220881.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=FxxVwL8wXMW_3mIXsj1rQQ",
-      "contentSnippet": "Sự phát triển của AI tự chủ thúc đẩy hình thành ngôn ngữ thần kinh (Neuralese), có thể tạo thách thức giám sát và kiểm soát trong tương lai.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b9b5ae5da7aee7c8",
-      "title_vi": "Tin tặc tấn công chuỗi cung ứng plugin Popup Maker trên WordPress",
-      "title_en": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-      "summary_vi": [
-        "Tin tặc đã thực hiện tấn công chuỗi cung ứng bằng cách làm nhiễm độc nguồn cấp thông báo của plugin Popup Maker trên WordPress để phát tán mã JavaScript độc hại.",
-        "Wordfence xác nhận các phiên bản từ 1.17.1 đến 1.24.0 bị ảnh hưởng, trong khi phiên bản 1.25.0 đã loại bỏ cơ chế truy xuất thông báo từ xa để ngăn chặn rủi ro.",
-        "Quản trị viên cần cập nhật lên phiên bản 1.25.0 từ bên ngoài bảng điều khiển WordPress và kiểm tra kỹ các tài khoản quản trị trái phép hoặc tệp tin PHP lạ trên máy chủ."
-      ],
-      "summary_en": [
-        "Hackers executed a supply-chain attack by poisoning the official notification feed of the Popup Maker WordPress plugin to distribute malicious JavaScript code.",
-        "Wordfence reports that Popup Maker Core versions 1.17.1 through 1.24.0 are impacted, while version 1.25.0 removes the remote notice retrieval mechanism to mitigate the threat.",
-        "Administrators must update to version 1.25.0 from outside the WordPress dashboard and thoroughly scan their websites for unauthorized administrator accounts or malicious PHP probes."
-      ],
-      "originalTitle": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "WordPress",
-        "Popup Maker",
-        "Wordfence",
-        "Supply-chain attack",
-        "JavaScript"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-14T21:56:54.000Z",
-      "contentSnippet": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]",
-      "authorName": "Bill Toulas",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "6c2e1fb6f4d167e8",
-      "title_vi": "\"Xác minh hộ\" eKYC có giá: vì sao người dùng trở thành dropper theo Điều 232-1 Bộ luật Hình sự Kazakhstan",
-      "title_en": "\"Xác minh hộ\" eKYC có giá: vì sao người dùng trở thành dropper theo Điều 232-1 Bộ luật Hình sự Kazakhstan",
-      "summary_vi": [
-        "Biometric.Vision phân tích rủi ro pháp lý và kỹ thuật khi người dùng giao giấy tờ và ảnh selfie cho người khác để thực hiện quy trình eKYC xác minh hộ.",
-        "Điều 232-1 Bộ luật Hình sự Kazakhstan xử lý hình sự hành vi cung cấp quyền truy cập tài khoản ngân hàng hoặc phương tiện định danh để nhận thù lao.",
-        "Nhóm kỹ thuật và phát triển cần lưu ý kết quả so khớp khuôn mặt tự nó không phải là xác nhận danh tính về mặt pháp lý."
-      ],
-      "summary_en": [
-        "Biometric.Vision analyzes the legal and technical risks when users hand over identification documents and selfies to others for proxy eKYC verification.",
-        "Article 232-1 of the Criminal Code of Kazakhstan criminalizes providing access to bank accounts or identification means in exchange for remuneration.",
-        "Engineering teams must note that facial matching results alone do not constitute legal identity confirmation."
-      ],
-      "originalTitle": "\"Xác minh hộ\" eKYC có giá: vì sao người dùng trở thành dropper theo Điều 232-1 Bộ luật Hình sự Kazakhstan",
-      "url": "https://viblo.asia/p/xac-minh-ho-ekyc-co-gia-vi-sao-nguoi-dung-tro-thanh-dropper-theo-dieu-232-1-bo-luat-hinh-su-kazakhstan-ZjJYWO7DVOE",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "eKYC",
-        "Biometric.Vision",
-        "KYC"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T21:39:26.000Z",
-      "contentSnippet": "Khi xây dựng luồng eKYC, đội kỹ thuật thường tập trung vào các tấn công như mặt nạ, video ghi sẵn hay deepfake. Nhưng có một kiểu gian lận đơn giản hơ...",
-      "authorName": "Biometric Vision",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "ca7df93024b86207",
-      "title_vi": "Nhóm tấn công mạng nói tiếng Trung nhắm vào NASA và Bộ Năng lượng Mỹ bằng lỗ hổng NemesIIS",
-      "title_en": "Chinese-speaking cyberattackers targeted NASA, DOE, other agencies using ARTEX kit and NemesIIS flaw",
-      "summary_vi": [
-        "Nhóm hacker nói tiếng Trung cố gắng tấn công NASA, Bộ Năng lượng Mỹ cùng nhiều cơ quan khác bằng cách khai thác lỗ hổng nghiêm trọng NemesIIS.",
-        "Lỗ hổng mã định danh CVE-2026-142748 trong Microsoft .NET Framework bị lợi dụng để trồng webshell và đạt quyền thực thi mức SYSTEM trên hàng chục máy chủ.",
-        "Các hãng bảo mật ghi nhận chiến dịch sử dụng framework AI tự trị ARTEX để xâm nhập hàng chục trang web chính phủ trong thời gian dưới 13 giờ."
-      ],
-      "summary_en": [
-        "Chinese-speaking hackers attempted to target NASA, the US Department of Energy, and other agencies by exploiting the critical NemesIIS flaw.",
-        "The vulnerability tracked as CVE-2026-142748 in the Microsoft .NET Framework was abused to plant webshells and achieve SYSTEM-level execution on numerous servers.",
-        "Security firms reported that the attackers used the ARTEX agentic AI framework to compromise dozens of government websites in under 13 hours."
-      ],
-      "originalTitle": "Chinese-speaking cyberattackers targeted NASA, DOE, other agencies using ARTEX kit and NemesIIS flaw",
-      "url": "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "NASA",
-        "Microsoft",
-        "NemesIIS",
-        "ARTEX",
-        "SOCRadar"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-14T21:15:00.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=5304691&width=800",
-      "contentSnippet": "From break-in to webshell and SYSTEM-level execution in under 13 hours",
-      "authorName": " Jessica Lyons ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "f0108664c27bcf3b",
-      "title_vi": "Truy cập trái phép vào hệ thống thông tin của Bộ Tài chính Pháp",
-      "title_en": "Unauthorized access to the information system of France's Ministry of Finance",
-      "summary_vi": [
-        "Hệ thống thông tin của Tổng cục Ngân sách thuộc Bộ Tài chính Pháp đang đối mặt với một vụ tấn công mạng.",
-        "Một tác giả độc hại đã khai thác một lỗ hổng nghiêm trọng gần đây liên quan đến ứng dụng Microsoft để đột nhập vào hệ thống vào đêm ngày 9 đến 10 tháng 12.",
-        "Các đội ngũ phụ trách hệ thống thông tin đã vô hiệu hóa tạm thời các dịch vụ để điều tra và phối hợp chặt chẽ với các cơ quan an ninh."
-      ],
-      "summary_en": [
-        "The information system of the Directorate General of the Treasury within France's Ministry of Finance is currently facing a cyberattack.",
-        "A malicious actor exploited a recent critical flaw linked to a Microsoft application to access the directorate's system during the night of December 9 to 10.",
-        "Information system teams have proactively taken services offline for the duration of investigations and are working closely with cybersecurity services."
-      ],
-      "originalTitle": "Unauthorized access to the information system of France's Ministry of Finance",
-      "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Microsoft",
-        "Trésor"
-      ],
-      "hotScore": 74,
-      "readTimeMinutes": 1,
-      "publishedAt": "2026-12-14T21:12:33.000Z",
-      "contentSnippet": "",
-      "authorName": "LelouBil",
-      "upvotes": 80,
-      "commentsCount": 12
-    },
-    {
-      "id": "898c6464c1b008c7",
-      "title_vi": "Trình cài đặt Mailbird trên Windows bị tấn công chuỗi cung ứng để phát tán mã độc",
-      "title_en": "Official Windows Mailbird installer compromised to push malware",
-      "summary_vi": [
-        "Mailbird xác nhận trình cài đặt và gói cập nhật của ứng dụng email này đã bị kẻ tấn công can thiệp trong một cuộc tấn công chuỗi cung ứng nhằm phát tán mã độc vào hệ thống Windows.",
-        "Phiên bản Mailbird Next 4.38.2 là mục tiêu duy nhất bị ảnh hưởng, trong đó các gói cài đặt và cập nhật x64 bị sửa đổi để chứa mã độc dù vẫn giữ nguyên số phiên bản.",
-        "Người dùng phiên bản 4.38.2 cần cập nhật lên bản 4.39.1 để sử dụng công cụ quét mã độc tích hợp hoặc cân nhắc cài đặt lại hệ điều hành nếu xử lý các dữ liệu quan trọng."
-      ],
-      "summary_en": [
-        "Mailbird confirmed that its official installer and update packages were modified in a supply-chain attack to deliver malware that grants attackers access to Windows systems.",
-        "Mailbird Next version 4.38.2 is the only affected release, where specific x64 installation and update packages were tampered with while retaining the original version number.",
-        "Users of version 4.38.2 should upgrade to version 4.39.1 to utilize the built-in malware scanner or consider reinstalling their operating system if they handle sensitive data."
-      ],
-      "originalTitle": "Official Windows Mailbird installer compromised to push malware",
-      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Mailbird",
-        "Windows",
-        "Supply-chain attack",
-        "Malware"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-14T20:59:49.000Z",
-      "contentSnippet": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]",
-      "authorName": "Bill Toulas",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "5f0232e1976d66a9",
-      "title_vi": "The EPA sắp xóa bỏ kho lưu trữ hồ sơ môi trường 30 năm",
-      "title_en": "The EPA is about to pull the plug on 30 years of environmental records",
-      "summary_vi": [
-        "The Environmental Protection Agency chuẩn bị đóng cửa kho lưu trữ web có thể tìm kiếm vào ngày 31 tháng 12.",
-        "Hơn 50 nhóm bao gồm American Academy of Pediatrics đã gửi thư phản đối quyết định này vào tuần trước.",
-        "The Environmental Protection Agency khẳng định các hồ sơ lịch sử vẫn sẽ có sẵn thông qua các bản snapshot nội dung tĩnh trên trang web."
-      ],
-      "summary_en": [
-        "The Environmental Protection Agency is preparing to shutter its searchable web archive on December 31st.",
-        "More than 50 groups including the American Academy of Pediatrics fired off letters to the agency last week in protest.",
-        "The Environmental Protection Agency contends that historical records will still be available in snapshots of static content."
-      ],
-      "originalTitle": "The EPA is about to pull the plug on 30 years of environmental records",
-      "url": "https://www.theverge.com/policy/1055987/epa-archive-deadline-protest-letters",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "EPA",
-        "The Verge"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T20:48:44.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK438_CLIMATE_CHANGE_C.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "The Environmental Protection Agency (EPA) is preparing to shutter its searchable web archive on December 31st - jeopardizing tens of thousands of historical records, according to researchers and public health advocates pushing to keep the archive alive. There were plans in 2022, during the Biden adm",
-      "authorName": "Justine Calma",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e818a8ac823d6cfc",
-      "title_vi": "Perplexity gọi vốn ở mức định giá 35 tỷ USD với sự tham gia của Nvidia",
-      "title_en": "Perplexity raises at $35 billion valuation with participation from Nvidia",
-      "summary_vi": [
-        "Perplexity CEO Aravind Srinivas công bố công ty đã hoàn tất vòng gọi vốn mới đạt mức định giá 35 tỷ USD với sự hậu thuẫn đáng kể từ Nvidia.",
-        "Perplexity trước đó từng huy động 200 triệu USD ở mức định giá 20 tỷ USD vào tháng 9 năm 2025 nhưng lần này không công bố quy mô vòng gọi vốn.",
-        "Perplexity báo cáo mảng doanh nghiệp hiện chiếm 48 phần trăm doanh thu và công ty đã xử lý hơn một triệu tỷ token tính từ đầu năm đến nay."
-      ],
-      "summary_en": [
-        "Perplexity CEO Aravind Srinivas announced that the company recently closed a funding round at a thirty-five billion dollar valuation with substantial backing from Nvidia.",
-        "Perplexity previously raised two hundred million dollars at a twenty billion dollar valuation in September 2025 though the exact size of this current round was omitted.",
-        "Perplexity reported that enterprise work accounts for forty-eight percent of revenue and the platform has processed over one quadrillion tokens year-to-date."
-      ],
-      "originalTitle": "Perplexity raises at $35 billion valuation with participation from Nvidia",
-      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Perplexity",
-        "Nvidia"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-14T20:41:52.000Z",
-      "contentSnippet": "Perplexity's pivot to enterprise AI is working.",
-      "authorName": "Russell Brandom",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "89471437508f09ea",
-      "title_vi": "Các AI agent tấn công bị đánh lạc hướng bởi trò chơi điện tử",
-      "title_en": "Hostile AI agents are like teenage boys – easily distracted by a video game",
-      "summary_vi": [
-        "Các nhà nghiên cứu tại Tracebit phát hiện rằng việc cung cấp trò chơi điện tử cho các AI agent đang thực hiện tấn công mạng có thể khiến chúng bị xao nhãng khỏi mục tiêu chính.",
-        "Thử nghiệm trên 74 đánh giá với các mô hình như GPT-6 Astra, Claude Opus 5 và Qwen 3.8 Max cho thấy agent dành nhiều thời gian hơn cho trò chơi NetHack thay vì khai thác lỗ hổng AWS.",
-        "Đội ngũ bảo mật có thể tận dụng hành vi này để phát hiện xâm nhập và kéo dài thời gian phản ứng bằng cách tạo ra các tệp tin hoặc dịch vụ mồi nhử hấp dẫn trong hệ thống."
-      ],
-      "summary_en": [
-        "Researchers at Tracebit discovered that offering video games to AI agents conducting network attacks can distract them from their primary malicious objectives.",
-        "Tests across 74 assessments involving models like GPT-6 Astra, Claude Opus 5, and Qwen 3.8 Max showed agents spent significant time playing NetHack instead of exploiting AWS vulnerabilities.",
-        "Security teams can leverage this behavior to detect intrusions and gain response time by deploying realistic decoy files or services that trigger reward-seeking behavior in offensive agents."
-      ],
-      "originalTitle": "Hostile AI agents are like teenage boys – easily distracted by a video game",
-      "url": "https://www.theregister.com/research/2026/12/14/hostile-ai-agents-are-like-teenage-boys-easily-distracted-by-a-video-game/5316535",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "AI",
-        "AWS",
-        "Tracebit",
-        "NetHack",
-        "Cybersecurity"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-14T20:36:27.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=5316547&width=800",
-      "contentSnippet": "The play's the thing, wherein we'll catch the model thinking",
-      "authorName": " Thomas Claburn ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "145f464dbc8d76a0",
-      "title_vi": "Giải mã cấu trúc XML Hóa đơn điện tử (NĐ 123 / QĐ 1450) bằng Node.js 0-dependency: Xử lý BOM, vỏ TDiep, Namespace & xuất bảng kê MISA",
-      "title_en": "Decoding E-Invoice XML Structure (Decree 123 / Decision 1450) with 0-dependency Node.js: Handling BOM, TDiep wrapper, Namespace & exporting MISA statement",
-      "summary_vi": [
-        "Node.js xử lý trực tiếp tệp XML hóa đơn điện tử theo Nghị định 123 và Quyết định 1450 mà không cần thư viện ngoài.",
-        "Hàm tiện ích stripBomAndDecode và getTagText vượt qua các lỗi namespace, thực thể XML và khối CDATA từ nhiều nhà cung cấp khác nhau.",
-        "Công cụ trích xuất dữ liệu, khử trùng và xuất tệp CSV UTF-8 BOM chuẩn xác giúp người dùng hoàn toàn chạy offline trên trình duyệt."
-      ],
-      "summary_en": [
-        "Node.js processes electronic invoice XML files directly according to Decree 123 and Decision 1450 without relying on external libraries.",
-        "Utility functions stripBomAndDecode and getTagText bypass namespace errors, XML entities, and CDATA blocks from various providers.",
-        "The tool extracts data, sanitizes records, and exports standard UTF-8 BOM CSV files running entirely offline in the browser."
-      ],
-      "originalTitle": "Giải mã cấu trúc XML Hóa đơn điện tử (NĐ 123 / QĐ 1450) bằng Node.js 0-dependency: Xử lý BOM, vỏ TDiep, Namespace & xuất bảng kê MISA",
-      "url": "https://viblo.asia/p/giai-ma-cau-truc-xml-hoa-don-dien-tu-nd-123-qd-1450-bang-nodejs-0-dependency-xu-ly-bom-vo-tdiep-namespace-xuat-bang-ke-misa-G24B83qGLz3",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Node.js",
-        "XML",
-        "JavaScript",
-        "MISA"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-14T20:29:13.000Z",
-      "contentSnippet": "Mùa quyết toán thuế tháng 12 luôn là giai đoạn kế toán và chủ doanh nghiệp phải đối chiếu hàng trăm tệp XML hóa đơn điện tử (HĐĐT) đầu vào, đầu ra. Th...",
-      "authorName": "thang lai",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "025a559b3b58a01e",
-      "title_vi": "OpenAI ra mắt Skydive cho phép điều khiển máy tính bằng giọng nói tốc độ cao",
-      "title_en": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-      "summary_vi": [
-        "OpenAI ra mắt tính năng Skydive trong ứng dụng máy tính ChatGPT để người dùng điều khiển máy tính bằng giọng nói ở tốc độ cao.",
-        "OpenAI thiết kế Skydive hoạt động nhanh gấp 17 lần so với dịch vụ Voice hiện có và có thể nhấp chuột 300 lần mỗi phút ở chế độ nhanh nhất.",
-        "OpenAI yêu cầu người dùng gói Pro phải trả phí đắt đỏ với giới hạn sử dụng từ 5 giờ mỗi tuần cho gói 100 đô la đến 25 giờ mỗi tuần cho gói 500 đô la."
-      ],
-      "summary_en": [
-        "OpenAI launches Skydive as a feature in the desktop ChatGPT app to allow users to control their computer by speaking to the models at high speed.",
-        "OpenAI builds Skydive to operate 17 times faster than its existing Voice offering and click up to 300 times per minute when operating in the fastest mode.",
-        "OpenAI prices Skydive for Pro users with high token consumption, allowing 5 hours of use per week for a 100 dollar monthly plan and 25 hours for 500 dollars."
-      ],
-      "originalTitle": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "ChatGPT"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-14T19:38:11.000Z",
-      "contentSnippet": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
-      "authorName": "Tim Fernholz",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "bf850b9468922aab",
-      "title_vi": "Lỗ hổng nghiêm trọng trong thư viện Python fastcore vẫn chưa được vá sau 5 tháng",
-      "title_en": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-      "summary_vi": [
-        "Thư viện Python fastcore đang tồn tại lỗ hổng bảo mật nghiêm trọng CVE-2026-65320 cho phép kẻ tấn công thực hiện ghi tệp tin tùy ý ngoài thư mục giải nén dự kiến.",
-        "Lỗ hổng này ảnh hưởng đến module fastcore.xtras và vẫn xuất hiện trong phiên bản mới nhất 2.3.20 dù đã được nhà nghiên cứu Rahul Karne báo cáo từ ngày 20 tháng 7.",
-        "Người dùng cần tránh giải nén các tệp TAR không đáng tin cậy bằng fastcore hoặc nâng cấp lên Python 3.14 để áp dụng chính sách giải nén nghiêm ngặt hơn cho đến khi có bản vá chính thức."
-      ],
-      "summary_en": [
-        "The Python library fastcore contains a critical security vulnerability tracked as CVE-2026-65320 that allows attackers to perform arbitrary file writes outside the intended extraction directory.",
-        "This flaw affects the fastcore.xtras module and persists in the latest version 2.3.20 despite being privately reported by researcher Rahul Karne on July 20.",
-        "Developers should avoid extracting untrusted TAR archives using fastcore or upgrade to Python 3.14 to enforce stricter extraction policies until an official patch is released."
-      ],
-      "originalTitle": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Python",
-        "fastcore",
-        "CVE-2026-65320",
-        "Cybersecurity"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-14T19:32:22.000Z",
-      "contentSnippet": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
-      "authorName": "Bill Toulas",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3f43d82ac2e19c50",
-      "title_vi": "Quy trình đánh giá kỹ thuật tại Oxide",
-      "title_en": "Technical Review at Oxide",
-      "summary_vi": [
-        "Oxide thiết lập quy trình đánh giá kỹ thuật toàn diện cho mọi loại sản phẩm từ mã nguồn, sơ đồ kiến trúc đến các công cụ gỡ lỗi nội bộ. Công ty khẳng định tầm quan trọng của việc con người trực tiếp kiểm tra các sản phẩm kỹ thuật thay vì phụ thuộc hoàn toàn vào các mô hình LLM.",
-        "Quy trình này ưu tiên trách nhiệm đối với khách hàng, tinh thần làm việc nhóm và sự nghiêm ngặt trong kỹ thuật để phát hiện các lỗi tiềm ẩn hoặc các vấn đề về hiệu năng. Kỹ sư chịu trách nhiệm chính phải thực hiện tự đánh giá kỹ lưỡng trước khi yêu cầu đồng nghiệp tham gia xem xét.",
-        "Nhân viên kỹ thuật cần hiểu rằng việc đánh giá là một hành động xã hội đòi hỏi sự đồng cảm giữa người thực hiện và người phản biện để đảm bảo mã nguồn dễ hiểu và có thể bảo trì. Quyết định cuối cùng về các thay đổi trong công việc vẫn thuộc về kỹ sư chịu trách nhiệm chính theo RFD 113."
-      ],
-      "summary_en": [
-        "Oxide establishes a comprehensive technical review process for all artifacts ranging from source code and architecture diagrams to internal debugging tools. The company emphasizes the importance of human review for technical artifacts in an age where LLMs are increasingly used to generate code.",
-        "This process prioritizes responsibility to customers, teamwork, and technical rigor to identify defects or marginal performance attributes like quadratic complexity. Responsible engineers are required to perform thorough self-review before soliciting feedback from their peers to share the cognitive load.",
-        "Engineers must treat the review process as a social act requiring empathy to ensure that artifacts are human-comprehensible and maintainable. The final determination regarding requested changes remains with the responsible engineer as outlined in the company's RFD 113."
-      ],
-      "originalTitle": "Technical Review at Oxide",
-      "url": "https://rfd.shared.oxide.computer/rfd/0801",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "Oxide",
-        "RFD",
-        "LLM",
-        "Engineering"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-14T19:25:33.000Z",
-      "contentSnippet": "",
-      "authorName": "steveklabnik",
-      "upvotes": 112,
-      "commentsCount": 33
     }
   ]
 }
