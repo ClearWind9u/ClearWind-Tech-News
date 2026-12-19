@@ -1,7 +1,310 @@
 {
-  "lastUpdated": "2026-12-19T03:17:43.846Z",
+  "lastUpdated": "2026-12-19T11:21:45.290Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "faea7536b9ed1991",
+      "title_vi": "Hai file GGUF trùng tên: kiểm tra bản nào trước khi nhập vào LM Studio",
+      "title_en": "Two GGUF files with identical names: check which version to use before importing into LM Studio",
+      "summary_vi": [
+        "Người dùng sở hữu hai file model-Q4_K_M.gguf trùng tên ở thư mục tải xuống và ổ lưu mô hình cần phân biệt trước khi đưa vào LM Studio.",
+        "Lệnh PowerShell sử dụng thuật toán SHA-256 để đối chiếu mã kiểm tra chính xác của từng file GGUF từ nguồn phát hành đáng tin cậy.",
+        "Hệ thống kiểm tra SHA-256 giúp xác nhận tính khớp của file với bản tham chiếu nhưng không đảm bảo LM Studio hỗ trợ hoặc máy đủ bộ nhớ."
+      ],
+      "summary_en": [
+        "Users owning two identically named model-Q4_K_M.gguf files in the download and storage directories need to distinguish them before importing into LM Studio.",
+        "PowerShell commands use the SHA-256 algorithm to compare the exact checksums of each GGUF file against those published by trusted sources.",
+        "SHA-256 verification confirms if a file matches the reference version but does not guarantee LM Studio support or sufficient device memory."
+      ],
+      "originalTitle": "Hai file GGUF trùng tên: kiểm tra bản nào trước khi nhập vào LM Studio",
+      "url": "https://viblo.asia/p/hai-file-gguf-trung-ten-kiem-tra-ban-nao-truoc-khi-nhap-vao-lm-studio-wlVmRaNZ45Z",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "LM Studio",
+        "PowerShell",
+        "AI Model Start"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-19T18:04:57.000Z",
+      "contentSnippet": "Bạn có hai tệp model-Q4KM.gguf: một trong thư mục tải xuống, một trên ổ lưu mô hình. Tên tệp giống nhau, nhưng chỉ nhìn tên, dung lượng hay ngày sửa t...",
+      "authorName": "AI Model Start",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a3588a3653f7f7bd",
+      "title_vi": "Security for Developers Bài 28: Bảo vệ dữ liệu nhạy cảm (PII) – Mã hóa dữ liệu lưu trữ (Data at Rest), Data Masking và nguyên tắc tối thiểu hóa dữ liệu",
+      "title_en": "Security for Developers Part 28: Protecting Sensitive PII Data – Data at Rest Encryption, Data Masking, and Data Minimization Principles",
+      "summary_vi": [
+        "Kỹ sư backend xử lý rủi ro bảo vệ dữ liệu nhạy cảm PII như họ tên, số điện thoại, email và số căn cước công dân trong môi trường staging.",
+        "Bảo vệ dữ liệu nhạy cảm đòi hỏi sự kết hợp đồng thời của ba lớp gồm thu thập tối thiểu, mã hóa đúng tầng lưu trữ và che giấu dữ liệu từ backend.",
+        "Lập trình viên cần áp dụng các biện pháp như mã hóa ứng dụng, chỉ mục mù blind indexing và crypto-shredding để giảm thiểu rủi ro rò rỉ dữ liệu."
+      ],
+      "summary_en": [
+        "Backend engineers handle the risks of protecting sensitive PII data such as full names, phone numbers, emails, and citizen ID numbers in staging environments.",
+        "Protecting sensitive data requires the simultaneous combination of three layers: minimal collection, proper storage encryption, and data masking from the backend.",
+        "Developers need to apply practices such as application-level encryption, blind indexing, and crypto-shredding to mitigate the risks of data leakage."
+      ],
+      "originalTitle": "Security for Developers Bài 28: Bảo vệ dữ liệu nhạy cảm (PII) – Mã hóa dữ liệu lưu trữ (Data at Rest), Data Masking và nguyên tắc tối thiểu hóa dữ liệu",
+      "url": "https://viblo.asia/p/security-for-developers-bai-28-bao-ve-du-lieu-nhay-cam-pii-ma-hoa-du-lieu-luu-tru-data-at-rest-data-masking-va-nguyen-tac-toi-thieu-hoa-du-lieu-bA4682aXLKv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "PII",
+        "Encryption",
+        "Database",
+        "Security"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-19T17:43:39.000Z",
+      "contentSnippet": "Mở đầu: Ổ đĩa đã bật mã hóa, nhưng file Excel xuất ra vẫn lộ sạch thông tin khách hàng Một kỹ sư Backend nhận ticket hỗ trợ điều tra lỗi thanh toán ở...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c822e93ee00792cb",
+      "title_vi": "Security for Developers Bài 27: Quản lý Secrets (API Key, DB Password) – Từ thảm họa hardcode trên Git đến Secret Manager & KMS",
+      "title_en": "Security for Developers Part 27: Managing Secrets (API Keys, DB Passwords) from Git Hardcoding Disasters to Secret Manager & KMS",
+      "summary_vi": [
+        "Lập trình viên vô tình hardcode và push các khóa bí mật lên Git repository, khiến thông tin nhạy cảm bị lộ trong lịch sử commit dù đã xóa dòng code đó ở commit sau.",
+        "Hệ thống quản lý bảo mật phân tách rõ ràng giữa AWS KMS chuyên tạo và quản lý khóa mã hóa phần cứng với Secret Manager chuyên lưu trữ giá trị bí mật như mật khẩu database.",
+        "Nhóm phát triển cần áp dụng cơ chế Dynamic Secrets từ HashiCorp Vault và OIDC Federation để cấp tài khoản tạm thời ngắn hạn, giúp loại bỏ hoàn toàn các khóa tĩnh dài hạn."
+      ],
+      "summary_en": [
+        "Developers accidentally hardcode and push secrets to Git repositories, exposing sensitive information in commit history even after deleting the lines in subsequent commits.",
+        "Security architecture clearly separates AWS KMS, which handles hardware-backed master encryption keys, from Secret Manager, which securely stores runtime secrets like database passwords.",
+        "Development teams should adopt Dynamic Secrets from HashiCorp Vault and OIDC Federation to issue short-lived temporary credentials, completely eliminating long-lived static keys."
+      ],
+      "originalTitle": "Security for Developers Bài 27: Quản lý Secrets (API Key, DB Password) – Từ thảm họa hardcode trên Git đến Secret Manager & KMS",
+      "url": "https://viblo.asia/p/security-for-developers-bai-27-quan-ly-secrets-api-key-db-password-tu-tham-hoa-hardcode-tren-git-den-secret-manager-kms-OXLA0GzaJGr",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "AWS KMS",
+        "Secret Manager",
+        "HashiCorp Vault",
+        "Git",
+        "OIDC"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-19T17:43:29.000Z",
+      "contentSnippet": "Mở đầu: Cú lừa mang tên \"Commit sau xóa mật khẩu rồi là xong\" Khoảng 11 giờ đêm, bạn gấp rút xử lý một bản vá trên cổng thanh toán. Để chạy thử nhanh...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8dbcf49492636f55",
+      "title_vi": "Context Engineering với Claude Code: Làm thế nào để AI hiểu đúng dự án đã có từ trước?",
+      "title_en": "Context Engineering with Claude Code: How to help AI understand existing projects?",
+      "summary_vi": [
+        "Context Engineering giúp AI hiểu đúng kiến trúc, business rule và mối liên hệ giữa các thành phần trong hệ thống thay vì chỉ đọc source code.",
+        "Claude Code cho phép chia Context thành 5 lớp thay vì dồn tất cả thông tin vào một file CLAUDE.md để tránh làm AI bị quá tải.",
+        "Lập trình viên cần ghi những thông tin quan trọng ra file và xây dựng hệ thống Context đủ tốt thay vì chỉ cố viết Prompt thông minh."
+      ],
+      "summary_en": [
+        "Context Engineering helps AI correctly understand project architecture and business rules instead of only reading source code.",
+        "Claude Code allows dividing Context into 5 layers rather than cramming all information into a single CLAUDE.md file to prevent AI overload.",
+        "Developers should write important information to files and build a proper Context system instead of just trying to write smarter prompts."
+      ],
+      "originalTitle": "Context Engineering với Claude Code: Làm thế nào để AI hiểu đúng dự án đã có từ trước?",
+      "url": "https://viblo.asia/p/context-engineering-voi-claude-code-lam-the-nao-de-ai-hieu-dung-du-an-da-co-tu-truoc-G24B832WLz3",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Claude Code",
+        "AI",
+        "PHP",
+        "MySQL",
+        "Vue"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T17:34:31.000Z",
+      "contentSnippet": "![](https://images.viblo.asia/00b271f7-d1fd-4c6d-9e75-ae58a9acd1ce.png) Khi làm việc với một dự án lớn, đặc biệt là hệ thống cũ (legacy), AI đọc đư...",
+      "authorName": "Bảo Võ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "18883588d96f9987",
+      "title_vi": "Kinh nghiệm làm hiệu ứng mở phong bì 3D CSS và xuất ảnh Canvas nét cao trên Zalo WebView",
+      "title_en": "Kinh nghiệm làm hiệu ứng mở phong bì 3D CSS và xuất ảnh Canvas nét cao trên Zalo WebView",
+      "summary_vi": [
+        "Nền tảng Bàn Tay Vàng chia sẻ các kỹ thuật xử lý thuần Frontend bằng CSS3 và HTML5 Canvas để xây dựng giao diện thiệp mở phong bì 3D chạy trực tiếp trong Zalo WebView.",
+        "Giải pháp khắc phục lỗi Z-fighting trên iOS WebKit gồm cố định perspective ở thẻ cha, bật transform-style: preserve-3d cho lớp lật, cùng với việc tách biệt kích thước logic khi vẽ và kích thước vật lý thực của buffer ảnh.",
+        "Nhóm phát triển tính năng thiệp mời trên Mobile Web cần chú ý dùng transform: translate3d thay vì margin-top, đồng thời bật imageSmoothingQuality bằng high và đợi document.fonts.ready để tránh nhòe chữ tiếng Việt."
+      ],
+      "summary_en": [
+        "Bàn Tay Vàng shares pure Frontend techniques using CSS3 and HTML5 Canvas to build 3D envelope opening greeting card interfaces running directly inside Zalo WebView.",
+        "Solutions to fix Z-fighting errors on iOS WebKit include fixing perspective on the parent element, enabling transform-style: preserve-3d for the flip layer, and separating logic drawing size from actual physical image buffer size.",
+        "Developers building Mobile Web invitation features should use transform: translate3d instead of margin-top, while setting imageSmoothingQuality to high and waiting for document.fonts.ready to prevent blurry Vietnamese fonts."
+      ],
+      "originalTitle": "Kinh nghiệm làm hiệu ứng mở phong bì 3D CSS và xuất ảnh Canvas nét cao trên Zalo WebView",
+      "url": "https://viblo.asia/p/kinh-nghiem-lam-hieu-ung-mo-phong-bi-3d-css-va-xuat-anh-canvas-net-cao-tren-zalo-webview-OQJwzZ1N4MP",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "CSS3",
+        "HTML5 Canvas",
+        "Zalo WebView",
+        "Frontend"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T16:23:16.000Z",
+      "contentSnippet": "Khi làm các sản phẩm thiệp mời hoặc thiệp chúc mừng chạy trực tiếp trên trình duyệt, phần lớn người dùng Việt Nam sẽ mở đường link ngay bên trong Zalo...",
+      "authorName": "Văn Phương",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c80e5517acf3066b",
+      "title_vi": "MoMo đặt nhu cầu người dùng ở trung tâm bài toán AI",
+      "title_en": "MoMo places user needs at the center of AI strategy",
+      "summary_vi": [
+        "MoMo ứng dụng trí tuệ nhân tạo để phục vụ nhu cầu đời thường của người dùng và cảnh báo trước các giao dịch rủi ro.",
+        "Hệ thống AI của MoMo phát hiện và cảnh báo gần 29000 giao dịch bất thường mỗi ngày, bảo vệ hơn 15000 tỷ đồng mỗi năm khỏi nguy cơ lừa đảo.",
+        "Đội ngũ hơn 1000 kỹ sư công nghệ của MoMo phải cân bằng giữa độ nhạy của hệ thống và trải nghiệm mượt mà của người dùng."
+      ],
+      "summary_en": [
+        "MoMo applies artificial intelligence to serve everyday user needs and warn against risky transactions.",
+        "MoMo's AI system detects and warns about nearly 29000 abnormal transactions daily, protecting over 15000 billion VND per year from scam risks.",
+        "MoMo's team of over 1000 tech engineers must balance system sensitivity with smooth user experience."
+      ],
+      "originalTitle": "MoMo đặt nhu cầu người dùng ở trung tâm bài toán AI",
+      "url": "https://znews.vn/momo-dat-nhu-cau-nguoi-dung-o-trung-tam-bai-toan-ai-post1704384.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "MoMo",
+        "AI",
+        "eKYC"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-19T11:00:39.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wyhktpu/2026_12_18/Thumb_Feature_Gallery.jpg",
+      "contentSnippet": "Với MoMo, “Human Centered. AI Powered” nghĩa là AI phục vụ nhu cầu đời thường của người dùng, từ việc giảm bớt thao tác đến cảnh báo trước giao dịch rủi ro.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "105b3d9c81fbd079",
+      "title_vi": "Vũ khí mạng mới Turntag tấn công hệ thống nước tại Mỹ",
+      "title_en": "Never-before-seen cyberweapon used in US water system attacks",
+      "summary_vi": [
+        "Operational technology security firm Dragos phát hiện dòng mã độc industrial control system thứ mười có tên Turntag trong các cuộc tấn công liên quan đến Iran nhắm vào hệ thống nước tại Mỹ.",
+        "Turntag chỉ gồm hai tập lệnh Python với bốn trăm dòng mã, không cần lỗ hổng hay thông tin đăng nhập mà khai thác các chức năng giao thức công nghiệp nguyên bản.",
+        "Struvite đã nhắm mục tiêu vào hơn hai nghìn bộ điều khiển logic khả trình Rockwell Automation kết nối Internet và tác động đến khoảng một trăm cơ quan cấp nước."
+      ],
+      "summary_en": [
+        "Operational technology security firm Dragos discovered the tenth known industrial control system malware strain named Turntag during Iran-linked attacks on US water systems.",
+        "Turntag consists of just two Python scripts totaling four hundred lines of code, requiring no vulnerabilities or login credentials while abusing native industrial protocol functions.",
+        "Struvite targeted more than two thousand internet-exposed Rockwell Automation programmable logic controllers and impacted up to one hundred water utilities."
+      ],
+      "originalTitle": "Never-before-seen cyberweapon used in US water system attacks",
+      "url": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Dragos",
+        "Turntag",
+        "Rockwell Automation",
+        "Struvite",
+        "Python"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-19T10:39:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5294407&width=800",
+      "contentSnippet": "Turntag is the tenth known strain of ICS malware",
+      "authorName": " Jessica Lyons ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7ed3262892d14764",
+      "title_vi": "DeepSeek tung mô hình AI mới như 'đồ đệ' của cả Huawei và Nvidia, biết tự lập trình tối ưu chip",
+      "title_en": "DeepSeek tung mô hình AI mới như 'đồ đệ' của cả Huawei và Nvidia, biết tự lập trình tối ưu chip",
+      "summary_vi": [
+        "Startup DeepSeek chính thức phát hành phiên bản mã nguồn mở DeepSeek-V4.1-Flash-1214 vào ngày 14/12 trên web, ứng dụng di động, giao diện lập trình API và nền tảng Hugging Face.",
+        "DeepSeek-V4.1-Flash-1214 sở hữu quy mô 763 tỷ tham số, hỗ trợ ngữ cảnh một triệu token và được huấn luyện bằng sự kết hợp giữa chip Nvidia và Huawei Ascend 950DT.",
+        "DeepSeek tích hợp cơ chế tự cải thiện đệ quy để mô hình tự viết và tối ưu hóa mã điều khiển tầng thấp nhằm khai thác tối đa hiệu năng chip Huawei Ascend 950DT."
+      ],
+      "summary_en": [
+        "Startup DeepSeek officially released the open-source version DeepSeek-V4.1-Flash-1214 on December 14 across the web, mobile app, API, and Hugging Face platform.",
+        "DeepSeek-V4.1-Flash-1214 features 763 billion parameters, supports a one-million token context window, and was trained using a combination of Nvidia and Huawei Ascend 950DT chips.",
+        "DeepSeek integrates a recursive self-improvement mechanism allowing the model to write and optimize low-level kernel code to maximize performance on Huawei Ascend 950DT chips."
+      ],
+      "originalTitle": "DeepSeek tung mô hình AI mới như 'đồ đệ' của cả Huawei và Nvidia, biết tự lập trình tối ưu chip",
+      "url": "https://genk.vn/deepseek-tung-mo-hinh-ai-moi-nhu-do-de-cua-ca-huawei-va-nvidia-biet-tu-lap-trinh-toi-uu-chip-165261219163235317.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "DeepSeek",
+        "Huawei",
+        "Nvidia",
+        "Hugging Face"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T10:32:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/19/avatar1797672707806-1797672708335106059294.jpg",
+      "contentSnippet": "Phiên bản mã nguồn mở DeepSeek-V4.1-Flash-1214 đánh dấu lần đầu một phòng thí nghiệm AI tuyến đầu Trung Quốc công khai dùng chip Huawei Ascend 950DT huấn luyện mô hình thực chiến.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "90a1414af4d0ddc5",
+      "title_vi": "App tạo bằng Claude của người Việt vượt mặt Google Maps",
+      "title_en": "Vietnamese developer creates navigation app using Claude that surpasses Google Maps",
+      "summary_vi": [
+        "G Navigation là ứng dụng dẫn đường do nhà phát triển độc lập Nguyễn Thanh Hưng xây dựng chủ yếu dựa trên trợ lý AI Claude.",
+        "Ứng dụng bắt đầu được phát triển từ ngày 4/8 và có thời điểm vươn lên đứng đầu danh mục Dẫn đường trên App Store Việt Nam.",
+        "Nhà phát triển phải đối mặt với nhiều thách thức kỹ thuật như giới hạn phần cứng của các dòng đồng hồ Huawei, Amazfit và Xiaomi."
+      ],
+      "summary_en": [
+        "G Navigation is a navigation application built by independent developer Nguyen Thanh Hung mainly using the AI ​​assistant Claude.",
+        "The application started development on August 4 and at times rose to the top of the Navigation category on the Vietnamese App Store.",
+        "The developer had to face numerous technical challenges such as hardware limitations across Huawei, Amazfit, and Xiaomi smartwatch models."
+      ],
+      "originalTitle": "App tạo bằng Claude của người Việt vượt mặt Google Maps",
+      "url": "https://znews.vn/app-tao-bang-claude-cua-nguoi-viet-vuot-mat-google-maps-post1704406.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Claude",
+        "Google Maps",
+        "Huawei",
+        "Xiaomi",
+        "App Store"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T10:25:49.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wqjccdxwp/2026_12_18/G_Navigation.jpeg",
+      "contentSnippet": "G Navigation có lúc đứng cao nhất danh mục Dẫn đường trên App Store Việt Nam. Đằng sau thứ hạng bất ngờ là nhiều tháng thử nghiệm và sự hỗ trợ của cộng đồng người dùng smartwatch.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "d16c9fcfded6dd2e",
       "title_vi": "Điểm tin lỗ hổng bảo mật 18/12/2026: Apache Traffic Server 10.0, RackTables 9.9, bpfman 9.9, Node.js 9.8 — danh sách CVE và cách vá",
@@ -67,6 +370,106 @@
       "publishedAt": "2026-12-19T09:54:20.000Z",
       "contentSnippet": "Nếu chỉ giao cho AI, việc tối ưu hiệu suất sẽ bị bỏ qua Nếu bạn chỉ yêu cầu AI xây dựng tính năng, việc tối ưu hiệu suất website rất dễ bị bỏ qua. AI...",
       "authorName": "BG Kim",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6fa5e692d9231c86",
+      "title_vi": "Máy đọc sách không chỉ có Kindle",
+      "title_en": "E-readers are not just Kindle",
+      "summary_vi": [
+        "Bigme vừa giới thiệu phiên bản màn hình đen trắng của B6 Pro tại Trung Quốc với khả năng hỗ trợ nghe gọi, nhắn tin và cài đặt ứng dụng.",
+        "B6 Pro sở hữu màn hình mực điện tử 6 inch, chip MediaTek Dimensity 1080, RAM 8 GB, bộ nhớ trong 256 GB và chạy Android 14 với giá khoảng 298 USD.",
+        "Người dùng cần lưu ý hạn chế của thiết bị là viên pin dung lượng 2.120 mAh khi kết hợp kết nối mạng di động và chạy ứng dụng."
+      ],
+      "summary_en": [
+        "Bigme recently introduced the black-and-white screen version of the B6 Pro in China with support for calls, messages, and app installation.",
+        "B6 Pro features a 6-inch e-ink screen, MediaTek Dimensity 1080 chip, 8 GB RAM, 256 GB internal storage, and runs Android 14 priced at about 298 USD.",
+        "Users should note that the device has a limited 2,120 mAh battery capacity when handling mobile network connections and running active apps."
+      ],
+      "originalTitle": "Máy đọc sách không chỉ có Kindle",
+      "url": "https://znews.vn/may-doc-sach-tro-lai-post1704058.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Bigme",
+        "Android",
+        "MediaTek",
+        "Kindle"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T09:52:10.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_17/Sach.jpg",
+      "contentSnippet": "Bigme ra mắt máy đọc sách màn hình mực điện tử hỗ trợ nghe gọi và cài đặt ứng dụng Android, hướng đến người dùng muốn hạn chế phụ thuộc vào smartphone.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2ed560ab9e4b7ac5",
+      "title_vi": "Samsung để lộ dấu hiệu đầu tiên về Galaxy S27 FE",
+      "title_en": "Samsung reveals first signs of Galaxy S27 FE",
+      "summary_vi": [
+        "Samsung được cho là đang phát triển dòng smartphone Galaxy S27 FE kế nhiệm dù dòng sản phẩm Galaxy S26 FE vừa mới ra mắt cách nay vài tháng.",
+        "Hồ sơ hải quan đã tiết lộ một thiết bị Samsung mang số hiệu model SM-S751U trong đó chữ U gợi ý phiên bản dành riêng cho thị trường Mỹ.",
+        "Samsung dự kiến sẽ không thực hiện nhiều thay đổi cho Galaxy S27 FE ngoại trừ việc trang bị bộ vi xử lý Exynos mới hơn do chi phí linh kiện gia tăng."
+      ],
+      "summary_en": [
+        "Samsung is reportedly developing the Galaxy S27 FE successor smartphone even though the Galaxy S26 FE model was launched just months ago.",
+        "Customs records revealed a Samsung device bearing the model number SM-S751U with the letter U suggesting a dedicated version for the US market.",
+        "Samsung is expected to keep most features unchanged for the Galaxy S27 FE while introducing a newer Exynos processor due to rising component costs."
+      ],
+      "originalTitle": "Samsung để lộ dấu hiệu đầu tiên về Galaxy S27 FE",
+      "url": "https://thanhnien.vn/samsung-de-lo-dau-hieu-dau-tien-ve-galaxy-s27-fe-185261219112254965.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy S27 FE",
+        "Galaxy S26 FE"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-19T09:30:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/1-1797654009152390171464-0-21-810-1317-crop-17976540156301578921185.jpg",
+      "contentSnippet": "Hồ sơ hải quan vừa hé lộ mã hiệu mới của Samsung, làm dấy lên đồn đoán về sự xuất hiện của Galaxy S27 FE.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "041be0340744bf65",
+      "title_vi": "HONOR bán X9e Pro ở mỗi nước một kiểu, ở Việt Nam HONOR kể câu chuyện gì?",
+      "title_en": "HONOR sells X9e Pro differently in every country, what story does HONOR tell in Vietnam?",
+      "summary_vi": [
+        "HONOR phát hành mẫu điện thoại HONOR X9e Pro tại Việt Nam từ ngày 19/12 với mức giá khởi điểm 12,99 triệu đồng.",
+        "Thiết bị sở hữu viên pin 11.000mAh, chip Snapdragon 6 Gen 5, camera chính 108 MP và bộ nhớ 6 GB RAM cùng 128 GB ROM.",
+        "Người mua tại Việt Nam nhận gói bảo hành HONOR Care+ gồm 24 tháng bảo hành, 6 tháng bảo hiểm rơi vỡ màn hình và đổi máy mới trong 100 ngày."
+      ],
+      "summary_en": [
+        "HONOR released the HONOR X9e Pro smartphone in Vietnam starting December 19 with a starting price of 12.99 million dong.",
+        "The device features an 11,000mAh battery, a Snapdragon 6 Gen 5 chip, a 108 MP main camera, and configurations of 6 GB RAM with 128 GB storage.",
+        "Buyers in Vietnam receive the HONOR Care+ warranty package including a 24-month warranty, 6-month screen breakage insurance, and a 100-day new device replacement policy."
+      ],
+      "originalTitle": "HONOR bán X9e Pro ở mỗi nước một kiểu, ở Việt Nam HONOR kể câu chuyện gì?",
+      "url": "https://genk.vn/honor-ban-x9e-pro-o-moi-nuoc-mot-kieu-o-viet-nam-honor-ke-cau-chuyen-gi-165261219085758834.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "HONOR",
+        "Snapdragon",
+        "HONOR X9e Pro"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-19T09:28:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/19/genk-honor-x9e-pro-22-17976470862491572638103-158-146-1067-1600-crop-17976724255801681234471.jpg",
+      "contentSnippet": "Cùng một bộ khung pin 11.000mAh, HONOR gần như thay toàn bộ cách thuyết phục người mua khi đưa chiếc máy từ Trung Quốc sang Malaysia, Trung Đông rồi Việt Nam.",
+      "authorName": "GenK",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -166,6 +569,173 @@
       "publishedAt": "2026-12-19T08:51:33.000Z",
       "contentSnippet": "Mở đầu: Xác thực bằng Passkey chuẩn chỉnh, nhưng vẫn lộ toàn bộ hóa đơn của khách khác Sau khi đi trọn vẹn 5 bài về Xác thực (Authentication) — từ bă...",
       "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d4a3daf51a889563",
+      "title_vi": "Người dùng Claude sắp có thêm nhiều cách làm việc với AI",
+      "title_en": "Claude Users Get New Ways to Work with AI",
+      "summary_vi": [
+        "Anthropic công bố bản cập nhật mới dành cho trợ lý trí tuệ nhân tạo Claude với loạt tính năng soạn thảo văn bản, phiên dịch và thực hiện công việc thông qua giọng nói.",
+        "Quick Write cho phép người dùng đọc nội dung để Claude chuyển thành văn bản trực tiếp trên ứng dụng Windows, macOS hoặc Linux mà không cần sao chép.",
+        "Nhóm phát triển và người dùng các gói dịch vụ cần lưu ý rằng phần lớn tính năng giọng nói mới vẫn đang trong giai đoạn thử nghiệm và giới hạn theo từng gói cước."
+      ],
+      "summary_en": [
+        "Anthropic announces a new update for the Claude artificial intelligence assistant featuring text composition, translation, and voice interaction capabilities.",
+        "Quick Write allows users to speak content for Claude to type directly into applications on Windows, macOS, or Linux without copying and pasting.",
+        "Developers and service tier users must note that most new voice features remain in testing and are restricted based on specific subscription plans."
+      ],
+      "originalTitle": "Người dùng Claude sắp có thêm nhiều cách làm việc với AI",
+      "url": "https://thanhnien.vn/nguoi-dung-claude-sap-co-them-nhieu-cach-lam-viec-voi-ai-18526121911392984.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Claude",
+        "Anthropic",
+        "AI",
+        "Windows",
+        "macOS"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T08:48:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/claude-voice-interface-at-work-17976547384001744473268-0-89-941-1595-crop-17976548078201081690149.png",
+      "contentSnippet": "Anthropic vừa bổ sung loạt tính năng giúp người dùng Claude có thể soạn thảo văn bản, phiên dịch và thực hiện nhiều công việc thông qua giọng nói.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a26320e1d79c3f00",
+      "title_vi": "Cây thông Noel nhỏ nhất thế giới",
+      "title_en": "Cây thông Noel nhỏ nhất thế giới",
+      "summary_vi": [
+        "Các nhà khoa học châu Âu tạo ra phân tử hình cây thông Noel cao 1,3 nanomet từ 56 nguyên tử với kích cỡ bằng 1/50.000 sợi tóc người.",
+        "Cây thông Christmascene gồm 39 nguyên tử carbon và 17 nguyên tử hydro được tổng hợp phân tử tiền chất tại Đức và xử lý tại Thụy Sĩ.",
+        "Nhóm nghiên cứu khai thác đặc tính lượng tử bằng kính hiển vi quét xuyên hầm để tạo video hiệu ứng ánh sáng nhấp nháy theo giai điệu bản nhạc Giáng sinh Carol of the Bells."
+      ],
+      "summary_en": [
+        "European scientists created a 1.3-nanometer-tall Christmas tree-shaped molecule from 56 atoms with a size equal to 1/50,000 of a human hair.",
+        "The Christmascene tree consists of 39 carbon atoms and 17 hydrogen atoms, synthesized in Germany and processed in Switzerland.",
+        "The research team exploited quantum properties using a scanning tunneling microscope to create a blinking light effect video synced with Carol of the Bells."
+      ],
+      "originalTitle": "Cây thông Noel nhỏ nhất thế giới",
+      "url": "https://vnexpress.net/cay-thong-noel-nho-nhat-the-gioi-5157347.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Max Planck",
+        "Empa",
+        "INL"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T08:30:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/3600-1797502943-8842-1797503008.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=4rW-ZLWIMmbcZ7N64w7KwQ",
+      "contentSnippet": "Các nhà khoa học châu Âu tạo ra phân tử hình cây thông Noel cao 1,3 nanomet từ 56 nguyên tử, kích cỡ bằng 1/50.000 sợi tóc người.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "4a5e511e4e071bea",
+      "title_vi": "Cảnh báo nguy cơ giả giọng nói bằng AI từ cuộc gọi nháy máy",
+      "title_en": "Warning about the risk of AI voice spoofing from missed calls",
+      "summary_vi": [
+        "Cục An ninh mạng đưa ra cảnh báo về những nguy cơ tiềm ẩn từ tình trạng cuộc gọi nháy máy mà nhiều người dân gặp phải gần đây.",
+        "Các cuộc gọi này xuất hiện liên tục từ những đầu số như 022xxx, 024xxx, 059xxx với dấu hiệu máy đổ chuông vài giây rồi ngắt hoặc không có ai lên tiếng.",
+        "A05 khuyến cáo người dân không nên vội vàng gọi lại số lạ nháy máy để tránh rủi ro bị thu thập giọng nói bởi AI và phát sinh cước phí."
+      ],
+      "summary_en": [
+        "The Department of Cybersecurity issued a warning about potential risks from missed call situations that many citizens have recently encountered.",
+        "These calls continuously appear from prefixes such as 022xxx, 024xxx, and 059xxx with signs that the phone rings for a few seconds and then hangs up or remains silent.",
+        "A05 recommends that people should not hastily call back strange missed numbers to avoid the risk of voice collection by AI and unexpected charges."
+      ],
+      "originalTitle": "Cảnh báo nguy cơ giả giọng nói bằng AI từ cuộc gọi nháy máy",
+      "url": "https://genk.vn/canh-bao-nguy-co-gia-giong-noi-bang-ai-tu-cuoc-goi-nhay-may-165261219135007002.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "AI",
+        "A05"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T07:49:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/19/avatar1797662991780-17976629923151025558606.jpg",
+      "contentSnippet": "VTC News -Cuộc gọi từ đầu số lạ chỉ đổ chuông vài giây hoặc im lặng khi bắt máy có thể nhằm dò thuê bao, thu thập giọng nói cho AI hoặc gây phát sinh cước phí.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "108c49fa92d13aca",
+      "title_vi": "Honor ra mắt smartphone siêu bền, pin 11.000 mAh",
+      "title_en": "Honor launches ultra-durable smartphone with 11,000 mAh battery",
+      "summary_vi": [
+        "Honor chính thức ra mắt mẫu smartphone X9e Pro tại thị trường Việt Nam với thiết kế bền bỉ cùng viên pin dung lượng lớn.",
+        "Honor X9e Pro sở hữu viên pin 11.000 mAh sử dụng công nghệ silicon-carbon, hỗ trợ sạc nhanh 80W và tích hợp chip Qualcomm Snapdragon 6 Gen 5.",
+        "Honor X9e Pro có mức giá khởi điểm từ 16,5 triệu đồng cho phiên bản RAM 6 GB và bộ nhớ trong 128 GB."
+      ],
+      "summary_en": [
+        "Honor officially launched the X9e Pro smartphone model in the Vietnam market with a durable design and a large capacity battery.",
+        "Honor X9e Pro features an 11,000 mAh battery using silicon-carbon technology, supports 80W fast charging, and integrates a Qualcomm Snapdragon 6 Gen 5 chip.",
+        "Honor X9e Pro has a starting price from 16.5 million VND for the version with 6 GB of RAM and 128 GB of internal storage."
+      ],
+      "originalTitle": "Honor ra mắt smartphone siêu bền, pin 11.000 mAh",
+      "url": "https://thanhnien.vn/honor-ra-mat-smartphone-sieu-ben-pin-11000-mah-185261219125253826.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Honor",
+        "Qualcomm",
+        "Snapdragon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-19T06:14:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/tnw-img3976-17976594266022116432371-34-0-1534-2400-crop-17976598619571866876850.png",
+      "contentSnippet": "Honor X9e Pro đạt chứng nhận SGS 5 sao Thụy Sĩ về khả năng chống rơi vỡ, viên pin dung lượng 11.000 mAh, hỗ trợ sạc nhanh 80W.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6ff5bfa51af5e46d",
+      "title_vi": "Tích lũy năng lực công nghệ giúp quốc gia ứng phó trước biến động",
+      "title_en": "Accumulating technological capacity helps nations cope with fluctuations",
+      "summary_vi": [
+        "Thứ trưởng Khoa học và Công nghệ Lê Xuân Định cho biết việc nắm giữ các khâu có giá trị gia tăng cao giúp Việt Nam nâng cao khả năng tự chủ công nghệ.",
+        "Hội nghị REV-ECIT 2026 thu hút hơn 210 công trình gửi về từ 54 trường đại học, viện nghiên cứu và doanh nghiệp trên cả nước với 163 công trình được lựa chọn công bố.",
+        "Các doanh nghiệp công nghệ trong nước như Viettel High Tech và VNPT AI giới thiệu nhiều kết quả nghiên cứu mới về tiêu chuẩn 6G và hệ thống tổng đài thông minh ứng dụng AI agent."
+      ],
+      "summary_en": [
+        "Deputy Minister of Science and Technology Le Xuan Dinh stated that holding high value-added segments helps Vietnam enhance its technological autonomy.",
+        "The REV-ECIT 2026 conference attracted over 210 papers submitted from 54 universities, research institutes, and enterprises nationwide, with 163 selected for publication.",
+        "Domestic tech enterprises such as Viettel High Tech and VNPT AI introduced new research results regarding 6G standards and intelligent contact center systems using AI agents."
+      ],
+      "originalTitle": "'Tích lũy năng lực công nghệ giúp quốc gia ứng phó trước biến động'",
+      "url": "https://vnexpress.net/tich-luy-nang-luc-cong-nghe-giup-quoc-gia-ung-pho-truoc-bien-dong-5157915.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Viettel High Tech",
+        "VNPT AI",
+        "REV-ECIT 2026",
+        "3GPP"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T06:01:48.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/19/fin-tt-dinh-jpeg-1797658445-3965-1797660014.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=StoyYP2kqmVV2GoFv_mJ7A",
+      "contentSnippet": "Theo Thứ trưởng Lê Xuân Định, giữa các quốc gia hiện cạnh tranh về năng lực khoa học, công nghệ, đổi mới sáng tạo, vì vậy Việt Nam cần nắm giữ những khâu có giá trị gia tăng cao để nâng khả năng tự chủ.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -335,6 +905,41 @@
       "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/18/3cc9a30c-image-320bc32d.jpg",
       "contentSnippet": "Đằng sau thân máy mỏng 6,9 mm của HUAWEI WATCH Air là những thay đổi từ bo mạch, viên pin đến cấu trúc thân vỏ. Những lựa chọn kỹ thuật ấy không chỉ phục vụ ngoại hình, mà còn hướng đến trải nghiệm toàn diện hơn cho người dùng hiện đại.",
       "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ef5d806677e6cfbb",
+      "title_vi": "Loạt thiết bị Apple ra mắt nửa đầu 2027",
+      "title_en": "Apple device lineup launching in the first half of 2027",
+      "summary_vi": [
+        "Apple dự kiến ra mắt tám sản phẩm mới trong nửa đầu năm 2027, bao gồm các dòng iPhone, iPad và MacBook thế hệ mới.",
+        "Mẫu iPhone 18e và iPhone 18 tiêu chuẩn dự kiến sử dụng chip A20, RAM 9 GB cùng thời lượng pin được cải thiện.",
+        "Các nhà phát triển và người dùng cần lưu ý những nâng cấp phần cứng này để chuẩn bị tương thích cho các tính năng Apple Intelligence."
+      ],
+      "summary_en": [
+        "Apple is expected to release eight new products in the first half of 2027, including new generations of iPhone, iPad, and MacBook.",
+        "The iPhone 18e and standard iPhone 18 models are expected to feature the A20 chip, 9 GB of RAM, and improved battery life.",
+        "Developers and users need to take note of these hardware upgrades to ensure compatibility with Apple Intelligence features."
+      ],
+      "originalTitle": "Loạt thiết bị Apple ra mắt nửa đầu 2027",
+      "url": "https://vnexpress.net/loat-thiet-bi-apple-ra-mat-nua-dau-2027-5155122.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone",
+        "iPad",
+        "MacBook",
+        "Apple Intelligence"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-19T03:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/18/Untitled-36-1797583038-8571-1797583452.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=AbpWQcZY3XxRygt2HXhvkQ",
+      "contentSnippet": "Apple dự kiến ra mắt 8 sản phẩm mới nửa đầu 2027, trong đó có iPhone 18, iPhone Air 2, MacBook và iPad thế hệ mới.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -7044,6 +7649,37 @@
       "commentsCount": 0
     },
     {
+      "id": "888599b02907f615",
+      "title_vi": "Các slide IBM bị thiếu",
+      "title_en": "The Missing IBM Slides",
+      "summary_vi": [
+        "Myles Marino trình bày các slide đào tạo nội bộ bị thiếu từ tài liệu năm 1979 của IBM về thiết kế hệ thống và thiết kế lặp đi lặp lại.",
+        "Người dùng @bumblebike đăng các bức ảnh mới từ cuốn binder năm 2017 và 2019 trước khi nó bị mất trong một trận lụt vào tháng 12 năm 2026.",
+        "Doanh nghiệp muốn tái cấu trúc xung quanh trí tuệ nhân tạo cần nghiên cứu triết lý hệ thống này vì các dự án lặp đi lặp lại không bao giờ kết thúc."
+      ],
+      "summary_en": [
+        "Myles Marino shares missing internal IBM training slides from a 1979 document covering system design and problem identification.",
+        "User @bumblebike posted new photos from the binder originally shared in 2017 and 2019 before losing the binder in a flood in December 2026.",
+        "Companies attempting to rebuild around artificial intelligence should internalize these principles because iterative projects never end as organizations change."
+      ],
+      "originalTitle": "The Missing IBM Slides",
+      "url": "https://mylesmarino.com/posts/ibm",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "IBM",
+        "AI"
+      ],
+      "hotScore": 72,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-16T14:06:04.000Z",
+      "contentSnippet": "",
+      "authorName": "tjwds",
+      "upvotes": 59,
+      "commentsCount": 5
+    },
+    {
       "id": "5b5a97fd8aed472f",
       "title_vi": "Cloudflare Radar công bố tổng kết internet năm 2026",
       "title_en": "A year in milliseconds: 2026 Radar Year in Review",
@@ -7762,650 +8398,6 @@
       "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/16/img1121-1797382860505728199505-111-249-602-1034-crop-17973830033581491741190.jpeg",
       "contentSnippet": "Apple quyết định hoãn phát hành hai tính năng AI có khả năng ghi nhận, tóm tắt hội thoại xung quanh người dùng trên Apple Watch do lo ngại về quyền riêng tư.",
       "authorName": "TTXVN",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "21f238bfea359cc6",
-      "title_vi": "Vì sao iPhone 4, iPhone 5 và iPhone X vẫn được nhớ đến?",
-      "title_en": "Why are iPhone 4, iPhone 5, and iPhone X still remembered?",
-      "summary_vi": [
-        "Apple nhận được nhiều tình cảm từ người dùng hoài niệm qua các dòng iPhone cũ như iPhone 4, iPhone 5 và iPhone X.",
-        "PhoneArena thực hiện cuộc thảo luận trực tuyến ghi nhận ý kiến người hâm mộ Apple về những chiếc iPhone yêu thích nhất trong lịch sử.",
-        "Người dùng Apple đánh giá cao iPhone 13 mini trong các dòng hiện đại trong khi các mẫu mới hơn ít được nhắc đến."
-      ],
-      "summary_en": [
-        "Apple receives affection from nostalgic users through older iPhone models such as iPhone 4, iPhone 5, and iPhone X.",
-        "PhoneArena conducted an online discussion capturing Apple fans' opinions on their favorite iPhones in history.",
-        "Apple users highly appreciate the iPhone 13 mini among modern lineups while newer models receive less attention."
-      ],
-      "originalTitle": "Vì sao iPhone 4, iPhone 5 và iPhone X vẫn được nhớ đến?",
-      "url": "https://thanhnien.vn/vi-sao-iphone-4-iphone-5-va-iphone-x-van-duoc-nho-den-185261216112046404.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iPhone",
-        "iPhone 4",
-        "iPhone 5",
-        "iPhone X"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T07:50:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/1-17973945153031823297008-0-17-570-929-crop-17973945217931616160168.jpg",
-      "contentSnippet": "Từ iPhone 4, iPhone 5 đến iPhone X, những thiết kế cũ vẫn nhận được nhiều tình cảm từ cộng đồng người dùng Apple.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "41d11dfd4f2708fc",
-      "title_vi": "Người Việt sẵn sàng trả tiền cho tính năng gì trên app nhắn tin?",
-      "title_en": "What features are Vietnamese users willing to pay for on messaging apps?",
-      "summary_vi": [
-        "Rakuten Viber ghi nhận doanh thu từ người dùng trả phí tại Việt Nam tăng hơn 90% so với cùng kỳ năm trước.",
-        "Người dùng tại Việt Nam ưu tiên sử dụng tính năng xóa tin nhắn không để lại dấu vết và trải nghiệm không quảng cáo trong gói Viber Plus.",
-        "Nhà phát triển ứng dụng cam kết bảo mật dữ liệu bằng mã hóa đầu cuối, đồng thời khẳng định không sử dụng nội dung trò chuyện để huấn luyện AI."
-      ],
-      "summary_en": [
-        "Rakuten Viber reported that revenue from paid users in Vietnam increased by more than 90% compared to the same period last year.",
-        "Users in Vietnam prioritize the message deletion feature without leaving traces and an ad-free experience within the Viber Plus subscription.",
-        "The application developers commit to data security through end-to-end encryption and confirm that chat content is not used to train AI models."
-      ],
-      "originalTitle": "Người Việt sẵn sàng trả tiền cho tính năng gì trên app nhắn tin?",
-      "url": "https://znews.vn/nguoi-viet-san-sang-tra-tien-cho-tinh-nang-gi-tren-app-nhan-tin-post1703829.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Viber",
-        "Rakuten",
-        "OpenAI",
-        "ChatGPT"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T07:41:01.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2024_08_21/ViberForBusiness_4.jpg",
-      "contentSnippet": "Xóa tin nhắn không để lại dấu vết là tính năng được ưa chuộng nhất của gói Viber Plus. Đại diện ứng dụng cho biết doanh thu từ người dùng trả phí tại Việt Nam tăng hơn 90%.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2b42c6c24332b6bf",
-      "title_vi": "MetLife xác nhận bị tấn công mạng vào cổng thông tin phúc lợi nhóm tại Mỹ",
-      "title_en": "Insurance giant MetLife discloses breach of groups benefits portals",
-      "summary_vi": [
-        "MetLife xác nhận đã phải tạm dừng hoạt động một số hệ thống sau khi phát hiện sự cố bảo mật tại các cổng thông tin phúc lợi nhóm ở Mỹ vào ngày 18 tháng 11 năm 2026.",
-        "Công ty đã đưa các cổng thông tin bị ảnh hưởng trở lại trạng thái hoạt động bình thường sau chưa đầy một ngày ngừng hoạt động và đang phối hợp với các chuyên gia pháp y để điều tra phạm vi vụ tấn công.",
-        "Đội ngũ kỹ thuật và người dùng cần lưu ý rằng MetLife hiện chưa công bố số lượng người bị ảnh hưởng hoặc phương thức mà kẻ tấn công đã sử dụng để truy cập vào hệ thống của họ."
-      ],
-      "summary_en": [
-        "MetLife confirmed that it was forced to take some systems offline after identifying a security event impacting its U.S. Group Benefits portals on November 18, 2026.",
-        "The company restored the affected portals to operational status after less than a day of downtime and is currently working with external forensic experts to investigate the full scope of the incident.",
-        "Security teams and users should note that MetLife has not yet disclosed how many individuals were affected or the specific methods attackers used to gain unauthorized access to its systems."
-      ],
-      "originalTitle": "Insurance giant MetLife discloses breach of groups benefits portals",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "MetLife",
-        "Cybersecurity",
-        "Data Breach",
-        "SEC"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T07:19:18.000Z",
-      "contentSnippet": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals. [...]",
-      "authorName": "Sergiu Gatlan",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b6b2b09a4eaee828",
-      "title_vi": "Viettel làm mô hình AI hiểu sâu tiếng Việt",
-      "title_en": "Viettel develops a deep Vietnamese understanding AI model",
-      "summary_vi": [
-        "Viettel phát triển mô hình ngôn ngữ lớn VAI-1.3 nhằm hướng tới một mô hình AI chủ quyền do người Việt huấn luyện từ dữ liệu và tri thức Việt Nam.",
-        "Viettel huấn luyện mô hình chuyên sâu với hơn 80 tỷ token tiếng Việt trên nền tảng Nemotron 3 Super do Nvidia phát triển.",
-        "Viettel đưa VAI-1.3 vào ứng dụng AI Pháp luật và Trợ lý ảo Tòa án để hỗ trợ hơn 15.000 cán bộ tư pháp xử lý công việc."
-      ],
-      "summary_en": [
-        "Viettel developed the VAI-1.3 large language model aimed at creating a sovereign AI model trained by Vietnamese people using Vietnamese data and knowledge.",
-        "Viettel intensively trained the model with over 80 billion Vietnamese tokens on the Nemotron 3 Super platform developed by Nvidia.",
-        "Viettel integrated VAI-1.3 into Legal AI and Court Virtual Assistant applications to support over 15,000 judicial officers in their work."
-      ],
-      "originalTitle": "Viettel làm mô hình AI hiểu sâu tiếng Việt",
-      "url": "https://vnexpress.net/viettel-lam-mo-hinh-ai-hieu-sau-tieng-viet-5156715.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Viettel",
-        "Nvidia",
-        "AI",
-        "DeepSeek"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T07:09:30.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/a-nh-trong-nga-nh-tu-pha-p-tro-2205-5941-1797394140.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=H04ibpU9i7BjcmGpFqvuOQ",
-      "contentSnippet": "Viettel phát triển mô hình ngôn ngữ lớn VAI-1.3, được huấn luyện với hơn 80 tỷ token tiếng Việt và có một số điểm làm tốt hơn DeepSeek.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "cbb797b56df79de1",
-      "title_vi": "Apple tìm ra cách ‘đo tuổi thọ’ mới cho người dùng iPhone",
-      "title_en": "Apple introduces new health longevity assessment for iPhone users",
-      "summary_vi": [
-        "Apple giới thiệu mục Tuổi thọ trong ứng dụng Sức khỏe trên bản cập nhật iOS 27.3 nhằm đánh giá quá trình lão hóa thông qua dữ liệu từ iPhone và Apple Watch.",
-        "iPhone 15 Pro hoặc các phiên bản mới hơn sử dụng công nghệ AI tích hợp để phân tích độ linh hoạt, khả năng giữ thăng bằng và sức mạnh cơ bắp qua camera điện thoại.",
-        "Người dùng cần sở hữu Apple Watch Series 6 trở lên cùng dữ liệu giấc ngủ, vận động và nhịp tim tích lũy trong ít nhất một tuần để nhận kết quả tuổi sức khỏe hàng tuần."
-      ],
-      "summary_en": [
-        "Apple introduced a Longevity section in the Health app within the iOS 27.3 update to assess aging processes using data from iPhones and Apple Watches.",
-        "iPhone 15 Pro and newer models utilize integrated AI technology to analyze flexibility, balance, and muscle strength via the device camera.",
-        "Users require an Apple Watch Series 6 or later along with at least one week of accumulated sleep, activity, and heart rate data to receive weekly health age results."
-      ],
-      "originalTitle": "Apple tìm ra cách ‘đo tuổi thọ’ mới cho người dùng iPhone",
-      "url": "https://znews.vn/apple-tim-ra-cach-do-tuoi-tho-moi-cho-nguoi-dung-iphone-post1703660.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iPhone",
-        "iOS",
-        "Apple Watch",
-        "AI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T06:55:41.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/rotntv/2026_12_15/iphone_health_app_heart.jpg",
-      "contentSnippet": "Bản cập nhật ứng dụng Sức khỏe của Apple gây chú ý với tính năng xác định “tuổi sức khỏe” qua hàng loạt dữ liệu, có thể chênh nhiều năm so với tuổi thực của người dùng.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "b393eda920c80b9a",
-      "title_vi": "iPhone 20 Pro sắp bỏ hoàn toàn SIM vật lý?",
-      "title_en": "Is the iPhone 20 Pro planning to completely remove the physical SIM?",
-      "summary_vi": [
-        "Apple được cho là đang cân nhắc loại bỏ hoàn toàn khay SIM vật lý trên dòng iPhone 20 Pro để đơn giản hóa quy trình sản xuất toàn cầu.",
-        "Các nguồn tin rò rỉ từ Weibo và chuyên gia công nghệ cho biết Apple đang thử nghiệm bốn mẫu Pro và Pro Max với các tùy chọn màn hình OLED phẳng và kính cong bốn cạnh.",
-        "Người dùng và nhà phát triển cần lưu ý việc chuyển đổi sang eSIM toàn cầu sẽ giúp Apple giải phóng không gian bên trong thân máy để tăng dung lượng pin và đồng nhất cấu hình phần cứng giữa các thị trường."
-      ],
-      "summary_en": [
-        "Apple is reportedly considering the complete removal of the physical SIM tray on the iPhone 20 Pro series to simplify its global manufacturing process.",
-        "Leaked information from Weibo and industry experts indicates that Apple is testing four Pro and Pro Max models featuring both flat OLED and quad-curved glass screen options.",
-        "Developers and users should note that a global shift to eSIM will allow Apple to reclaim internal space for larger batteries and standardize hardware configurations across all international markets."
-      ],
-      "originalTitle": "iPhone 20 Pro sắp bỏ hoàn toàn SIM vật lý?",
-      "url": "https://thanhnien.vn/iphone-20-pro-sap-bo-hoan-toan-sim-vat-ly-185261216105927649.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iPhone",
-        "eSIM",
-        "OLED"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-16T06:48:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/iphone-20-pro-1797393780316317941767-0-40-450-760-crop-17973938273671200366956.jpg",
-      "contentSnippet": "Nguồn tin rò rỉ từ Trung Quốc cho biết Apple cân nhắc dùng hoàn toàn eSIM nhằm đơn giản hóa sản xuất khi ra mắt loạt phiên bản kỷ niệm 20 năm iPhone.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3db735e6f1174b6b",
-      "title_vi": "Vanta sa thải 16% nhân sự do bộ máy cồng kềnh",
-      "title_en": "Vanta lays off 16% of staff, CEO says company got more sluggish as it grew",
-      "summary_vi": [
-        "Vanta, startup chuyên cung cấp phần mềm hỗ trợ tuân thủ tiêu chuẩn bảo mật và quyền riêng tư, vừa thông báo cắt giảm 16% tổng số nhân sự hiện có.",
-        "Dữ liệu từ PitchBook cho thấy công ty này từng có hơn 1.970 nhân viên, đồng nghĩa với việc đợt sa thải này ảnh hưởng đến hơn 315 người trong tổ chức.",
-        "CEO Christina Cacioppo cho biết AI hiện đang đảm nhận phần lớn công việc phát triển phần mềm, buộc công ty phải chuyển đổi sang các đội ngũ kỹ thuật tinh gọn và tập trung hơn."
-      ],
-      "summary_en": [
-        "Vanta, a startup providing software for security and privacy compliance, has officially announced a layoff affecting 16% of its total workforce.",
-        "PitchBook data indicates the company previously employed over 1,970 people, meaning the current reduction will impact more than 315 employees across the organization.",
-        "CEO Christina Cacioppo stated that AI is now handling much of the software development workload, necessitating a shift toward smaller and more focused engineering teams."
-      ],
-      "originalTitle": "Vanta lays off 16% of staff, CEO says company got more sluggish as it grew",
-      "url": "https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Vanta",
-        "AI",
-        "Startup"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-16T06:45:18.000Z",
-      "contentSnippet": "Vanta said that as the company doubled headcount, it didn't see the revenue growth it expected.",
-      "authorName": "Ivan Mehta",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "89455c8a21f9f6dd",
-      "title_vi": "The Third Cup chuyển sang GitHub và ra mắt extension Local Translator",
-      "title_en": "The Third Cup Has a New Door: Now on GitHub",
-      "summary_vi": [
-        "Cộng đồng The Third Cup mở rộng hoạt động sang GitHub để phát triển các công cụ mã nguồn mở dựa trên trải nghiệm thực tế.",
-        "Dự án đầu tiên Local Translator ra mắt ở phiên bản v1.5.5 theo giấy phép MIT License và sử dụng kiến trúc Manifest V3 cho Edge cùng Chrome.",
-        "Công cụ Local Translator thực hiện dịch trang web hoàn toàn cục bộ qua endpoint API tương thích với OpenAI mà không qua máy chủ trung gian."
-      ],
-      "summary_en": [
-        "Community platform The Third Cup expanded to GitHub to build open-source tools inspired by real-world experiences and discussions.",
-        "The first project Local Translator launched under version v1.5.5 with MIT License and Manifest V3 architecture for Edge and Chrome.",
-        "Tool Local Translator performs local webpage translation via any configured OpenAI-compatible API endpoint without intermediate servers."
-      ],
-      "originalTitle": "The Third Cup Has a New Door: Now on GitHub ☕",
-      "url": "https://dev.to/thethirdcup/the-third-cup-has-a-new-door-now-on-github-30he",
-      "sourceName": "Dev.to",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "GitHub",
-        "OpenAI",
-        "Chrome",
-        "Edge"
-      ],
-      "hotScore": 77,
-      "readTimeMinutes": 1,
-      "publishedAt": "2026-12-16T05:53:03.000Z",
-      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fszx86noxfeb1iimcotau.png",
-      "contentSnippet": "Some cafés have only one door. You walk in, order a coffee, find a seat, listen to someone else's...",
-      "authorName": "xulingfeng",
-      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3941526%2Faae40319-0a84-40c7-8434-832b0e75c708.gif",
-      "upvotes": 115,
-      "commentsCount": 33
-    },
-    {
-      "id": "16c59718da5b1beb",
-      "title_vi": "Bộ Công an lưu ý những thay đổi về camera giám sát trên ôtô",
-      "title_en": "Ministry of Public Security notes changes regarding vehicle surveillance cameras",
-      "summary_vi": [
-        "Bộ Công an quy định lộ trình lắp đặt thiết bị giám sát hành trình và camera ghi hình trên ôtô theo Nghị định 319/2026/NĐ-CP ban hành ngày 13/8.",
-        "Các phương tiện kinh doanh vận tải hành khách dưới 8 chỗ và xe vận tải nội bộ phải lắp thiết bị ghi hình người lái từ ngày 1/1/2028, trong khi xe trên 29 chỗ bắt đầu từ ngày 1/1/2029.",
-        "Doanh nghiệp vận tải cần đảm bảo dữ liệu giám sát được truyền về máy chủ của Cục Cảnh sát giao thông theo thời gian thực và tuân thủ quy định bảo vệ dữ liệu cá nhân."
-      ],
-      "summary_en": [
-        "The Ministry of Public Security mandates the installation roadmap for cruise control and surveillance cameras on vehicles under Decree 319/2026/ND-CP issued on August 13.",
-        "Commercial passenger vehicles under 8 seats and internal transport vehicles must install driver-facing cameras by January 1, 2028, while vehicles over 29 seats must comply by January 1, 2029.",
-        "Transport companies must ensure surveillance data is transmitted to the Traffic Police Department's server in real-time while adhering to personal data protection regulations."
-      ],
-      "originalTitle": "Bộ Công an lưu ý những thay đổi về camera giám sát trên ôtô",
-      "url": "https://znews.vn/bo-cong-an-luu-y-nhung-thay-doi-ve-camera-giam-sat-tren-oto-post1702565.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "camera giám sát",
-        "Bộ Công an",
-        "Nghị định 319/2026/NĐ-CP",
-        "Cục Cảnh sát giao thông"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T04:31:34.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ycivoviu/2026_12_10/camera_giam_sat.jpeg",
-      "contentSnippet": "Từ lộ trình lắp đặt, yêu cầu kỹ thuật đến thời hạn sử dụng thiết bị hiện có, Bộ Công an lưu ý chủ phương tiện về những quy định mới.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "06742ef21b07d1ea",
-      "title_vi": "Đừng xem nhẹ những bản cập nhật nhỏ trên iPhone",
-      "title_en": "Do not underestimate small iPhone updates",
-      "summary_vi": [
-        "Apple thường xuyên phát hành các bản cập nhật iOS nhỏ nhằm vá các lỗ hổng bảo mật mà tin tặc có thể lợi dụng để xâm nhập thông tin cá nhân của người dùng.",
-        "Các bản cập nhật này được phân loại thành ba cấp độ gồm bản phát hành lớn hằng năm, bản phát hành nhỏ và các bản vá bảo mật nhanh chóng để đối phó với các mối đe dọa an ninh mạng.",
-        "Người dùng cần đảm bảo iPhone đang sạc, tắt chế độ tiết kiệm pin, kết nối Wi-Fi ổn định và có đủ dung lượng lưu trữ để quá trình tự động cập nhật diễn ra suôn sẻ."
-      ],
-      "summary_en": [
-        "Apple frequently releases small iOS updates to patch security vulnerabilities that hackers can exploit to compromise users' personal information.",
-        "These updates are categorized into three levels including major annual releases, minor releases, and rapid security responses to address emerging cybersecurity threats.",
-        "Users must ensure their iPhone is charging, battery saver mode is off, Wi-Fi is stable, and sufficient storage is available for automatic updates to complete successfully."
-      ],
-      "originalTitle": "Đừng xem nhẹ những bản cập nhật nhỏ trên iPhone",
-      "url": "https://thanhnien.vn/dung-xem-nhe-nhung-ban-cap-nhat-nho-tren-iphone-185261216100919738.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iPhone",
-        "iOS",
-        "Cybersecurity"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T03:57:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/tnw-2-1797390240633918226572-86-0-886-1280-crop-17973902456591099499585-1797390336724522125275.jpg",
-      "contentSnippet": "Không chỉ bổ sung tính năng, các bản cập nhật iOS còn khắc phục lỗ hổng bảo mật và duy trì khả năng tương thích ứng dụng.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "559b11a7864c0881",
-      "title_vi": "Meta ra mắt AI agent Muse tại Ấn Độ sau khi chặn các đối thủ trên WhatsApp",
-      "title_en": "Meta brings Muse to India after forcing Instinct off WhatsApp",
-      "summary_vi": [
-        "Meta chính thức triển khai AI agent Muse tại thị trường Ấn Độ sau khi loại bỏ các đối thủ cạnh tranh như Instinct và Twin khỏi nền tảng nhắn tin WhatsApp.",
-        "Người dùng tại Ấn Độ có thể đăng ký gói Power với giá 1.599 Rupee mỗi tháng hoặc gói Maximum với giá 8.999 Rupee mỗi tháng để mở khóa các tính năng sử dụng cao cấp.",
-        "Các nhà phát triển cần lưu ý Muse hoạt động trên kiến trúc máy ảo chuyên dụng riêng biệt thay vì dựa vào WhatsApp Business API để đảm bảo khả năng mở rộng và kiểm soát chi phí tính toán."
-      ],
-      "summary_en": [
-        "Meta has officially launched its AI agent Muse in India following the removal of rival AI agents like Instinct and Twin from the WhatsApp messaging platform.",
-        "Users in India can subscribe to the Power tier for 1,599 Rupee per month or the Maximum tier for 8,999 Rupee per month to access higher usage limits.",
-        "Developers should note that Muse utilizes a dedicated virtual machine architecture rather than the WhatsApp Business API to manage compute-intensive scaling and operational costs."
-      ],
-      "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
-      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Meta",
-        "AI Agent",
-        "WhatsApp",
-        "Muse",
-        "India"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-12-16T03:42:00.000Z",
-      "contentSnippet": "Muse app will be available only on iOS in India at launch",
-      "authorName": "Jagmeet Singh",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a2eee776949729a7",
-      "title_vi": "Một cài đặt nên tắt để giúp Galaxy S26 Ultra giảm lỗi quá nhiệt",
-      "title_en": "A setting to disable to help Galaxy S26 Ultra reduce overheating issues",
-      "summary_vi": [
-        "Galaxy S26 Ultra gặp tình trạng quá nhiệt ngẫu nhiên do tính năng Keep screen on while viewing liên tục sử dụng camera trước để theo dõi khuôn mặt người dùng.",
-        "Người dùng có thể truy cập Settings, chọn Display, vào Screen timeout và gạt tắt công tắc Keep screen on while viewing để giảm tải cho bộ xử lý và bộ nhớ.",
-        "Chủ sở hữu thiết bị nên chuyển Performance profile sang chế độ Light trong mục Device Care hoặc cập nhật phần mềm hệ thống để tối ưu hóa khả năng làm mát và hiệu năng."
-      ],
-      "summary_en": [
-        "Galaxy S26 Ultra experiences random overheating issues because the Keep screen on while viewing feature continuously uses the front camera to track the user's face.",
-        "Users can access Settings, select Display, go to Screen timeout, and toggle off the Keep screen on while viewing switch to reduce the load on the processor and memory.",
-        "Device owners should switch the Performance profile to Light mode in the Device Care menu or update system software to optimize cooling capabilities and overall performance."
-      ],
-      "originalTitle": "Một cài đặt nên tắt để giúp Galaxy S26 Ultra giảm lỗi quá nhiệt",
-      "url": "https://thanhnien.vn/mot-cai-dat-nen-tat-de-giup-galaxy-s26-ultra-giam-loi-qua-nhiet-185261216094409381.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Samsung",
-        "Galaxy S26 Ultra",
-        "Android"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-16T03:42:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/galaxy-s27-ultra-17971528219732097843621-0-62-720-1214-crop-17973893567062001731760.jpg",
-      "contentSnippet": "Một tính năng tích hợp ít người để ý lại khiến thiết bị của Samsung tiêu tốn tài nguyên và nóng lên một cách bất ngờ.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9f8fa196a1f04f68",
-      "title_vi": "Các công cụ tấn công AI đang khai thác triệt để nợ kỹ thuật",
-      "title_en": "AI attack tools are making margin calls on tech debt",
-      "summary_vi": [
-        "Các nền tảng tấn công mạng dựa trên AI như ARTEX đang gây ra hàng loạt vụ vi phạm dữ liệu và gián đoạn hệ thống tại các doanh nghiệp và cơ quan chính phủ Mỹ trong những tuần gần đây.",
-        "Công cụ ARTEX được phát hành trên GitHub vào tháng 7 năm 2026, sử dụng các tác nhân AI để tự động hóa việc tìm kiếm và khai thác các lỗ hổng bảo mật cũng như thông tin xác thực bị lộ.",
-        "Các tổ chức cần rà soát lại nợ kỹ thuật và các hệ thống ngoại vi ít được bảo vệ vì các nhóm tấn công quy mô nhỏ hiện có thể thực hiện các chiến dịch xâm nhập quy mô lớn nhờ tự động hóa."
-      ],
-      "summary_en": [
-        "AI-based cyberattack platforms like ARTEX are causing a surge in data breaches and tech outages across corporate America and the U.S. government in recent weeks.",
-        "ARTEX, released on GitHub in July 2026, utilizes AI agents to automate the discovery and exploitation of security misconfigurations, vulnerabilities, and exposed credentials.",
-        "Organizations must address tech debt and neglected peripheral systems as automated tools now allow small threat groups to conduct large-scale intrusion campaigns with minimal technical effort."
-      ],
-      "originalTitle": "AI attack tools are making margin calls on tech debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "AI",
-        "Cybersecurity",
-        "ARTEX",
-        "GitHub",
-        "Cairn"
-      ],
-      "hotScore": 83,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-12-16T03:26:39.000Z",
-      "contentSnippet": "",
-      "authorName": "notfried",
-      "upvotes": 238,
-      "commentsCount": 156
-    },
-    {
-      "id": "965e32761699a4da",
-      "title_vi": "AI làm đảo lộn lớp toán khó nhất Harvard",
-      "title_en": "AI disrupts the hardest math class at Harvard",
-      "summary_vi": [
-        "Đại học Harvard đang phải điều chỉnh phương pháp giảng dạy và đánh giá tại lớp Math 55 do sự phát triển vượt bậc của các mô hình AI trong lĩnh vực toán học.",
-        "OpenAI và Anthropic liên tục công bố các kết quả giải toán phức tạp, bao gồm cả việc một cựu sinh viên sử dụng Claude để giải Giả thuyết Riemann vào tháng 11.",
-        "Giảng viên tại Harvard hiện chuyển sang hình thức thi trực tiếp và yêu cầu sinh viên trình bày lập luận thay vì làm bài tập tại nhà để hạn chế sự phụ thuộc vào chatbot."
-      ],
-      "summary_en": [
-        "Harvard University is adjusting its teaching and assessment methods for the Math 55 course due to the rapid advancement of AI models in mathematics.",
-        "OpenAI and Anthropic have consistently released complex mathematical solutions, including a former student using Claude to solve the Riemann Hypothesis in November.",
-        "Harvard instructors are shifting to in-person exams and requiring students to explain their reasoning instead of doing homework at home to limit reliance on chatbots."
-      ],
-      "originalTitle": "AI làm đảo lộn lớp toán khó nhất Harvard",
-      "url": "https://znews.vn/ai-lam-dao-lon-lop-toan-kho-nhat-harvard-post1703397.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "AI",
-        "OpenAI",
-        "Anthropic",
-        "Claude",
-        "Harvard"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-16T03:02:38.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_14/AI.jpeg",
-      "contentSnippet": "Khả năng giải toán ngày càng vượt trội của AI đang buộc Harvard thay đổi phương pháp giảng dạy và khiến nhiều sinh viên đặt câu hỏi về tương lai nghề nghiệp.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a6ff971a36aeffdb",
-      "title_vi": "LG giới thiệu TV LED Quad Color với đèn nền cyan tại CES 2027",
-      "title_en": "Sky blue is the future of LG’s RGB LED TVs",
-      "summary_vi": [
-        "LG chuẩn bị trình diễn mẫu TV 116-inch Quad Color Micro RGB AI MRGB99 tại CES 2027 với cấu trúc đèn nền bổ sung thêm nguồn sáng cyan bên cạnh các đèn LED đỏ, xanh lá và xanh dương truyền thống.",
-        "Các chip LED trên dòng MRGB99 có kích thước nhỏ hơn 33% so với phiên bản năm 2026, cho phép LG tăng mật độ đèn nền và đạt độ phủ màu lên tới 130% không gian màu BT.2020.",
-        "Người dùng chuyên nghiệp cần lưu ý rằng dòng TV này là thiết bị đầu tiên đạt chứng nhận Natural Colour System, giúp cải thiện độ chính xác màu sắc và giảm thiểu hiện tượng tràn màu so với các thế hệ trước."
-      ],
-      "summary_en": [
-        "LG will showcase the 116-inch Quad Color Micro RGB AI MRGB99 TV at CES 2027, featuring a new backlight configuration that adds a cyan light source to the standard red, green, and blue LEDs.",
-        "The MRGB99 model utilizes LED chips that are 33 percent smaller than the 2026 versions, enabling higher density in the backlight matrix and achieving up to 130 percent coverage of the BT.2020 color space.",
-        "Developers and display enthusiasts should note that this model is the first to receive Natural Colour System certification, which aims to enhance color accuracy and reduce color crosstalk issues compared to previous RGB LED displays."
-      ],
-      "originalTitle": "Sky blue is the future of LG’s RGB LED TVs",
-      "url": "https://www.theverge.com/tech/1057184/lg-quad-color-announcement-ces-2027",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "Mobile & Web",
-      "tags": [
-        "LG",
-        "CES 2027",
-        "LED",
-        "Micro RGB"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T01:00:00.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/LG-Quad-Color-Micro-RGB-AI_main.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "This image LG shared is labeled “AI-generated,” but it’s unclear if that referred only to the picture on the TV or to the entire photo. | Image: LG LG will show the next evolution of its RGB LED TVs at CES 2027, and it's sky blue. The 116-inch Quad Color Micro RGB AI MRGB99 TV (that's a mouthful) wi",
-      "authorName": "John Higgins",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "68b1db04d1b1808f",
-      "title_vi": "Ba cựu nhà đầu tư Sequoia huy động 335 triệu USD để rót vốn vào các startup Ấn Độ",
-      "title_en": "Three former Sequoia investors raise $335M to make 20 bets on Indian founders",
-      "summary_vi": [
-        "Ba cựu đối tác của Sequoia Capital India và Peak XV Partners đã thành lập quỹ đầu tư mạo hiểm Mettle Capital với số vốn 335 triệu USD.",
-        "Mettle Capital dự kiến thực hiện khoảng 20 khoản đầu tư với giá trị từ 5 triệu USD đến 30 triệu USD cho các vòng gọi vốn từ Seed đến Series B.",
-        "Các nhà sáng lập Mettle Capital đang ứng dụng AI vào quy trình làm việc nội bộ và nhận thấy 80% luồng giao dịch hiện tại đều liên quan đến các công ty AI."
-      ],
-      "summary_en": [
-        "Three former partners from Sequoia Capital India and Peak XV Partners have launched a new venture capital firm named Mettle Capital with $335 million in funding.",
-        "Mettle Capital plans to make approximately 20 investments, with initial check sizes ranging from $5 million to $30 million across seed to Series B rounds.",
-        "The firm is integrating AI into its internal workflows and reports that 80% of its current deal flow involves companies building AI-related applications."
-      ],
-      "originalTitle": "Three former Sequoia investors raise $335M to make 20 bets on Indian founders",
-      "url": "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Mettle Capital",
-        "Sequoia Capital",
-        "Peak XV Partners",
-        "AI",
-        "Venture Capital"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-16T00:30:00.000Z",
-      "contentSnippet": "The venture firm aims to back Indian founders with initial checks ranging from $5 million to $30 million.",
-      "authorName": "Jagmeet Singh",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "7ae0ce58c5b5bdc2",
-      "title_vi": "Bài 3: Bộ nguyên tắc vàng trong bảo mật – Defense in Depth, Least Privilege và Zero Trust giải thích cho Dev",
-      "title_en": "Part 3: The Golden Principles of Security – Defense in Depth, Least Privilege, and Zero Trust Explained for Devs",
-      "summary_vi": [
-        "Defense in Depth, Least Privilege và Zero Trust là ba trụ cột bảo mật cốt lõi giúp lập trình viên xây dựng hệ thống an toàn trước các cuộc tấn công mạng phức tạp.",
-        "Defense in Depth áp dụng mô hình Phô mai Thụy Sĩ để xếp chồng nhiều lớp bảo vệ độc lập, trong khi Least Privilege giới hạn quyền hạn tối thiểu cho từng tiến trình và container.",
-        "Zero Trust yêu cầu mọi yêu cầu trong mạng nội bộ phải được xác thực liên tục thay vì mặc định tin tưởng các service nằm cùng cụm cluster hoặc VPC."
-      ],
-      "summary_en": [
-        "Defense in Depth, Least Privilege, and Zero Trust serve as the three core security pillars helping developers build systems resilient against complex cyberattacks.",
-        "Defense in Depth utilizes the Swiss Cheese Model to stack independent security layers, while Least Privilege restricts permissions to the absolute minimum for processes and containers.",
-        "Zero Trust mandates continuous verification for every request within internal networks instead of implicitly trusting services residing in the same cluster or VPC."
-      ],
-      "originalTitle": "Bài 3: Bộ nguyên tắc vàng trong bảo mật – Defense in Depth, Least Privilege và Zero Trust giải thích cho Dev",
-      "url": "https://viblo.asia/p/bai-3-bo-nguyen-tac-vang-trong-bao-mat-defense-in-depth-least-privilege-va-zero-trust-giai-thich-cho-dev-G24B83ERLz3",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Security",
-        "Defense in Depth",
-        "Least Privilege",
-        "Zero Trust",
-        "Microservices"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 6,
-      "publishedAt": "2026-12-16T00:08:30.000Z",
-      "contentSnippet": "Mở đầu: Hiệu ứng \"Domino\" từ một lỗ hổng nhỏ Một kẻ tấn công tìm thấy lỗi SSRF nhỏ trong tính năng xuất báo cáo PDF của hệ thống. Chỉ từ một endpoint...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "98e267c62e944ba5",
-      "title_vi": "Bài 2: Threat Modeling thực chiến – Học cách tư duy như Hacker trước khi viết dòng code đầu tiên",
-      "title_en": "Part 2: Practical Threat Modeling – Learning to think like a Hacker before writing the first line of code",
-      "summary_vi": [
-        "Threat Modeling giúp lập trình viên chuyển đổi từ tư duy xây dựng sang tư duy đối kháng để phát hiện lỗ hổng bảo mật ngay trong giai đoạn thiết kế tính năng.",
-        "Chuyên gia bảo mật Adam Shostack đề xuất quy trình 4 bước gồm xác định phạm vi, tìm kiếm rủi ro bằng mô hình STRIDE, lập kế hoạch xử lý và kiểm tra lại hiệu quả.",
-        "Lập trình viên cần thực hiện Threat Modeling trong 20–30 phút ngay khi chốt thiết kế sơ bộ để biến các rủi ro thành yêu cầu kỹ thuật, quyết định kiến trúc và các kịch bản kiểm thử tiêu cực."
-      ],
-      "summary_en": [
-        "Threat Modeling helps developers shift from a builder mindset to an adversarial mindset to identify security vulnerabilities during the feature design phase.",
-        "Security expert Adam Shostack proposes a 4-step process involving scope definition, risk identification using the STRIDE model, mitigation planning, and verification.",
-        "Developers should conduct Threat Modeling in 20–30 minutes after finalizing initial designs to convert risks into technical requirements, architectural decisions, and negative test cases."
-      ],
-      "originalTitle": "Bài 2: Threat Modeling thực chiến – Học cách tư duy như Hacker trước khi viết dòng code đầu tiên",
-      "url": "https://viblo.asia/p/bai-2-threat-modeling-thuc-chien-hoc-cach-tu-duy-nhu-hacker-truoc-khi-viet-dong-code-dau-tien-RlL5ey0wLbB",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Threat Modeling",
-        "STRIDE",
-        "Security",
-        "Software Engineering"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 8,
-      "publishedAt": "2026-12-16T00:03:03.000Z",
-      "contentSnippet": "Mở đầu: Cạm bẫy của \"Happy Path\" Khi nhận một ticket Jira mới — ví dụ: \"Xây dựng API tạo yêu cầu rút tiền từ ví về tài khoản ngân hàng\" — phản xạ tự...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "cdb688c33d042e08",
-      "title_vi": "Tách luật nghiệp vụ khỏi code quy trình: bài học khi xây dựng nền tảng workflow",
-      "title_en": "Separating business rules from process code: lessons from building a workflow platform",
-      "summary_vi": [
-        "Hexagon Flow giải quyết vấn đề quy trình doanh nghiệp phình to bằng cách tách biệt luật nghiệp vụ khỏi mã nguồn xử lý quy trình.",
-        "Hệ thống lưu trữ quy trình dưới dạng đồ thị JSON với các node và cạnh, trong đó các quyết định được tách riêng vào bảng dữ liệu thay vì nhúng trực tiếp biểu thức logic vào node.",
-        "Nhóm phát triển cần sử dụng công cụ thực thi bền vững để ghi lại các tác vụ có side effect, giúp quy trình tự động thử lại khi lỗi và duy trì tính nhất quán ngay cả khi hệ thống được cập nhật."
-      ],
-      "summary_en": [
-        "Hexagon Flow addresses the issue of bloated business processes by decoupling business rules from the underlying process execution code.",
-        "The platform stores workflows as JSON graphs with nodes and edges, offloading decision logic into separate data tables instead of embedding expressions directly within nodes.",
-        "Developers should implement durable execution engines to record side-effect tasks, ensuring processes can automatically retry upon failure and remain consistent during system deployments."
-      ],
-      "originalTitle": "Tách luật nghiệp vụ khỏi code quy trình: bài học khi xây dựng nền tảng workflow",
-      "url": "https://viblo.asia/p/tach-luat-nghiep-vu-khoi-code-quy-trinh-bai-hoc-khi-xay-dung-nen-tang-workflow-7Z4DE25wJnX",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Hexagon Flow",
-        "Workflow",
-        "JSON",
-        "Architecture"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-15T23:52:13.000Z",
-      "contentSnippet": "Quy trình duyệt nào cũng bắt đầu đơn giản: dưới X thì tự duyệt, trên X thì hỏi quản lý. Vài tháng sau, cái if đó phình thành một mớ điều kiện rải khắp...",
-      "authorName": "Trang Nghiêm Túc",
       "upvotes": 0,
       "commentsCount": 0
     }
