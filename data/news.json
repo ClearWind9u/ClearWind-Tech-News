@@ -1,7 +1,375 @@
 {
-  "lastUpdated": "2026-12-19T20:51:00.510Z",
+  "lastUpdated": "2026-12-20T03:01:29.053Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "c31f7195e8b21318",
+      "title_vi": "Chứng chỉ SSL hết hạn: hai tầng chứng chỉ khi dùng Cloudflare và cách cảnh báo trước 30 ngày",
+      "title_en": "SSL Certificate Expiration: Two Certificate Tiers When Using Cloudflare and 30-Day Early Warnings",
+      "summary_vi": [
+        "Cloudflare tạo ra hai chặng kết nối HTTPS riêng biệt khi bảo vệ một tên miền, bao gồm chặng từ trình duyệt tới Cloudflare và chặng từ Cloudflare về máy chủ gốc.",
+        "Google Trust Services và Let's Encrypt cấp chứng chỉ cho hai chặng khác nhau trên tên miền nttung.dev vào ngày 29/11/2026 với thời hạn không đồng nhất.",
+        "Lệnh openssl x509 -checkend 2592000 -noout kiểm tra xem chứng chỉ còn thời hạn hơn 30 ngày hay không bằng cách trả về mã thoát cụ thể."
+      ],
+      "summary_en": [
+        "Cloudflare establishes two separate HTTPS connection segments when protecting a domain, consisting of the leg from the browser to Cloudflare and the leg from Cloudflare to the origin server.",
+        "Google Trust Services and Let's Encrypt issued certificates for two different segments on the nttung.dev domain on November 29, 2026, with unaligned expiration dates.",
+        "The command openssl x509 -checkend 2592000 -noout checks whether a certificate has more than 30 days of validity remaining by returning a specific exit code."
+      ],
+      "originalTitle": "Chứng chỉ SSL hết hạn: hai tầng chứng chỉ khi dùng Cloudflare và cách cảnh báo trước 30 ngày",
+      "url": "https://viblo.asia/p/chung-chi-ssl-het-han-hai-tang-chung-chi-khi-dung-cloudflare-va-cach-canh-bao-truoc-30-ngay-QyJKzn9Q4Me",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Cloudflare",
+        "Let's Encrypt",
+        "OpenSSL",
+        "Nginx"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T09:08:47.000Z",
+      "contentSnippet": "Một chứng chỉ hết hạn là kiểu sự cố rất đáng tiếc: website vẫn khỏe, mã nguồn không lỗi, nhưng trình duyệt từ chối kết nối vì không còn tin cậy được d...",
+      "authorName": "NTTUNG DEV",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3bfdc5aed448df23",
+      "title_vi": "Postman Bài học 53: Xây dựng Mock Server nâng cao trong Postman",
+      "title_en": "Postman Lesson 53: Advanced Mock Server in Postman",
+      "summary_vi": [
+        "Postman v12 cung cấp hệ sinh thái giả lập API nâng cao gồm Matching Algorithm, Dynamic Responses và Code-based Mock để hỗ trợ lập trình viên kiểm thử hệ thống.",
+        "Postman áp dụng chính sách cập nhật từ tháng 3/2026 trong đó Mock Server không còn tính phí theo lưu lượng tiêu thụ và mọi gói cước đều được sử dụng không giới hạn.",
+        "Nhóm phát triển phần mềm cần phân biệt Collection-based Mock Server và Code-based Mock để áp dụng đúng thuật toán chấm điểm và cơ chế trạng thái cho từng bài toán."
+      ],
+      "summary_en": [
+        "Postman v12 provides an advanced API simulation ecosystem including Matching Algorithm, Dynamic Responses, and Code-based Mock to support developers in system testing.",
+        "Postman implements an updated pricing policy from March 2026 where Mock Servers are no longer billed by usage volume and all plans get unlimited usage.",
+        "Software development teams need to distinguish between Collection-based Mock Server and Code-based Mock to apply appropriate scoring algorithms and state mechanisms."
+      ],
+      "originalTitle": "Postman Bài học 53: Xây dựng Mock Server nâng cao trong Postman (Matching Algorithm, Dynamic Responses, pm.mock, pm.state và Simulations)",
+      "url": "https://viblo.asia/p/postman-bai-hoc-53-xay-dung-mock-server-nang-cao-trong-postman-matching-algorithm-dynamic-responses-pmmock-pmstate-va-simulations-OXLA0GxwJGr",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "API",
+        "Mock Server"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T07:45:54.000Z",
+      "contentSnippet": "Trong quy trình phát triển API-First, việc thiết kế hợp đồng OpenAPI (Bài 51) và xuất bản tài liệu (Bài 52) chỉ thực sự giải phóng năng suất khi Front...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e42428f2c25f8869",
+      "title_vi": "Postman Bài học 52: Viết, tùy biến giao diện, gắn Custom Domain và xuất bản tài liệu API chuyên nghiệp",
+      "title_en": "Postman Lesson 52: Writing, Customizing UI, Attaching Custom Domain and Publishing Professional API Documentation",
+      "summary_vi": [
+        "Postman hỗ trợ người dùng tự động sinh tài liệu API cơ bản từ các Collection đã tạo bao gồm phương thức, URL và tham số.",
+        "Postman giới hạn tổng dung lượng ảnh tải lên ở mức 20 MB đối với tài khoản Free và 100 MB cho tài khoản thuộc team trả phí.",
+        "Nhóm phát triển phần mềm cần tránh lưu API Key hay mật khẩu thật trong Shared Value của Environment khi xuất bản tài liệu công khai."
+      ],
+      "summary_en": [
+        "Postman automatically generates basic API documentation from created collections including methods, URLs, and parameters.",
+        "Postman limits total uploaded image storage to 20 MB for Free accounts and 100 MB for paid team accounts.",
+        "Development teams must avoid storing real API keys or passwords in environment shared values when publishing public documentation."
+      ],
+      "originalTitle": "Postman Bài học 52: Viết, tùy biến giao diện, gắn Custom Domain và xuất bản tài liệu API chuyên nghiệp (API Documentation) trong Postman",
+      "url": "https://viblo.asia/p/postman-bai-hoc-52-viet-tuy-bien-giao-dien-gan-custom-domain-va-xuat-ban-tai-lieu-api-chuyen-nghiep-api-documentation-trong-postman-kNLr3anoVgA",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "API",
+        "OpenAPI",
+        "CI/CD"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T07:45:39.000Z",
+      "contentSnippet": "Một API dù được thiết kế chuẩn OpenAPI ở Bài 51 và kiểm thử chặt chẽ ở Phần 6–7 vẫn sẽ thất bại nếu người dùng cuối (Frontend, Mobile, đối tác tích hợ...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "14f61155584c0f3a",
+      "title_vi": "Postman Bài học 51: Thiết kế API chuẩn API-First với OpenAPI Specification và Spec Hub trong Postman",
+      "title_en": "Postman Lesson 51: API-First Design with OpenAPI Specification and Spec Hub in Postman",
+      "summary_vi": [
+        "Postman v12 chính thức giới thiệu Spec Hub để thay thế công cụ API Builder cũ, trở thành trung tâm thiết kế API theo định hướng API-First.",
+        "Spec Hub hỗ trợ các định dạng OpenAPI từ phiên bản 2.0 đến 3.2, AsyncAPI, Protocol Buffers và RAML 1.0 cho nhiều kiến trúc khác nhau.",
+        "Lập trình viên có thể tận dụng Spec Hub để quản lý đặc tả đa tệp, sử dụng Code Editor tích hợp trợ lực hoặc Visual Editor trực quan."
+      ],
+      "summary_en": [
+        "Postman v12 officially introduces Spec Hub to replace the old API Builder tool, serving as the central hub for API-First design.",
+        "Spec Hub supports OpenAPI versions 2.0 through 3.2, AsyncAPI, Protocol Buffers, and RAML 1.0 for various architecture types.",
+        "Developers can leverage Spec Hub to manage multi-file specifications, utilize the built-in code editor aids, or use the visual editor."
+      ],
+      "originalTitle": "Postman Bài học 51: Thiết kế API chuẩn API-First với OpenAPI Specification và Spec Hub trong Postman",
+      "url": "https://viblo.asia/p/postman-bai-hoc-51-thiet-ke-api-chuan-api-first-voi-openapi-specification-va-spec-hub-trong-postman-pPLkNabeJRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Postman",
+        "OpenAPI",
+        "AsyncAPI",
+        "API"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T07:45:27.000Z",
+      "contentSnippet": "Chào mừng bạn bước sang Phần 8: Thiết kế API, Tài liệu hóa & Mock Server nâng cao. Trong các dự án phần mềm hiện đại, cách làm truyền thống \"Backend c...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c0923a64340af103",
+      "title_vi": "Tự động hóa kiểm thử API trong CI/CD Pipeline với Postman CLI và các báo cáo JUnit, HTML",
+      "title_en": "Automating API Testing in CI/CD Pipelines with Postman CLI and JUnit/HTML Reports",
+      "summary_vi": [
+        "Postman CLI tự động hóa bộ kiểm thử API trong các hệ thống CI/CD để chặn ngay bản build khi phát hiện lỗi.",
+        "Postman CLI không hỗ trợ các bản phân phối Alpine Linux và yêu cầu sử dụng image nền Debian hoặc Ubuntu trên container.",
+        "Nhóm phát triển cần lưu ý rằng Postman CLI tự động che giấu các biến secret trên terminal nhưng file JSON và YAML xuất ra vẫn có thể chứa thông tin nhạy cảm."
+      ],
+      "summary_en": [
+        "Postman CLI automates API test suites within CI/CD pipelines to immediately block builds when errors occur.",
+        "Postman CLI does not support Alpine Linux distributions and requires Debian or Ubuntu base images on containers.",
+        "Development teams must note that Postman CLI automatically masks secret variables on the terminal, but exported JSON and YAML files may still contain sensitive information."
+      ],
+      "originalTitle": "Postman Bài học 50: Tự động hóa kiểm thử trong CI/CD Pipeline với Postman CLI (GitHub Actions, GitLab CI, Jenkins) và xuất báo cáo JUnit/HTML",
+      "url": "https://viblo.asia/p/postman-bai-hoc-50-tu-dong-hoa-kiem-thu-trong-cicd-pipeline-voi-postman-cli-github-actions-gitlab-ci-jenkins-va-xuat-bao-cao-junithtml-Nj4vgjGKJ6r",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Postman",
+        "CI/CD",
+        "GitHub Actions",
+        "GitLab CI",
+        "Jenkins"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T07:45:12.000Z",
+      "contentSnippet": "Khép lại Phần 7: Collection Runner, Automation & CI/CD, chúng ta sẽ đưa bộ kiểm thử API của bạn từ màn hình máy cá nhân và lịch chạy cố định trên Clou...",
+      "authorName": "Nguyễn Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3e4532eceff69c8e",
+      "title_vi": "Thêm một khoản chi phí sinh hoạt tại TP.HCM sắp được số hóa",
+      "title_en": "Another living expense in Ho Chi Minh City is about to be digitalized",
+      "summary_vi": [
+        "UBND TP.HCM chấp thuận chủ trương tiếp nhận tài trợ từ VNPT TP.HCM để xây dựng và triển khai phần mềm quản lý và thu tiền dịch vụ rác thải sinh hoạt trên toàn địa bàn thành phố.",
+        "Phần mềm này sẽ vận hành tại Trung tâm Dữ liệu TP.HCM, kết nối với kho dữ liệu dùng chung và cho phép sử dụng phiếu thu điện tử từ ngày 1/1/2027.",
+        "VNPT TP.HCM tài trợ phần mềm cùng các dịch vụ kỹ thuật liên quan mà không thu phí bản quyền, vận hành, bảo trì, bảo dưỡng hay yêu cầu bồi hoàn."
+      ],
+      "summary_en": [
+        "The Ho Chi Minh City People's Committee approved the sponsorship from VNPT HCMC to build and deploy a software system managing and collecting household waste service fees across the city.",
+        "The software will operate at the Ho Chi Minh City Data Center, connect to the city's shared data warehouse, and allow the use of electronic collection receipts starting January 1, 2027.",
+        "VNPT HCMC sponsors the software and related technical services without charging licensing, operation, maintenance, or backup fees, and without requiring reimbursement."
+      ],
+      "originalTitle": "Thêm một khoản chi phí sinh hoạt tại TP.HCM sắp được số hóa",
+      "url": "https://znews.vn/them-mot-khoan-chi-phi-sinh-hoat-tai-tphcm-sap-duoc-so-hoa-post1704505.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "VNPT TP.HCM",
+        "TP.HCM",
+        "Trung tâm Dữ liệu TP.HCM"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T02:38:07.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/aobohun/2021_01_15/thu_gom_rac_zing_13_1_1.jpg",
+      "contentSnippet": "TP.HCM đang chuẩn bị triển khai một hệ thống phần mềm dùng chung trên toàn địa bàn, hướng tới thay đổi cách người dân thực hiện một giao dịch quen thuộc trong đời sống.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9d34c497eb16b42a",
+      "title_vi": "OnePlus bán điện thoại pin 9000mAh, camera 200MP, màn hình 185Hz giá tốt nhưng người Việt muốn mua cũng khó",
+      "title_en": "OnePlus Sells 9000mAh Battery Phone with 200MP Camera and 185Hz Display at Good Price, But Hard for Vietnamese Buyers to Get",
+      "summary_vi": [
+        "OnePlus giới thiệu mẫu điện thoại Turbo 7 Pro tại Trung Quốc với nhiều thông số phần cứng cao cấp và quạt tản nhiệt tháo rời.",
+        "OnePlus Turbo 7 Pro trang bị viên pin dung lượng 9000 mAh, chip Snapdragon 8 Gen 5 cùng camera chính 200 MP.",
+        "OnePlus chưa công bố kế hoạch phát hành quốc tế, khiến người dùng Việt Nam muốn sở hữu phải chờ hàng xách tay nội địa."
+      ],
+      "summary_en": [
+        "OnePlus introduced the Turbo 7 Pro smartphone in China featuring high-end hardware specifications and a detachable cooling fan.",
+        "OnePlus Turbo 7 Pro is equipped with a 9000 mAh battery, Snapdragon 8 Gen 5 chip, and a 200 MP main camera.",
+        "OnePlus has not announced international release plans, forcing Vietnamese users who want to buy it to wait for imported domestic units."
+      ],
+      "originalTitle": "OnePlus bán điện thoại pin 9000mAh, camera 200MP, màn hình 185Hz giá tốt nhưng người Việt muốn mua cũng khó",
+      "url": "https://genk.vn/oneplus-ban-dien-thoai-pin-9000mah-camera-200mp-man-hinh-185hz-gia-tot-nhung-nguoi-viet-muon-mua-cung-kho-165261220004954176.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "OnePlus",
+        "Snapdragon",
+        "ColorOS"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T02:22:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/19/avatar1797702181135-17977021823591853114363.jpg",
+      "contentSnippet": "OnePlus Turbo 7 Pro có giá mở bán quy đổi từ 13,8 triệu đồng tại Trung Quốc, kèm quạt tản nhiệt tháo rời, song chưa có lịch phát hành quốc tế.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "859a43e2786b0544",
+      "title_vi": "Dùng ChatGPT để tự bào chữa, một người đàn ông gặp rắc rối pháp lý",
+      "title_en": "Using ChatGPT for Self-Defense Leads to Legal Trouble for a Man",
+      "summary_vi": [
+        "Alan Tillman, 44 tuổi, sử dụng công cụ trí tuệ nhân tạo của OpenAI để hỗ trợ tự bào chữa trong vụ kiện tranh chấp thương hiệu với Airbnb.",
+        "Thẩm phán Jennifer B. Wieland xác định vào ngày 2.12 rằng việc để AI đọc tài liệu mật vi phạm lệnh bảo vệ của tòa án.",
+        "Ứng dụng Codex trên máy tính có thể truy cập các tệp thiết bị và xử lý thông tin qua máy chủ bên ngoài dù dữ liệu vẫn lưu trên ổ cứng cục bộ."
+      ],
+      "summary_en": [
+        "Alan Tillman, a 44-year-old small business owner, used OpenAI's artificial intelligence tools to assist with self-defense in a trademark dispute lawsuit against Airbnb.",
+        "Judge Jennifer B. Wieland determined on December 2 that allowing AI to read confidential documents violated the court's protective order.",
+        "Codex applications on computers can access device files and process information through external servers even if data remains stored on local hard drives."
+      ],
+      "originalTitle": "Dùng ChatGPT để tự bào chữa, một người đàn ông gặp rắc rối pháp lý",
+      "url": "https://thanhnien.vn/dung-chatgpt-de-tu-bao-chua-mot-nguoi-dan-ong-gap-rac-roi-phap-ly-185261219105708245.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ChatGPT",
+        "OpenAI",
+        "Codex",
+        "Airbnb"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T02:15:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/ai-robot-judging-documents-17976524266451122583272-0-77-941-1583-crop-1797652462809930662896.png",
+      "contentSnippet": "Một người đàn ông Mỹ sử dụng AI để đối đầu Airbnb tại tòa, nhưng cách công cụ này tiếp cận tài liệu mật lại khiến ông bị xử lý.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "10f9aee0c574ac80",
+      "title_vi": "400 gian hàng, 3 kỳ lân, 1 tấm vé đi San Francisco: khởi nghiệp Việt sẵn sàng bước ra thế giới",
+      "title_en": "400 booths, 3 unicorns, 1 ticket to San Francisco: Vietnamese startups ready to step out into the world",
+      "summary_vi": [
+        "TECHFEST Việt Nam lần thứ 12 khai mạc chiều 11/12 tại khách sạn Meliá Hà Nội với chủ đề Hành động đột phá, kiến tạo giá trị và lần đầu tiên vinh danh các doanh nghiệp kỳ lân công nghệ MoMo, VNLIFE cùng Sky Mavis.",
+        "Loudio giành giải nhất cuộc thi Tìm kiếm tài năng khởi nghiệp sáng tạo quốc gia 2026 với giải thưởng 200 triệu đồng, 15 tuần quảng cáo trên Focus Media và suất đại diện Việt Nam dự Startup World Cup 2027 tại San Francisco.",
+        "Ban tổ chức đặt mục tiêu đến năm 2030 Việt Nam hướng tới ít nhất 10.000 doanh nghiệp khởi nghiệp sáng tạo và tối thiểu 5 doanh nghiệp được định giá từ 1 tỷ USD trở lên."
+      ],
+      "summary_en": [
+        "The 12th TECHFEST Vietnam opened on the afternoon of December 11 at Meliá Hanoi Hotel with the theme of breakthrough action and value creation, honoring tech unicorns MoMo, VNLIFE, and Sky Mavis for the first time.",
+        "Loudio won first place in the 2026 National Innovative Startup Talent Search competition with a prize of 200 million VND, 15 weeks of advertising on Focus Media, and a ticket to represent Vietnam at Startup World Cup 2027 in San Francisco.",
+        "The organizing committee aims for Vietnam to have at least 10,000 innovative startups and a minimum of 5 enterprises valued at 1 billion USD or more by 2030."
+      ],
+      "originalTitle": "400 gian hàng, 3 kỳ lân, 1 tấm vé đi San Francisco: khởi nghiệp Việt sẵn sàng bước ra thế giới",
+      "url": "https://genk.vn/400-gian-hang-3-ky-lan-1-tam-ve-di-san-francisco-khoi-nghiep-viet-san-sang-buoc-ra-the-gioi-165261220083636867.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "TECHFEST",
+        "MoMo",
+        "VNLIFE",
+        "Sky Mavis",
+        "OpenAI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T01:55:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/20/ava16x10b-17977303635942031016309.jpg",
+      "contentSnippet": "Từ 11 đến 13/12/2026, khoảng 400 gian hàng của 34 tỉnh, thành phủ kín phố đi bộ Hồ Gươm. TECHFEST Việt Nam 2026 lần đầu vinh danh ba kỳ lân, trao vé đi San Francisco cho startup chọn nhạc qua mã QR và đón quỹ khoa học, công nghệ mới của Hà Nội. Với khởi nghiệp Việt, ba ngày ấy là cú lấy đà cho những",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d92c17b6cb788319",
+      "title_vi": "Robot hình người Trung Quốc gây kinh ngạc với cú lộn ba vòng không cần lấy đà",
+      "title_en": "Chinese humanoid robot stuns with standing triple backflips without momentum",
+      "summary_vi": [
+        "Công ty EngineAI đã công bố một video dài 23 giây trên nền tảng X cho thấy robot hình người T800 thực hiện thành công cú lộn ba vòng từ tư thế đứng.",
+        "Robot T800 có chiều cao 173 cm, nặng 75 kg, sở hữu mô-men xoắn khớp lên đến 450 N·m và có giá đặt trước 25.000 USD.",
+        "EngineAI chưa tiết lộ cách thức huấn luyện chuyển động, nguồn gốc thuật toán hay việc robot có được sửa đổi để thực hiện động tác này hay không."
+      ],
+      "summary_en": [
+        "Company EngineAI published a 23-second video on the X platform showing its humanoid robot T800 successfully performing triple flips from a standing position.",
+        "Robot T800 stands 173 cm tall, weighs 75 kg, features joint torque up to 450 N·m, and was listed for pre-order at a price of 25,000 USD.",
+        "EngineAI has not disclosed the motion training method, the algorithm source, or whether the robot was modified to execute these movements."
+      ],
+      "originalTitle": "Robot hình người Trung Quốc gây kinh ngạc với cú lộn ba vòng không cần lấy đà",
+      "url": "https://thanhnien.vn/robot-hinh-nguoi-trung-quoc-gay-kinh-ngac-voi-cu-lon-ba-vong-khong-can-lay-da-185261220002310885.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "EngineAI",
+        "T800",
+        "IShowSpeed"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T01:16:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/0-1797700511222539377890-0-30-450-750-crop-17977005201761505666842.jpg",
+      "contentSnippet": "Màn nhào lộn của robot T800 gây chú ý, nhưng công ty EngineAI vẫn chưa tiết lộ công nghệ điều khiển phía sau.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "38c7b6936104708c",
+      "title_vi": "Đâu là smartphone Android giống iPhone Duo nhất hiện nay?",
+      "title_en": "What is currently the Android smartphone most similar to iPhone Duo?",
+      "summary_vi": [
+        "Apple thiết kế iPhone Duo với màn hình ngoài 5,4 inch và màn hình trong 7,6 inch để cạnh tranh trên thị trường điện thoại gập.",
+        "Galaxy Z Fold8 đạt mức giá khởi điểm 1.900 USD cho phiên bản 256 GB và sở hữu màn hình trong 7,6 inch cùng màn hình ngoài 5,5 inch.",
+        "Người dùng quan tâm đến thiết bị di động cần biết rằng Galaxy Z Fold8 được đánh giá là sản phẩm Android gần giống nhất với iPhone Duo."
+      ],
+      "summary_en": [
+        "Apple designs iPhone Duo with a 5.4-inch outer screen and a 7.6-inch inner screen to compete in the foldable phone market.",
+        "Galaxy Z Fold8 reaches a starting price of 1,900 USD for the 256 GB version and features a 7.6-inch inner screen along with a 5.5-inch outer screen.",
+        "Mobile device users need to know that Galaxy Z Fold8 is considered the Android product most similar to iPhone Duo."
+      ],
+      "originalTitle": "Đâu là smartphone Android giống iPhone Duo nhất hiện nay?",
+      "url": "https://thanhnien.vn/dau-la-smartphone-android-giong-iphone-duo-nhat-hien-nay-185261217151711572.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "iPhone Duo",
+        "Galaxy Z Fold8",
+        "Pixel 11 Pro Fold",
+        "Razr Fold",
+        "Xiaomi 18 Fold"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T01:08:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/17/1-17974945908362086174152-0-95-1125-1895-crop-1797494637645804490977.jpg",
+      "contentSnippet": "Samsung, Google và Motorola đều có điện thoại gập cạnh tranh iPhone Duo, song mỗi thiết bị sở hữu những ưu thế riêng về phần cứng.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "52acadc65d787d56",
       "title_vi": "Học chứng chỉ cloud bằng cách làm đề: vì sao tôi ngừng xem bài giảng và tự xây một trang luyện thi",
@@ -32,6 +400,39 @@
       "publishedAt": "2026-12-20T00:54:45.000Z",
       "contentSnippet": "Tôi từng học chứng chỉ IT và cloud theo cách rất quen thuộc: mở một khóa học dài, xem hết video này đến video khác, ghi chép cẩn thận, rồi tự nhủ rằng...",
       "authorName": "Hapjeongner",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "79f6493c2964c370",
+      "title_vi": "TP.HCM đề xuất cơ chế chấp nhận thất bại khi nghiên cứu công nghệ",
+      "title_en": "HCMC proposes a mechanism to accept failure in technology research",
+      "summary_vi": [
+        "UBND TP.HCM vừa đề xuất cơ chế xem xét và chấp nhận rủi ro đối với các nhiệm vụ nghiên cứu khoa học, phát triển công nghệ và đổi mới sáng tạo sử dụng ngân sách nhà nước.",
+        "Nội dung này nằm trong dự thảo Nghị quyết về tổ chức, hoạt động và quản lý Quỹ Phát triển khoa học, công nghệ và đổi mới sáng tạo TP.HCM dự kiến trình HĐND thành phố vào tháng 1/2027.",
+        "Các tổ chức và cá nhân thực hiện nghiên cứu không đạt mục tiêu vẫn có thể được chấp nhận rủi ro nếu đã tuân thủ đầy đủ quy định quản lý và quy trình kỹ thuật được phê duyệt."
+      ],
+      "summary_en": [
+        "HCMC has proposed a mechanism to review and accept risks for scientific research, technology development, and innovation tasks using the state budget.",
+        "This content is included in the draft Resolution on the organization, operation, and management of the HCMC Science, Technology and Innovation Development Fund scheduled to be submitted to the City People's Council in January 2027.",
+        "Organizations and individuals conducting research that fails to meet targets can still be considered for risk acceptance if they have fully complied with management regulations and approved technical procedures."
+      ],
+      "originalTitle": "TP.HCM đề xuất cơ chế chấp nhận thất bại khi nghiên cứu công nghệ",
+      "url": "https://znews.vn/tphcm-de-xuat-co-che-chap-nhan-that-bai-khi-nghien-cuu-cong-nghe-post1703914.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "TP.HCM",
+        "Quỹ Phát triển khoa học",
+        "công nghệ"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T00:39:41.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/rohuoct/2024_03_10/Copy_of_8.png",
+      "contentSnippet": "Những thất bại trong nghiên cứu khoa học, phát triển công nghệ tại TP.HCM có thể được xem xét chấp nhận nếu xuất phát từ rủi ro khách quan.",
+      "authorName": "Zing News Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -164,6 +565,40 @@
       "commentsCount": 0
     },
     {
+      "id": "00b7ac7d0125ec6e",
+      "title_vi": "Anthropic chi 100 triệu USD kiểm chứng giả thuyết sinh học từ AI",
+      "title_en": "Anthropic Spends 100 Million USD to Validate AI-Generated Biological Hypotheses",
+      "summary_vi": [
+        "Anthropic ngày 17/12 công bố chương trình Claude Conjectures để tài trợ các nhà khoa học kiểm chứng hàng trăm giả thuyết sinh học do hệ thống tác nhân AI Claude tạo ra.",
+        "Mỗi dự án nghiên cứu được duyệt sẽ nhận khoản tiền mặt ban đầu 120.000 USD cùng với 100.000 USD tín dụng sử dụng Claude từ gói ngân sách tổng cộng 100 triệu USD.",
+        "Nhiều chuyên gia học thuật lo ngại việc AI tạo ra quá nhiều đầu mối chưa được kiểm chứng sẽ ép các phòng thí nghiệm phải gánh thêm phần việc sàng lọc khó khăn."
+      ],
+      "summary_en": [
+        "Anthropic announced the Claude Conjectures program on December 17 to fund scientists in validating hundreds of biological hypotheses generated by the Claude AI agent system.",
+        "Each approved research project receives an initial cash grant of 120.000 USD along with 100.000 USD in Claude usage credits from a total funding pool of 100 million USD.",
+        "Several academic experts worry that AI generating excessive unverified leads will force laboratories to shoulder the difficult task of filtering through them."
+      ],
+      "originalTitle": "Anthropic chi 100 triệu USD kiểm chứng giả thuyết sinh học từ AI",
+      "url": "https://vnexpress.net/anthropic-chi-100-trieu-usd-kiem-chung-gia-thuyet-sinh-hoc-tu-ai-5157933.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "AI",
+        "CRISPR"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-19T22:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/19/AFP-20260213-HL-JMBARRERE-3058-7081-1821-1797660172.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=CcTPfpB7S--9K31J3L-u6g",
+      "contentSnippet": "Anthropic dành 100 triệu USD tài trợ các nhà khoa học kiểm chứng hàng trăm giả thuyết sinh học do AI Claude đề xuất, hướng tới đẩy nhanh khám phá khoa học.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "da531ad641080322",
       "title_vi": "[Series Responsive Web Design] Phần 6: Bộ ba clamp(), min(), max() — Phép màu Fluid Typography & Spacing không cần Media Query",
       "title_en": "Series Responsive Web Design Part 6: clamp(), min(), max() Fluid Typography & Spacing",
@@ -192,6 +627,37 @@
       "publishedAt": "2026-12-19T21:56:36.000Z",
       "contentSnippet": "Ở Phần 5, bạn đã làm chủ các đơn vị tương đối như rem, em, vw, svh. Nhưng nếu dừng ở đó, cách làm Responsive truyền thống vẫn còn một điểm khá \"cứng\":...",
       "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "65fe5a468b57983e",
+      "title_vi": "Quyết định phủ quyết của Kathy Hochul mang lại tin tốt cho lệnh cấm định giá giám sát tại Thành phố New York",
+      "title_en": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "summary_vi": [
+        "Thống đốc New York Kathy Hochul tuyên bố sẽ phủ quyết một dự luật cấp bang nhằm cấm định giá giám sát tính giá khác nhau dựa trên dữ liệu cá nhân.",
+        "Thành phố New York đã thông qua một lệnh cấm riêng vào ngày 12 tháng 12 và dự kiến có hiệu lực vào tháng 12 năm 2027 mà không bị luật tiểu bang lấn át.",
+        "Các nhà lập pháp tiểu bang trước đó đã thông qua lệnh cấm vào tháng 6 và đàm phán về các sửa đổi do Hochul đề xuất nhưng các cuộc đàm phán đã sụp đổ."
+      ],
+      "summary_en": [
+        "New York Governor Kathy Hochul announced she will veto a statewide bill banning surveillance pricing which charges customers different prices based on personal data.",
+        "New York City passed a separate ban on December 12 that is scheduled to take effect in December 2027 and can now move forward without being preempted.",
+        "State lawmakers previously passed their ban in June and negotiated over amendments proposed by Hochul before those negotiations ultimately collapsed."
+      ],
+      "originalTitle": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "New York City",
+        "Kathy Hochul"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-19T21:26:42.000Z",
+      "contentSnippet": "NYC passed a separate ban on December 12.",
+      "authorName": "Anthony Ha",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -2841,6 +3307,40 @@
       "publishedAt": "2026-12-18T17:00:00.000Z",
       "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/18/DSC00354-JPG-5929-1797578709.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ow6KeCzRUK_Plyxk-xSNrw",
       "contentSnippet": "Tạp chí khoa học danh tiếng của Mỹ Science vinh danh bước chuyển mình của ngành toán học nhờ trí tuệ nhân tạo (AI) là đột phá nghiên cứu quan trọng nhất năm 2026.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3c3157384bfd1c28",
+      "title_vi": "AI có thể chinh phục vật lý sau toán học?",
+      "title_en": "Can AI conquer physics after mathematics?",
+      "summary_vi": [
+        "Cộng đồng vật lý đang đối mặt với nhiều phản ứng trái ngược khi các mô hình AI tiên tiến liên tục tạo ra các đột phá lớn trong nghiên cứu khoa học.",
+        "Hệ thống ChatGPT Astra của OpenAI đã đạt 49 trên 50 điểm trong bài kiểm tra gồm 50 vấn đề chưa từng được công bố về vật lý do Suvrat Raju và Praneeth Netrapalli thực hiện.",
+        "Các nhà vật lý lý thuyết như Andreas Karch hiện đang sử dụng AI để rà soát lỗi sai trong các bài báo cũ và xử lý các phép tính tốn nhiều thời gian."
+      ],
+      "summary_en": [
+        "The physics community is facing mixed reactions as advanced AI models continuously achieve major breakthroughs in scientific research.",
+        "OpenAI's ChatGPT Astra system scored 49 out of 50 points in a test consisting of 50 unpublished physics problems conducted by Suvrat Raju and Praneeth Netrapalli.",
+        "Theoretical physicists like Andreas Karch are now using AI to review errors in old papers and handle time-consuming calculations."
+      ],
+      "originalTitle": "AI có thể chinh phục vật lý sau toán học?",
+      "url": "https://vnexpress.net/ai-co-the-chinh-phuc-vat-ly-sau-toan-hoc-5150924.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ChatGPT Astra",
+        "OpenAI",
+        "Claude",
+        "Google DeepMind"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/01/VNEAlbertEinstein-1796098603-5341-1796098669.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=YDeJ8wWlw-ZnwCPHT5dmbg",
+      "contentSnippet": "Cộng đồng vật lý đang đón nhận AI với nhiều phản ứng trái ngược sau khi các mô hình tiên tiến tạo ra nhiều đột phá làm chao đảo giới toán học.",
       "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
@@ -7883,499 +8383,6 @@
       "publishedAt": "2026-12-16T19:04:36.000Z",
       "contentSnippet": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]",
       "authorName": "Lawrence Abrams",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4bb89a04935d6155",
-      "title_vi": "Zalo AI Summit 2026 với chủ đề 'Việt Nam trong làn sóng AI tác nhân'",
-      "title_en": "Zalo AI Summit 2026 with the theme 'Vietnam in the wave of Agentic AI'",
-      "summary_vi": [
-        "Diễn đàn Zalo AI Summit 2026 quy tụ hơn 450 kỹ sư AI và chuyên gia trong ngoài nước thảo luận về việc làm chủ AI tác nhân.",
-        "Cuộc thi AI Challenge 2026 diễn ra từ ngày 26-10-2026 đến ngày 23-11-2026 với hơn 2.300 đội thi và tổng giải thưởng tiền mặt đạt 12.000 USD.",
-        "Đội TrustedAI giành ngôi vị Quán quân bảng LifeMate còn đội Fuho đạt giải Quán quân bảng DataMate tại cuộc thi năm nay."
-      ],
-      "summary_en": [
-        "The Zalo AI Summit 2026 gathered over 450 AI engineers and experts to discuss mastering agentic AI in Vietnam.",
-        "The AI Challenge 2026 competition ran from October 26, 2026, to November 23, 2026, attracting over 2,300 teams with 12,000 USD in cash prizes.",
-        "The TrustedAI team won the championship in the LifeMate track while the Fuho team claimed the DataMate championship title."
-      ],
-      "originalTitle": "Zalo AI Summit 2026 với chủ đề ‘Việt Nam trong làn sóng AI tác nhân’",
-      "url": "https://tuoitre.vn/zalo-ai-summit-2026-voi-chu-de-viet-nam-trong-lan-song-ai-tac-nhan-100261215184307508.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Zalo",
-        "AI",
-        "Qualcomm",
-        "NVIDIA"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T19:00:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/15/2-1797334658684381646072-0-0-583-933-crop-17973347201031872375072.png",
-      "contentSnippet": "Diễn đàn Zalo AI Summit 2026 vừa qua thu hút hơn 450 kỹ sư AI và người yêu công nghệ đã tham dự, cùng hàng chục nghìn lượt theo dõi sự kiện qua các kênh phát trực tuyến.",
-      "authorName": "V.T.K",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "ce029cb48018689e",
-      "title_vi": "Sự kết thúc kho lưu trữ của Anna",
-      "title_en": "The End of Anna's Archive",
-      "summary_vi": [
-        "Anna's Archive thông báo khả năng chấm dứt hoạt động do bị khóa quyền truy cập máy chủ bởi cơ quan chức năng.",
-        "Anna's Archive cho biết phần lớn dữ liệu đã được sao lưu bởi các tình nguyện viên và một số công ty nhỏ.",
-        "Anna's Archive công bố mã nguồn git tree đầy đủ cuối cùng tại địa chỉ IP http://179.43.143.162/annas-archive-repo-2026-12-16.zip."
-      ],
-      "summary_en": [
-        "Anna's Archive announced the likely end of its operations after losing server access due to an enforcement action.",
-        "Anna's Archive stated that most of its data has been backed up by volunteers and a small number of companies.",
-        "Anna's Archive released the last full git tree of its source code at http://179.43.143.162/annas-archive-repo-2026-12-16.zip."
-      ],
-      "originalTitle": "The End of Anna's Archive",
-      "url": "https://annas-archive.gl/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Anna's Archive",
-        "PGP"
-      ],
-      "hotScore": 87,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-16T18:58:40.000Z",
-      "contentSnippet": "",
-      "authorName": "jarboot",
-      "upvotes": 876,
-      "commentsCount": 205
-    },
-    {
-      "id": "89013f69f180a6e7",
-      "title_vi": "AI giải thành công bài toán triệu USD thứ 3 trong 3 tháng",
-      "title_en": "AI successfully solves 3rd million-dollar math problem in 3 months",
-      "summary_vi": [
-        "OpenAI tuyên bố mô hình trí tuệ nhân tạo của hãng đã chứng minh thành công giả thuyết Beal, một bài toán có giải thưởng 1 triệu USD.",
-        "OpenAI khẳng định lời giải đã được chuyển dịch sang ngôn ngữ Lean để kiểm tra từng bước lập luận, diễn ra trong bối cảnh các công ty AI liên tiếp công bố giải toán từ tháng 9.",
-        "Giới nghiên cứu độc lập như nhà nghiên cứu Andrew Sutherland từ MIT cảnh báo rằng tính chính xác thực tế của các lời giải này vẫn chưa được kiểm chứng đầy đủ."
-      ],
-      "summary_en": [
-        "OpenAI announced that its artificial intelligence model successfully proved the Beal conjecture, a problem carrying a one million dollar reward.",
-        "OpenAI stated that the proof was translated into the Lean language for step-by-step verification, following a series of AI math breakthrough announcements since September.",
-        "Independent researchers such as Andrew Sutherland from MIT warned that the actual correctness of these AI-generated proofs remains unresolved and unverified."
-      ],
-      "originalTitle": "AI giải thành công bài toán triệu USD thứ 3 trong 3 tháng",
-      "url": "https://tuoitre.vn/ai-giai-thanh-cong-bai-toan-trieu-usd-thu-3-trong-3-thang-100261216183342608.htm",
-      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "Anthropic",
-        "Lean",
-        "MIT"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T18:53:00.000Z",
-      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/16/3rhsa267hnkitdf7ta73umrn3i11zon-1786793317604262699896-0-0-750-1200-crop-1797420735784522303558.jpg",
-      "contentSnippet": "OpenAI khẳng định mô hình của mình đã chứng minh được giả thuyết Beal, đánh dấu lần thứ 3 từ tháng 9, một công ty AI tuyên bố giải thành công các bài toán triệu USD.",
-      "authorName": "NGỌC ĐỨC⭐",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "bae759d1b1362378",
-      "title_vi": "Redis xác nhận sự cố bảo mật làm rò rỉ 8,4 MB bản sao lưu từ 26 cơ sở dữ liệu",
-      "title_en": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
-      "summary_vi": [
-        "Redis xác nhận một kẻ tấn công đã sử dụng các mã thông báo GitHub bị xâm phạm để chạy mã trái phép trên các hệ thống phát triển và thử nghiệm.",
-        "Kẻ tấn công đã truy xuất 8,4 MB dữ liệu sao lưu từ một tập hợp nhỏ gồm 26 cơ sở dữ liệu Redis cấp độ nhập cảnh được mua thông qua các dịch vụ bên thứ ba.",
-        "Redis đã thu hồi các mã thông báo GitHub bị ảnh hưởng, vô hiệu hóa GitHub Actions trên các kho lưu trữ và liên hệ trực tiếp với chủ sở hữu của các cơ sở dữ liệu bị ảnh hưởng."
-      ],
-      "summary_en": [
-        "Redis confirmed that an attacker used compromised GitHub tokens to run unauthorized code on development and test systems.",
-        "The attacker retrieved 8.4 MB of backup data from a small set of 26 entry-level Redis databases purchased through third-party services.",
-        "Redis revoked the affected GitHub tokens, disabled GitHub Actions across repositories, and directly contacted the owners of the impacted databases."
-      ],
-      "originalTitle": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
-      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Redis",
-        "GitHub Actions",
-        "AWS KMS"
-      ],
-      "hotScore": 75,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T18:45:47.000Z",
-      "contentSnippet": "",
-      "authorName": "wondersky",
-      "upvotes": 81,
-      "commentsCount": 20
-    },
-    {
-      "id": "fc2de2a9020407fb",
-      "title_vi": "Lỗ hổng bypass xác thực nghiêm trọng trên Fortinet FortiWeb đang bị khai thác",
-      "title_en": "Critical Fortinet authentication bypass flaw under attack",
-      "summary_vi": [
-        "Fortinet đã công bố lỗ hổng bảo mật nghiêm trọng CVE-2026-142383 cho phép kẻ tấn công qua mặt xác thực và thực thi yêu cầu với quyền quản trị trên FortiWeb.",
-        "Lỗ hổng này là lỗi path-traversal không yêu cầu xác thực trong Fortinet FortiWeb GUI và nhận điểm số CVSS là 9.8 trên thang điểm 10.",
-        "Nhóm nghiên cứu bảo mật Lava phát hiện ít nhất năm kẻ tấn công khác nhau đang khai thác lỗ hổng này thông qua hệ thống honeypot."
-      ],
-      "summary_en": [
-        "Fortinet disclosed critical security flaw CVE-2026-142383 allowing attackers to bypass authentication and execute requests as an administrator on FortiWeb.",
-        "The vulnerability is an unauthenticated path-traversal bug in the Fortinet FortiWeb GUI and received a CVSS score of 9.8 out of 10.",
-        "Security researchers at Lava observed at least five different attackers actively exploiting this vulnerability using honeypot sensors."
-      ],
-      "originalTitle": "Critical Fortinet authentication bypass flaw under attack",
-      "url": "https://www.theregister.com/security/2026/12/16/critical-fortinet-authentication-bypass-flaw-under-attack/5317115",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Fortinet",
-        "FortiWeb",
-        "Lava",
-        "CVE-2026-142383"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T18:26:52.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=5244089&width=800",
-      "contentSnippet": "The vendor disclosed CVE-2026-142383 last week. Six days later, researchers spotted exploitation in the wild",
-      "authorName": " Jessica Lyons ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4d78e6cfa35c4916",
-      "title_vi": "Lỗ hổng 24 năm tuổi Oracle24Shell trong Oracle Database cho phép hacker thực thi lệnh từ xa",
-      "title_en": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-      "summary_vi": [
-        "Oracle Database vướng một lỗ hổng thực thi mã từ xa trước xác thực mang tên Oracle24Shell với định danh CVE-2026-127507.",
-        "CVE-2026-127507 đạt điểm mức độ nghiêm trọng 9.8 xuất hiện trong thành phần Oracle XML DB xử lý các yêu cầu HTTP và WebDAV.",
-        "Oracle khuyến cáo quản trị viên hệ thống nâng cấp lên các phiên bản 19.33, 23.26.4 hoặc mới hơn hoặc áp dụng bản vá bảo mật tháng 12 năm 2026."
-      ],
-      "summary_en": [
-        "Oracle Database contains a pre-authentication remote code execution vulnerability named Oracle24Shell and tracked as CVE-2026-127507.",
-        "CVE-2026-127507 carries a severity score of 9.8 and resides in Oracle XML DB which handles HTTP and WebDAV requests.",
-        "Oracle advises system administrators to upgrade to versions 19.33, 23.26.4 or later or apply the December 2026 security update."
-      ],
-      "originalTitle": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-      "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Oracle Database",
-        "Oracle24Shell",
-        "CVE-2026-127507",
-        "Oracle XML DB"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T18:15:05.000Z",
-      "contentSnippet": "A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges. [...]",
-      "authorName": "Bill Toulas",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "469d9e39f4413d2c",
-      "title_vi": "Cảnh sát California triệt phá vụ trộm cắp linh kiện Nvidia trị giá hơn 200 triệu USD",
-      "title_en": "Nvidia cargo theft bust by Cali cops, $200M-plus in stolen chips recovered",
-      "summary_vi": [
-        "Cảnh sát Fontana và Ontario tại California đã triệt phá một vụ trộm cắp hàng hóa quy mô lớn nhắm vào các phần cứng của Nvidia.",
-        "Lực lượng chức năng đã thu hồi số chip Nvidia bị đánh cắp với tổng giá trị bán lẻ ước tính vượt quá 200 triệu USD.",
-        "Cảnh sát đã bắt giữ các nghi phạm Amrinder Singh và Partap Rana Bhanu trong cuộc điều tra vụ trộm cắp liên quan đến đường dây tội phạm có tổ chức."
-      ],
-      "summary_en": [
-        "Fontana and Ontario police in California cracked down on a large-scale cargo theft targeting Nvidia hardware shipments.",
-        "Law enforcement successfully recovered stolen Nvidia chips with a combined estimated retail value exceeding 200 million dollars.",
-        "Police arrested suspects Amrinder Singh and Partap Rana Bhanu amid an ongoing investigation into an organized criminal syndicate."
-      ],
-      "originalTitle": "Nvidia cargo theft bust by Cali cops, $200M-plus in stolen chips recovered",
-      "url": "https://www.theregister.com/offbeat/2026/12/16/nvidia-cargo-theft-bust-by-cali-cops-200m-plus-in-stolen-chips-recovered/5317105",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Nvidia",
-        "Fontana",
-        "Ontario"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T18:08:14.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=5317112&width=800",
-      "contentSnippet": "'Sophisticated criminal syndicate' believed to be behind Grand Theft Auto mission real-life plot to steal tractor-trailer loads of AI hardware",
-      "authorName": " Brandon Vigliarolo ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8b3ae0f2ad6b9568",
-      "title_vi": "Cách sử dụng eval để tăng hiệu quả cho GitHub Copilot",
-      "title_en": "How to use evals to make GitHub Copilot more effective",
-      "summary_vi": [
-        "GitHub hướng dẫn lập trình viên sử dụng tính năng evals để kiểm tra và cải thiện hiệu quả của các kỹ năng GitHub Copilot.",
-        "GitHub Copilot Evals cho phép người dùng tạo, chạy và xem lại các bài kiểm tra bằng cách trò chuyện với Copilot hoặc sử dụng giao diện Evals Canvas.",
-        "Lập trình viên cần chọn các tác vụ lặp đi lặp lại, xác định tiêu chí thành công và so sánh hiệu suất giữa các mô hình khác nhau."
-      ],
-      "summary_en": [
-        "GitHub provides a guide for developers on using evals to test and improve the effectiveness of GitHub Copilot skills.",
-        "GitHub Copilot Evals allows users to create, run, and review evaluations by chatting with Copilot or using the Evals Canvas interface.",
-        "Developers need to pick repetitive tasks, define success criteria, and compare performance across different models."
-      ],
-      "originalTitle": "How to use evals to make GitHub Copilot more effective",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-      "sourceName": "GitHub Blog",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "GitHub Copilot"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-16T17:31:44.000Z",
-      "contentSnippet": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog.",
-      "authorName": "Ronnie Geraghty",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "978e5bb218cb6e74",
-      "title_vi": "Security by Design vs. Security by Obscurity: Tại sao giấu tên API hay đổi tên cột DB không giúp bạn an toàn?",
-      "title_en": "Security by Design vs. Security by Obscurity: Why Hiding API Names or DB Columns Doesn't Keep You Safe",
-      "summary_vi": [
-        "Lập trình viên tạo endpoint dài và khó đoán để cho phép bộ phận vận hành xuất danh sách giao dịch ra file CSV trước khi tích hợp hệ thống phân quyền RBAC.",
-        "Hệ thống phát hiện địa chỉ IP lạ tải trọn bộ dữ liệu giao dịch sau khi kẻ tấn công tải file bundle JavaScript công khai và dùng regex lọc chuỗi /api/v1/.",
-        "Đội ngũ phát triển cần áp dụng nguyên lý Security by Design thay vì phụ thuộc vào việc giấu tên đường dẫn hay mã nguồn phía client."
-      ],
-      "summary_en": [
-        "Developers created a long and unpredictable endpoint to let operations export transaction lists to a CSV file before integrating a complete RBAC permission system.",
-        "The system detected a strange IP address downloading all transaction data after an attacker downloaded a public JavaScript bundle file and used regex to filter /api/v1/ strings.",
-        "Development teams must apply Security by Design principles instead of relying on hiding path names or client-side source code obfuscation."
-      ],
-      "originalTitle": "Security for Developers Bài 5: Security by Design vs. Security by Obscurity – Tại sao giấu tên API hay đổi tên cột DB không giúp bạn an toàn?",
-      "url": "https://viblo.asia/p/security-for-developers-bai-5-security-by-design-vs-security-by-obscurity-tai-sao-giau-ten-api-hay-doi-ten-cot-db-khong-giup-ban-an-toan-oKLnqaAGJQO",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "API",
-        "JavaScript",
-        "UUID",
-        "AES-GCM",
-        "JWT"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-16T17:25:16.000Z",
-      "contentSnippet": "Mở đầu: Ảo tưởng về chiếc chìa khóa giấu dưới thảm chùi chân Gần sát giờ release một tính năng nội bộ, team cần gấp một API để bộ phận vận hành xuất ...",
-      "authorName": "Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "16d898509e5a8283",
-      "title_vi": "Vì sao quy trình tự động hóa trình duyệt thường bị lỗi sau một thời gian chạy ổn định?",
-      "title_en": "Why do browser automation workflows often fail after running stably for a period?",
-      "summary_vi": [
-        "Selenium và Playwright thường gặp lỗi trong các quy trình tự động hóa trình duyệt do sự thay đổi của giao diện website hoặc cấu trúc HTML.",
-        "Các công cụ này sử dụng các selector như ID, class, CSS selector hoặc XPath để xác định phần tử trên trang.",
-        "Lập trình viên cần ưu tiên các thuộc tính ổn định như data-testid, aria-label và sử dụng explicit wait để chờ nội dung render."
-      ],
-      "summary_en": [
-        "Selenium and Playwright often encounter errors in browser automation workflows due to website interface or HTML structure changes.",
-        "These tools use selectors like ID, class, CSS selector, or XPath to identify elements on the page.",
-        "Developers need to prioritize stable attributes like data-testid, aria-label, and use explicit waits for rendered content."
-      ],
-      "originalTitle": "Vì sao quy trình tự động hóa trình duyệt thường bị lỗi sau một thời gian chạy ổn định?",
-      "url": "https://viblo.asia/p/vi-sao-quy-trinh-tu-dong-hoa-trinh-duyet-thuong-bi-loi-sau-mot-thoi-gian-chay-on-dinh-XP4WEO0pL7G",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Selenium",
-        "Playwright",
-        "BitBrowser"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-16T17:04:37.000Z",
-      "contentSnippet": "Một quy trình tự động hóa trình duyệt có thể hoạt động bình thường trong nhiều ngày, thậm chí nhiều tuần, nhưng sau đó bắt đầu xuất hiện những lỗi khó...",
-      "authorName": "reham",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "07b4d6c866e3a7aa",
-      "title_vi": "Hiểu về WSL - Windows Subsystem for Linux",
-      "title_en": "Understand WSL - Windows Subsystem for Linux",
-      "summary_vi": [
-        "WSL hay Windows Subsystem for Linux là tính năng của Windows cho phép chạy hệ điều hành Linux trực tiếp bên trong Windows mà không cần cài đặt Linux thành hệ điều hành chính.",
-        "WSL gồm hai phiên bản kiến trúc khác nhau là WSL1 và WSL2 với các đặc điểm kỹ thuật riêng biệt về hiệu năng.",
-        "WSL2 hỗ trợ Docker tốt hơn phiên bản WSL1 nhờ sử dụng tài nguyên tối thiểu và cung cấp khả năng truy cập nhanh chóng vào các tệp Windows."
-      ],
-      "summary_en": [
-        "WSL or Windows Subsystem for Linux is a Windows feature allowing users to run Linux directly inside Windows without making Linux the primary operating system.",
-        "WSL includes two different architectural versions which are WSL1 and WSL2 with distinct performance characteristics.",
-        "WSL2 supports Docker better than the WSL1 version by utilizing minimal resources and providing fast access to Windows files."
-      ],
-      "originalTitle": "Hiểu về WSL - Windows Subsystem for Linux",
-      "url": "https://viblo.asia/p/hieu-ve-wsl-windows-subsystem-for-linux-ym4009dW491",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "WSL",
-        "Linux",
-        "Windows",
-        "Docker"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 1,
-      "publishedAt": "2026-12-16T17:02:26.000Z",
-      "contentSnippet": "WSL - Windows Subsystem for Linux, tính năng của Win cho phép chạy Linux bên trong Windows mà không cần cài Linux thành hệ điều hành chính. Hai phiên ...",
-      "authorName": "Nguyen Dinh Binh",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "5d4fff72a25cc288",
-      "title_vi": "SpaceX sẽ thử lại việc thu hồi cả hai tầng tên lửa Starship",
-      "title_en": "SpaceX will retry catching both stages of the Starship rocket",
-      "summary_vi": [
-        "SpaceX dự định thực hiện chuyến bay thử nghiệm thứ 16 của siêu tên lửa Starship vào ngày 20/12 tại cơ sở Starbase ở bang Texas.",
-        "SpaceX điều chỉnh thời điểm tắt động cơ chính của tầng đẩy Super Heavy sớm hơn một giây và giảm số lượng vệ tinh Starlink mang theo từ 26 xuống 24.",
-        "SpaceX đặt mục tiêu thu hồi thành công cả tầng đẩy Super Heavy và tàu Ship bằng cánh tay cơ khí trên tháp phóng Mechazilla trong cùng một nhiệm vụ."
-      ],
-      "summary_en": [
-        "SpaceX plans to conduct the sixteenth flight test of the Starship mega rocket on December 20 at the Starbase facility in Texas.",
-        "SpaceX adjusted the shutdown timing of the Super Heavy booster main engines one second earlier and reduced the carried Starlink satellites from 26 to 24.",
-        "SpaceX aims to successfully catch both the Super Heavy booster and the Ship spacecraft using mechanical arms on the Mechazilla launch tower in a single mission."
-      ],
-      "originalTitle": "SpaceX sẽ thử lại việc thu hồi cả hai tầng tên lửa Starship",
-      "url": "https://vnexpress.net/spacex-se-thu-lai-viec-thu-hoi-ca-hai-tang-ten-lua-starship-5156671.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "SpaceX",
-        "Starship",
-        "Super Heavy",
-        "Starlink"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T17:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/123123-1797389195-4300-1797389249.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=2rMuqreEgNaJpB-carHUDg",
-      "contentSnippet": "SpaceX dự kiến thu hồi cả hai bộ phận tên lửa, gồm tầng đẩy Super Heavy và tàu vũ trụ, trong cùng một chuyến bay.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "cac03681124e0dfc",
-      "title_vi": "Trình xóa dữ liệu RandReaper UEFI đóng vai trò là Windows CHKDSK trong khi xóa ổ đĩa",
-      "title_en": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
-      "summary_vi": [
-        "RandReaper wiper được viết bằng Rust đã được triển khai trong một cuộc tấn công hủy diệt nhắm vào một công ty ở Israel.",
-        "RandReaper sử dụng ứng dụng cài đặt mang tên Outlook_Installer.exe cùng ứng dụng UEFI uefi_eraser.efi để ghi đè dữ liệu trên các ổ đĩa bằng lệnh RDRAND của bộ xử lý.",
-        "RandReaper bị cản trở bởi lỗi xử lý tệp và tính năng UEFI Secure Boot, khiến các tổ chức phải bật Secure Boot và theo dõi chuỗi khởi động."
-      ],
-      "summary_en": [
-        "RandReaper Rust-based wiper was deployed in a destructive attack against an Israeli company to erase data on fixed and removable drives.",
-        "RandReaper uses Outlook_Installer.exe and uefi_eraser.efi to overwrite storage devices using the processor's RDRAND instruction while disguising activity as Windows CHKDSK.",
-        "RandReaper failed to install correctly due to file handle errors and unsigned UEFI code, prompting ESET to recommend enabling Secure Boot and monitoring boot chains."
-      ],
-      "originalTitle": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
-      "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "RandReaper",
-        "Rust",
-        "UEFI",
-        "ESET",
-        "Windows"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T16:46:07.000Z",
-      "contentSnippet": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation. [...]",
-      "authorName": "Lawrence Abrams",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "f9ee59ab92cc8792",
-      "title_vi": "Đảng Dân chủ đề xuất đánh thuế trung tâm dữ liệu AI để bù đắp chi phí năng lượng",
-      "title_en": "Democrats want AI datacenters to pay for their power habit",
-      "summary_vi": [
-        "Đảng Dân chủ trong Quốc hội Mỹ đã giới thiệu dự luật Tax AI Data Centers Act nhằm áp thuế điện năng tiêu thụ đối với các trung tâm dữ liệu lớn phục vụ trí tuệ nhân tạo.",
-        "Dự luật đề xuất mức thuế 10 xu mỗi kilowatt-giờ cho các cơ sở có công suất đỉnh từ 20 MW đến 500 MW và tăng gấp đôi lên 20 xu mỗi kilowatt-giờ cho các cơ sở vượt 500 MW.",
-        "Các nhà tài trợ kỳ vọng đạo luật này có thể thu về hơn 440 tỷ USD trong một thập kỷ để hỗ trợ các hộ gia đình đối phó với tình trạng tăng hóa đơn tiền điện."
-      ],
-      "summary_en": [
-        "Democrats in Congress introduced the Tax AI Data Centers Act to tax the electricity consumed by large artificial intelligence datacenters and support workers.",
-        "The bill proposes a tax rate of 10 cents per kilowatt-hour for facilities with peak power demand between 20 MW and 500 MW, doubling to 20 cents for those exceeding 500 MW.",
-        "Sponsors estimate the legislation could raise more than $440 billion over a decade to help families shoulder rising utility bills and economic downsides."
-      ],
-      "originalTitle": "Democrats want AI datacenters to pay for their power habit",
-      "url": "https://www.theregister.com/on-prem/2026/12/16/democrats-want-ai-datacenters-to-pay-for-their-power-habit/5317077",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "AI",
-        "Tax AI Data Centers Act"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-16T16:45:00.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=4094165&width=800",
-      "contentSnippet": "Sponsors say levy could raise $440B over a decade to support workers and families",
-      "authorName": " Dan Robinson ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d351a7cd774d4604",
-      "title_vi": "OpenAI giới thiệu GPT-6.3 Astra: AI có thể làm gì với video, mã nguồn và dữ liệu doanh nghiệp?",
-      "title_en": "OpenAI Introduces GPT-6.3 Astra: What Can AI Do with Video, Source Code, and Enterprise Data?",
-      "summary_vi": [
-        "OpenAI giới thiệu mô hình GPT-6.3 Astra cho ChatGPT, Codex và API với khả năng xử lý trực tiếp tín hiệu âm thanh và video màn hình.",
-        "OpenAI ghi nhận GPT-6.3 Astra đạt 71,7% với chi phí 15,94 USD trên Vals Index v2.3 và tăng 25% tốc độ phục vụ qua API.",
-        "OpenAI triển khai GPT-6.3 Astra theo đợt cho các gói ChatGPT, trong đó người dùng Plus, Pro và Business được tăng gấp ba lần hạn mức sử dụng."
-      ],
-      "summary_en": [
-        "OpenAI introduced the GPT-6.3 Astra model for ChatGPT, Codex, and API with the capability to directly process audio signals and screen videos.",
-        "OpenAI recorded that GPT-6.3 Astra achieved 71.7% with a cost of 15.94 USD on Vals Index v2.3 and increased API serving speed by 25%.",
-        "OpenAI is rolling out GPT-6.3 Astra in waves for ChatGPT plans, providing Plus, Pro, and Business users with three times higher usage limits."
-      ],
-      "originalTitle": "OpenAI giới thiệu GPT-6.3 Astra: AI có thể làm gì với video, mã nguồn và dữ liệu doanh nghiệp?",
-      "url": "https://viblo.asia/p/openai-gioi-thieu-gpt-63-astra-ai-co-the-lam-gi-voi-video-ma-nguon-va-du-lieu-doanh-nghiep-k74a9ajA4eO",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "GPT-6.3 Astra",
-        "ChatGPT",
-        "Codex"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-16T16:21:48.000Z",
-      "contentSnippet": "GPT-6.3 Astra có thể xem một đoạn quay màn hình, nghe người dùng mô tả lỗi và đối chiếu lời nói với thao tác đang diễn ra. Đây là một trong những thay...",
-      "authorName": "sieuthicntt",
       "upvotes": 0,
       "commentsCount": 0
     }
