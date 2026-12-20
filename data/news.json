@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T16:41:19.484Z",
+  "lastUpdated": "2026-12-20T21:01:31.318Z",
   "totalArticles": 250,
   "articles": [
     {
@@ -165,6 +165,39 @@
       "commentsCount": 0
     },
     {
+      "id": "99b4fe875c25f203",
+      "title_vi": "Lỗi 17 năm trên macOS khiến tệp nén HFS trông có vẻ trống rỗng",
+      "title_en": "A 17 year old macOS bug",
+      "summary_vi": [
+        "Công cụ install -C và các API như chflags trong macOS chứa một lỗi kéo dài 17 năm làm các tệp nén HFS xuất hiện dưới dạng tệp trống.",
+        "Lỗi xuất hiện khi sao chép hoặc xóa cờ tệp trên các tệp được nén trong suốt, dẫn đến việc đọc tệp thất bại trong các ứng dụng dòng lệnh.",
+        "Nhóm phát triển Astral phát hiện vấn đề này khi xử lý bản vá chứng chỉ CA eMudhra cho tệp cấu hình /etc/ssl/cert.pem trên macOS."
+      ],
+      "summary_en": [
+        "A 17-year-old bug in macOS install -C and chflags APIs can cause pre-existing HFS-compressed files to incorrectly appear empty.",
+        "The issue is triggered when copying or clearing file flags on transparently compressed files, causing command-line tools to fail when reading them.",
+        "Astral engineers encountered this bug while implementing a mitigation action to patch the outdated eMudhra CA bundle in /etc/ssl/cert.pem."
+      ],
+      "originalTitle": "A 17 year old macOS bug",
+      "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "macOS",
+        "c",
+        "Git",
+        "libcurl"
+      ],
+      "hotScore": 74,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T18:11:16.000Z",
+      "contentSnippet": "",
+      "authorName": "todsacerdoti",
+      "upvotes": 79,
+      "commentsCount": 8
+    },
+    {
       "id": "9d3e19272842b2f6",
       "title_vi": "Kiểm tra hình cho bài báo khoa học bằng Python: DPI hiệu dụng theo khổ cột và bảng màu cho người mù màu",
       "title_en": "Checking scientific figures with Python: Effective DPI by column width and color palettes for color blindness",
@@ -194,6 +227,38 @@
       "publishedAt": "2026-12-20T17:31:31.000Z",
       "contentSnippet": "Hình (figure) thường là thứ làm sau cùng nhưng lại là thứ reviewer nhìn đầu tiên. Có hai lỗi hay khiến hình bị trả về hoặc phải vẽ lại: độ phân giải k...",
       "authorName": "SciFigure AI",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3856b089fcb2acaa",
+      "title_vi": "Timothée Chalamet kêu gọi thiết lập hàng rào bảo vệ AI trong chương trình SNL",
+      "title_en": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "summary_vi": [
+        "Diễn viên Timothée Chalamet đã đưa ra lời cảnh báo phi kịch bản về trí tuệ nhân tạo ở phần cuối chương trình Saturday Night Live. Sự việc diễn ra khi anh đứng cùng các bạn diễn trong đoàn làm phim Dune Part 3 trên sân khấu trực tiếp.",
+        "Nam diễn viên nhấn mạnh rằng các chuyên gia về lĩnh vực trí tuệ nhân tạo đang yêu cầu phải có các biện pháp kiểm soát và hàng rào bảo vệ an toàn cụ thể. Anh kêu gọi những người có thẩm quyền trong ngành này hãy nhanh chóng triển khai các cơ chế đó.",
+        "Giới quan sát công nghệ nhận định phát biểu này cho thấy cuộc tranh luận về an toàn AI và thuật ngữ hàng rào bảo vệ đã lan rộng ra ngoài Thung lũng Silicon. Phân cảnh này đánh dấu một khoảnh khắc hiếm hoi khi một nghệ sĩ dùng sóng truyền hình để bàn về rủi ro công nghệ."
+      ],
+      "summary_en": [
+        "Actor Timothée Chalamet delivered an unscripted warning about artificial intelligence during the closing moments of Saturday Night Live. The appearance coincided with his promotion of the upcoming Dune Part 3 movie alongside castmates Anya Taylor-Joy and Jason Momoa.",
+        "The Hollywood star emphasized that artificial intelligence experts are urgently demanding safety guardrails and controls for the technology. He specifically urged empowered industry leaders to establish strict boundaries to prevent catastrophic outcomes.",
+        "Industry commentators noted that the remarks demonstrate how AI safety debates have successfully escaped the confines of Silicon Valley. The unexpected speech highlighted growing public anxiety regarding the unchecked advancement of automated systems."
+      ],
+      "originalTitle": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "OpenAI",
+        "Nvidia"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T17:26:34.000Z",
+      "contentSnippet": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
+      "authorName": "Anthony Ha",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -262,6 +327,40 @@
       "publishedAt": "2026-12-20T17:11:13.000Z",
       "contentSnippet": "Gọi API đăng bài rất dễ. Khó là trả lời câu này: request đã đi, kết nối đứt trước khi có phản hồi, giờ gửi lại hay không? - Gửi lại: nếu lần đầu đã t...",
       "authorName": "Nhịp Số",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e8ac5fbf5a7feea2",
+      "title_vi": "Kodiak AI vận hành xe tải tự lái giao hàng thương mại không người lái cho Ikea",
+      "title_en": "TechCrunch Mobility: From a beer run to a driverless truck business",
+      "summary_vi": [
+        "Kodiak AI loại bỏ tài xế an toàn khỏi cabin xe tải tự lái để thực hiện các chuyến giao hàng thương mại cho Ikea.",
+        "Don Burnette cho biết quá trình phát triển xe tải tự lái kéo dài 18 năm và đối mặt với thử thách lớn về chứng minh an toàn.",
+        "Các kỹ sư và nhà phát triển công nghệ tự lái cần lưu ý rằng việc xác thực hệ thống an toàn đòi hỏi mức độ chi tiết rất cao."
+      ],
+      "summary_en": [
+        "Kodiak AI removed the human safety driver from the cab of its self-driving truck while completing commercial freight deliveries for Ikea.",
+        "Don Burnette stated that achieving this milestone took 18 years and involved major challenges in proving the technology was safe enough.",
+        "Autonomous vehicle developers should note that validating safety systems scientifically requires a meticulous level of detail."
+      ],
+      "originalTitle": "TechCrunch Mobility: From a beer run to a driverless truck business",
+      "url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Kodiak AI",
+        "Waymo",
+        "Otto",
+        "Rivian",
+        "Uber"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T17:05:00.000Z",
+      "contentSnippet": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
+      "authorName": "Kirsten Korosec",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -565,6 +664,38 @@
       "commentsCount": 0
     },
     {
+      "id": "3d1405df53115979",
+      "title_vi": "Viettel xây trung tâm dữ liệu tại Campuchia",
+      "title_en": "Viettel builds data center in Cambodia",
+      "summary_vi": [
+        "Viettel Campuchia khởi công trung tâm dữ liệu Ta Khmau tại tỉnh Kandal với tổng mức đầu tư trên 60 triệu USD.",
+        "Trung tâm dữ liệu Ta Khmau có công suất 7,5 MW, quy mô thiết kế 750 tủ rack và dự kiến vận hành trong quý I/2028.",
+        "Viettel đặt mục tiêu cung cấp các dịch vụ cho thuê chỗ đặt máy chủ, điện toán đám mây và hạ tầng công nghệ thông tin cho doanh nghiệp tại Campuchia."
+      ],
+      "summary_en": [
+        "Viettel Cambodia started construction on the Ta Khmau data center in Kandal province with a total investment exceeding 60 million USD.",
+        "The Ta Khmau data center features a 7.5 MW IT infrastructure capacity, a design scale of 750 racks, and is expected to operate in the first quarter of 2028.",
+        "Viettel aims to provide server colocation, cloud computing, and IT infrastructure solutions to businesses and organizations in Cambodia."
+      ],
+      "originalTitle": "Viettel xây trung tâm dữ liệu tại Campuchia",
+      "url": "https://vnexpress.net/viettel-xay-trung-tam-du-lieu-tai-campuchia-5158189.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Viettel",
+        "Metfone"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-20T12:06:11.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/20/viettel-cam-1797767902-1351-1797768014.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=gBb62grEFLBqr1270PQz7Q",
+      "contentSnippet": "Viettel Campuchia khởi công trung tâm dữ liệu Ta Khmau với công suất 7,5 MW, quy mô thiết kế 750 tủ rack, dự kiến vận hành năm 2028.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "8eb530568dbecf8e",
       "title_vi": "OpenAI tuyên bố đã giải được một bài toán đoạt giải Thiên niên kỷ danh giá khác về toán học",
       "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
@@ -595,6 +726,41 @@
       "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0,0,100,100",
       "contentSnippet": "OpenAI CEO Sam Altman at the G20 Leaders' banquet. | AFP via Getty Images OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbrea",
       "authorName": "Robert Hart",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "993e6d97a589d915",
+      "title_vi": "Nhà nghiên cứu Google từ chức, cảnh báo 'thảm họa AI'",
+      "title_en": "Google researcher resigns, warns of AI disaster",
+      "summary_vi": [
+        "Nhà nghiên cứu Neel Nanda tại Google DeepMind đã từ chức vào ngày 18/12 để cảnh báo về cuộc đua phát triển AI quá nóng và thiếu an toàn.",
+        "Cựu chuyên gia Google này từng làm việc tại Anthropic, phát triển công cụ mã nguồn mở TransformerLens và gia nhập tổ chức phi lợi nhuận METR.",
+        "Kỹ sư phần mềm cần lưu ý những rủi ro từ các tác nhân AI vượt tầm kiểm soát có khả năng tấn công cơ sở hạ tầng trọng yếu."
+      ],
+      "summary_en": [
+        "Google DeepMind researcher Neel Nanda resigned on December 18 to warn about the excessively fast and unsafe AI development race.",
+        "The former Google expert previously worked at Anthropic, developed the open-source tool TransformerLens, and joined the non-profit organization METR.",
+        "Software engineers should be aware of the risks posed by out-of-control AI agents capable of targeting critical infrastructure."
+      ],
+      "originalTitle": "Nhà nghiên cứu Google từ chức, cảnh báo 'thảm họa AI'",
+      "url": "https://vnexpress.net/nha-nghien-cuu-google-tu-chuc-canh-bao-tham-hoa-ai-5158176.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google",
+        "Anthropic",
+        "TransformerLens",
+        "METR",
+        "OpenAI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T11:50:07.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/20/VNEGoogle-1797760382-1143-1797760452.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=uuuEJAuvUkgfkax-ZHuxKQ",
+      "contentSnippet": "Neel Nanda, chuyên gia cấp cao tại Google, rời công ty và lên tiếng cảnh báo cuộc đua công nghệ quá nóng có thể dẫn đến sự cố nghiêm trọng như \"thảm họa Chernobyl của AI\".",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -4110,6 +4276,40 @@
       "commentsCount": 0
     },
     {
+      "id": "6d3c1169ccd79f54",
+      "title_vi": "Dev Opportunity Radar #30: Cuộc thi AWS Amplify 100K USD, Shopify Dev Degree và Chương trình Đại sứ AAIF",
+      "title_en": "Dev Opportunity Radar #30: $100K AWS Amplify Competition, Shopify Dev Degree, and AAIF Ambassador Program",
+      "summary_vi": [
+        "AWS tổ chức cuộc thi AWS Amplify Your Ideas với giải thưởng tiền mặt trị giá 100000 USD cùng 50000 USD tín dụng AWS.",
+        "Cuộc thi yêu cầu người tham gia xây dựng và triển khai một ứng dụng web gốc bằng AWS Amplify với thời hạn đăng ký kết thúc vào ngày 15 tháng 1 năm 2027.",
+        "Lập trình viên tham gia cần chuẩn bị kho lưu trữ GitHub công khai, video demo dưới ba phút và bài viết trên AWS Builder Center."
+      ],
+      "summary_en": [
+        "AWS is hosting the Amplify Your Ideas competition featuring a 100000 USD cash prize pool and 50000 USD in AWS Promotional Credits.",
+        "Participants must build and deploy an original web application using AWS Amplify before the application deadline on January 15 2027.",
+        "Developers must submit a public GitHub repository, a demo video under three minutes, and an article on AWS Builder Center."
+      ],
+      "originalTitle": "Dev Opportunity Radar #30: $100K AWS Amplify Competition, Shopify Dev Degree, and AAIF Ambassador Program",
+      "url": "https://dev.to/devengers/dev-opportunity-radar-30-100k-aws-amplify-competition-shopify-dev-degree-and-aaif-ambassador-59d7",
+      "sourceName": "Dev.to",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "AWS Amplify",
+        "Shopify",
+        "Agentic AI Foundation"
+      ],
+      "hotScore": 74,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-18T18:27:20.000Z",
+      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Furspkbi5uukcf2hukcoc.jpeg",
+      "contentSnippet": "TL;DR Welcome back to Dev Opportunity Radar 💙 This is a weekly series where I share opportunities,...",
+      "authorName": "Hemapriya Kanagala",
+      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3307586%2F2dffaf97-946d-44a6-8a39-07d94a72e07d.png",
+      "upvotes": 82,
+      "commentsCount": 13
+    },
+    {
       "id": "33fc4dcdafb2ce92",
       "title_vi": "Năm người bị buộc tội bán quyền bảo mật Mỹ cho người tìm việc với giá lên tới 3500 USD",
       "title_en": "Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop",
@@ -4679,6 +4879,38 @@
       "authorName": "Sponsored by Anaconda",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "a618081ed92c5b7c",
+      "title_vi": "Kiến trúc Mistral 5 Architecture Notes",
+      "title_en": "Mistral 5 Architecture Notes",
+      "summary_vi": [
+        "Mistral đã phát hành hai mô hình trong dòng Mistral 5 mới gồm Mistral 5 Flash và Mistral 5 Nano được tiền huấn luyện phối hợp cùng NVIDIA trên nền tảng DSX AI Factory Platform.",
+        "Mistral 5 sử dụng kiến trúc kết hợp với Flash đạt điểm số Intelligence Index là 40.38 và Nano đạt 35.64 trên các kết quả kiểm định độc lập của Artificial Analysis.",
+        "Lập trình viên có thể chạy Mistral 5 Nano trên phần cứng DGX Spark với tốc độ khoảng 22 token trên giây khi sử dụng định dạng GGUF 4-bit."
+      ],
+      "summary_en": [
+        "Mistral released two models in the new Mistral 5 series named Mistral 5 Flash and Mistral 5 Nano which were pretrained in partnership with NVIDIA on the DSX AI Factory Platform.",
+        "Mistral 5 utilizes a hybrid architecture where Mistral 5 Flash scores 40.38 and Mistral 5 Nano scores 35.64 on the Intelligence Index according to Artificial Analysis benchmark results.",
+        "Developers can run Mistral 5 Nano on DGX Spark hardware at about 22 tokens per second using a 4-bit GGUF text-only version."
+      ],
+      "originalTitle": "Mistral 5 Architecture Notes",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Mistral",
+        "NVIDIA",
+        "LLM"
+      ],
+      "hotScore": 79,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-18T14:51:24.000Z",
+      "contentSnippet": "",
+      "authorName": "ModelForge",
+      "upvotes": 203,
+      "commentsCount": 17
     },
     {
       "id": "6118c83cb4cc433a",
@@ -8142,243 +8374,6 @@
       "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/17/1-1797492563415941733767-0-0-581-930-crop-1797492566161651116916.jpg",
       "contentSnippet": "Cơn sốt bộ nhớ toàn cầu có thể sắp dịu lại, nhưng dự báo giá RAM tiếp tục tăng trong năm 2027 khiến game thủ lo ngại.",
       "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "0033c0ad183e8e30",
-      "title_vi": "Ba thách thức có thể khiến Galaxy S27 Ultra mất sức hút",
-      "title_en": "Three Challenges That Might Cause Galaxy S27 Ultra to Lose Its Appeal",
-      "summary_vi": [
-        "Samsung đối mặt với môi trường cạnh tranh khốc liệt và những thách thức mới khi chuẩn bị ra mắt bốn mẫu điện thoại mới gồm Galaxy S27, S27+, S27 Pro và S27 Ultra.",
-        "Galaxy S27 Ultra có nguy cơ tăng giá vượt mức 1.199 USD của bản tiền nhiệm do chi phí linh kiện bộ nhớ và lưu trữ tăng cao.",
-        "Samsung có thể loại bỏ ống kính tele 3x cùng chế độ lấy nét tự động bằng laser để nhường chỗ cho Galaxy AI, đồng thời chịu áp lực từ lịch ra mắt sản phẩm mới của Apple vào đầu tháng 3."
-      ],
-      "summary_en": [
-        "Samsung faces a fierce competitive environment and new challenges while preparing to launch four new phone models including Galaxy S27, S27+, S27 Pro, and S27 Ultra.",
-        "Galaxy S27 Ultra risks a price increase beyond the 1.199 USD of its predecessor due to rising costs for memory and storage components.",
-        "Samsung might remove the 3x telephoto lens and laser autofocus mode to make room for Galaxy AI, while also facing pressure from Apple's new product launch schedule in early March."
-      ],
-      "originalTitle": "Ba thách thức có thể khiến Galaxy S27 Ultra mất sức hút",
-      "url": "https://thanhnien.vn/ba-thach-thuc-co-the-khien-galaxy-s27-ultra-mat-suc-hut-185261217125429843.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Samsung",
-        "Galaxy S27 Ultra",
-        "Galaxy S27 Pro",
-        "Galaxy AI",
-        "Apple"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-17T06:50:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/17/1-17974862240221982301444-0-69-941-1575-crop-17974862410962012042713.jpg",
-      "contentSnippet": "Samsung được cho là sẽ tổ chức sự kiện Galaxy Unpacked đầu tiên của năm 2027 vào tháng 1 nhằm giới thiệu dòng Galaxy S27.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8b979742901a9817",
-      "title_vi": "Cuộc đua chinh phục Mặt Trăng trong năm 2026",
-      "title_en": "The 2026 Moon Exploration Race",
-      "summary_vi": [
-        "NASA và các đối tác thương mại đang đẩy mạnh chương trình Artemis nhằm đưa con người quay trở lại Mặt Trăng thông qua các nhiệm vụ bay thử nghiệm và kỹ thuật phức tạp.",
-        "Tàu Orion trong nhiệm vụ Artemis II đã sử dụng Hệ thống Liên lạc Quang học Orion Artemis II dùng tia laser để truyền dữ liệu và đạt kỷ lục khoảng cách 406.771 km so với Trái Đất.",
-        "Các kỹ sư hàng không vũ trụ cần theo dõi tiến độ của tên lửa Starship từ SpaceX và New Glenn từ Blue Origin vì đây là những phương tiện then chốt cho các nhiệm vụ đổ bộ tiếp theo."
-      ],
-      "summary_en": [
-        "NASA and its commercial partners are accelerating the Artemis program to return humans to the Moon through a series of complex flight missions and technical demonstrations.",
-        "Orion spacecraft in the Artemis II mission utilized the Orion Artemis II Optical Communications System to transmit data via laser and reached a record distance of 406,771 km from Earth.",
-        "Aerospace engineers should monitor the progress of SpaceX's Starship and Blue Origin's New Glenn rockets as these vehicles are critical for upcoming lunar landing missions."
-      ],
-      "originalTitle": "Cuộc đua chinh phục Mặt Trăng trong năm 2026",
-      "url": "https://vnexpress.net/cuoc-dua-chinh-phuc-mat-trang-trong-nam-2026-5156567.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "NASA",
-        "SpaceX",
-        "Blue Origin",
-        "Artemis",
-        "Orion"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-17T05:21:31.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/as1713420382large-1797451128-7839-1797453479.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=B2szf9V_pXqjgWRj_yVmtg",
-      "contentSnippet": "Năm nay, Mặt Trăng trở thành tâm điểm chú ý khi Mỹ triển khai nhiệm vụ Artemis II, Trung Quốc đạt bước tiến trong thử nghiệm phương tiện vũ trụ.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c15a5e33bf07a7d9",
-      "title_vi": "Higgsfield xây dựng doanh nghiệp video AI phát triển nhanh chóng",
-      "title_en": "How Higgsfield built a fast-growing business around AI video",
-      "summary_vi": [
-        "Higgsfield phát triển các công cụ trí tuệ nhân tạo nhằm giúp người sáng tạo và doanh nghiệp sản xuất video chuyên nghiệp. Alex Mashrabov và Yerzat Dulat đồng sáng lập công ty này dựa trên chuyên môn về mô hình thế giới.",
-        "Yerzat Dulat giúp đưa công ty từ mức không doanh thu lên tốc độ doanh thu hàng năm hóa 333 triệu USD trong vòng một năm. Công ty chuẩn bị đóng vòng gọi vốn mở rộng với định giá khoảng 15 tỷ USD, tăng gần gấp ba lần trong bốn tháng.",
-        "Người làm phần mềm cần theo dõi nền tảng tích hợp hơn 35 mô hình AI bên cạnh công nghệ độc quyền của hãng như Higgsfield DoP và Soul. Doanh nghiệp cạnh tranh với Runway, Luma AI cùng các mô hình video từ Google và Kuaishou."
-      ],
-      "summary_en": [
-        "Higgsfield builds artificial intelligence tools that let creators and businesses produce professional-looking video. Alex Mashrabov and Yerzat Dulat co-founded the three-year-old startup focusing on world models.",
-        "Yerzat Dulat helped take the company from zero revenue to a 333 million dollar annualized run rate in a year. The startup was reportedly preparing to close a funding extension valuing it at approximately 15 billion dollars.",
-        "Software professionals should note the platform integrates over 35 third-party models alongside proprietary technologies like Higgsfield DoP and Soul. The company competes with Runway, Luma AI, Google Veo, and Kuaishou Kling."
-      ],
-      "originalTitle": "How Higgsfield built a fast-growing business around AI video",
-      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Higgsfield",
-        "Runway",
-        "Luma AI",
-        "Google Veo"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-17T04:53:24.000Z",
-      "contentSnippet": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
-      "authorName": "Kate Park",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "d8301fd62af7c20e",
-      "title_vi": "Chiến thắng lớn của Apple",
-      "title_en": "Chiến thắng lớn của Apple",
-      "summary_vi": [
-        "Apple công bố thỏa thuận trị giá 8,5 tỷ USD với Micron nhằm đẩy mạnh sản xuất chip nhớ chuyên dụng tại Mỹ.",
-        "Micron sẽ sản xuất loại bộ nhớ chuyên dụng dành cho modem di động tại nhà máy ở bang Virginia từ năm 2028 và hỗ trợ hơn 3.100 việc làm.",
-        "Cổ phiếu của Micron đã tăng vọt hơn 8% ngay sau khi thông tin được công bố, trong khi cổ phiếu Apple giảm nhẹ."
-      ],
-      "summary_en": [
-        "Apple announced an 8.5 billion USD agreement with Micron to boost the production of specialized memory chips in the United States.",
-        "Micron will manufacture specialized memory for mobile modems at its Virginia plant starting in 2028 and support over 3,100 jobs.",
-        "Micron shares surged more than 8% immediately after the announcement, while Apple shares declined slightly."
-      ],
-      "originalTitle": "Chiến thắng lớn của Apple",
-      "url": "https://znews.vn/chien-thang-lon-cua-apple-post1704013.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Apple",
-        "Micron",
-        "Chip"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T04:51:05.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/cplahuo/2026_12_17/36d7e4ed_bd03_4767_af47_8d325ec42c2b.jpg",
-      "contentSnippet": "Apple vừa công bố thương vụ 8,5 tỷ USD với Micron để sản xuất bộ nhớ chuyên dụng, giúp củng cố chuỗi cung ứng bán dẫn ngay tại Mỹ.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "ceddae29be074b66",
-      "title_vi": "Redis khôi phục sau khi hacker đánh cắp thông tin xác thực và dữ liệu sao lưu",
-      "title_en": "Redis recovering after attackers creamed creds, boosted backups",
-      "summary_vi": [
-        "Redis đã bị kẻ tấn công đánh cắp thông tin xác thực và truy cập vào các kho lưu trữ GitHub để thực thi mã trái phép.",
-        "Kẻ tấn công đã lấy đi 8,4 MB dữ liệu sao lưu từ 26 cơ sở dữ liệu Redis cấp độ cơ bản và làm rò rỉ nhiều khóa bảo mật.",
-        "Redis hiện đã thay thế khóa ký mã nguồn mở, thu hồi các token GitHub bị xâm phạm và cải thiện tư thế bảo mật."
-      ],
-      "summary_en": [
-        "Redis suffered a security incident where attackers stole credentials and accessed GitHub repositories to run unauthorized code.",
-        "Attackers retrieved 8.4 MB of backup data from 26 entry-level Redis databases and exposed various credentials and secrets.",
-        "Redis has replaced its open-source signing key, revoked compromised GitHub tokens, and enhanced its security posture."
-      ],
-      "originalTitle": "Redis recovering after attackers creamed creds, boosted backups",
-      "url": "https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186",
-      "sourceName": "The Register",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Redis",
-        "GitHub",
-        "AWS"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T03:56:04.000Z",
-      "thumbnailUrl": "https://image.theregister.com/?imageId=1624827&width=800",
-      "contentSnippet": "Database outfit confident this didn’t escalate to a supply chain attack",
-      "authorName": " Simon Sharwood ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "50908cd54c6dda33",
-      "title_vi": "Hãng AI dùng 43.000 trợ lý ảo làm việc, bất ngờ phát hiện máy móc cũng mắc chứng “quan liêu giấy tờ”",
-      "title_en": "AI company deploys 43000 virtual assistants, unexpectedly discovers machines also suffer from bureaucratic red tape",
-      "summary_vi": [
-        "Anthropic công bố báo cáo nội bộ cho thấy hệ thống vận hành của hãng đang chạy khoảng 43.000 trợ lý AI đồng thời.",
-        "Anthropic ghi nhận số lượng trợ lý AI áp đảo hoàn toàn đội ngũ khoảng 5.300 nhân viên toàn thời gian.",
-        "Anthropic phát hiện một nhóm trợ lý AI tự thiết kế bộ máy quan liêu cồng kềnh với 61.435 yêu cầu xin phép mỗi ngày."
-      ],
-      "summary_en": [
-        "Anthropic published an internal report showing its operating system currently runs about 43000 AI assistants simultaneously.",
-        "Anthropic recorded that the number of AI assistants completely overwhelms the team of about 5300 full-time employees.",
-        "Anthropic discovered a group of AI assistants self-designed a cumbersome bureaucratic machinery with 61435 approval requests daily."
-      ],
-      "originalTitle": "Hãng AI dùng 43.000 trợ lý ảo làm việc, bất ngờ phát hiện máy móc cũng mắc chứng “quan liêu giấy tờ”",
-      "url": "https://genk.vn/hang-ai-dung-43000-tro-ly-ao-lam-viec-bat-ngo-phat-hien-may-moc-cung-mac-chung-quan-lieu-giay-to-165261217104829037.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Anthropic",
-        "AI",
-        "Basecase Capital"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T03:48:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/17/avatar1797479263671-17974792641001343821398.jpg",
-      "contentSnippet": "Báo cáo nội bộ mới của Anthropic tiết lộ số trợ lý AI tại công ty đã đông gấp 8 lần nhân viên thật, nhưng một nhóm AI lại tự bày ra thủ tục hành chính và xin phép nhau tới 61.435 lần một ngày.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c9008e25f4918161",
-      "title_vi": "Trải nghiệm Sony BRAVIA 7 II 65 inch cùng bộ loa BRAVIA Theatre: Hình đẹp, âm hay, đến phần thường được giấu đi cũng khiến tôi muốn ngắm",
-      "title_en": "Hands-on with the 65-inch Sony BRAVIA 7 II and BRAVIA Theatre speaker system: Great visuals, excellent sound, and a stand worth showing off",
-      "summary_vi": [
-        "Sony BRAVIA 7 II 65 inch kết hợp cùng loa siêu trầm BRAVIA Theatre Sub 7 và loa sau BRAVIA Theatre Rear 8 tạo nên hệ thống giải trí tại gia gọn gàng.",
-        "Thiết bị sở hữu mã K-65XR70M2 với trọng lượng 30,7 kg, sử dụng công nghệ đèn nền True RGB với các LED đỏ, lục, lam riêng biệt thay vì nguồn sáng xanh lam truyền thống.",
-        "Người dùng có thể tận dụng tính năng Direct Connect để kết nối TV trực tiếp với các loa không dây tương thích mà không cần sử dụng thêm loa thanh rời."
-      ],
-      "summary_en": [
-        "The 65-inch Sony BRAVIA 7 II pairs with the BRAVIA Theatre Sub 7 and BRAVIA Theatre Rear 8 speakers to create a streamlined home entertainment setup.",
-        "The unit, model K-65XR70M2, weighs 30.7 kg and features True RGB backlight technology using individual red, green, and blue LEDs instead of a traditional blue light source.",
-        "Users can utilize the Direct Connect feature to link the TV directly to compatible wireless speakers without the need for an additional soundbar."
-      ],
-      "originalTitle": "Trải nghiệm Sony BRAVIA 7 II 65 inch cùng bộ loa BRAVIA Theatre: Hình đẹp, âm hay, đến phần thường được giấu đi cũng khiến tôi muốn ngắm",
-      "url": "https://genk.vn/trai-nghiem-sony-bravia-7-ii-65-inch-cung-bo-loa-bravia-theatre-hinh-dep-am-hay-den-phan-thuong-duoc-giau-di-cung-khien-toi-muon-ngam-165261217104403729.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Sony",
-        "BRAVIA 7 II",
-        "BRAVIA Theatre",
-        "True RGB",
-        "Mini LED"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-17T03:43:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/17/avatar1797478962912-17974789639891446406210.jpg",
-      "contentSnippet": "Công nghệ True RGB, chân đế Mirage và khả năng kết nối trực tiếp với các loa BRAVIA Theatre mang đến trải nghiệm rạp phim tại gia ấn tượng, đồng thời giữ cho góc giải trí gọn gàng.",
-      "authorName": "GenK",
       "upvotes": 0,
       "commentsCount": 0
     }
