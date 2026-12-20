@@ -1,7 +1,169 @@
 {
-  "lastUpdated": "2026-12-20T11:30:41.031Z",
+  "lastUpdated": "2026-12-20T16:41:19.484Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "576510126ab3e2eb",
+      "title_vi": "Skill Claude Code: cách mình tách bản local và production",
+      "title_en": "Claude Code Skill: How to Separate Local and Production Environments",
+      "summary_vi": [
+        "Claude Code được cấu hình tách biệt hai skill publish-post cho bản cục bộ và push-live cho bản thật nhằm giảm rủi ro hỏng dữ liệu khi quản lý website WordPress.",
+        "Quy trình tự động sử dụng script kiểm tra đối chiếu từng dòng Markdown và xác minh JSON block qua REST API để tránh sự cố ghi đè lost update khiến 46 từ bị hoàn tác.",
+        "Người vận hành hệ thống AI agent cần khai báo giới hạn rõ ràng trong file SKILL.md và yêu cầu agent luôn dừng lại xin xác nhận trước khi can thiệp vào môi trường production."
+      ],
+      "summary_en": [
+        "Claude Code skill configurations separate local editing via publish-post from live deployments via push-live to reduce risks of data corruption on production WordPress websites.",
+        "The automated workflow uses validation scripts to compare Markdown lines and verifies HTML comment block JSON via REST APIs to prevent lost update errors that reverted 46 edits.",
+        "AI agent developers should define strict boundaries in SKILL.md files and instruct agents to request explicit user confirmation before executing any write operations on production environments."
+      ],
+      "originalTitle": "Skill Claude Code: cách mình tách bản local và production",
+      "url": "https://viblo.asia/p/skill-claude-code-cach-minh-tach-ban-local-va-production-pPLkNaGZJRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Claude Code",
+        "WordPress",
+        "REST API",
+        "Markdown",
+        "GitHub"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T21:07:05.000Z",
+      "contentSnippet": "Có lần mình nhờ Claude sửa 46 chữ \"tôi\" thành \"mình\" trong một bài đã đăng. Sửa xong, kiểm tra đúng hết. Vậy mà mình bấm lưu một cái, cả 46 chữ cũ đã ...",
+      "authorName": "QuynhAnh Vu",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7bc8febc7ad44085",
+      "title_vi": "ChatGPT Work Bài 6: Kiểm chứng, giới hạn, bảo mật và quản trị rủi ro khi dùng ChatGPT Work",
+      "title_en": "ChatGPT Work Part 6: Verification, Limitations, Security and Risk Management",
+      "summary_vi": [
+        "ChatGPT Work mang lại hiệu suất cao nhưng đi kèm rủi ro lan truyền sai sót khi hệ thống xử lý nhiều nguồn dữ liệu và vận hành lặp lại.",
+        "Mô hình đối mặt với các rủi ro phổ biến gồm sai lệch thông tin, lệch ngữ cảnh nghiệp vụ, nhiễu nguồn dữ liệu và nhân bản lỗi qua chu kỳ chạy định kỳ.",
+        "Người làm việc cần áp dụng nguyên tắc dữ liệu tối thiểu, thiết lập điểm dừng xác nhận và phân chia mức độ kiểm chứng đầu ra theo rủi ro thực tế."
+      ],
+      "summary_en": [
+        "ChatGPT Work delivers high efficiency while carrying risks of error propagation when systems process multiple data sources and repetitive operations.",
+        "The model faces common risks including information distortion, business context deviation, data source noise, and error replication through recurring cycles.",
+        "Professionals need to apply the principle of least privilege for data, establish confirmation breakpoints, and categorize output verification based on practical risks."
+      ],
+      "originalTitle": "ChatGPT Work Bài 6: Kiểm chứng, giới hạn, bảo mật và quản trị rủi ro khi dùng ChatGPT Work",
+      "url": "https://viblo.asia/p/chatgpt-work-bai-6-kiem-chung-gioi-han-bao-mat-va-quan-tri-rui-ro-khi-dung-chatgpt-work-R5JRQ2q74Gv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ChatGPT",
+        "OpenAI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T20:45:32.000Z",
+      "contentSnippet": "Đi hết năm bài trước, từ cách đổi tư duy giao mục tiêu dài hơi, viết brief và chốt kế hoạch, dựng tài liệu, bảng tính, slide hay trang tương tác, cho ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6c7470720e82e50b",
+      "title_vi": "ChatGPT Work Bài 5: Kết nối công cụ, trình duyệt, tự động hóa định kỳ và cộng tác nhóm trong ChatGPT Work",
+      "title_en": "ChatGPT Work Part 5: Connecting tools, browsers, periodic automation, and team collaboration in ChatGPT Work",
+      "summary_vi": [
+        "ChatGPT Work hỗ trợ người dùng duy trì nhịp độ công việc thông qua việc kết nối công cụ, tích hợp trình duyệt, thiết lập tự động hóa định kỳ và triển khai không gian cộng tác nhóm.",
+        "Người dùng cần kết nối trực tiếp các tệp hoặc ứng dụng liên quan để truy xuất ngữ cảnh, đồng thời phân loại tác vụ tự động theo mốc bàn giao hoặc chu kỳ tuần/tháng để tránh dữ liệu thừa.",
+        "Các nhóm làm việc nên sử dụng không gian chung để chỉnh sửa trực tiếp trên một mạch nội dung duy nhất, đồng thời thống nhất quy ước về trách nhiệm kiểm chứng và chốt bản chính thức."
+      ],
+      "summary_en": [
+        "ChatGPT Work enables users to maintain workflow consistency by connecting tools, integrating browsers, setting up periodic automation, and implementing team collaboration spaces.",
+        "Users should connect specific files or applications to retrieve context, while categorizing automated tasks by deadlines or weekly/monthly cycles to avoid generating redundant data.",
+        "Teams should utilize shared spaces to edit content directly on a single thread, while establishing clear conventions regarding responsibilities for verification and final approval."
+      ],
+      "originalTitle": "ChatGPT Work Bài 5: Kết nối công cụ, trình duyệt, tự động hóa định kỳ và cộng tác nhóm trong ChatGPT Work",
+      "url": "https://viblo.asia/p/chatgpt-work-bai-5-ket-noi-cong-cu-trinh-duyet-tu-dong-hoa-dinh-ky-va-cong-tac-nhom-trong-chatgpt-work-37Ldeaq2Vov",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ChatGPT Work",
+        "AI",
+        "Automation"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T20:45:24.000Z",
+      "contentSnippet": "Làm xong một bản báo cáo hay một trang theo dõi hay ho mới chỉ là nửa chặng đường. Trong công việc thực tế, phần vất vả hơn thường nằm ở chuyện duy tr...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6b7fa74a08420e48",
+      "title_vi": "ChatGPT Work Bài 4: Xây trang tương tác với Sites và làm việc với dữ liệu động trong ChatGPT Work",
+      "title_en": "ChatGPT Work Part 4: Building interactive pages with Sites and working with dynamic data in ChatGPT Work",
+      "summary_vi": [
+        "ChatGPT Work cung cấp tính năng Sites cho phép người dùng xây dựng các trang web tương tác nhằm theo dõi dữ liệu động thay vì sử dụng các tài liệu tĩnh truyền thống.",
+        "Người dùng cần tuân thủ ba nguyên tắc khi làm việc với dữ liệu cập nhật gồm phân biệt khung cố định, ghi rõ nguồn và mốc cập nhật, cùng kiểm tra hiệu ứng dây chuyền của dữ liệu.",
+        "Nhà phát triển nên ưu tiên sự rõ ràng của luồng nhìn bằng cách đặt bức tranh tổng quan ở trên cùng và giữ bộ lọc vừa đủ để tránh gây rối cho người xem."
+      ],
+      "summary_en": [
+        "ChatGPT Work provides the Sites feature allowing users to build interactive web pages for tracking dynamic data instead of relying on traditional static documents.",
+        "Users must follow three practical principles when working with updated data including distinguishing fixed frames, clearly stating sources and update timestamps, and checking chain effects of data changes.",
+        "Developers should prioritize visual flow clarity by placing the overview at the top and keeping filters minimal to avoid overwhelming the end users."
+      ],
+      "originalTitle": "ChatGPT Work Bài 4: Xây trang tương tác với Sites và làm việc với dữ liệu động trong ChatGPT Work",
+      "url": "https://viblo.asia/p/chatgpt-work-bai-4-xay-trang-tuong-tac-voi-sites-va-lam-viec-voi-du-lieu-dong-trong-chatgpt-work-kY4gDaqOJAe",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "ChatGPT Work",
+        "AI",
+        "Data Management"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T20:45:17.000Z",
+      "contentSnippet": "Có một cảm giác rất quen thuộc với những ai làm báo cáo hay theo dõi dự án: tuần nào cũng xuất ra một tệp mới, gửi đi một bản cập nhật mới, rồi sau và...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b2eee4510f5bbd28",
+      "title_vi": "Có lệnh ollama nhưng ứng dụng vẫn không kết nối được sau khi khởi động lại Linux",
+      "title_en": "Ollama command exists but applications still cannot connect after Linux reboot",
+      "summary_vi": [
+        "Ollama gây bối rối cho người dùng Linux khi terminal vẫn nhận lệnh nhưng ứng dụng báo lỗi từ chối kết nối ở cổng 11434 sau khi khởi động lại hệ thống.",
+        "Ollama xuất hiện lệnh trong PATH không đồng nghĩa với việc máy chủ đang chạy dưới sự quản lý của systemd cấp hệ thống.",
+        "Ollama yêu cầu người dùng kiểm tra trạng thái dịch vụ, xem log và cấu hình ứng dụng thay vì vội vàng cài lại phần mềm hay mô hình."
+      ],
+      "summary_en": [
+        "Ollama confuses Linux users when the terminal still recognizes commands but applications report connection refused errors on port 11434 after system reboot.",
+        "Ollama having its command available in PATH does not mean the server is actively running under system-level systemd management.",
+        "Ollama requires users to check service status, review logs, and verify app configurations instead of hastily reinstalling the software or models."
+      ],
+      "originalTitle": "Có lệnh ollama nhưng ứng dụng vẫn không kết nối được sau khi khởi động lại Linux",
+      "url": "https://viblo.asia/p/co-lenh-ollama-nhung-ung-dung-van-khong-ket-noi-duoc-sau-khi-khoi-dong-lai-linux-XP4WEO5rL7G",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Ollama",
+        "Linux",
+        "Docker",
+        "systemd"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-20T18:38:16.000Z",
+      "contentSnippet": "Sau khi khởi động lại Linux, terminal vẫn nhận lệnh ollama, nhưng ứng dụng báo connection refused khi gọi cổng 11434. Hai điều này không mâu thuẫn: có...",
+      "authorName": "AI Model Start",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "9d3e19272842b2f6",
       "title_vi": "Kiểm tra hình cho bài báo khoa học bằng Python: DPI hiệu dụng theo khổ cột và bảng màu cho người mù màu",
@@ -104,6 +266,73 @@
       "commentsCount": 0
     },
     {
+      "id": "e31198c1f048eeac",
+      "title_vi": "Nhà đầu tư Martin Casado của a16z đang tự xây dựng thế giới ảo Westworld bằng AI",
+      "title_en": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "summary_vi": [
+        "Nhà đầu tư mạo hiểm Martin Casado đang thực hiện hai dự án cá nhân nhằm thử nghiệm các tác tử AI trong thế giới thực.",
+        "Martin Casado xây dựng một thế giới ảo theo phong cách game nhập vai pixel-art trên Super Nintendo và biến ngôi nhà của mình thành ngôi nhà thông minh do AI quản lý.",
+        "Người làm phần mềm có thể thấy các dự án này gặp nhiều vấn đề kỹ thuật như hiện tượng thối rữa ngữ cảnh và thiếu khả năng tích hợp dịch vụ."
+      ],
+      "summary_en": [
+        "Venture capitalist Martin Casado is currently developing two personal projects to test AI agents in real-world scenarios.",
+        "Martin Casado is building a Super Nintendo-style pixel-art RPG virtual world and turning his real-life house into an AI-managed smart home.",
+        "Software developers can observe that these projects face numerous technical issues like context rot and a lack of third-party service integrations."
+      ],
+      "originalTitle": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Cursor",
+        "OpenRouter",
+        "World Labs",
+        "SpaceX",
+        "Stripe",
+        "AMD"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-20T16:10:00.000Z",
+      "contentSnippet": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "authorName": "Julie Bort",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0d65d2ed1289d094",
+      "title_vi": "Steam sắp thu thuế ở Việt Nam, liệu có bị gỡ chặn?",
+      "title_en": "Steam is about to collect taxes in Vietnam, will it be unblocked?",
+      "summary_vi": [
+        "Valve vừa thêm Việt Nam vào danh sách các quốc gia mà nền tảng Steam sẽ tiến hành thu thuế giá trị gia tăng.",
+        "Bảng thuế trên trang tài liệu dành cho nhà phát triển ghi mức thuế là 10%, được tính gộp vào giá bán và có hiệu lực từ ngày 4/1/2027.",
+        "Cơ quan quản lý trước đó từng xác nhận chặn Steam vào đầu tháng 5/2024 vì vấn đề giấy phép phát hành game chứ không liên quan đến thuế."
+      ],
+      "summary_en": [
+        "Valve has added Vietnam to the list of countries where the Steam platform will collect value-added tax.",
+        "The tax table on the developer documentation page records a tax rate of 10 percent, included in the selling price, taking effect on January 4, 2027.",
+        "Regulatory authorities previously confirmed blocking Steam in early May 2024 due to game publishing license issues rather than taxation."
+      ],
+      "originalTitle": "Steam sắp thu thuế ở Việt Nam, liệu có bị gỡ chặn?",
+      "url": "https://genk.vn/steam-sap-thu-thue-o-viet-nam-lieu-co-bi-go-chan-165261220195906768.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Steam",
+        "Valve"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T15:54:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/20/z54883260755077e11ee51713e3dc1-1985-6179-1717054-77650b00-0-17-408-670-crop-1797782054565200117281.webp",
+      "contentSnippet": "Bảng thuế trên trang dành cho nhà phát triển của Steam đã có tên Việt Nam, với mức thuế giá trị gia tăng nằm sẵn trong giá bán và có hiệu lực từ đầu năm sau.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "523c49aa0b4e6ecd",
       "title_vi": "What if… hai người mua một ghế xem Dunesday cùng lúc?",
       "title_en": "What if two people buy the same Dunesday seat at the same time?",
@@ -135,6 +364,38 @@
       "commentsCount": 0
     },
     {
+      "id": "64c9a29ff2bc00dc",
+      "title_vi": "Hacker bị kết án vì các cuộc tấn công ngành năng lượng Mỹ do Nga hậu thuẫn",
+      "title_en": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "summary_vi": [
+        "Artem Vladimirovich Revenskii đã nhận án tù 100 tháng vì hợp tác với nhóm tấn công Sector16 do chính phủ Nga hậu thuẫn nhằm xâm nhập cơ sở hạ tầng dầu khí.",
+        "Bị cáo đã phối hợp thao túng hệ thống SCADA tại một cơ sở khí tự nhiên ở Ukraine và xâm phạm từ bốn đến bảy hệ thống SCADA tại Mỹ.",
+        "Bộ Tư pháp Mỹ cho biết đối tượng này cũng tham gia vào một âm mưu gian lận đặt phòng khách sạn và phân tán mã độc qua các trang web giả mạo."
+      ],
+      "summary_en": [
+        "Artem Vladimirovich Revenskii received a 100-month prison sentence for collaborating with the Russian state-sponsored hacking group Sector16 to target oil and gas infrastructure.",
+        "The perpetrator coordinated the manipulation of SCADA systems at a Ukrainian natural gas facility and compromised between four and seven SCADA systems in the U.S.",
+        "The U.S. Department of Justice stated that the individual was also involved in a hotel reservation fraud scheme and distributed malware through fake travel websites."
+      ],
+      "originalTitle": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Sector16",
+        "SCADA",
+        "DoJ"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T15:26:44.000Z",
+      "contentSnippet": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]",
+      "authorName": "Bill Toulas",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "e0f7eead84432743",
       "title_vi": "Xây dựng bộ khung Python mã nguồn mở vn-eport-kit cho tự động hóa ePort, hóa đơn và hải quan Việt Nam",
       "title_en": "Building open-source Python framework vn-eport-kit for automated ePort, invoice and customs in Vietnam",
@@ -162,6 +423,178 @@
       "publishedAt": "2026-12-20T14:26:02.000Z",
       "contentSnippet": "Khi tự động hóa quy trình logistics tại cảng Việt Nam (đổi lệnh ePort, thanh toán VietQR, đối soát hóa đơn, xác thực tờ khai hải quan, theo dõi cutoff...",
       "authorName": "Tùng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1c3a5e07378840a6",
+      "title_vi": "Mùa sắm Tết, iPhone 18 Pro Max đang giảm giá 1,5 triệu đồng",
+      "title_en": "Tet shopping season, iPhone 18 Pro Max is discounted by 1.5 million VND",
+      "summary_vi": [
+        "iPhone 18 Pro Max bản 256GB đang được một số đại lý bán thấp hơn giá niêm yết tới khoảng 1,5 triệu đồng trong mùa mua sắm cận Tết.",
+        "iPhone 18 Pro Max phiên bản 256GB màu Đen có giá 40,5 triệu đồng từ ngày 10/12/2026, thấp hơn mức niêm yết 41.999.000 đồng của Apple Việt Nam.",
+        "Người mua iPhone 18 Pro Max cần so sánh giá sau ưu đãi giữa các hệ thống, đọc kỹ điều kiện trả góp và kiểm tra mã VN/A để được bảo hành chính hãng."
+      ],
+      "summary_en": [
+        "iPhone 18 Pro Max 256GB is being sold by some dealers at about 1.5 million VND lower than its listed price during the Tet shopping season.",
+        "iPhone 18 Pro Max 256GB Black version is priced at 40.5 million VND from December 10, 2026, lower than the listed price of 41,999,000 VND by Apple Vietnam.",
+        "iPhone 18 Pro Max buyers should compare discounted prices across retailers, carefully read installment conditions, and check for the VN/A code for official warranty."
+      ],
+      "originalTitle": "Mùa sắm Tết, iPhone 18 Pro Max đang giảm giá 1,5 triệu đồng",
+      "url": "https://genk.vn/mua-sam-tet-iphone-18-pro-max-dang-giam-gia-15-trieu-dong-165261220112740484.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone 18 Pro Max",
+        "iPhone 17 Pro Max",
+        "Minh Tuấn Mobile"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-20T14:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/20/avatar1797740668232-1797740668524542487394.jpg",
+      "contentSnippet": "Khi mùa mua sắm Tết đã bắt đầu, iPhone 18 Pro Max 256GB đang được bán thấp hơn giá niêm yết tới khoảng 1,5 triệu đồng. Ngoài mức giảm, người mua giờ còn tính cả giá trị thu cũ, khoản trả góp hằng tháng và quyền lợi đi kèm.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2c74788063b0f8ef",
+      "title_vi": "AI khiến tấn công mạng ngày càng nguy hiểm",
+      "title_en": "AI makes cyberattacks increasingly dangerous",
+      "summary_vi": [
+        "Trí tuệ nhân tạo đang giúp tin tặc rút ngắn đáng kể thời gian khai thác lỗ hổng bảo mật và tấn công mạng trên toàn cầu.",
+        "NemesIIS ghi nhận tốc độ khai thác cực nhanh khi mã khai thác công khai xuất hiện ngay trong ngày Microsoft phát hành bản vá vào 8/12.",
+        "Chuyên gia khuyến nghị các tổ chức phải từ bỏ quy trình vá lỗi thủ công và chuyển sang ứng dụng AI để tự động hóa giám sát."
+      ],
+      "summary_en": [
+        "Artificial intelligence is helping hackers significantly shorten the time required to exploit vulnerabilities and conduct global cyberattacks.",
+        "NemesIIS recorded extremely rapid exploitation speeds as public proof-of-concept code emerged the same day Microsoft released a patch on December 8.",
+        "Experts recommend organizations abandon manual patching processes and transition to using AI to automate monitoring and early response."
+      ],
+      "originalTitle": "AI xóa sổ ‘thời gian vàng’ để chống lại tấn công mạng",
+      "url": "https://znews.vn/ai-khien-tan-cong-mang-ngay-cang-nguy-hiem-post1704260.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "AI",
+        "NemesIIS",
+        "Microsoft",
+        "Bkav",
+        "CISA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-20T13:30:05.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/yqdlcqrwq/2026_12_18/05118122026_ma_doc_NemesIIS_AI.jpg",
+      "contentSnippet": "Thay vì mất nhiều tuần, sự trợ giúp của AI có thể rút ngắn quá trình khai thác, viết mã và tấn công mạng còn vài giờ.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "55d2f5e46748d804",
+      "title_vi": "Go và Rust: So sánh ưu nhược điểm để lựa chọn ngôn ngữ phù hợp",
+      "title_en": "Go vs. Rust: PlanetScale programmer helps you pick your poison",
+      "summary_vi": [
+        "Ahmed Darwich, nhà giáo dục lập trình tại công ty cơ sở dữ liệu đám mây PlanetScale, đã phân tích ưu điểm và nhược điểm của hai ngôn ngữ lập trình Go và Rust.",
+        "Kết quả benchmark Laravel Cloud cho thấy Laravel Rust chạy nhanh gấp 18 lần Laravel PHP với 1.774 request mỗi giây, trong khi bản Go biên dịch chỉ mất một phần ba thời gian so với Rust.",
+        "Nhóm phát triển phần mềm nên sử dụng Go cho các dịch vụ mạng phân tán và dùng Rust cho các tác vụ tính toán nặng cần SLA khắt khe."
+      ],
+      "summary_en": [
+        "Ahmed Darwich, a developer educator at cloud database company PlanetScale, analyzed the respective advantages and drawbacks of the Go and Rust programming languages.",
+        "Laravel Cloud benchmarks showed that Laravel Rust ran 18 times as fast as Laravel PHP serving 1,774 requests per second, while Go builds took only a third of Rust's build time.",
+        "Software engineers should use Go for distributed networking services and Rust for heavy computation workloads requiring strict SLAs."
+      ],
+      "originalTitle": "Go vs. Rust: PlanetScale programmer helps you pick your poison",
+      "url": "https://www.theregister.com/devops/2026/12/20/go-vs-rust-planetscale-programmer-helps-you-pick-your-poison/5317840",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Go",
+        "Rust",
+        "PlanetScale",
+        "Laravel"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-20T13:30:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5317854&width=800",
+      "contentSnippet": "Sluggish builds or garbage-collected chaos",
+      "authorName": " Joab Jackson ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "cae405107150e563",
+      "title_vi": "Startup robot muốn cải tiến nhà máy Mỹ bằng dữ liệu từ Việt Nam",
+      "title_en": "Robot startup wants to improve US factories with data from Vietnam",
+      "summary_vi": [
+        "One Robot xây dựng hệ điều hành cho nhà máy tự hành và bộ công nghệ AI vật lý để điều phối robot lẫn xe công nghiệp trong xưởng.",
+        "Khách hàng lớn của One Robot đặt mục tiêu thay khoảng 40% lực lượng lao động toàn cầu bằng giải pháp của công ty trong thời hạn 5 năm tới.",
+        "One Robot đặt mục tiêu đạt 100 triệu USD doanh thu vào năm 2030 và hiện có hợp đồng thường niên trị giá khoảng 4,3 triệu USD trong năm nay."
+      ],
+      "summary_en": [
+        "One Robot builds an operating system for autonomous factories and physical AI technology to coordinate robots and industrial vehicles in workshops.",
+        "One Robot's major client aims to replace about 40 percent of its global workforce using the company's solution within a span of 5 years.",
+        "One Robot targets 100 million USD in revenue by 2030 and currently holds an annual contract valued at about 4.3 million USD this year."
+      ],
+      "originalTitle": "Startup robot muốn cải tiến nhà máy Mỹ bằng dữ liệu từ Việt Nam",
+      "url": "https://znews.vn/startup-robot-muon-cai-tien-nha-may-my-bang-du-lieu-tu-viet-nam-post1704690.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "One Robot",
+        "NVIDIA",
+        "FPT",
+        "Waymo",
+        "Tesla"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-20T12:15:23.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2026_12_20/chung_khao_Jesse_ben_robot_ban_xem_truoc.jpg",
+      "contentSnippet": "Huấn luyện robot ở nhà máy Việt Nam rồi đưa những kiến thức sang cải tiến ở Mỹ, One Robot đặt cược vào \"bộ não chung\" điều phối robot của nhiều hãng khác nhau.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8eb530568dbecf8e",
+      "title_vi": "OpenAI tuyên bố đã giải được một bài toán đoạt giải Thiên niên kỷ danh giá khác về toán học",
+      "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "summary_vi": [
+        "Nhà khoa học OpenAI Dan Roberts thông báo trên X rằng công ty đã giải quyết được phỏng đoán Birch và Swinnerton-Dyer, một trong bảy vấn đề của Giải thưởng Thiên niên kỷ.",
+        "OpenAI bao gồm một bản thảo dài 900 trang ghi nhận một mô hình AI nội bộ chưa được đặt tên cùng với bằng chứng tính toán được viết bằng ngôn ngữ lập trình Lean.",
+        "OpenAI tham gia một loạt các thành tựu của phòng thí nghiệm AI, sau khi Anthropic tuyên bố giải quyết được giả thuyết Riemann và OpenAI tuyên bố giải quyết được vấn đề Navier-Stokes."
+      ],
+      "summary_en": [
+        "OpenAI scientist Dan Roberts announced on X that the company has solved the Birch and Swinnerton-Dyer conjecture, which is one of the seven Millennium Prize problems.",
+        "OpenAI included a 900-page manuscript crediting an unnamed internal AI model alongside a computational proof written in the Lean programming language.",
+        "OpenAI joins a series of AI lab achievements, following Anthropic claiming to crack the Riemann hypothesis and OpenAI claiming to crack the Navier-Stokes problem."
+      ],
+      "originalTitle": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenAI",
+        "Anthropic",
+        "Lean",
+        "Claude"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-20T11:59:15.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "OpenAI CEO Sam Altman at the G20 Leaders' banquet. | AFP via Getty Images OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbrea",
+      "authorName": "Robert Hart",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -6979,6 +7412,38 @@
       "commentsCount": 0
     },
     {
+      "id": "bc58681e9d19bb4d",
+      "title_vi": "Rome: Rise and Fall – Trò chơi chiến thuật mới cho C64",
+      "title_en": "Rome: Rise and Fall – A new C64 strategy game",
+      "summary_vi": [
+        "Windigo Productions ra mắt tựa game chiến thuật Rome: Rise and Fall dành cho máy tính Commodore 64.",
+        "Trò chơi này hỗ trợ cả hệ máy PAL và NTSC, vận hành trên phần cứng thực hoặc trình giả lập Vice.",
+        "Người chơi quan tâm có thể tải xuống phiên bản kỹ thuật số miễn phí hoặc mua bản hộp vật lý từ tạp chí Komoda & Amiga plus."
+      ],
+      "summary_en": [
+        "Windigo Productions has released the new strategy game Rome: Rise and Fall designed for the Commodore 64 computer.",
+        "The game is compatible with both PAL and NTSC systems, running on real hardware or the Vice emulator.",
+        "Players can download a free digital version or purchase a physical boxed edition published by Komoda & Amiga plus magazine."
+      ],
+      "originalTitle": "Rome: Rise and Fall – A new C64 strategy game",
+      "url": "https://windigoproductions.itch.io/rome-rise-and-fall",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Commodore 64",
+        "Vice",
+        "Windigo Productions"
+      ],
+      "hotScore": 74,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-17T15:51:17.000Z",
+      "contentSnippet": "",
+      "authorName": "ibobev",
+      "upvotes": 87,
+      "commentsCount": 9
+    },
+    {
       "id": "a510a3146ad2bf78",
       "title_vi": "Tạm biệt Electron: Máy tính để bàn và web gốc trên Rune",
       "title_en": "Goodbye Electron: Native desktop and web on Rune",
@@ -7914,474 +8379,6 @@
       "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/17/avatar1797478962912-17974789639891446406210.jpg",
       "contentSnippet": "Công nghệ True RGB, chân đế Mirage và khả năng kết nối trực tiếp với các loa BRAVIA Theatre mang đến trải nghiệm rạp phim tại gia ấn tượng, đồng thời giữ cho góc giải trí gọn gàng.",
       "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "42ae7daa0bf9d8ca",
-      "title_vi": "Ra mắt điện thoại siêu bền giá 11,35 triệu: Đo khoảng cách bằng laser tới 1,2 km, pin 11.000 mAh, đèn cắm trại 800 lumen",
-      "title_en": "Rugged smartphone launched for 11.35 million VND: 1.2 km laser rangefinder, 11,000 mAh battery, and 800-lumen camping light",
-      "summary_vi": [
-        "Ulefone chính thức ra mắt mẫu điện thoại siêu bền Armor 35 Pro tích hợp nhiều công cụ đo đạc chuyên dụng và tính năng AI cho người dùng làm việc tại công trường.",
-        "Armor 35 Pro trang bị bộ đo laser Class 1 với phạm vi 1,2 km, viên pin 11.000 mAh, chip MediaTek Helio G200 cùng mức giá ưu đãi 429,99 USD.",
-        "Người dùng cần lưu ý các thiết bị từ Ulefone tại Việt Nam chủ yếu là hàng xách tay, đòi hỏi cân nhắc kỹ lưỡng về chính sách bảo hành và hỗ trợ kỹ thuật trước khi mua."
-      ],
-      "summary_en": [
-        "Ulefone has officially launched the Armor 35 Pro rugged smartphone, featuring specialized measurement tools and AI capabilities designed for field work and construction environments.",
-        "Armor 35 Pro includes a Class 1 laser rangefinder with a 1.2 km reach, an 11,000 mAh battery, a MediaTek Helio G200 chip, and an introductory price of 429.99 USD.",
-        "Users should note that Ulefone devices in Vietnam are primarily imported via unofficial channels, requiring careful consideration regarding warranty and technical support before making a purchase."
-      ],
-      "originalTitle": "Ra mắt điện thoại siêu bền giá 11,35 triệu: Đo khoảng cách bằng laser tới 1,2 km, pin 11.000 mAh, đèn cắm trại 800 lumen",
-      "url": "https://genk.vn/ra-mat-dien-thoai-sieu-ben-gia-1135-trieu-do-khoang-cach-bang-laser-toi-12-km-pin-11000-mah-den-cam-trai-800-lumen-165261216230757779.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Ulefone",
-        "MediaTek",
-        "Android",
-        "AI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T03:22:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/16/avatar1797437085045-1797437086087566482609.jpg",
-      "contentSnippet": "Ulefone Armor 35 Pro có camera ngắm phóng đại 30 lần để đo vật thể ở xa, đèn cắm trại 800 lumen và loa kép đạt âm lượng tối đa 107 dB.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "22b94205a2426891",
-      "title_vi": "Cẩn thận khi sử dụng tính năng ghi âm cuộc gọi trên điện thoại Samsung Galaxy",
-      "title_en": "Caution when using call recording features on Samsung Galaxy phones",
-      "summary_vi": [
-        "Samsung Galaxy trang bị tính năng ghi âm cuộc gọi trên hệ điều hành One UI 7 để lưu trữ và xử lý dữ liệu cuộc gọi của người dùng.",
-        "Samsung Galaxy cho phép người dùng tùy chọn lưu trữ dữ liệu trên đám mây của hãng hoặc trực tiếp trên thiết bị để tăng tính bảo mật.",
-        "Samsung lưu ý rằng dữ liệu xử lý qua đám mây có thể được sử dụng để cải thiện các tính năng AI trong tương lai khi người dùng bật tính năng này."
-      ],
-      "summary_en": [
-        "Samsung Galaxy features a call recording function on the One UI 7 operating system to store and process user call data.",
-        "Samsung Galaxy allows users to choose between storing data on the company cloud or directly on the device for enhanced security.",
-        "Samsung notes that data processed via the cloud may be used to improve future AI features when users enable this functionality."
-      ],
-      "originalTitle": "Cẩn thận khi sử dụng tính năng ghi âm cuộc gọi trên điện thoại Samsung Galaxy",
-      "url": "https://thanhnien.vn/can-than-khi-su-dung-tinh-nang-ghi-am-cuoc-goi-tren-dien-thoai-samsung-galaxy-185261217095748578.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Samsung Galaxy",
-        "One UI 7",
-        "Samsung Knox",
-        "Galaxy S25"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-17T03:09:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/17/1-17974760260131509941386-60-0-1310-2000-crop-17974760295032033196106.jpg",
-      "contentSnippet": "Tính năng AI trên điện thoại Samsung giúp ghi âm và tóm tắt cuộc gọi, nhưng cách xử lý dữ liệu có thể khiến người dùng bất ngờ.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "38d9051f81e2070f",
-      "title_vi": "Xiaomi ra mắt TV QLED giá rẻ mới: 7 kích thước, chế độ game 120 Hz, giá từ hơn 5 triệu",
-      "title_en": "Xiaomi launches new budget QLED TVs: 7 sizes, 120Hz game mode, starting from over 5 million VND",
-      "summary_vi": [
-        "Xiaomi vừa giới thiệu dòng TV QLED mới mang tên Xiaomi TV F Pro e với bảy tùy chọn kích thước màn hình từ 32 đến 85 inch trên trang web quốc tế.",
-        "Các mẫu TV này hỗ trợ độ phân giải 4K cho phiên bản từ 43 inch trở lên, tích hợp chế độ Game Boost nâng tần số quét lên 120 Hz và chạy nền tảng Fire TV.",
-        "Người dùng có thể sử dụng tính năng Miracast hoặc Apple AirPlay để chiếu màn hình điện thoại lên TV, đồng thời tận dụng các cổng HDMI hỗ trợ eARC và chế độ độ trễ thấp tự động ALLM."
-      ],
-      "summary_en": [
-        "Xiaomi has introduced its new Xiaomi TV F Pro e QLED series featuring seven different screen sizes ranging from 32 to 85 inches on its international website.",
-        "These television models offer 4K resolution for versions 43 inches and larger, include a Game Boost mode for up to 120 Hz refresh rates, and run on the Fire TV platform.",
-        "Users can utilize Miracast or Apple AirPlay to cast mobile screens to the TV, while also leveraging HDMI ports that support eARC and the Auto Low Latency Mode (ALLM)."
-      ],
-      "originalTitle": "Xiaomi ra mắt TV QLED giá rẻ mới: 7 kích thước, chế độ game 120 Hz, giá từ hơn 5 triệu",
-      "url": "https://genk.vn/xiaomi-ra-mat-tv-qled-gia-re-moi-7-kich-thuoc-che-do-game-120-hz-gia-tu-hon-5-trieu-165261216220109296.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Xiaomi",
-        "QLED",
-        "Fire TV",
-        "AirPlay",
-        "Miracast"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T02:52:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/16/avatar1797433184048-1797433186335826084234.jpg",
-      "contentSnippet": "Xiaomi TV F Pro e có màn hình từ 32 đến 85 inch, chạy Fire TV, hỗ trợ chiếu màn hình điện thoại và nâng công suất loa trên hai bản lớn nhất.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2faea63927ad5fbb",
-      "title_vi": "Cuộc gọi im lặng từ đầu số 024, 028 là gì, có nên nghe?",
-      "title_en": "What are silent calls from 024 and 028 prefixes, and should you answer?",
-      "summary_vi": [
-        "Cục An ninh mạng cảnh báo người dùng về các cuộc gọi nháy máy từ đầu số 022, 024, 059 nhằm mục đích thăm dò trạng thái hoạt động của thuê bao.",
-        "Hệ thống của kẻ gian ghi nhận phản hồi từ người nghe để thu thập dữ liệu, sau đó sử dụng AI giả mạo giọng nói phục vụ các kịch bản lừa đảo chiếm đoạt tài sản.",
-        "Người dùng cần chủ động chặn các số lạ thường xuyên nháy máy, tuyệt đối không cung cấp mã OTP hoặc thông tin tài khoản ngân hàng qua điện thoại cho người lạ."
-      ],
-      "summary_en": [
-        "The Cybersecurity Department warns users about missed calls from 022, 024, and 059 prefixes intended to verify if phone numbers are currently active.",
-        "Attackers record user responses to collect data and utilize AI to synthesize voice samples for impersonation scams aimed at financial theft.",
-        "Users should block suspicious numbers that repeatedly hang up and must never disclose OTP codes or bank account details to unknown callers."
-      ],
-      "originalTitle": "Cuộc gọi im lặng từ đầu số 024, 028 là gì, có nên nghe?",
-      "url": "https://znews.vn/cuoc-goi-im-lang-tu-dau-so-024-028-la-gi-co-nen-nghe-post1703947.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cybersecurity",
-        "AI",
-        "2FA"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T02:06:24.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ycivoviu/2026_12_17/cuoc_goi_nhay_may.jpeg",
-      "contentSnippet": "Một thói quen tưởng chừng vô hại khi sử dụng điện thoại có thể khiến người dùng vô tình trở thành mục tiêu của kẻ gian.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "aaac6869ccb7e73f",
-      "title_vi": "Apple chi 8,5 tỷ USD mua chip nhớ sản xuất tại Mỹ",
-      "title_en": "Apple spends 8.5 billion USD to buy memory chips manufactured in the US",
-      "summary_vi": [
-        "Apple ký thỏa thuận trị giá 8,5 tỷ USD với Micron nhằm đảm bảo nguồn cung chip sản xuất tại Mỹ trong bối cảnh thị trường thiếu hụt.",
-        "Micron tập trung sản xuất bộ nhớ cho modem di động tại nhà máy ở Virginia, bắt đầu từ năm 2028 và hỗ trợ hơn 3.100 việc làm.",
-        "Apple thực hiện thỏa thuận này nhằm tái đầu tư và đưa hoạt động sản xuất tiên tiến về Mỹ theo kế hoạch do Chủ tịch điều hành Tim Cook công bố."
-      ],
-      "summary_en": [
-        "Apple signed an 8.5 billion USD agreement with Micron to secure chip supply manufactured in the US amid global memory shortages.",
-        "Micron focuses on producing memory used in cellular modems at its Virginia plant, starting in 2028 and supporting over 3,100 regional jobs.",
-        "Apple pursued this agreement as part of a reinvestment plan and commitment to bring advanced manufacturing back to the US announced by executive chairman Tim Cook."
-      ],
-      "originalTitle": "Apple chi 8,5 tỷ USD mua chip nhớ sản xuất tại Mỹ",
-      "url": "https://vnexpress.net/apple-chi-8-5-ty-usd-mua-chip-nho-san-xuat-tai-my-5157015.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Apple",
-        "Micron",
-        "Broadcom",
-        "Foxconn"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-17T01:58:32.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/img-1797469616-6191-1797469706.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=LLqbKvBehpJKbFh1n6oA3Q",
-      "contentSnippet": "Apple ký thỏa thuận trị giá 8,5 tỷ USD với Micron nhằm đảm bảo nguồn cung chip sản xuất tại Mỹ giữa cơn khát bộ nhớ toàn cầu.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "941ac2d3f0b9892b",
-      "title_vi": "Nvidia bất ngờ dừng bán nhiều chip sang Trung Quốc",
-      "title_en": "Nvidia unexpectedly stops selling many chips to China",
-      "summary_vi": [
-        "Nvidia thông báo dừng vận chuyển một số chip AI sang Trung Quốc theo quy định kiểm soát xuất khẩu của Mỹ.",
-        "Nvidia sẽ dừng bán các dòng chip L20, RTX Pro 5000 và RTX Pro 6000D sang thị trường Trung Quốc và hủy kế hoạch giao hàng card đồ họa RTX Pro 5500.",
-        "Người làm phần mềm cần theo dõi các tác động từ việc Nvidia ngừng bán chip và hủy đơn hàng trị giá hàng chục tỉ USD tại thị trường Trung Quốc."
-      ],
-      "summary_en": [
-        "Nvidia announced the suspension of shipping certain AI chips to China in accordance with US export control regulations.",
-        "Nvidia will stop selling L20, RTX Pro 5000, and RTX Pro 6000D chips to the Chinese market and has canceled delivery plans for the RTX Pro 5500 graphics card.",
-        "Developers need to monitor the impacts of Nvidia halting chip sales and canceling multibillion-dollar orders in the Chinese market."
-      ],
-      "originalTitle": "Nvidia bất ngờ dừng bán nhiều chip sang Trung Quốc",
-      "url": "https://thanhnien.vn/nvidia-bat-ngo-dung-ban-nhieu-chip-sang-trung-quoc-185261217060823884.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Nvidia",
-        "China",
-        "AI",
-        "Jensen Huang"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:57:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/2026-11-12t135606z194641723rc2sklahuvw0rtrmadp3nvidia-ceo-17974623663091881457253-67-0-1667-2560-crop-17974624257661076293077.jpg",
-      "contentSnippet": "Nvidia thông báo dừng bán chip sang Trung Quốc dù đây là những con chip đời cũ, nguyên nhân có thể đến từ quy định khắt khe về xuất khẩu chip của Mỹ.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a0ae4f946f2d0c22",
-      "title_vi": "TP.HCM sắp lập hồ sơ điện tử cho nhóm dân cư đặc biệt",
-      "title_en": "Ho Chi Minh City prepares to create electronic profiles for special residential groups",
-      "summary_vi": [
-        "UBND TP.HCM ban hành kế hoạch giải quyết những vướng mắc về hộ tịch, quốc tịch, đăng ký cư trú và cấp căn cước cho các nhóm dân cư đặc biệt trên địa bàn.",
-        "Công an TP.HCM được giao chủ trì phối hợp với Sở Tư pháp và chính quyền địa phương xây dựng hồ sơ điện tử thống nhất cho từng trường hợp dân cư đặc biệt.",
-        "Ngành chức năng TP.HCM ưu tiên giải quyết thủ tục cho trẻ em, người cao tuổi, người khuyết tật và người không nơi nương tựa."
-      ],
-      "summary_en": [
-        "The People's Committee of Ho Chi Minh City issued a plan to resolve issues regarding civil status, nationality, residence registration, and ID issuance for special residential groups.",
-        "Ho Chi Minh City Police are assigned to coordinate with the Department of Justice and local authorities to build unified electronic profiles for each special resident case.",
-        "Ho Chi Minh City authorities prioritize resolving procedures for children, the elderly, people with disabilities, and homeless individuals."
-      ],
-      "originalTitle": "TP.HCM sắp lập hồ sơ điện tử cho nhóm dân cư đặc biệt",
-      "url": "https://znews.vn/tphcm-sap-lap-ho-so-dien-tu-cho-nhom-dan-cu-dac-biet-post1703650.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "TP.HCM",
-        "hồ sơ điện tử",
-        "dữ liệu dân cư"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:42:52.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ivspcwvo/2025_12_31/K_0644_znews.jpg",
-      "contentSnippet": "TP.HCM sẽ triển khai các giải pháp về dữ liệu dân cư nhằm tháo gỡ vướng mắc cho những người chưa có đầy đủ giấy tờ tùy thân.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9fa8a75a384ef94d",
-      "title_vi": "Bộ Tư pháp Mỹ xác nhận sự cố tấn công mạng trong làn sóng tấn công bằng AI",
-      "title_en": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "summary_vi": [
-        "Bộ Tư pháp Mỹ đang điều tra vụ việc rò rỉ dữ liệu sau khi tin tặc xâm nhập hệ thống liên lạc khẩn cấp bằng cuộc tấn công mạng khai thác lỗ hổng NemesIIS.",
-        "Hệ thống bị xâm nhập sử dụng để thông báo cho nhân sự Bộ Tư pháp trong các trường hợp khẩn cấp, với nhật ký của tin tặc cho thấy họ đã truy cập cơ sở dữ liệu chứa số điện thoại và tin nhắn của nhân viên chính phủ.",
-        "Bộ Tư pháp Mỹ xác nhận sự cố ảnh hưởng đến một hệ thống cũ vốn đang trong quá trình loại bỏ và hệ thống này đã bị ngắt kết nối."
-      ],
-      "summary_en": [
-        "The US Department of Justice is investigating a data breach after hackers compromised its emergency communications system in a cyberattack exploiting the NemesIIS vulnerability.",
-        "The compromised system is used to notify Justice Department personnel during emergencies, with attacker logs indicating they accessed databases containing government employees' phone numbers and text communications.",
-        "The Justice Department confirmed that the incident affected a legacy system that was already being decommissioned and stated the system has been taken offline."
-      ],
-      "originalTitle": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "NemesIIS",
-        "CVE-2026-142748",
-        "ARTEX",
-        "Microsoft IIS"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:34:34.000Z",
-      "contentSnippet": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
-      "authorName": "Lawrence Abrams",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "fb75a9d2c9f6d96c",
-      "title_vi": "Vì sao điện thoại bị tối màn hình khi dùng ngoài trời nóng?",
-      "title_en": "Why do phone screens dim when used in hot weather?",
-      "summary_vi": [
-        "Điện thoại tự động giảm độ sáng màn hình khi sử dụng liên tục dưới nắng gắt để bảo vệ các linh kiện bên trong khỏi quá nhiệt.",
-        "Hệ thống điều chỉnh độ sáng dựa trên hai cơ chế gồm cảm biến ánh sáng môi trường và hệ thống theo dõi nhiệt độ bên trong máy.",
-        "Người dùng có thể khắc phục tình trạng này bằng cách đưa thiết bị vào bóng râm, tạm ngắt sạc hoặc sử dụng chỉ dẫn bằng giọng nói."
-      ],
-      "summary_en": [
-        "Phones automatically reduce screen brightness during continuous use in harsh sunlight to protect internal components from overheating.",
-        "The brightness adjustment system relies on two mechanisms including the ambient light sensor and the internal device temperature monitoring system.",
-        "Users can resolve this issue by moving the device into the shade, temporarily disconnecting the charger, or using voice guidance."
-      ],
-      "originalTitle": "Vì sao điện thoại bị tối màn hình khi dùng ngoài trời nóng?",
-      "url": "https://znews.vn/vi-sao-dien-thoai-bi-toi-man-hinh-khi-dung-ngoai-troi-nong-post1703557.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "iPhone",
-        "Google",
-        "Pixel"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:28:09.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/qjizd/2026_12_15/phone_screen_washed_out_in_sunlight_fig_a25FefkZ6Tj95nFZD6kxivETIt5Bxb.jpg",
-      "contentSnippet": "Đang xem bản đồ dưới nắng, người dùng có thể thấy màn hình tối đi dù đã kéo độ sáng lên hết. Khi máy quá nóng, hệ thống sẽ hạ mức sáng mà màn hình được phép dùng.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a5d28ba22ae362ea",
-      "title_vi": "Apple Vision Pro “giống như một sản phẩm đã chết” đối với chính nhân viên bán lẻ của hãng",
-      "title_en": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
-      "summary_vi": [
-        "Apple đang để Vision Pro dần phai nhạt sau khi không đạt kỳ vọng trở thành iPhone tiếp theo theo Bloomberg News.",
-        "Apple chỉ cho phép khách hàng đặt mua thiết bị giá 3.699 USD để nhận tại cửa hàng tại ba trong số 269 cửa hàng tại Mỹ và đã dừng phần lớn việc phát triển phần cứng mới cho Vision Pro.",
-        "Nhóm phát triển phần mềm và kỹ sư của Apple đã chuyển sang làm kính thông minh và Siri trong khi Meta đã bán được hơn 7 triệu khung kính AI Ray-Ban và Oakley trong năm ngoái."
-      ],
-      "summary_en": [
-        "Apple is quietly letting Vision Pro fade away after failing to become the next iPhone according to Bloomberg News.",
-        "Apple now allows online ordering for pickup of the $3,699 device at only three of its 269 US stores and has largely stopped developing new Vision Pro hardware.",
-        "Apple engineers have moved to smart glasses and Siri while Meta sold more than 7 million Ray-Ban and Oakley AI frames last year."
-      ],
-      "originalTitle": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
-      "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "Mobile & Web",
-      "tags": [
-        "Apple",
-        "Vision Pro",
-        "Meta",
-        "Siri"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-17T01:25:21.000Z",
-      "contentSnippet": "Only 3 of Apple's 269 stores still bother stocking the Vision Pro.",
-      "authorName": "Connie Loizos",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "2786623d50990ac8",
-      "title_vi": "PgBouncer 1.26.2 vá 10 CVE, bao gồm lỗi đăng nhập bằng mật khẩu MD5",
-      "title_en": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'",
-      "summary_vi": [
-        "PgBouncer phát hành phiên bản 1.26.2 nhằm khắc phục tổng cộng 10 lỗ hổng bảo mật CVE khác nhau.",
-        "Phiên bản này xử lý các vấn đề nghiêm trọng bao gồm cả lỗi cho phép đăng nhập bằng chuỗi mật khẩu 'MD5'.",
-        "Quản trị viên hệ thống đang sử dụng phần mềm này cần nhanh chóng cập nhật lên phiên bản mới nhất để tránh rủi ro."
-      ],
-      "summary_en": [
-        "PgBouncer released version 1.26.2 to address a total of 10 different security vulnerabilities and CVEs.",
-        "This update fixes critical issues including a flaw that permitted logins using the password string 'MD5'.",
-        "System administrators running this database connection pooler should promptly upgrade to the latest version to mitigate risks."
-      ],
-      "originalTitle": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'",
-      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "PgBouncer",
-        "CVE"
-      ],
-      "hotScore": 73,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-17T01:12:08.000Z",
-      "contentSnippet": "",
-      "authorName": "wondersky",
-      "upvotes": 68,
-      "commentsCount": 9
-    },
-    {
-      "id": "cde4124590239b2e",
-      "title_vi": "Muse của Meta hiện có thể tạo hình ảnh và video, vì vậy hãy chuẩn bị cho sự cố AI trong kỳ nghỉ lễ",
-      "title_en": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "summary_vi": [
-        "Meta đã bổ sung tính năng tạo hình ảnh và video cho trợ lý ảo Muse theo công bố của CEO Mark Zuckerberg.",
-        "Muse Video 2 và Muse Image 2 là hai mô hình AI mới do Superintelligence Labs phát triển để hỗ trợ tính năng này.",
-        "Meta giới thiệu mô hình video có thể tạo nội dung dài tối đa 30 giây và duy trì nhân vật nhất quán qua nhiều cảnh."
-      ],
-      "summary_en": [
-        "Meta has added image and video generation capabilities to its consumer agent Muse as announced by CEO Mark Zuckerberg.",
-        "Muse Video 2 and Muse Image 2 are the two new AI models developed by Meta’s Superintelligence Labs to power these features.",
-        "Meta stated that the video model can generate clips up to 30 seconds long and maintain consistent characters across scenes."
-      ],
-      "originalTitle": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-      "sourceName": "TechCrunch",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Meta",
-        "Muse",
-        "Superintelligence Labs"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:09:22.000Z",
-      "contentSnippet": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
-      "authorName": "Lucas Ropek",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c6221a3dd340c5ac",
-      "title_vi": "Mình viết công cụ phân tích tĩnh change-impact cho TypeScript (không dùng AI), đem đo trên Vendure và bài học rút ra về NestJS / TypeORM / GraphQL",
-      "title_en": "Mình viết công cụ phân tích tĩnh change-impact cho TypeScript (không dùng AI), đem đo trên Vendure và bài học rút ra về NestJS / TypeORM / GraphQL",
-      "summary_vi": [
-        "ImpactGraph được tác giả phát triển nhằm phân tích tĩnh mức độ ảnh hưởng của các thay đổi trong mã nguồn TypeScript mà không sử dụng trí tuệ nhân tạo.",
-        "Bản v0.2.0 của công cụ này bổ sung cơ chế framework adapter nhằm vượt qua các ranh giới runtime của framework khi kiểm tra trên Vendure core.",
-        "Lập trình viên quan tâm có thể chạy lệnh npm run demo hoặc gửi góp ý trực tiếp trên kho lưu trữ GitHub của dự án."
-      ],
-      "summary_en": [
-        "ImpactGraph was developed by the author to statically analyze change impact in TypeScript codebases without using artificial intelligence.",
-        "Version 0.2.0 of this tool adds framework adapter mechanisms to overcome runtime framework boundaries when tested on Vendure core.",
-        "Interested developers can run the npm run demo command or submit feedback directly on the project GitHub repository."
-      ],
-      "originalTitle": "Mình viết công cụ phân tích tĩnh change-impact cho TypeScript (không dùng AI), đem đo trên Vendure và bài học rút ra về NestJS / TypeORM / GraphQL",
-      "url": "https://viblo.asia/p/minh-viet-cong-cu-phan-tich-tinh-change-impact-cho-typescript-khong-dung-ai-dem-do-tren-vendure-va-bai-hoc-rut-ra-ve-nestjs-typeorm-graphql-bA4682bBLKv",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "TypeScript",
-        "NestJS",
-        "TypeORM",
-        "GraphQL",
-        "Vendure"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T01:00:11.000Z",
-      "contentSnippet": "Mỗi khi review một Pull Request trên dự án TypeScript lớn, câu hỏi đau đầu nhất thường không phải là \"code có compile không\", mà là: \"Thay đổi này có...",
-      "authorName": "Boboiboy",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "bc52cb6f5d596c53",
-      "title_vi": "Điện thoại Trung Quốc giảm mạnh về số lượng",
-      "title_en": "Chinese smartphones drop sharply in volume",
-      "summary_vi": [
-        "Sản lượng smartphone tại Trung Quốc đang giảm kỷ lục do chi phí bộ nhớ và linh kiện tăng cao cùng nhu cầu mua sắm giảm.",
-        "Lượng điện thoại di động xuất xưởng của Trung Quốc trong tháng 11 đã giảm mạnh 30,7% xuống còn 20,9 triệu chiếc so với cùng kỳ năm ngoái.",
-        "Các nhà sản xuất di động đang phải ưu tiên lợi nhuận bằng cách tập trung vào smartphone màn hình gập và AI Phone."
-      ],
-      "summary_en": [
-        "Smartphone production in China is experiencing a record decline due to soaring memory and component costs alongside falling consumer demand.",
-        "China's mobile phone shipments dropped sharply by 30.7 percent in November to 20.9 million units compared to the same period last year.",
-        "Mobile manufacturers are now prioritizing profitability by focusing their efforts on foldable smartphones and AI phones."
-      ],
-      "originalTitle": "Điện thoại Trung Quốc giảm mạnh về số lượng",
-      "url": "https://thanhnien.vn/dien-thoai-trung-quoc-giam-manh-ve-so-luong-185261216152600862.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Apple",
-        "Omdia",
-        "TrendForce",
-        "CAICT"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-17T00:51:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/16/tnw-smartphone-trung-quoc-1797377724760547727125-0-181-1352-2344-crop-1797409607776284083003.png",
-      "contentSnippet": "Sản lượng smartphone tại Trung Quốc đang giảm kỷ lục trong bối cảnh chi phí bộ nhớ, linh kiện tăng cao còn nhu cầu mua sắm của người dân giảm.",
-      "authorName": "Thanh Niên Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     }
