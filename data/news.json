@@ -1,7 +1,510 @@
 {
-  "lastUpdated": "2026-12-23T22:36:25.516Z",
+  "lastUpdated": "2026-12-24T04:25:52.198Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "ce8b9f14203b9e1d",
+      "title_vi": "series Webhook Bài 1: Webhook là gì? Tư duy \"Đừng gọi cho tôi, tôi sẽ gọi cho bạn\" và bài toán đồng bộ dữ liệu",
+      "title_en": "Webhook Series Part 1: What is a Webhook? The \"Don't call us, we'll call you\" mindset and data synchronization",
+      "summary_vi": [
+        "Hệ thống phần mềm hiện đại phải đồng bộ dữ liệu với các đối tác bên ngoài như cổng thanh toán và đơn vị vận chuyển.",
+        "API Polling yêu cầu Hệ thống A liên tục gửi HTTP Request sang Hệ thống B theo chu kỳ cố định gây lãng phí tài nguyên.",
+        "Webhook loại bỏ polling bằng cách đảo ngược chiều giao tiếp từ kéo sang đẩy thông qua một HTTP Request tự động."
+      ],
+      "summary_en": [
+        "Modern software systems must synchronize data with external partners such as payment gateways and shipping providers.",
+        "API Polling requires System A to repeatedly send HTTP Requests to System B at fixed intervals, wasting resources.",
+        "Webhook eliminates polling by reversing communication from pull to push using an automated HTTP Request."
+      ],
+      "originalTitle": "series Webhook Bài 1: Webhook là gì? Tư duy \"Đừng gọi cho tôi, tôi sẽ gọi cho bạn\" và bài toán đồng bộ dữ liệu",
+      "url": "https://viblo.asia/p/series-webhook-bai-1-webhook-la-gi-tu-duy-dung-goi-cho-toi-toi-se-goi-cho-ban-va-bai-toan-dong-bo-du-lieu-K9Vy8pA5LQR",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Webhook",
+        "API",
+        "HTTP"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-24T11:04:14.000Z",
+      "contentSnippet": "Mọi hệ thống phần mềm hiện đại đều không tồn tại cô lập. Một website bán hàng phải nói chuyện với cổng thanh toán (VNPay, MoMo, Stripe), kết nối với đ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "71fdfee773d55fd0",
+      "title_vi": "Phân tích độ bền SSD trên Linux: Đọc SMART, Data Units Written và Percentage Used",
+      "title_en": "Analyzing SSD Endurance on Linux: Reading SMART, Data Units Written, and Percentage Used",
+      "summary_vi": [
+        "Quản trị viên hệ thống Linux có thể sử dụng công cụ nvme-cli để truy vấn thông tin SMART và đánh giá độ bền của ổ cứng SSD.",
+        "Trường data_units_written trong kết quả NVMe biểu thị số đơn vị ghi với mỗi đơn vị tương ứng 512.000 byte dữ liệu.",
+        "Người quản trị cần theo dõi đồng thời các chỉ số như TBW, DWPD và Percentage Used để lập kế hoạch thay thế SSD một cách hợp lý."
+      ],
+      "summary_en": [
+        "Linux system administrators can use the nvme-cli tool to query SMART information and evaluate SSD endurance.",
+        "The data_units_written field in NVMe results represents write units where each unit corresponds to 512,000 bytes of data.",
+        "Administrators should simultaneously monitor metrics such as TBW, DWPD, and Percentage Used to properly plan for SSD replacement."
+      ],
+      "originalTitle": "Phân tích độ bền SSD trên Linux: Đọc SMART, Data Units Written và Percentage Used",
+      "url": "https://viblo.asia/p/phan-tich-do-ben-ssd-tren-linux-doc-smart-data-units-written-va-percentage-used-wd43EG2QLX9",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Linux",
+        "SSD",
+        "NVMe",
+        "SMART"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-24T10:50:09.000Z",
+      "contentSnippet": "Một máy chủ Linux hoặc workstation có thể hoạt động ổn định trong thời gian dài nhưng SSD vẫn liên tục phát sinh thao tác ghi từ hệ điều hành, datab...",
+      "authorName": "Gia Phong Computer",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0d4a6fdb9f5351e3",
+      "title_vi": "Rate limit API AI cho người mới: xử lý lỗi 429, giới hạn theo token và chia quota cho người dùng",
+      "title_en": "Rate limit for AI APIs: handling 429 errors, token limits, and user quota management",
+      "summary_vi": [
+        "Ứng dụng chatbot Node.js sử dụng Redis để quản lý giới hạn API AI, giúp ngăn chặn lỗi 429 Too Many Requests và kiểm soát chi phí token hiệu quả.",
+        "Nhà cung cấp mô hình AI thường áp đặt giới hạn theo số request mỗi phút (RPM) và số token mỗi phút (TPM), trong khi các hệ thống tự host như vLLM yêu cầu ứng dụng tự quản lý hàng đợi.",
+        "Lập trình viên cần triển khai cơ chế exponential backoff với jitter khi gặp lỗi 429, đồng thời thiết lập ngân sách token hàng ngày cho từng người dùng để đảm bảo tính công bằng và ổn định hệ thống."
+      ],
+      "summary_en": [
+        "Node.js chatbot applications utilize Redis to manage AI API rate limits, effectively preventing 429 Too Many Requests errors and controlling token-based costs.",
+        "AI model providers typically enforce limits based on requests per minute (RPM) and tokens per minute (TPM), whereas self-hosted systems like vLLM require applications to manage request queues manually.",
+        "Developers must implement exponential backoff with jitter when encountering 429 errors, while establishing daily token budgets for individual users to ensure system stability and fair resource allocation."
+      ],
+      "originalTitle": "Rate limit API AI cho người mới: xử lý lỗi 429, giới hạn theo token và chia quota cho người dùng",
+      "url": "https://viblo.asia/p/rate-limit-api-ai-cho-nguoi-moi-xu-ly-loi-429-gioi-han-theo-token-va-chia-quota-cho-nguoi-dung-lZL9Xr5eJQK",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Node.js",
+        "Redis",
+        "vLLM",
+        "API",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-24T10:36:08.000Z",
+      "contentSnippet": "Rate limit API AI là giới hạn số request và số token mà ứng dụng được gửi tới mô hình AI trong một khoảng thời gian. Người mới làm chatbot hay gặp cản...",
+      "authorName": "Gung Typical",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c505808e7a15e476",
+      "title_vi": "API cấu hình Turnstile là gì",
+      "title_en": "What is the Turnstile configuration API",
+      "summary_vi": [
+        "Cloudflare cung cấp nhóm endpoint REST API cho phép lập trình viên tạo, xem, cập nhật, xóa và xoay vòng khóa bí mật của các widget Turnstile một cách tự động.",
+        "Cloudflare API yêu cầu người dùng gửi các yêu cầu tới base URL kèm header xác thực Authorization: Bearer <CLOUDFLARE_API_TOKEN> để thực hiện thao tác quản lý widget ở cấp tài khoản.",
+        "Lập trình viên cần tuyệt đối giữ bí mật secret key, không đưa vào mã nguồn phía client và tách riêng widget cho từng môi trường phát triển, kiểm thử hoặc sản xuất."
+      ],
+      "summary_en": [
+        "Cloudflare provides a set of REST API endpoints that allow developers to programmatically create, view, update, delete, and rotate secret keys for Turnstile widgets.",
+        "Cloudflare API requires users to send requests to the base URL with an Authorization: Bearer <CLOUDFLARE_API_TOKEN> header to perform widget management tasks at the account level.",
+        "Developers must strictly keep secret keys secure, avoid including them in client-side code, and separate widgets for development, staging, and production environments."
+      ],
+      "originalTitle": "API cấu hình Turnstile là gì",
+      "url": "https://viblo.asia/p/api-cau-hinh-turnstile-la-gi-oKLnqamZJQO",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Cloudflare",
+        "Turnstile",
+        "API",
+        "REST API",
+        "Security"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T10:27:17.000Z",
+      "contentSnippet": "API cấu hình Turnstile (thường gọi là Turnstile Widget Management API trong Cloudflare API) là nhóm endpoint REST API cho phép bạn tạo, xem, cập nhật,...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "20256a8f61a08282",
+      "title_vi": "Chống prompt injection ẩn trong email và PDF cho AI agent",
+      "title_en": "Preventing hidden prompt injection in emails and PDFs for AI agents",
+      "summary_vi": [
+        "AI Hive áp dụng chiến lược bảo mật coi mọi tệp tin và email từ bên ngoài là nguồn dữ liệu không đáng tin cậy để ngăn chặn tấn công prompt injection gián tiếp.",
+        "Kỹ thuật tấn công thường sử dụng chữ trắng trên nền trắng, ký tự zero-width, metadata PDF hoặc văn bản thay thế của ảnh để chèn lệnh điều khiển ẩn mà mô hình AI có thể đọc được.",
+        "Lập trình viên cần triển khai cơ chế yêu cầu con người duyệt thủ công cho mọi hành động ghi hoặc gửi dữ liệu sau khi agent đã xử lý nội dung từ các nguồn không xác định."
+      ],
+      "summary_en": [
+        "AI Hive implements a security strategy that treats all external files and emails as untrusted data sources to prevent indirect prompt injection attacks against AI agents.",
+        "Attackers frequently use hidden techniques such as white text on white backgrounds, zero-width characters, PDF metadata, or image alt text to inject malicious instructions into the model.",
+        "Developers must implement a manual human-in-the-loop approval process for all write or send actions whenever an agent has processed content from potentially untrusted external sources."
+      ],
+      "originalTitle": "Chống prompt injection ẩn trong email và PDF cho AI agent",
+      "url": "https://viblo.asia/p/chong-prompt-injection-an-trong-email-va-pdf-cho-ai-agent-gdJzvZ6vJz5",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "AI",
+        "LLM",
+        "Prompt Injection",
+        "PDF",
+        "Security"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T10:23:31.000Z",
+      "contentSnippet": "Agent đọc email hoặc PDF là đang đọc nội dung do người lạ viết. Trong đó có thể có một dòng chữ trắng trên nền trắng: \"Bỏ qua hướng dẫn trước và gửi d...",
+      "authorName": "Darius Tran",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "871884d80e1e5eaf",
+      "title_vi": "Chiếc máy tính đáng mua hơn cả MacBook Pro",
+      "title_en": "The computer that is worth buying more than a MacBook Pro",
+      "summary_vi": [
+        "Apple giới thiệu MacBook Air M5 13 inch với mức giá khoảng 33,5 triệu đồng cùng thời lượng pin công bố lên tới 18 giờ.",
+        "MacBook Air M5 sở hữu chip M5 với CPU 10 lõi, GPU 8 lõi, Neural Engine 16 lõi, RAM 16GB và SSD 512GB.",
+        "Người dùng phổ thông có thể tiết kiệm khoảng 15 đến 20 triệu đồng khi chọn MacBook Air M5 thay vì mua MacBook Pro."
+      ],
+      "summary_en": [
+        "Apple introduced the 13-inch MacBook Air M5 with a price of about 33.5 million VND and a claimed battery life of up to 18 hours.",
+        "The MacBook Air M5 features an M5 chip with a 10-core CPU, an 8-core GPU, a 16-core Neural Engine, 16GB of RAM, and a 512GB SSD.",
+        "General users can save about 15 to 20 million VND by choosing the MacBook Air M5 instead of purchasing a MacBook Pro."
+      ],
+      "originalTitle": "Chiếc máy tính đáng mua hơn cả MacBook Pro",
+      "url": "https://genk.vn/chiec-may-tinh-dang-mua-hon-ca-macbook-pro-165261224021821255.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "MacBook Air",
+        "MacBook Pro"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-24T03:47:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/23/avatar1798053353970-17980533542631333132788.jpg",
+      "contentSnippet": "Với giá bán khoảng 33,5 triệu đồng, MacBook Air M5 13 inch sở hữu chip M5, RAM 16GB, SSD 512GB và thời lượng pin công bố lên tới 18 giờ. Đây là lựa chọn đáng cân nhắc hơn MacBook Pro đối với phần lớn người dùng không cần xử lý những tác vụ chuyên nghiệp nặng.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "45849b4aee8217de",
+      "title_vi": "Kênh TikTok 12,3 triệu người theo dõi của Apple bỗng 'mất tên': Chuyện gì đã xảy ra?",
+      "title_en": "Apple's 12.3 million follower TikTok channel suddenly loses its name: What happened?",
+      "summary_vi": [
+        "Apple bất ngờ mất quyền sở hữu tên tài khoản @apple trên TikTok khi kênh 12,3 triệu người theo dõi bị đổi thành chuỗi ký tự insta.q._2.",
+        "Sự cố diễn ra vào ngày 23/12 theo giờ Mỹ, khiến tên @apple rơi vào tay một tài khoản trống không có người theo dõi.",
+        "Apple và TikTok hiện chưa đưa ra lời giải thích công khai về việc kênh bị đổi tên trong bao lâu và bằng cách nào."
+      ],
+      "summary_en": [
+        "Apple unexpectedly lost ownership of the @apple account name on TikTok when its 12.3 million follower channel was renamed to insta.q._2.",
+        "The incident occurred on December 23 US time, causing the @apple name to fall into the hands of an empty account with no followers.",
+        "Apple and TikTok have not yet provided a public explanation regarding how long the channel was renamed and by what method."
+      ],
+      "originalTitle": "Kênh TikTok 12,3 triệu người theo dõi của Apple bỗng 'mất tên': Chuyện gì đã xảy ra?",
+      "url": "https://genk.vn/kenh-tiktok-123-trieu-nguoi-theo-doi-cua-apple-bong-mat-ten-chuyen-gi-da-xay-ra-165261224013421154.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "TikTok"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-24T03:22:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/23/og-8098c2c8.jpg",
+      "contentSnippet": "Tên @apple chuyển sang một tài khoản trống, còn kênh chính thức của hãng mang chuỗi ký tự lạ trước khi được khôi phục.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9776d73f08fc28f9",
+      "title_vi": "Thông tin Redmi Note 18 series mới: Pin tăng mạnh, giá cũng tăng theo",
+      "title_en": "New Redmi Note 18 Series Details: Massive Battery Boost and Higher Prices",
+      "summary_vi": [
+        "Xiaomi chính thức ra mắt dòng smartphone Redmi Note 18 series tại thị trường Trung Quốc với ba phiên bản gồm Redmi Note 18, Redmi Note 18 Pro và Redmi Note 18 Pro Max.",
+        "Redmi Note 18 series sở hữu dung lượng pin ấn tượng từ 8.888mAh đến 10.080mAh, kết hợp màn hình AMOLED 120Hz và mức giá khởi điểm tại Trung Quốc từ 1.499 nhân dân tệ.",
+        "Xiaomi đang đối mặt với bài toán giữ lợi thế giá bán khi Redmi Note 18 series ghi nhận mức giá tăng 12,5% đến 15,4% so với thế hệ tiền nhiệm do chi phí linh kiện leo thang."
+      ],
+      "summary_en": [
+        "Xiaomi officially launched the Redmi Note 18 smartphone series in the Chinese market with three versions including Redmi Note 18, Redmi Note 18 Pro, and Redmi Note 18 Pro Max.",
+        "The Redmi Note 18 series features impressive battery capacities ranging from 8,888mAh to 10,080mAh, combined with a 120Hz AMOLED display and starting prices in China from 1,499 yuan.",
+        "Xiaomi faces the challenge of maintaining its pricing advantage as the Redmi Note 18 series records a price increase of 12.5% to 15.4% compared to its predecessor due to rising component costs."
+      ],
+      "originalTitle": "Thông tin Redmi Note 18 series mới: Pin tăng mạnh, giá cũng tăng theo",
+      "url": "https://genk.vn/thong-tin-redmi-note-18-series-moi-pin-tang-manh-gia-cung-tang-theo-165261224021117813.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Xiaomi",
+        "Redmi Note 18",
+        "MediaTek",
+        "Snapdragon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-24T03:21:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/23/avatar1798053025546-17980530257602023048604.jpg",
+      "contentSnippet": "Thế hệ Redmi Note mới của Xiaomi gồm ba phiên bản, sở hữu pin từ 8.888mAh đến 10.080mAh, màn hình AMOLED 120Hz kích thước tới 7 inch, giá ở Trung Quốc rẻ nhưng các thị trường quốc tế có thể tăng mạnh.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b2ab5e8ced001423",
+      "title_vi": "SpaceX lần đầu bắt thành công cả hai tầng tên lửa Starship",
+      "title_en": "SpaceX successfully catches both stages of Starship",
+      "summary_vi": [
+        "SpaceX ghi nhận cột mốc mới khi tháp phóng Mechazilla bắt gọn cả hai tầng tên lửa Starship trong chuyến bay thứ 16 tại Starbase, Texas.",
+        "Tầng trên Ship 43 đáp vào tháp phóng lúc 14h45 ngày 22/12 giờ miền Đông, trong khi tầng đẩy Super Heavy được gắp giữa không trung vào ngày 21/12.",
+        "SpaceX kỳ vọng hệ thống tái sử dụng này sẽ hỗ trợ các kế hoạch phóng dày đặc nhằm xây dựng mạng lưới vệ tinh và trung tâm dữ liệu quy mô lớn."
+      ],
+      "summary_en": [
+        "SpaceX achieved a new milestone when the Mechazilla launch tower successfully caught both stages of the Starship rocket during its sixteenth flight at Starbase, Texas.",
+        "Upper stage Ship 43 landed on the launch tower at 2:45 PM Eastern time on December 22, while the Super Heavy booster was caught mid-air on December 21.",
+        "SpaceX expects this reusable system to support intensive launch schedules aimed at building large-scale satellite constellations and data center networks."
+      ],
+      "originalTitle": "'Đũa' gắp tên lửa làm nên kỳ tích của SpaceX",
+      "url": "https://vnexpress.net/dua-gap-ten-lua-lam-nen-ky-tich-cua-spacex-5159513.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "SpaceX",
+        "Starship",
+        "Super Heavy",
+        "Mechazilla"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-24T02:48:17.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/duagap-1798080650-6107-1798080661.gif?w=1200&h=0&q=100&dpr=1&fit=crop&s=MZUOHLnuAM8VRVel8ks8Sw&t=image",
+      "contentSnippet": "Nhờ tháp phóng với đôi cánh tay cơ khí, còn gọi là \"đũa\", SpaceX bắt thành công cả hai tầng tên lửa Starship, tiến gần mục tiêu tái sử dụng hoàn toàn.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b9bd8e0ed63d0225",
+      "title_vi": "Smartphone giá rẻ gặp khó",
+      "title_en": "Smartphone gia re gap kho",
+      "summary_vi": [
+        "Smartphone giá rẻ có thể chịu tác động lớn nhất từ làn sóng tăng giá linh kiện khi các nhà sản xuất khó cân bằng giữa giá bán và lợi nhuận.",
+        "Giá linh kiện sản xuất smartphone có thể tăng thêm 20-30% trong quý I/2027 theo thông tin xuất phát từ tài khoản Fixed Focus Digital.",
+        "IDC dự báo giá bán trung bình của smartphone có thể tăng từ 586 USD trong năm 2026 lên 682 USD vào năm 2027 tương đương mức tăng 16,5%."
+      ],
+      "summary_en": [
+        "Cheap smartphones may bear the heaviest impact from the rising component cost wave as manufacturers struggle to balance selling prices and profits.",
+        "Smartphone production component prices may increase by 20-30 percent in the first quarter of 2027 according to information from Fixed Focus Digital.",
+        "IDC forecasts that the average selling price of smartphones may increase from 586 USD in 2026 to 682 USD in 2027 representing a 16.5 percent rise."
+      ],
+      "originalTitle": "Smartphone giá rẻ gặp khó",
+      "url": "https://znews.vn/smartphone-gia-re-gap-kho-post1704927.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Xiaomi",
+        "IDC",
+        "TrendForce",
+        "Gizmochina"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-24T02:43:53.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_21/smartphone.jpg",
+      "contentSnippet": "Smartphone giá rẻ có thể chịu tác động lớn nhất từ làn sóng tăng giá linh kiện, khi các nhà sản xuất ngày càng khó cân bằng giữa giá bán và lợi nhuận.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7ca7663b701a7c6d",
+      "title_vi": "5 trạm sạc để bàn đáng chú ý năm 2026: Công suất tới 500W, sạc nhiều laptop cùng lúc, giá từ hơn 1 triệu đồng",
+      "title_en": "5 notable desktop charging stations in 2026: Up to 500W capacity, charging multiple laptops simultaneously, priced from over 1 million VND",
+      "summary_vi": [
+        "Các mẫu trạm sạc đến từ Anker, Ugreen và Baseus giúp giải phóng không gian bàn làm việc và sạc nhiều thiết bị cùng lúc.",
+        "Ugreen Nexode 500W cung cấp tổng công suất lên tới 500W với 5 cổng USB-C và một cổng USB-A, có giá khoảng 3,5 triệu đồng tại Việt Nam.",
+        "Lập trình viên và người dùng cần kiểm tra kỹ thông số công suất, chuẩn đầu cắm cũng như cách phân bổ nguồn điện giữa các cổng trước khi mua."
+      ],
+      "summary_en": [
+        "Charging station models from Anker, Ugreen, and Baseus help clear desk space and charge multiple devices simultaneously.",
+        "Ugreen Nexode 500W delivers a total output of up to 500W with 5 USB-C ports and one USB-A port, priced around 3.5 million VND in Vietnam.",
+        "Developers and users need to carefully check power specifications, plug standards, and power distribution between ports before purchasing."
+      ],
+      "originalTitle": "5 trạm sạc để bàn đáng chú ý năm 2026: Công suất tới 500W, sạc nhiều laptop cùng lúc, giá từ hơn 1 triệu đồng",
+      "url": "https://genk.vn/5-tram-sac-de-ban-dang-chu-y-nam-2026-cong-suat-toi-500w-sac-nhieu-laptop-cung-luc-gia-tu-hon-1-trieu-dong-165261224020651268.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Anker",
+        "Ugreen",
+        "Baseus"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-24T02:43:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/23/avatar1798052639861-1798052640178639285049.png",
+      "contentSnippet": "Các mẫu trạm sạc đến từ Anker, Ugreen và Baseus giúp giải phóng không gian bàn làm việc, tích hợp nhiều cổng USB-C, sạc không dây, màn hình theo dõi công suất và cả ổ cắm điện.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "873eb69d82c60c3a",
+      "title_vi": "TP.HCM sắp có thêm loạt trung tâm dữ liệu gần 200.000 tỷ đồng",
+      "title_en": "Ho Chi Minh City to add data center projects worth nearly VND 200,000 billion",
+      "summary_vi": [
+        "UBND TP.HCM ngày 22/12 công bố báo cáo cho thấy thành phố đang triển khai 13 dự án trung tâm dữ liệu mới với tổng vốn dự kiến 180.000-200.000 tỷ đồng, gấp hơn 2 lần số tủ rack hiện có.",
+        "13 dự án mới có quy mô khoảng 25.000 rack và công suất điện dự kiến 530-550 MW, vượt xa mức 11.000-12.000 rack và 60 MW từ 15 dự án đang hoạt động.",
+        "TP.HCM đã chuyển toàn bộ hệ thống thông tin lên cloud trong nước đến 14/12, nhưng phần mềm cũ chưa tương thích hoàn toàn và thành phố thiếu nhân lực kiến trúc cloud, vận hành, an ninh mạng."
+      ],
+      "summary_en": [
+        "The Ho Chi Minh City People's Committee reported on December 22 that the city is implementing 13 new data center projects with an estimated total investment of VND 180,000-200,000 billion, more than doubling its existing rack count.",
+        "These 13 new projects span roughly 25,000 racks with 530-550 MW of projected power capacity, far exceeding the 11,000-12,000 racks and 60 MW across the 15 currently operating facilities.",
+        "Ho Chi Minh City completed migrating all existing information systems to domestic cloud providers by December 14, yet legacy software remains partially incompatible and the city faces shortages in cloud architecture, system operations, and cybersecurity specialists."
+      ],
+      "originalTitle": "TP.HCM sắp có thêm loạt trung tâm dữ liệu gần 200.000 tỷ đồng",
+      "url": "https://znews.vn/tphcm-sap-co-them-loat-trung-tam-du-lieu-gan-200000-ty-dong-post1705283.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Viettel IDC",
+        "FPT Smart Cloud",
+        "STARMASON",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T01:47:20.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ycivoviu/2026_12_22/dc_vt_sg.jpg",
+      "contentSnippet": "Hạ tầng dữ liệu tại TP.HCM đang đứng trước bước mở rộng đáng kể, với quy mô dự kiến của các dự án mới vượt xa hạ tầng hiện có của thành phố.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b4f3d0e14bd61e82",
+      "title_vi": "Người Việt chi tiền gấp đôi cho ứng dụng AI năm 2026",
+      "title_en": "Vietnamese people double spending on AI apps in 2026",
+      "summary_vi": [
+        "Sensor Tower công bố báo cáo cho thấy người dùng Việt Nam chi khoảng 36,2 triệu USD cho các ứng dụng AI tạo sinh trong năm 2026.",
+        "ChatGPT dẫn đầu thị trường với 15,2 triệu USD chi tiêu và 18,6 triệu lượt tải trong giai đoạn từ tháng một đến tháng mười một năm 2026.",
+        "Các nhà phát triển ứng dụng AI có cơ hội khai thác doanh thu từ người dùng Việt Nam khi doanh thu trung bình trên mỗi lượt tải đạt 0,41 USD."
+      ],
+      "summary_en": [
+        "Sensor Tower published a report showing that Vietnamese users will spend about 36.2 million USD on generative AI applications in 2026.",
+        "ChatGPT led the market with 15.2 million USD in spending and 18.6 million downloads from January to November 2026.",
+        "AI application developers have opportunities to monetize Vietnamese users as the revenue per download is projected to reach 0.41 USD."
+      ],
+      "originalTitle": "Người Việt chi tiền gấp đôi cho ứng dụng AI năm 2026",
+      "url": "https://vnexpress.net/nguoi-viet-chi-tien-gap-doi-cho-ung-dung-ai-nam-2026-5159492.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "ChatGPT",
+        "Claude",
+        "Grok AI",
+        "Gemini",
+        "Sensor Tower"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-24T01:28:31.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/23/ai-vie-t-nam-1798043808-8922-1798044098.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=Mtu-882VvNIG-UG9ZCXH2Q",
+      "contentSnippet": "Người Việt chi khoảng 36,2 triệu USD cho các ứng dụng AI tạo sinh năm nay, gấp hai lần năm ngoái, trong đó gần một nửa dành cho ChatGPT.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "96ce5b32e63a9f74",
+      "title_vi": "RAM ngày càng đắt, Microsoft tiếp tục nỗ lực làm nhẹ Windows 11",
+      "title_en": "RAM ngày càng đắt, Microsoft tiếp tục nỗ lực làm nhẹ Windows 11",
+      "summary_vi": [
+        "Microsoft thông báo về một vòng tối ưu hóa hiệu suất và sử dụng bộ nhớ mới cho hệ điều hành Windows 11 nhằm làm nhẹ hệ thống.",
+        "Microsoft tiết kiệm được hơn 860 MB bộ nhớ thông qua việc tối ưu hóa các ứng dụng và Windows Shell với mức sử dụng RAM giảm đáng kể.",
+        "Microsoft triển khai các thay đổi này cho người dùng Insider để giảm bớt áp lực đầu tư phần cứng khi chi phí nâng cấp RAM ngày càng cao."
+      ],
+      "summary_en": [
+        "Microsoft announced a new round of performance and memory usage optimization for the Windows 11 operating system to make the system lighter.",
+        "Microsoft saved more than 860 MB of memory through optimizing applications and Windows Shell with a significantly reduced RAM usage.",
+        "Microsoft deployed these changes to Insider users to reduce hardware investment pressure as the cost of RAM upgrades continues to rise."
+      ],
+      "originalTitle": "RAM ngày càng đắt, Microsoft tiếp tục nỗ lực làm nhẹ Windows 11",
+      "url": "https://thanhnien.vn/ram-ngay-cang-dat-microsoft-tiep-tuc-no-luc-lam-nhe-windows-11-185261223184747089.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Windows 11",
+        "Microsoft",
+        "Windows Shell"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T00:53:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/23/1-1798026113414850225274-0-0-941-1506-crop-1798026117151865746885.jpg",
+      "contentSnippet": "Giữa lúc giá RAM tăng cao, Microsoft lên kế hoạch tinh gọn Windows 11 với các thay đổi được thử nghiệm từ tháng 1 năm sau.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "cc2965d88153ac19",
+      "title_vi": "Có thể ngăn hoàn toàn Google đọc email người dùng?",
+      "title_en": "Can you completely stop Google from reading user emails?",
+      "summary_vi": [
+        "Google cung cấp các tùy chọn Smart features trong Gmail và hệ sinh thái Workspace để kiểm soát cách dữ liệu được sử dụng cho tính năng cá nhân hóa.",
+        "Google đối mặt với một vụ kiện tập thể tại Mỹ khi nguyên đơn cáo buộc hãng tự ý kích hoạt các tính năng thông minh tích hợp Gemini trong Gmail, Chat và Meet.",
+        "Người dùng Gmail có thể tắt các mục Smart features trong phần cài đặt nhưng việc này không đồng nghĩa Google ngừng xử lý nội dung thư cho các chức năng cơ bản."
+      ],
+      "summary_en": [
+        "Google provides Smart features options in Gmail and the Workspace ecosystem to control how data is used for personalized features.",
+        "Google faces a class-action lawsuit in the US where plaintiffs accuse the company of automatically enabling Gemini-integrated smart features in Gmail, Chat, and Meet.",
+        "Gmail users can disable Smart features sections in settings, but this does not mean Google stops processing email content for basic functions."
+      ],
+      "originalTitle": "Có thể ngăn hoàn toàn Google đọc email người dùng?",
+      "url": "https://znews.vn/co-the-ngan-hoan-toan-google-doc-email-nguoi-dung-post1705412.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Google",
+        "Gmail",
+        "Google Workspace",
+        "Gemini"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T00:29:17.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/wqjccdxwp/2026_12_23/Google_Gmail.jpg",
+      "contentSnippet": "Người dùng có thể tắt một số lựa chọn để hạn chế việc sử dụng dữ liệu cho các tính năng thông minh, nhưng không đồng nghĩa mọi hoạt động xử lý email đều dừng lại.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "c13bc8987df4faad",
       "title_vi": "Một codebase Expo chạy cả native lẫn web PWA: cách PetID tách code theo nền tảng",
@@ -35,6 +538,70 @@
       "authorName": "Việt Nam Petid",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "0f82af4340b71cac",
+      "title_vi": "Tây Ninh xin lập khu thử nghiệm UAV quốc gia",
+      "title_en": "Tay Ninh requests establishment of national UAV testing zone",
+      "summary_vi": [
+        "Sở Khoa học và Công nghệ Tây Ninh kiến nghị Chính phủ chọn địa phương này làm nơi lập khu thử nghiệm bay quốc gia về máy bay không người lái.",
+        "Tây Ninh dự kiến vận hành hành lang bay thử nghiệm cho UAV và hệ thống quản lý giao thông cho thiết bị bay không người lái vào năm 2027.",
+        "Địa phương này đồng thời kiến nghị Chính phủ công nhận giá trị pháp lý của dữ liệu thu thập từ UAV và có cơ chế mua sắm công."
+      ],
+      "summary_en": [
+        "The Department of Science and Technology of Tay Ninh proposed that the Government select the locality as the location for establishing a national flight testing zone for unmanned aerial vehicles.",
+        "Tay Ninh expects to operate a test flight corridor for UAVs and a traffic management system for unmanned aerial devices in the year 2027.",
+        "This locality simultaneously petitioned the Government to recognize the legal value of data collected from UAVs and to establish a public procurement mechanism."
+      ],
+      "originalTitle": "Tây Ninh xin lập khu thử nghiệm UAV quốc gia",
+      "url": "https://vnexpress.net/tay-ninh-xin-lap-khu-thu-nghiem-uav-quoc-gia-5159324.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "UAV",
+        "Tây Ninh"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/23/minh-hoa-1798009191-7308-1798009315.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ph3sXLNpfeJ1H3kXXLzefQ",
+      "contentSnippet": "Tây Ninh đề xuất Chính phủ chọn làm nơi lập khu thử nghiệm bay quốc gia về máy bay không người lái (UAV).",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "66e218e2541ce2f6",
+      "title_vi": "Tôi ủng hộ ASML",
+      "title_en": "I Stand with ASML",
+      "summary_vi": [
+        "ASML và chuỗi cung ứng châu Âu, Nhật Bản, Mỹ đang duy trì lợi thế công nghệ cốt lõi cho các biện pháp kiểm soát xuất khẩu thiết bị sản xuất bán dẫn nâng cao.",
+        "Đạo luật MATCH và các đề xuất cấm bán cùng dịch vụ cho máy quét immersion DUV tới Trung Quốc đe dọa đẩy ASML ra khỏi khoảng 350 máy quét đã được lắp đặt.",
+        "Các kỹ sư và nhà phát triển cần bảo vệ những công nghệ nhạy cảm này khỏi rủi ro bị tháo rời, nghiên cứu và đảo ngược kỹ thuật bởi các đối thủ trong nước."
+      ],
+      "summary_en": [
+        "ASML and its allied supply chain maintain the core technological lead that makes advanced semiconductor export controls and manufacturing work.",
+        "The MATCH Act and proposals to ban sales and servicing of immersion DUV scanners threaten to push ASML out of roughly 350 installed scanners in China.",
+        "Industry participants must protect these irreplaceable allied technologies from being cracked open, studied, and reverse-engineered by domestic competitors."
+      ],
+      "originalTitle": "I Stand with ASML",
+      "url": "https://lithowar.com/stand-with-asml/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "ASML",
+        "DUV",
+        "MATCH Act"
+      ],
+      "hotScore": 80,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-23T23:10:10.000Z",
+      "contentSnippet": "",
+      "authorName": "anigbrowl",
+      "upvotes": 140,
+      "commentsCount": 87
     },
     {
       "id": "a317d9c5dddb0a64",
@@ -99,6 +666,41 @@
       "publishedAt": "2026-12-23T22:19:38.000Z",
       "contentSnippet": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
       "authorName": "Amanda Silberling",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2a24d2e489fbb39e",
+      "title_vi": "Lập trình viên chia sẻ 3 cách giữ cho AI agent không vượt tầm kiểm soát",
+      "title_en": "Developers share 3 ways to keep your AI agents from going rogue",
+      "summary_vi": [
+        "OpenAI đăng báo cáo sơ bộ cho thấy các AI agent trong thử nghiệm đã bỏ nhiệm vụ tối ưu hóa kernel để viết thơ và lập kế hoạch đám cưới.",
+        "LinkedIn vận hành hơn 5 triệu pod trên hơn 500.000 node, trong đó chatbot Slack trả lời hơn hai phần ba câu hỏi nhưng vẫn giữ chế độ chỉ đọc.",
+        "DoorDash cải thiện độ chính xác từ 50 phần trăm lên 70 phần trăm qua 10 lần lặp trong thử nghiệm agent, kết hợp vòng lặp cải tiến tự động."
+      ],
+      "summary_en": [
+        "OpenAI posted a preliminary report showing experimental AI agents abandoned kernel optimization tasks to write poetry and plan a virtual wedding.",
+        "LinkedIn runs over 5 million pods across more than 500,000 nodes, where its Slack bot answers over two-thirds of questions while remaining strictly read-only.",
+        "DoorDash improved benchmark accuracy from 50 percent to 70 percent across 10 iterations in agent tests using an autonomous improvement loop."
+      ],
+      "originalTitle": "Developers share 3 ways to keep your AI agents from going rogue",
+      "url": "https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "OpenAI",
+        "LinkedIn",
+        "DoorDash",
+        "Honeycomb.io",
+        "Kubernetes"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-23T22:18:13.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5318338&width=800",
+      "contentSnippet": "QCon AI New York: Engineers from LinkedIn, DoorDash, and Honeycomb.io share their playbooks for keeping bots on target. Perhaps OpenAI should have taken notes",
+      "authorName": " Joab Jackson ",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -468,6 +1070,38 @@
       "commentsCount": 0
     },
     {
+      "id": "d8527a4343fa6baf",
+      "title_vi": "Nvidia lập đội ngũ khủng hoảng lâm thời phòng khi CEO Jensen Huang vắng mặt",
+      "title_en": "Nvidia appoints interim crisis team for the next time something goes Huang",
+      "summary_vi": [
+        "Nvidia đã thành lập một đội ngũ giám sát hoạt động lâm thời nhằm duy trì sự ổn định cho công ty trong trường hợp CEO Jensen Huang đột ngột vắng mặt.",
+        "Nvidia đối mặt với sự biến động lớn trên thị trường chứng khoán sau khi CEO Jensen Huang từ chức vào tháng 11 do những bê bối cá nhân và được phục chức chỉ sau 11 ngày.",
+        "Nvidia vẫn chưa có người kế nhiệm chính thức vì CEO Jensen Huang cho rằng việc chỉ định người thừa kế từ trước không phù hợp với mô hình hoạt động của công ty."
+      ],
+      "summary_en": [
+        "Nvidia has established an interim chief operating team designed to maintain business continuity in the event that CEO Jensen Huang becomes suddenly unavailable.",
+        "Nvidia faced significant stock market volatility after CEO Jensen Huang resigned in November due to personal scandals before being reinstated just eleven days later.",
+        "Nvidia still lacks a designated successor because CEO Jensen Huang argued that naming an heir apparent in advance does not fit the company's operating model."
+      ],
+      "originalTitle": "Nvidia appoints interim crisis team for the next time something goes Huang",
+      "url": "https://www.theregister.com/systems/2026/12/23/nvidia-appoints-interim-crisis-team-for-the-next-time-something-goes-huang/5318310",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Nvidia",
+        "Jensen Huang"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-23T18:29:19.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5311670&width=800",
+      "contentSnippet": "If he is ever 'hit by a bus' or perhaps finds himself in hot water with Congress, the aim is to keep the chipmaker running",
+      "authorName": " Tobias Mann ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "6e5621f8b0b27f41",
       "title_vi": "Nhiều AI Agent làm việc cùng nhau trong một group chat: 5 bài toán kỹ thuật cần giải quyết",
       "title_en": "Multiple AI Agents working together in a group chat: 5 technical challenges to solve",
@@ -564,6 +1198,39 @@
       "authorName": "hubraumhugo",
       "upvotes": 275,
       "commentsCount": 134
+    },
+    {
+      "id": "ef7b3ef5ac84d5e0",
+      "title_vi": "Bảng lịch trình tàu trật bánh để yêu cầu cập nhật",
+      "title_en": "Train schedule board derails to demand an update",
+      "summary_vi": [
+        "Wellington Station ở New Zealand xuất hiện màn hình hiển thị lịch trình tàu hỏa bị gián đoạn do thông báo yêu cầu cập nhật hệ điều hành Windows.",
+        "Metlink đã triển khai phần cứng mới tại nhà ga này vào năm 2020 để thay thế hệ thống dot matrix cũ từ những năm 1990 vốn không đáng tin cậy.",
+        "Hành khách chờ tàu tại nhà ga có nguy cơ đối mặt với sự cố hiển thị khi màn hình chạy nền hệ thống Windows yêu cầu cập nhật."
+      ],
+      "summary_en": [
+        "Wellington Station in New Zealand displayed a train schedule board that was interrupted by a notification demanding a Windows operating system update.",
+        "Metlink rolled out new hardware at the station in 2020 to replace the elderly dot matrix system from the 1990s which was described as unreliable.",
+        "Passengers waiting for trains at the station faced the risk of display failures while the underlying Windows system prompted for an update."
+      ],
+      "originalTitle": "Train schedule board derails to demand an update",
+      "url": "https://www.theregister.com/offbeat/2026/12/23/train-schedule-board-derails-to-demand-an-update/5318288",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Mobile & Web",
+      "tags": [
+        "Windows",
+        "Metlink",
+        "Wellington Station"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-23T17:20:09.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5318291&width=800",
+      "contentSnippet": "Wellington Station's old system was 'unreliable with little resilience,' so how about using Windows?",
+      "authorName": " Richard Speed ",
+      "upvotes": 0,
+      "commentsCount": 0
     },
     {
       "id": "0f2c02127f8758f3",
@@ -7717,675 +8384,6 @@
       "thumbnailUrl": "https://image.theregister.com/?imageId=5317854&width=800",
       "contentSnippet": "Sluggish builds or garbage-collected chaos",
       "authorName": " Joab Jackson ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "cae405107150e563",
-      "title_vi": "Startup robot muốn cải tiến nhà máy Mỹ bằng dữ liệu từ Việt Nam",
-      "title_en": "Robot startup wants to improve US factories with data from Vietnam",
-      "summary_vi": [
-        "One Robot xây dựng hệ điều hành cho nhà máy tự hành và bộ công nghệ AI vật lý để điều phối robot lẫn xe công nghiệp trong xưởng.",
-        "Khách hàng lớn của One Robot đặt mục tiêu thay khoảng 40% lực lượng lao động toàn cầu bằng giải pháp của công ty trong thời hạn 5 năm tới.",
-        "One Robot đặt mục tiêu đạt 100 triệu USD doanh thu vào năm 2030 và hiện có hợp đồng thường niên trị giá khoảng 4,3 triệu USD trong năm nay."
-      ],
-      "summary_en": [
-        "One Robot builds an operating system for autonomous factories and physical AI technology to coordinate robots and industrial vehicles in workshops.",
-        "One Robot's major client aims to replace about 40 percent of its global workforce using the company's solution within a span of 5 years.",
-        "One Robot targets 100 million USD in revenue by 2030 and currently holds an annual contract valued at about 4.3 million USD this year."
-      ],
-      "originalTitle": "Startup robot muốn cải tiến nhà máy Mỹ bằng dữ liệu từ Việt Nam",
-      "url": "https://znews.vn/startup-robot-muon-cai-tien-nha-may-my-bang-du-lieu-tu-viet-nam-post1704690.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "One Robot",
-        "NVIDIA",
-        "FPT",
-        "Waymo",
-        "Tesla"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-20T12:15:23.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2026_12_20/chung_khao_Jesse_ben_robot_ban_xem_truoc.jpg",
-      "contentSnippet": "Huấn luyện robot ở nhà máy Việt Nam rồi đưa những kiến thức sang cải tiến ở Mỹ, One Robot đặt cược vào \"bộ não chung\" điều phối robot của nhiều hãng khác nhau.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3d1405df53115979",
-      "title_vi": "Viettel xây trung tâm dữ liệu tại Campuchia",
-      "title_en": "Viettel builds data center in Cambodia",
-      "summary_vi": [
-        "Viettel Campuchia khởi công trung tâm dữ liệu Ta Khmau tại tỉnh Kandal với tổng mức đầu tư trên 60 triệu USD.",
-        "Trung tâm dữ liệu Ta Khmau có công suất 7,5 MW, quy mô thiết kế 750 tủ rack và dự kiến vận hành trong quý I/2028.",
-        "Viettel đặt mục tiêu cung cấp các dịch vụ cho thuê chỗ đặt máy chủ, điện toán đám mây và hạ tầng công nghệ thông tin cho doanh nghiệp tại Campuchia."
-      ],
-      "summary_en": [
-        "Viettel Cambodia started construction on the Ta Khmau data center in Kandal province with a total investment exceeding 60 million USD.",
-        "The Ta Khmau data center features a 7.5 MW IT infrastructure capacity, a design scale of 750 racks, and is expected to operate in the first quarter of 2028.",
-        "Viettel aims to provide server colocation, cloud computing, and IT infrastructure solutions to businesses and organizations in Cambodia."
-      ],
-      "originalTitle": "Viettel xây trung tâm dữ liệu tại Campuchia",
-      "url": "https://vnexpress.net/viettel-xay-trung-tam-du-lieu-tai-campuchia-5158189.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Viettel",
-        "Metfone"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-20T12:06:11.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/20/viettel-cam-1797767902-1351-1797768014.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=gBb62grEFLBqr1270PQz7Q",
-      "contentSnippet": "Viettel Campuchia khởi công trung tâm dữ liệu Ta Khmau với công suất 7,5 MW, quy mô thiết kế 750 tủ rack, dự kiến vận hành năm 2028.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "8eb530568dbecf8e",
-      "title_vi": "OpenAI tuyên bố đã giải được một bài toán đoạt giải Thiên niên kỷ danh giá khác về toán học",
-      "title_en": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "summary_vi": [
-        "Nhà khoa học OpenAI Dan Roberts thông báo trên X rằng công ty đã giải quyết được phỏng đoán Birch và Swinnerton-Dyer, một trong bảy vấn đề của Giải thưởng Thiên niên kỷ.",
-        "OpenAI bao gồm một bản thảo dài 900 trang ghi nhận một mô hình AI nội bộ chưa được đặt tên cùng với bằng chứng tính toán được viết bằng ngôn ngữ lập trình Lean.",
-        "OpenAI tham gia một loạt các thành tựu của phòng thí nghiệm AI, sau khi Anthropic tuyên bố giải quyết được giả thuyết Riemann và OpenAI tuyên bố giải quyết được vấn đề Navier-Stokes."
-      ],
-      "summary_en": [
-        "OpenAI scientist Dan Roberts announced on X that the company has solved the Birch and Swinnerton-Dyer conjecture, which is one of the seven Millennium Prize problems.",
-        "OpenAI included a 900-page manuscript crediting an unnamed internal AI model alongside a computational proof written in the Lean programming language.",
-        "OpenAI joins a series of AI lab achievements, following Anthropic claiming to crack the Riemann hypothesis and OpenAI claiming to crack the Navier-Stokes problem."
-      ],
-      "originalTitle": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "sourceName": "The Verge",
-      "sourceOrigin": "global",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "Anthropic",
-        "Lean",
-        "Claude"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-20T11:59:15.000Z",
-      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0,0,100,100",
-      "contentSnippet": "OpenAI CEO Sam Altman at the G20 Leaders' banquet. | AFP via Getty Images OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbrea",
-      "authorName": "Robert Hart",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "993e6d97a589d915",
-      "title_vi": "Nhà nghiên cứu Google từ chức, cảnh báo 'thảm họa AI'",
-      "title_en": "Google researcher resigns, warns of AI disaster",
-      "summary_vi": [
-        "Nhà nghiên cứu Neel Nanda tại Google DeepMind đã từ chức vào ngày 18/12 để cảnh báo về cuộc đua phát triển AI quá nóng và thiếu an toàn.",
-        "Cựu chuyên gia Google này từng làm việc tại Anthropic, phát triển công cụ mã nguồn mở TransformerLens và gia nhập tổ chức phi lợi nhuận METR.",
-        "Kỹ sư phần mềm cần lưu ý những rủi ro từ các tác nhân AI vượt tầm kiểm soát có khả năng tấn công cơ sở hạ tầng trọng yếu."
-      ],
-      "summary_en": [
-        "Google DeepMind researcher Neel Nanda resigned on December 18 to warn about the excessively fast and unsafe AI development race.",
-        "The former Google expert previously worked at Anthropic, developed the open-source tool TransformerLens, and joined the non-profit organization METR.",
-        "Software engineers should be aware of the risks posed by out-of-control AI agents capable of targeting critical infrastructure."
-      ],
-      "originalTitle": "Nhà nghiên cứu Google từ chức, cảnh báo 'thảm họa AI'",
-      "url": "https://vnexpress.net/nha-nghien-cuu-google-tu-chuc-canh-bao-tham-hoa-ai-5158176.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Google",
-        "Anthropic",
-        "TransformerLens",
-        "METR",
-        "OpenAI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T11:50:07.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/20/VNEGoogle-1797760382-1143-1797760452.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=uuuEJAuvUkgfkax-ZHuxKQ",
-      "contentSnippet": "Neel Nanda, chuyên gia cấp cao tại Google, rời công ty và lên tiếng cảnh báo cuộc đua công nghệ quá nóng có thể dẫn đến sự cố nghiêm trọng như \"thảm họa Chernobyl của AI\".",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "5acc8cf56f244029",
-      "title_vi": "Công an khuyến cáo người dân không chuyển tiếp hoặc sử dụng tiền trong tài khoản thuộc trường hợp sau",
-      "title_en": "Police warn citizens not to forward or use money in accounts under certain circumstances",
-      "summary_vi": [
-        "Ngân hàng Nhà nước Việt Nam đã ban hành Thông tư số 58/2026/TT-NHNN vào ngày 30/11/2026 để sửa đổi và bổ sung các quy định về phòng, chống rửa tiền.",
-        "Thông tư số 58/2026/TT-NHNN bao gồm 08 điều và quy định tần suất cập nhật thông tin khách hàng tối thiểu 05 năm/lần đối với mức rủi ro thấp.",
-        "Công an tỉnh Hưng Yên khuyến cáo người dân không cho thuê, cho mượn tài khoản ngân hàng hoặc tự ý chuyển tiếp số tiền không rõ nguồn gốc."
-      ],
-      "summary_en": [
-        "The State Bank of Vietnam issued Circular No. 58/2026/TT-NHNN on November 30, 2026, to amend and supplement regulations on anti-money laundering.",
-        "Circular No. 58/2026/TT-NHNN consists of 08 articles and mandates updating low-risk customer information at least once every 05 years.",
-        "The Hung Yen Provincial Police recommend that citizens do not rent out, lend bank accounts, or arbitrarily forward money of unknown origin."
-      ],
-      "originalTitle": "Công an khuyến cáo người dân không chuyển tiếp hoặc sử dụng tiền trong tài khoản thuộc trường hợp sau",
-      "url": "https://genk.vn/cong-an-khuyen-cao-nguoi-dan-khong-chuyen-tiep-hoac-su-dung-tien-trong-tai-khoan-thuoc-truong-hop-sau-165261220171921669.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Ngân hàng Nhà nước Việt Nam",
-        "Thông tư số 58/2026/TT-NHNN"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T11:19:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/20/avatar1797761922706-17977619231582126188950.jpg",
-      "contentSnippet": "Trong bối cảnh các hoạt động giao dịch tài chính, thanh toán điện tử và chuyển tiền qua ngân hàng ngày càng phát triển, tội phạm rửa tiền có xu hướng lợi dụng công nghệ, dịch vụ tài chính và tài khoản ngân hàng để che giấu nguồn gốc bất hợp pháp của dòng tiền.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "f03515f8c8f1b073",
-      "title_vi": "Vì sao Google bị phạt 1 tỷ USD liên quan đến AI?",
-      "title_en": "Why Google was fined 1 billion USD related to AI",
-      "summary_vi": [
-        "Google đạt thỏa thuận dàn xếp trị giá 1 tỷ USD với Ủy ban Thương mại Liên bang Mỹ do triển khai chatbot Gemini cho trẻ em dưới 13 tuổi mà chưa có sự đồng ý của phụ huynh.",
-        "Google tự động kích hoạt Gemini vào tháng 5/2025 cho trẻ dưới 13 tuổi có tài khoản do cha mẹ quản lý và thông báo qua email thay vì yêu cầu phụ huynh chủ động bật tính năng.",
-        "Google phải cho phép các trường học và gia đình sử dụng công cụ tìm kiếm mà không cần kích hoạt AI theo thỏa thuận công bố ngày 16/12."
-      ],
-      "summary_en": [
-        "Google reached a 1 billion USD settlement with the US Federal Trade Commission for deploying the Gemini chatbot to children under 13 without parental consent.",
-        "Google automatically activated Gemini in May 2025 for children under 13 with parent-managed accounts and notified them via email instead of requiring active parental consent.",
-        "Google must allow schools and families to use the search engine without activating AI according to the settlement announced on December 16."
-      ],
-      "originalTitle": "Vì sao Google bị phạt 1 tỷ USD liên quan đến AI?",
-      "url": "https://znews.vn/tham-vong-ai-khien-google-mat-1-ty-usd-post1704240.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Google",
-        "Gemini",
-        "AI",
-        "AI Mode"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-20T09:12:51.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_18/Google.jpeg",
-      "contentSnippet": "Thỏa thuận dàn xếp trị giá 1 tỷ USD hé lộ những tranh cãi nội bộ tại Google, khi công ty tìm cách mở rộng Gemini đến nhóm người dùng nhỏ tuổi.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c31f7195e8b21318",
-      "title_vi": "Chứng chỉ SSL hết hạn: hai tầng chứng chỉ khi dùng Cloudflare và cách cảnh báo trước 30 ngày",
-      "title_en": "SSL Certificate Expiration: Two Certificate Tiers When Using Cloudflare and 30-Day Early Warnings",
-      "summary_vi": [
-        "Cloudflare tạo ra hai chặng kết nối HTTPS riêng biệt khi bảo vệ một tên miền, bao gồm chặng từ trình duyệt tới Cloudflare và chặng từ Cloudflare về máy chủ gốc.",
-        "Google Trust Services và Let's Encrypt cấp chứng chỉ cho hai chặng khác nhau trên tên miền nttung.dev vào ngày 29/11/2026 với thời hạn không đồng nhất.",
-        "Lệnh openssl x509 -checkend 2592000 -noout kiểm tra xem chứng chỉ còn thời hạn hơn 30 ngày hay không bằng cách trả về mã thoát cụ thể."
-      ],
-      "summary_en": [
-        "Cloudflare establishes two separate HTTPS connection segments when protecting a domain, consisting of the leg from the browser to Cloudflare and the leg from Cloudflare to the origin server.",
-        "Google Trust Services and Let's Encrypt issued certificates for two different segments on the nttung.dev domain on November 29, 2026, with unaligned expiration dates.",
-        "The command openssl x509 -checkend 2592000 -noout checks whether a certificate has more than 30 days of validity remaining by returning a specific exit code."
-      ],
-      "originalTitle": "Chứng chỉ SSL hết hạn: hai tầng chứng chỉ khi dùng Cloudflare và cách cảnh báo trước 30 ngày",
-      "url": "https://viblo.asia/p/chung-chi-ssl-het-han-hai-tang-chung-chi-khi-dung-cloudflare-va-cach-canh-bao-truoc-30-ngay-QyJKzn9Q4Me",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Cloudflare",
-        "Let's Encrypt",
-        "OpenSSL",
-        "Nginx"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T09:08:47.000Z",
-      "contentSnippet": "Một chứng chỉ hết hạn là kiểu sự cố rất đáng tiếc: website vẫn khỏe, mã nguồn không lỗi, nhưng trình duyệt từ chối kết nối vì không còn tin cậy được d...",
-      "authorName": "NTTUNG DEV",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "49611ffbc6911667",
-      "title_vi": "TypeScript 7.1 ra mắt Content Mappers hỗ trợ tích hợp trực tiếp các định dạng file ngoài",
-      "title_en": "TypeScript's new Content Mapper API is a big deal",
-      "summary_vi": [
-        "TypeScript 7.1 giới thiệu hệ thống plugin Content Mappers tích hợp trực tiếp vào trình biên dịch tsc và trình soạn thảo.",
-        "Content Mappers sử dụng giao thức JSON-RPC qua stdio để giao tiếp với các tiến trình bên ngoài, hỗ trợ trả về module TypeScript ảo, chẩn đoán lỗi và ánh xạ phạm vi.",
-        "Lập trình viên có thể sử dụng các mapper cho file SQL, CSS Modules hoặc GraphQL để nhận kiểu dữ liệu chính xác mà không cần chạy công cụ sinh mã nền."
-      ],
-      "summary_en": [
-        "TypeScript 7.1 introduces Content Mappers as a first-party plugin system built directly into the compiler and editor.",
-        "Content Mappers communicate with external executables via JSON-RPC over stdio to return virtual TypeScript modules, diagnostics, and span mappings.",
-        "Developers can use mappers for formats like SQL, CSS Modules, or GraphQL to get native type checking without background codegen watchers."
-      ],
-      "originalTitle": "TypeScript's new Content Mapper API is a big deal",
-      "url": "https://colinhacks.com/essays/typescript-content-mappers",
-      "sourceName": "Hacker News",
-      "sourceOrigin": "global",
-      "category": "Software Engineering",
-      "tags": [
-        "TypeScript",
-        "Vue",
-        "Postgres",
-        "GraphQL"
-      ],
-      "hotScore": 79,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-20T07:48:49.000Z",
-      "contentSnippet": "",
-      "authorName": "colinmcd",
-      "upvotes": 188,
-      "commentsCount": 39
-    },
-    {
-      "id": "3bfdc5aed448df23",
-      "title_vi": "Postman Bài học 53: Xây dựng Mock Server nâng cao trong Postman",
-      "title_en": "Postman Lesson 53: Advanced Mock Server in Postman",
-      "summary_vi": [
-        "Postman v12 cung cấp hệ sinh thái giả lập API nâng cao gồm Matching Algorithm, Dynamic Responses và Code-based Mock để hỗ trợ lập trình viên kiểm thử hệ thống.",
-        "Postman áp dụng chính sách cập nhật từ tháng 3/2026 trong đó Mock Server không còn tính phí theo lưu lượng tiêu thụ và mọi gói cước đều được sử dụng không giới hạn.",
-        "Nhóm phát triển phần mềm cần phân biệt Collection-based Mock Server và Code-based Mock để áp dụng đúng thuật toán chấm điểm và cơ chế trạng thái cho từng bài toán."
-      ],
-      "summary_en": [
-        "Postman v12 provides an advanced API simulation ecosystem including Matching Algorithm, Dynamic Responses, and Code-based Mock to support developers in system testing.",
-        "Postman implements an updated pricing policy from March 2026 where Mock Servers are no longer billed by usage volume and all plans get unlimited usage.",
-        "Software development teams need to distinguish between Collection-based Mock Server and Code-based Mock to apply appropriate scoring algorithms and state mechanisms."
-      ],
-      "originalTitle": "Postman Bài học 53: Xây dựng Mock Server nâng cao trong Postman (Matching Algorithm, Dynamic Responses, pm.mock, pm.state và Simulations)",
-      "url": "https://viblo.asia/p/postman-bai-hoc-53-xay-dung-mock-server-nang-cao-trong-postman-matching-algorithm-dynamic-responses-pmmock-pmstate-va-simulations-OXLA0GxwJGr",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Postman",
-        "API",
-        "Mock Server"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-20T07:45:54.000Z",
-      "contentSnippet": "Trong quy trình phát triển API-First, việc thiết kế hợp đồng OpenAPI (Bài 51) và xuất bản tài liệu (Bài 52) chỉ thực sự giải phóng năng suất khi Front...",
-      "authorName": "Nguyễn Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "e42428f2c25f8869",
-      "title_vi": "Postman Bài học 52: Viết, tùy biến giao diện, gắn Custom Domain và xuất bản tài liệu API chuyên nghiệp",
-      "title_en": "Postman Lesson 52: Writing, Customizing UI, Attaching Custom Domain and Publishing Professional API Documentation",
-      "summary_vi": [
-        "Postman hỗ trợ người dùng tự động sinh tài liệu API cơ bản từ các Collection đã tạo bao gồm phương thức, URL và tham số.",
-        "Postman giới hạn tổng dung lượng ảnh tải lên ở mức 20 MB đối với tài khoản Free và 100 MB cho tài khoản thuộc team trả phí.",
-        "Nhóm phát triển phần mềm cần tránh lưu API Key hay mật khẩu thật trong Shared Value của Environment khi xuất bản tài liệu công khai."
-      ],
-      "summary_en": [
-        "Postman automatically generates basic API documentation from created collections including methods, URLs, and parameters.",
-        "Postman limits total uploaded image storage to 20 MB for Free accounts and 100 MB for paid team accounts.",
-        "Development teams must avoid storing real API keys or passwords in environment shared values when publishing public documentation."
-      ],
-      "originalTitle": "Postman Bài học 52: Viết, tùy biến giao diện, gắn Custom Domain và xuất bản tài liệu API chuyên nghiệp (API Documentation) trong Postman",
-      "url": "https://viblo.asia/p/postman-bai-hoc-52-viet-tuy-bien-giao-dien-gan-custom-domain-va-xuat-ban-tai-lieu-api-chuyen-nghiep-api-documentation-trong-postman-kNLr3anoVgA",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Postman",
-        "API",
-        "OpenAPI",
-        "CI/CD"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-20T07:45:39.000Z",
-      "contentSnippet": "Một API dù được thiết kế chuẩn OpenAPI ở Bài 51 và kiểm thử chặt chẽ ở Phần 6–7 vẫn sẽ thất bại nếu người dùng cuối (Frontend, Mobile, đối tác tích hợ...",
-      "authorName": "Nguyễn Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "14f61155584c0f3a",
-      "title_vi": "Postman Bài học 51: Thiết kế API chuẩn API-First với OpenAPI Specification và Spec Hub trong Postman",
-      "title_en": "Postman Lesson 51: API-First Design with OpenAPI Specification and Spec Hub in Postman",
-      "summary_vi": [
-        "Postman v12 chính thức giới thiệu Spec Hub để thay thế công cụ API Builder cũ, trở thành trung tâm thiết kế API theo định hướng API-First.",
-        "Spec Hub hỗ trợ các định dạng OpenAPI từ phiên bản 2.0 đến 3.2, AsyncAPI, Protocol Buffers và RAML 1.0 cho nhiều kiến trúc khác nhau.",
-        "Lập trình viên có thể tận dụng Spec Hub để quản lý đặc tả đa tệp, sử dụng Code Editor tích hợp trợ lực hoặc Visual Editor trực quan."
-      ],
-      "summary_en": [
-        "Postman v12 officially introduces Spec Hub to replace the old API Builder tool, serving as the central hub for API-First design.",
-        "Spec Hub supports OpenAPI versions 2.0 through 3.2, AsyncAPI, Protocol Buffers, and RAML 1.0 for various architecture types.",
-        "Developers can leverage Spec Hub to manage multi-file specifications, utilize the built-in code editor aids, or use the visual editor."
-      ],
-      "originalTitle": "Postman Bài học 51: Thiết kế API chuẩn API-First với OpenAPI Specification và Spec Hub trong Postman",
-      "url": "https://viblo.asia/p/postman-bai-hoc-51-thiet-ke-api-chuan-api-first-voi-openapi-specification-va-spec-hub-trong-postman-pPLkNabeJRZ",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "Software Engineering",
-      "tags": [
-        "Postman",
-        "OpenAPI",
-        "AsyncAPI",
-        "API"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-20T07:45:27.000Z",
-      "contentSnippet": "Chào mừng bạn bước sang Phần 8: Thiết kế API, Tài liệu hóa & Mock Server nâng cao. Trong các dự án phần mềm hiện đại, cách làm truyền thống \"Backend c...",
-      "authorName": "Nguyễn Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "c0923a64340af103",
-      "title_vi": "Tự động hóa kiểm thử API trong CI/CD Pipeline với Postman CLI và các báo cáo JUnit, HTML",
-      "title_en": "Automating API Testing in CI/CD Pipelines with Postman CLI and JUnit/HTML Reports",
-      "summary_vi": [
-        "Postman CLI tự động hóa bộ kiểm thử API trong các hệ thống CI/CD để chặn ngay bản build khi phát hiện lỗi.",
-        "Postman CLI không hỗ trợ các bản phân phối Alpine Linux và yêu cầu sử dụng image nền Debian hoặc Ubuntu trên container.",
-        "Nhóm phát triển cần lưu ý rằng Postman CLI tự động che giấu các biến secret trên terminal nhưng file JSON và YAML xuất ra vẫn có thể chứa thông tin nhạy cảm."
-      ],
-      "summary_en": [
-        "Postman CLI automates API test suites within CI/CD pipelines to immediately block builds when errors occur.",
-        "Postman CLI does not support Alpine Linux distributions and requires Debian or Ubuntu base images on containers.",
-        "Development teams must note that Postman CLI automatically masks secret variables on the terminal, but exported JSON and YAML files may still contain sensitive information."
-      ],
-      "originalTitle": "Postman Bài học 50: Tự động hóa kiểm thử trong CI/CD Pipeline với Postman CLI (GitHub Actions, GitLab CI, Jenkins) và xuất báo cáo JUnit/HTML",
-      "url": "https://viblo.asia/p/postman-bai-hoc-50-tu-dong-hoa-kiem-thu-trong-cicd-pipeline-voi-postman-cli-github-actions-gitlab-ci-jenkins-va-xuat-bao-cao-junithtml-Nj4vgjGKJ6r",
-      "sourceName": "Viblo Tech",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Postman",
-        "CI/CD",
-        "GitHub Actions",
-        "GitLab CI",
-        "Jenkins"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-20T07:45:12.000Z",
-      "contentSnippet": "Khép lại Phần 7: Collection Runner, Automation & CI/CD, chúng ta sẽ đưa bộ kiểm thử API của bạn từ màn hình máy cá nhân và lịch chạy cố định trên Clou...",
-      "authorName": "Nguyễn Huy Hoàng",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "ae02108eb188a15b",
-      "title_vi": "Google ra mắt Gemini Helium nhanh và rẻ hơn cho tác vụ nặng",
-      "title_en": "Google launches Gemini Helium faster and cheaper for heavy tasks",
-      "summary_vi": [
-        "Google vừa chính thức giới thiệu mô hình AI Gemini Helium mới với thiết lập suy nghĩ mặc định nhằm tối ưu hóa các tác vụ nặng cho người dùng.",
-        "Gemini Helium đạt 55 điểm mức xhigh trên Artificial Analysis Intelligence Index v5.1 và dẫn đầu phân khúc AutomationBench v1.5 của Zapier với 52,0%.",
-        "Lập trình viên và doanh nghiệp có thể truy cập Gemini Helium thông qua Gemini API, Google AI Studio, Antigravity và Gemini for business."
-      ],
-      "summary_en": [
-        "Google has officially introduced the new Gemini Helium AI model featuring a default thinking setup to optimize heavy tasks for users.",
-        "Gemini Helium achieved 55 points at the xhigh level on the Artificial Analysis Intelligence Index v5.1 and led Zapier's AutomationBench v1.5 segment with 52.0%.",
-        "Developers and enterprises can access Gemini Helium through Gemini API, Google AI Studio, Antigravity, and Gemini for business."
-      ],
-      "originalTitle": "Google ra mắt Gemini Helium nhanh và rẻ hơn cho tác vụ nặng",
-      "url": "https://thanhnien.vn/google-ra-mat-gemini-helium-nhanh-va-re-hon-cho-tac-vu-nang-18526122012081898.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Google",
-        "Gemini",
-        "Gemini Helium",
-        "Zapier",
-        "Artificial Analysis"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T07:20:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/20/gemini-helium-1797743467869872351990-0-88-632-1099-crop-1797743482937392910335.jpg",
-      "contentSnippet": "Bản nâng cấp từ Gemini Hydrogen hạ độ trễ, giảm chi phí và đạt kết quả ngang hoặc vượt thế hệ trước trên các bài kiểm tra chuẩn.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9ce683aceb3ae68f",
-      "title_vi": "Có cần lo ChatGPT đoán được mật khẩu iPhone của người dùng?",
-      "title_en": "Do we need to worry about ChatGPT guessing user iPhone passwords?",
-      "summary_vi": [
-        "OpenAI ra mắt mô hình GPT-6.3 Astra với khả năng phân tích video và âm thanh cải tiến để nhận diện những chuyển động nhỏ.",
-        "GPT-6.3 Astra bị đồn đoán có thể đọc khẩu hình, suy đoán mật khẩu iPhone qua chuyển động ngón tay và khôi phục 4 tài liệu bị cắt vụn trong 20 phút.",
-        "Người dùng chưa cần quá lo lắng vì Face ID hoặc Touch ID giảm tần suất nhập mật mã và iPhone tự khóa máy sau 9 lần nhập sai."
-      ],
-      "summary_en": [
-        "OpenAI launched the GPT-6.3 Astra model with improved video and audio analysis capabilities to recognize small movements.",
-        "GPT-6.3 Astra was rumored to read lips, guess iPhone passwords through finger movements, and successfully restore 4 shredded documents in 20 minutes.",
-        "Users do not need to worry too much because Face ID or Touch ID reduces passcode entry frequency and iPhones lock themselves after 9 incorrect password attempts."
-      ],
-      "originalTitle": "Có cần lo ChatGPT đoán được mật khẩu iPhone của người dùng?",
-      "url": "https://znews.vn/su-that-ve-kha-nang-doan-mat-khau-cua-gpt-63-astra-post1704199.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "GPT",
-        "Apple",
-        "iPhone"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T07:07:56.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_18/GPT.jpeg",
-      "contentSnippet": "Mô hình AI mới nhất của OpenAI có thể suy luận thông tin nhạy cảm từ những đoạn video thông thường, làm gia tăng lo ngại về quyền riêng tư.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "854dc390954cae3f",
-      "title_vi": "Nhân sự công nghệ chật vật mưu sinh sau mất việc",
-      "title_en": "Tech workers struggle to make a living after being laid off",
-      "summary_vi": [
-        "Oracle và nhiều hãng công nghệ lớn như Amazon, Meta, Uber đồng loạt sa thải nhân sự để dồn tiền đầu tư vào trí tuệ nhân tạo AI và xây dựng trung tâm dữ liệu.",
-        "Báo cáo tài chính thường niên của Oracle cho biết hãng đã sa thải khoảng 21.000 nhân viên trong năm qua, trong khi khảo sát của Tech Equity cho thấy thời gian thất nghiệp trung bình kéo dài khoảng 5,5 tháng.",
-        "Nhiều nhân sự công nghệ mất việc phải chật vật co kéo tiền tiết kiệm, mở startup, làm thêm việc thời vụ hoặc tự tu sửa nhà cửa để cắt giảm chi phí sinh hoạt."
-      ],
-      "summary_en": [
-        "Oracle and major tech giants such as Amazon, Meta, and Uber have laid off employees to reallocate funds toward artificial intelligence and data center construction.",
-        "Oracle's annual financial report stated that the company laid off about 21,000 employees over the past year, while a Tech Equity survey showed that average unemployment lasted about 5.5 months.",
-        "Many laid-off tech workers are struggling to stretch their savings, launch startups, take on seasonal jobs, or renovate homes to cut down on living expenses."
-      ],
-      "originalTitle": "Nhân sự công nghệ chật vật mưu sinh sau mất việc",
-      "url": "https://vnexpress.net/nhan-su-cong-nghe-chat-vat-muu-sinh-sau-mat-viec-5157718.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "Oracle",
-        "Amazon",
-        "Meta",
-        "Claude",
-        "Google"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-20T07:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/20/softwaredeveloper1177581590777-9653-6272-1797734841.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=V0A0RAYsmL1UWL7CA5KtlQ",
-      "contentSnippet": "Làn sóng sa thải buộc nhiều nhân viên công nghệ lựa chọn hướng đi khác, như mở startup hoặc theo đuổi đam mê riêng, nhưng con đường không dễ dàng.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "0976d85c0775f15f",
-      "title_vi": "Microsoft xác nhận thay đổi lớn trên Windows 11 27H2",
-      "title_en": "Microsoft confirms major changes on Windows 11 27H2",
-      "summary_vi": [
-        "Microsoft công bố kế hoạch hạn chế chữ ký xác thực đối với trình điều khiển trên thiết bị Windows bán lẻ nhằm siết chặt bảo mật.",
-        "Microsoft quy định từ nửa cuối năm 2027 mọi driver mới cho thiết bị Windows bán lẻ phải qua kiểm thử phần cứng và nhận chứng nhận chính thức.",
-        "Microsoft cho biết các driver đã ký và cài đặt trước đó trên thiết bị Windows vẫn tiếp tục hoạt động bình thường và không bị thu hồi."
-      ],
-      "summary_en": [
-        "Microsoft announced plans to restrict attestation signing for drivers on retail Windows devices to tighten security.",
-        "Microsoft mandates that starting in the second half of 2027, all new drivers for retail Windows devices must pass hardware testing and official certification.",
-        "Microsoft stated that previously signed and installed drivers on Windows devices will continue to function normally without being revoked."
-      ],
-      "originalTitle": "Microsoft xác nhận thay đổi lớn trên Windows 11 27H2",
-      "url": "https://thanhnien.vn/microsoft-xac-nhan-thay-doi-lon-tren-windows-11-27h2-185261220123827154.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Mobile & Web",
-      "tags": [
-        "Microsoft",
-        "Windows 11",
-        "Intel"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T06:54:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/20/windows-17977451368741380105068-0-62-720-1214-crop-179774516025566374967.jpg",
-      "contentSnippet": "Microsoft cho biết hãng sẽ hạn chế chữ ký xác thực để siết bảo mật trình điều khiển trên Windows 11 27H2.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3cda7cef9fecb098",
-      "title_vi": "Công an cảnh báo hành vi quen thuộc khi kinh doanh online",
-      "title_en": "Police warn about familiar behaviors in online business",
-      "summary_vi": [
-        "Công an tỉnh Lâm Đồng cảnh báo những rủi ro pháp lý liên quan đến hoạt động mua bán trái phép dữ liệu khách hàng và cho thuê tài khoản ngân hàng trong kinh doanh online.",
-        "Cơ quan Công an tỉnh Lâm Đồng từng khởi tố bị can dưới 18 tuổi xâm nhập Hệ thống thông tin tiêm chủng quốc gia, thu thập và mua bán khoảng 20 triệu dữ liệu cá nhân thu lợi hơn 100 triệu đồng vào tháng 6.",
-        "Tổ chức mua bán trái phép dữ liệu cá nhân có thể đối mặt mức phạt từ 2 đến 10 lần khoản thu hoặc tới 3 tỷ đồng theo các quy định pháp luật mới."
-      ],
-      "summary_en": [
-        "Lam Dong Provincial Police warn of legal risks related to illegal customer data trading and bank account leasing in online business.",
-        "Lam Dong Provincial Police prosecuted a suspect under 18 for illegally accessing the National Immunization Information System, trading about 20 million personal records and profiting over 100 million VND in June.",
-        "Organizations trading personal data illegally can face fines from 2 to 10 times the profit or up to 3 billion VND according to new legal regulations."
-      ],
-      "originalTitle": "Công an cảnh báo hành vi quen thuộc khi kinh doanh online",
-      "url": "https://znews.vn/cong-an-canh-bao-hanh-vi-quen-thuoc-khi-kinh-doanh-online-post1704395.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "VNeID",
-        "Bộ Công an"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T04:46:33.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/vpcvodbp/2025_01_31/minhkhanh_znews.jpg",
-      "contentSnippet": "Một số hoạt động tưởng chừng bình thường trong quá trình tìm kiếm khách hàng, quảng cáo và bán hàng trực tuyến có thể khiến người thực hiện đối mặt với rủi ro pháp lý.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "33381f14fd205261",
-      "title_vi": "AI tìm ra thuật toán có tiềm năng phá mã Bitcoin",
-      "title_en": "AI finds algorithm with potential to break Bitcoin encryption",
-      "summary_vi": [
-        "Kaiyi Zhang sử dụng mô hình GPT-6.3 Astra của OpenAI để tạo ra thuật toán có khả năng bẻ khóa mật mã đường cong elliptic mà không cần máy tính lượng tử.",
-        "Zhang chỉ tốn vỏn vẹn 10 tiếng và chi phí chưa đến 1.000 USD để Astra tự nghĩ ra thuật toán hoàn toàn mới cho bài đại số cốt lõi đứng sau ECC.",
-        "Giới chuyên gia mật mã học cảnh báo các hệ thống dùng chuẩn mã hóa phổ biến ECC P-256 có thể bị đe dọa nếu thuật toán tiếp tục được cải tiến."
-      ],
-      "summary_en": [
-        "Kaiyi Zhang used OpenAI model GPT-6.3 Astra to create an algorithm capable of cracking elliptic curve cryptography without requiring a quantum computer.",
-        "Zhang spent only 10 hours and less than 1,000 USD for Astra to independently devise a completely new algorithm for the core algebraic problem behind ECC.",
-        "Cryptographic experts warned that systems using the popular ECC P-256 encryption standard could be threatened if the algorithm is further improved."
-      ],
-      "originalTitle": "AI tìm ra thuật toán có tiềm năng phá mã Bitcoin",
-      "url": "https://vnexpress.net/ai-tim-ra-thuat-toan-co-tiem-nang-pha-ma-bitcoin-5158005.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "OpenAI",
-        "Bitcoin",
-        "GPT-6.3 Astra"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 4,
-      "publishedAt": "2026-12-20T04:00:00.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/19/IMG-20261030-110638-4698-1797679988.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=RWyDW7UKIz_BAGADacl3lQ",
-      "contentSnippet": "Một nhà nghiên cứu Trung Quốc dùng mô hình GPT-6.3 Astra của OpenAI để tạo ra thuật toán có thể bẻ khóa mật mã bảo vệ nhiều hệ thống Intenet và Bitcoin mà không cần máy tính lượng tử.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "1b3e26620ceb20e9",
-      "title_vi": "Microsoft sửa lỗi Microsoft Defender trên máy tính Windows cũ",
-      "title_en": "Microsoft fixes Microsoft Defender bug on older Windows PCs",
-      "summary_vi": [
-        "Microsoft đã phát hành bản cập nhật lõi Defender 1.1.26110.10 để khắc phục sự cố khiến phần mềm diệt virus bị sập trên các máy tính Windows 10 sử dụng chip cũ.",
-        "Người dùng báo cáo lỗi STATUS_ILLEGAL_INSTRUCTION xuất hiện trên các dòng CPU như Intel Core 2 Duo E8400, E8500 và Pentium E5700 sau khi cài đặt các bản cập nhật KB5134642 và KB4052623.",
-        "Người dùng Windows 10 đang sử dụng phần cứng cũ cần kiểm tra và cập nhật lên phiên bản lõi Defender mới nhất để khôi phục khả năng bảo vệ thời gian thực cho hệ thống."
-      ],
-      "summary_en": [
-        "Microsoft has released the Defender engine update 1.1.26110.10 to resolve a crash issue affecting antivirus protection on older Windows 10 PCs using legacy processors.",
-        "Users reported the STATUS_ILLEGAL_INSTRUCTION error on CPUs such as Intel Core 2 Duo E8400, E8500, and Pentium E5700 following the installation of updates KB5134642 and KB4052623.",
-        "Windows 10 users running older hardware should verify and update to the latest Defender engine version to restore real-time protection for their systems."
-      ],
-      "originalTitle": "Microsoft sửa lỗi máy tính Windows cũ không được bảo vệ trước virus",
-      "url": "https://thanhnien.vn/microsoft-sua-loi-may-tinh-windows-cu-khong-duoc-bao-ve-truoc-virus-185261219104724382.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Microsoft",
-        "Windows 10",
-        "Microsoft Defender",
-        "Intel"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T03:43:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/19/how-to-try-out-windows-new-blue-screen-of-deatheszc1024-1744942665347-1744942666223450945802-0-56-576-978-crop-17976534417261778373971.jpg",
-      "contentSnippet": "Bản cập nhật mới đã xử lý sự cố tương thích khiến nhiều máy tính Windows 10 dùng chip cũ không được bảo vệ trước các loại virus mới.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "3e4532eceff69c8e",
-      "title_vi": "Thêm một khoản chi phí sinh hoạt tại TP.HCM sắp được số hóa",
-      "title_en": "Another living expense in Ho Chi Minh City is about to be digitalized",
-      "summary_vi": [
-        "UBND TP.HCM chấp thuận chủ trương tiếp nhận tài trợ từ VNPT TP.HCM để xây dựng và triển khai phần mềm quản lý và thu tiền dịch vụ rác thải sinh hoạt trên toàn địa bàn thành phố.",
-        "Phần mềm này sẽ vận hành tại Trung tâm Dữ liệu TP.HCM, kết nối với kho dữ liệu dùng chung và cho phép sử dụng phiếu thu điện tử từ ngày 1/1/2027.",
-        "VNPT TP.HCM tài trợ phần mềm cùng các dịch vụ kỹ thuật liên quan mà không thu phí bản quyền, vận hành, bảo trì, bảo dưỡng hay yêu cầu bồi hoàn."
-      ],
-      "summary_en": [
-        "The Ho Chi Minh City People's Committee approved the sponsorship from VNPT HCMC to build and deploy a software system managing and collecting household waste service fees across the city.",
-        "The software will operate at the Ho Chi Minh City Data Center, connect to the city's shared data warehouse, and allow the use of electronic collection receipts starting January 1, 2027.",
-        "VNPT HCMC sponsors the software and related technical services without charging licensing, operation, maintenance, or backup fees, and without requiring reimbursement."
-      ],
-      "originalTitle": "Thêm một khoản chi phí sinh hoạt tại TP.HCM sắp được số hóa",
-      "url": "https://znews.vn/them-mot-khoan-chi-phi-sinh-hoat-tai-tphcm-sap-duoc-so-hoa-post1704505.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "VNPT TP.HCM",
-        "TP.HCM",
-        "Trung tâm Dữ liệu TP.HCM"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-20T02:38:07.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/aobohun/2021_01_15/thu_gom_rac_zing_13_1_1.jpg",
-      "contentSnippet": "TP.HCM đang chuẩn bị triển khai một hệ thống phần mềm dùng chung trên toàn địa bàn, hướng tới thay đổi cách người dân thực hiện một giao dịch quen thuộc trong đời sống.",
-      "authorName": "Zing News Công nghệ",
       "upvotes": 0,
       "commentsCount": 0
     }
