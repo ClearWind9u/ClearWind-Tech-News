@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { SchemaType, type ObjectSchema } from '@google/generative-ai';
 import { CANONICAL_CATEGORIES } from '../types/news';
 import { findUngroundedNumbers } from '../lib/grounding';
 import { hasMetaOpening, isTemplateSummary } from '../lib/summary_quality';
@@ -33,18 +32,18 @@ export type GeminiResult = GeminiSummary | { isITRelated: false; skipReason: Ski
  * required, lite models answered `true` and left out `summary_vi` ("invalid shape at summary_vi: Required").
  * For a skipped article the model fills the other fields with empty values.
  */
-export const GEMINI_RESPONSE_SCHEMA: ObjectSchema = {
-  type: SchemaType.OBJECT,
+export const GEMINI_RESPONSE_SCHEMA = {
+  type: 'OBJECT',
   properties: {
-    isITRelated: { type: SchemaType.BOOLEAN },
-    skipReason: { type: SchemaType.STRING, format: 'enum', enum: ['none', 'not_it', 'too_thin'] },
-    title_vi: { type: SchemaType.STRING },
-    title_en: { type: SchemaType.STRING },
-    summary_vi: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-    summary_en: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-    category: { type: SchemaType.STRING, format: 'enum', enum: [...CANONICAL_CATEGORIES, 'none'] },
-    tags: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-    readTimeMinutes: { type: SchemaType.INTEGER },
+    isITRelated: { type: 'BOOLEAN' },
+    skipReason: { type: 'STRING', format: 'enum', enum: ['none', 'not_it', 'too_thin'] },
+    title_vi: { type: 'STRING' },
+    title_en: { type: 'STRING' },
+    summary_vi: { type: 'ARRAY', items: { type: 'STRING' } },
+    summary_en: { type: 'ARRAY', items: { type: 'STRING' } },
+    category: { type: 'STRING', format: 'enum', enum: [...CANONICAL_CATEGORIES, 'none'] },
+    tags: { type: 'ARRAY', items: { type: 'STRING' } },
+    readTimeMinutes: { type: 'INTEGER' },
   },
   required: ['isITRelated', 'skipReason', 'title_vi', 'title_en', 'summary_vi', 'summary_en', 'category', 'tags', 'readTimeMinutes'],
 };

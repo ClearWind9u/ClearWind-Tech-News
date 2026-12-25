@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { callGeminiWithFallback, GeminiUnavailableError } from './gemini_client';
 import { ModelPool, type GeminiModelSpec } from './gemini_models';
 
-type Behavior = 'ok' | '503' | '404' | 'daily429' | 'badkey' | 'hang' | 'badshape';
+type Behavior = 'ok' | '503' | '404' | 'daily429' | 'badkey' | 'hang' | 'badshape' | 'blocked';
 
 const source = 'Rust 1.90 adds a new borrow checker. The release lands on 18 September with 40% faster builds.';
 const valid = {
@@ -37,12 +37,15 @@ let server: http.Server;
 let baseUrl: string;
 let behaviors: Record<string, Behavior>;
 let calls: string[];
+let lastBody: string;
 let closedWhileHanging: number;
 
 beforeAll(async () => {
   server = http.createServer((req, res) => {
     const model = /models\/([^:/]+):generateContent/.exec(req.url ?? '')?.[1] ?? '?';
     calls.push(model);
+    lastBody = '';
+    req.on('data', (chunk) => (lastBody += chunk));
     const behavior = behaviors[model] ?? 'ok';
     if (behavior === 'hang') {
       req.on('close', () => {
@@ -58,6 +61,7 @@ beforeAll(async () => {
     if (behavior === '404') return reply(404, { error: { code: 404, status: 'NOT_FOUND', message: `This model models/${model} is no longer available to new users.` } });
     if (behavior === 'daily429') return reply(429, { error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier' } });
     if (behavior === 'badkey') return reply(400, { error: { code: 400, status: 'INVALID_ARGUMENT', message: 'API key not valid. Please pass a valid API key.' } });
+    if (behavior === 'blocked') return reply(200, { promptFeedback: { blockReason: 'SAFETY' } });
     if (behavior === 'badshape') return reply(200, geminiBody({ ...valid, summary_vi: undefined }));
     return reply(200, geminiBody(valid));
   });
@@ -76,22 +80,36 @@ beforeEach(() => {
   closedWhileHanging = 0;
 });
 
+const prompt = { system: 'rules', user: 'article' };
 const noSleep = async () => undefined;
 const opts = (pool: ModelPool, extra = {}) => ({ pool, baseUrl, timeoutMs: 400, sleep: noSleep, ...extra });
 
 describe('callGeminiWithFallback against a fake Gemini server', () => {
   test('returns the first model that answers', async () => {
     const pool = new ModelPool(specs);
-    const attempt = await callGeminiWithFallback('k', 'p', source, opts(pool));
+    const attempt = await callGeminiWithFallback('k', prompt, source, opts(pool));
     expect(attempt.model).toBe('m1');
     expect(attempt.result).toMatchObject({ isITRelated: true });
     expect(calls).toEqual(['m1']);
   });
 
+  test('sends our rules as the system instruction, the article as user text, and no ignored parameters', async () => {
+    await callGeminiWithFallback('k', prompt, source, opts(new ModelPool(specs)));
+    const body = JSON.parse(lastBody);
+    expect(body.systemInstruction.parts).toEqual([{ text: 'rules' }]);
+    expect(body.contents).toEqual([{ role: 'user', parts: [{ text: 'article' }] }]);
+    expect(Object.keys(body.generationConfig).sort()).toEqual(['responseMimeType', 'responseSchema']);
+  });
+
+  test('an empty (blocked) answer moves on to the next model', async () => {
+    behaviors = { m1: 'blocked' };
+    expect((await callGeminiWithFallback('k', prompt, source, opts(new ModelPool(specs)))).model).toBe('m2');
+  });
+
   test('503 on the first model moves on to the next and rests the first', async () => {
     behaviors = { m1: '503' };
     const pool = new ModelPool(specs);
-    const attempt = await callGeminiWithFallback('k', 'p', source, opts(pool));
+    const attempt = await callGeminiWithFallback('k', prompt, source, opts(pool));
     expect(attempt.model).toBe('m2');
     expect(pool.usable().map((m) => m.id)).toEqual(['m2', 'm3']); // m1 is cooling down
   });
@@ -100,7 +118,7 @@ describe('callGeminiWithFallback against a fake Gemini server', () => {
     behaviors = { m1: 'hang' };
     const pool = new ModelPool(specs);
     const started = Date.now();
-    const attempt = await callGeminiWithFallback('k', 'p', source, opts(pool));
+    const attempt = await callGeminiWithFallback('k', prompt, source, opts(pool));
     expect(attempt.model).toBe('m2');
     expect(Date.now() - started).toBeLessThan(3000);
     await new Promise((resolve) => setTimeout(resolve, 100));
@@ -110,18 +128,18 @@ describe('callGeminiWithFallback against a fake Gemini server', () => {
   test('a retired model (404) and an exhausted model (daily 429) are dropped for the run', async () => {
     behaviors = { m1: '404', m2: 'daily429' };
     const pool = new ModelPool(specs);
-    const attempt = await callGeminiWithFallback('k', 'p', source, opts(pool));
+    const attempt = await callGeminiWithFallback('k', prompt, source, opts(pool));
     expect(attempt.model).toBe('m3');
     expect(pool.usable().map((m) => m.id)).toEqual(['m3']);
     calls = [];
-    await callGeminiWithFallback('k', 'p', source, opts(pool));
+    await callGeminiWithFallback('k', prompt, source, opts(pool));
     expect(calls).toEqual(['m3']); // the dead models are not tried again
   });
 
   test('when every model is overloaded it reports a transient failure, not a bad article', async () => {
     behaviors = { m1: '503', m2: '503', m3: '503' };
     const pool = new ModelPool(specs);
-    await expect(callGeminiWithFallback('k', 'p', source, opts(pool))).rejects.toMatchObject({
+    await expect(callGeminiWithFallback('k', prompt, source, opts(pool))).rejects.toMatchObject({
       name: 'GeminiUnavailableError',
       transient: true,
     });
@@ -130,7 +148,7 @@ describe('callGeminiWithFallback against a fake Gemini server', () => {
   test('answers that fail validation on every model are a permanent failure', async () => {
     behaviors = { m1: 'badshape', m2: 'badshape', m3: 'badshape' };
     const pool = new ModelPool(specs);
-    const error = await callGeminiWithFallback('k', 'p', source, opts(pool)).catch((e: unknown) => e);
+    const error = await callGeminiWithFallback('k', prompt, source, opts(pool)).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(GeminiUnavailableError);
     expect((error as GeminiUnavailableError).transient).toBe(false);
   });
@@ -140,7 +158,7 @@ describe('callGeminiWithFallback against a fake Gemini server', () => {
     const pool = new ModelPool(specs);
     const started = Date.now();
     await expect(
-      callGeminiWithFallback('k', 'p', source, opts(pool, { timeoutMs: 300, itemDeadlineMs: 500 }))
+      callGeminiWithFallback('k', prompt, source, opts(pool, { timeoutMs: 300, itemDeadlineMs: 500 }))
     ).rejects.toBeInstanceOf(GeminiUnavailableError);
     expect(Date.now() - started).toBeLessThan(2500);
   });
@@ -150,7 +168,7 @@ describe('outage reporting', () => {
   test('a rejected API key is fatal and stops after the first call', async () => {
     behaviors = { m1: 'badkey', m2: 'badkey', m3: 'badkey' };
     const pool = new ModelPool(specs);
-    const error = (await callGeminiWithFallback('k', 'p', source, opts(pool)).catch((e: unknown) => e)) as GeminiUnavailableError;
+    const error = (await callGeminiWithFallback('k', prompt, source, opts(pool)).catch((e: unknown) => e)) as GeminiUnavailableError;
     expect(error).toMatchObject({ transient: true, fatal: true });
     expect(calls).toEqual(['m1']);
   });
@@ -158,7 +176,7 @@ describe('outage reporting', () => {
   test('all models resting is a transient outage that attempts nothing', async () => {
     const pool = new ModelPool(specs);
     for (const m of specs) pool.recordFailure(m.id, 'overloaded');
-    const error = (await callGeminiWithFallback('k', 'p', source, opts(pool, { itemDeadlineMs: 50 })).catch((e: unknown) => e)) as GeminiUnavailableError;
+    const error = (await callGeminiWithFallback('k', prompt, source, opts(pool, { itemDeadlineMs: 50 })).catch((e: unknown) => e)) as GeminiUnavailableError;
     expect(error).toMatchObject({ transient: true, fatal: false });
     expect(calls).toEqual([]);
   });
@@ -173,13 +191,13 @@ describe('reserve fallback', () => {
 
   test('when both workhorses are overloaded the reserve answers instead of the crawl giving up', async () => {
     behaviors = { m1: '503', m2: '503' };
-    const attempt = await callGeminiWithFallback('k', 'p', source, opts(new ModelPool(mixed)));
+    const attempt = await callGeminiWithFallback('k', prompt, source, opts(new ModelPool(mixed)));
     expect(attempt.model).toBe('r1');
     expect(calls).toEqual(['m1', 'm2', 'r1']);
   });
 
   test('the reserve is not touched while a workhorse answers', async () => {
-    await callGeminiWithFallback('k', 'p', source, opts(new ModelPool(mixed)));
+    await callGeminiWithFallback('k', prompt, source, opts(new ModelPool(mixed)));
     expect(calls).toEqual(['m1']);
   });
 });

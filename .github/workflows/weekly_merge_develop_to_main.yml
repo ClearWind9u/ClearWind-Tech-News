@@ -30,7 +30,11 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Setup Node.js & Verify Build on develop
+      # Before installing: with main checked out, `npm ci` installs main's packages and the develop build fails.
+      - name: Check out develop
+        run: git checkout -B develop origin/develop
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -40,10 +44,7 @@ jobs:
         run: npm ci
 
       - name: Verify Production Build on develop
-        run: |
-          echo "Ensuring develop branch is checked out for verification..."
-          git checkout -B develop origin/develop
-          npm run build
+        run: npm run build
 
       - name: Merge develop into main & Push
         run: |

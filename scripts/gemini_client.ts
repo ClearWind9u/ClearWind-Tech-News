@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { z } from 'zod';
 import {
   classifyGeminiError,
   parseExtraModels,
@@ -13,9 +13,8 @@ import {
 import { GEMINI_RESPONSE_SCHEMA, parseGeminiResponse, type GeminiResult } from './gemini_response';
 
 /**
- * One request. The timeout is the SDK's own, which aborts the HTTP request. Racing a timer against the
- * request instead (as before) gave up on the answer but left the socket open: a local test showed the
- * connection still alive seconds later, and the Actions run #362 sat 10 minutes after "Pipeline Done".
+ * One request. The timeout must abort the HTTP request itself: racing a timer against it left the socket open,
+ * and the Actions run #362 sat 10 minutes after "Pipeline Done".
  */
 const REQUEST_TIMEOUT_MS = 30_000;
 /** All models failed for capacity reasons: wait for the first one to recover only if that is quick. */
@@ -23,6 +22,52 @@ const MAX_RECOVERY_WAIT_MS = 25_000;
 /** Give up on one article after this long, so a bad stretch of API weather cannot eat the run budget. */
 const ITEM_DEADLINE_MS = 90_000;
 const MAX_PASSES = 2;
+
+/** `system` holds our rules; `user` holds the untrusted article, so text inside it cannot pose as instructions. */
+export interface GeminiPrompt {
+  system: string;
+  user: string;
+}
+
+const GenerateContentResponseSchema = z.object({
+  candidates: z
+    .array(
+      z.object({
+        content: z.object({ parts: z.array(z.object({ text: z.string().optional(), thought: z.boolean().optional() })).optional() }).optional(),
+        finishReason: z.string().optional(),
+      })
+    )
+    .optional(),
+  promptFeedback: z.object({ blockReason: z.string().optional() }).optional(),
+});
+
+/**
+ * One generateContent call over REST (https://ai.google.dev/api/generate-content). The old SDK
+ * (@google/generative-ai) is no longer maintained, and its successor brings retries and auth code we do not use.
+ * No temperature: Gemini 3.6 and newer ignore it. Errors read "[status STATUS] message" for classifyGeminiError.
+ */
+async function generateContent(apiKey: string, model: string, prompt: GeminiPrompt, baseUrl: string, timeoutMs: number): Promise<string> {
+  const response = await fetch(`${baseUrl}/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: prompt.system }] },
+      contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: GEMINI_RESPONSE_SCHEMA },
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) {
+    // Quota errors name the exhausted limit (per day or per minute) only in `details`.
+    const body = (await response.text()).replace(/\s+/g, ' ');
+    throw new Error(`[${response.status} ${response.statusText}] ${body.slice(0, 2000)}`);
+  }
+  const body = GenerateContentResponseSchema.parse(await response.json());
+  const candidate = body.candidates?.[0];
+  const text = (candidate?.content?.parts ?? []).filter((part) => !part.thought).map((part) => part.text ?? '').join('');
+  if (!text) throw new Error(`empty answer (${body.promptFeedback?.blockReason ?? candidate?.finishReason ?? 'no candidate'})`);
+  return text;
+}
 
 export interface GeminiAttempt {
   result: GeminiResult;
@@ -87,7 +132,7 @@ export function getModelPool(apiKey: string): Promise<ModelPool> {
  */
 export async function callGeminiWithFallback(
   apiKey: string,
-  prompt: string,
+  prompt: GeminiPrompt,
   sourceText: string,
   options: GeminiCallOptions = {}
 ): Promise<GeminiAttempt> {
@@ -95,8 +140,7 @@ export async function callGeminiWithFallback(
   const sleep = options.sleep ?? defaultSleep;
   const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
   const deadline = Date.now() + (options.itemDeadlineMs ?? ITEM_DEADLINE_MS);
-  const genAI = new GoogleGenerativeAI(apiKey);
-  const requestOptions = { timeout: timeoutMs, baseUrl: options.baseUrl ?? GEMINI_BASE_URL };
+  const baseUrl = options.baseUrl ?? GEMINI_BASE_URL;
 
   const errors: string[] = [];
   const kinds: FailureKind[] = [];
@@ -109,15 +153,7 @@ export async function callGeminiWithFallback(
       if (wait > 0) await sleep(wait);
 
       try {
-        const model = genAI.getGenerativeModel(
-          {
-            model: spec.id,
-            generationConfig: { responseMimeType: 'application/json', responseSchema: GEMINI_RESPONSE_SCHEMA, temperature: 0.1 },
-          },
-          requestOptions
-        );
-        const response = await model.generateContent(prompt);
-        const result = parseGeminiResponse(response.response.text(), sourceText);
+        const result = parseGeminiResponse(await generateContent(apiKey, spec.id, prompt, baseUrl, timeoutMs), sourceText);
         pool.recordSuccess(spec.id);
         return { result, model: spec.id };
       } catch (err) {
@@ -125,7 +161,7 @@ export async function callGeminiWithFallback(
         const kind = classifyGeminiError(message);
         pool.recordFailure(spec.id, kind);
         kinds.push(kind);
-        errors.push(`${spec.id}: ${message}`);
+        errors.push(`${spec.id}: ${message.slice(0, 200)}`);
       }
     }
 

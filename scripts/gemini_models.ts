@@ -31,13 +31,15 @@ const NOT_TEXT_MODEL = /(?:tts|live|image|audio|embedding|transcribe|translate|r
  * 0/0 (no free quota) and Genie 4 / Omni are not text models, so they are not listed; to use Neon/Carbon/Argon on
  * a paid plan set GEMINI_EXTRA_MODELS (see parseExtraModels) instead of editing this table.
  * Removed: gemini-2.5-flash and gemini-2.5-flash-lite (404 for this project, Actions run #362).
- * gemini-3.5-flash is not on the dashboard but answered in run #362, so it stays as a reserve.
+ * gemini-3.5-flash and gemini-3.7-flash are left out: Google routes them to newer models (deprecations page, 2026-12-25).
+ * gemini-helium is free and meant for high-volume work (models page, 2026-12-25), but its quota is not in the docs, so
+ * it starts with the reserve limits. Raise them once the dashboard shows the real ones.
  */
 export const GEMINI_MODEL_SPECS: readonly GeminiModelSpec[] = [
   { id: 'gemini-3.5-flash-lite', rpm: 15, rpd: 500 },
   { id: 'gemini-3.1-flash-lite', rpm: 15, rpd: 500 },
+  { id: 'gemini-helium', rpm: 5, rpd: 20 },
   { id: 'gemini-4-hydrogen', rpm: 5, rpd: 20, match: new RegExp(`^gemini-4-hydrogen(?!.*${NOT_TEXT_MODEL.source})`) },
-  { id: 'gemini-3.5-flash', rpm: 5, rpd: 20 },
   { id: 'gemini-3.8-flash', rpm: 5, rpd: 20 },
   { id: 'gemini-3.6-flash', rpm: 5, rpd: 20 },
   { id: 'gemini-3-flash', rpm: 5, rpd: 20 },
@@ -98,7 +100,7 @@ export function isTransient(kind: FailureKind): boolean {
   return kind !== 'other';
 }
 
-/** Reads the SDK error text: per-day quota and unknown models end a model for the run; per-minute limits only pause it. */
+/** Reads the API error text: per-day quota and unknown models end a model for the run; per-minute limits only pause it. */
 export function classifyGeminiError(message: string): FailureKind {
   if (/\[404\b|is not found|no longer available|not supported for generateContent/i.test(message)) return 'missing';
   // A rejected key answers HTTP 400 "API key not valid", so this must come before the generic 400 rule.
@@ -107,7 +109,7 @@ export function classifyGeminiError(message: string): FailureKind {
   if (/PerDay|per day|daily/i.test(message)) return 'daily';
   if (/\[429\b|RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(message)) return 'rate';
   if (/\[50[0234]\b|UNAVAILABLE|overloaded|high demand|try again later/i.test(message)) return 'overloaded';
-  if (/^timeout\b|Request aborted|aborted|ETIMEDOUT|ECONNRESET|fetch failed/i.test(message)) return 'timeout';
+  if (/timeout\b|aborted|ETIMEDOUT|ECONNRESET|fetch failed/i.test(message)) return 'timeout';
   return 'other';
 }
 

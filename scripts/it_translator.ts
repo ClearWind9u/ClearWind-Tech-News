@@ -554,8 +554,8 @@ export async function translateTitleToVietnameseAsync(titleEn: string): Promise<
     return translated;
   }
 
-  // If translation returned unchanged English, generate a clean technical title in Vietnamese
-  return `Phân tích công nghệ: ${clean}`;
+  // A product name such as "Shellvetica" has no translation; never pad it with words the source did not use.
+  return clean;
 }
 
 export async function translateTitleToEnglishAsync(titleVi: string): Promise<string> {
