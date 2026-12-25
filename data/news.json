@@ -1,7 +1,312 @@
 {
-  "lastUpdated": "2026-12-25T12:58:17.109Z",
+  "lastUpdated": "2026-12-25T22:24:43.786Z",
   "totalArticles": 250,
   "articles": [
+    {
+      "id": "e6a8a0b4e6ef860a",
+      "title_vi": "Tôi đã xây dựng một trình biên dịch Ruby",
+      "title_en": "I Built a Ruby Compiler",
+      "summary_vi": [
+        "Natalie, trình biên dịch ahead-of-time cho ngôn ngữ Ruby được khởi tạo cuối năm 2019 với gần 50 người đóng góp, vừa được viết lại từ mã C++ sang Rust thông qua công cụ Codex và mô hình GPT-6.",
+        "GPT-6 đã sửa nhiều lỗi tính đúng đắn và hiệu năng từ mã C++ cũ, giúp Natalie nạp được RubyGems, Bundler, Rack, Sinatra, ActiveSupport, Nokogiri cùng các bản vá cho những gem phổ biến.",
+        "Bản biên dịch của Natalie khởi động nhanh hơn CRuby và chạy nhanh hơn CRuby+YJIT ở một số tác vụ CPU đa luồng nhờ thread hệ điều hành không GIL, nhưng website Natalie đã chuyển về CRuby phòng lỗ hổng RCE."
+      ],
+      "summary_en": [
+        "Natalie, an ahead-of-time Ruby compiler started in late 2019 with close to 50 contributors, has been rewritten from C++ into Rust using Codex and the GPT-6 model.",
+        "GPT-6 fixed numerous correctness and performance bugs from the old C++ codebase, enabling Natalie to load RubyGems, Bundler, Rack, Sinatra, ActiveSupport, and Nokogiri alongside gem patches for common gems.",
+        "Compiled Natalie programs start faster than CRuby and run faster than CRuby+YJIT in some multi-threaded CPU workloads with OS-level threads and no GIL, though its website reverted to CRuby over RCE vulnerability concerns."
+      ],
+      "originalTitle": "I Built a Ruby Compiler",
+      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Ruby",
+        "Rust",
+        "Natalie",
+        "CRuby",
+        "Codex"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-25T20:05:39.000Z",
+      "contentSnippet": "",
+      "authorName": "azhenley",
+      "upvotes": 52,
+      "commentsCount": 38
+    },
+    {
+      "id": "1f702447bc5ab4c1",
+      "title_vi": "Mạng miễn phí 1.0",
+      "title_en": "Freenet 1.0",
+      "summary_vi": [
+        "Freenet phát hành phiên bản 1.0 nhằm cung cấp nền tảng phi tập trung cho phép các lập trình viên xây dựng ứng dụng thời gian thực hoàn toàn không cần máy chủ trung tâm.",
+        "Freenet hoạt động dựa trên việc mỗi người dùng chạy một node để đóng góp băng thông, dung lượng lưu trữ và sức mạnh xử lý nhằm cùng nhau lưu trữ toàn bộ ứng dụng trên mạng lưới.",
+        "Freenet 1.0 đưa ra cam kết duy trì tính tương thích ngược cho các ứng dụng để lập trình viên tự tin xây dựng và triển khai các hợp đồng mà không sợ bị hỏng khi mạng lưới phát triển."
+      ],
+      "summary_en": [
+        "Freenet released version 1.0 to provide a decentralized platform that allows developers to build real-time applications entirely without traditional servers.",
+        "Freenet operates on the principle that every user running a node contributes bandwidth, storage, and processing power to collectively host all applications across the network.",
+        "Freenet 1.0 introduces a commitment to backward compatibility for applications so developers can build and deploy contracts with confidence as the network evolves."
+      ],
+      "originalTitle": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Freenet",
+        "River",
+        "VoxRedux",
+        "FreePlace"
+      ],
+      "hotScore": 85,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-25T18:01:56.000Z",
+      "contentSnippet": "",
+      "authorName": "theanonymousone",
+      "upvotes": 462,
+      "commentsCount": 155
+    },
+    {
+      "id": "e20a35b45bf7aaf4",
+      "title_vi": "Google phát hiện mã độc cửa hậu trong gói Anacron ảnh hưởng đến Debian, Ubuntu và Kali Linux",
+      "title_en": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "summary_vi": [
+        "Google phát hiện một cửa hậu được cài cắm cách đây một năm trong các gói Anacron của Debian nhằm giúp kẻ tấn công leo thang đặc quyền lên root trên các hệ thống Linux.",
+        "Lỗ hổng mang mã CVE-2026-159651 ảnh hưởng đến các phiên bản Anacron từ 2.3-46 đến 2.3-53 được phân phối qua các nhánh unstable, testing và experimental của Debian cùng Ubuntu 26.10.",
+        "Quản trị viên hệ thống chạy các phiên bản Anacron bị ảnh hưởng cần nhanh chóng nâng cấp lên gói đã vá và kiểm tra các dấu hiệu xâm nhập trên thiết bị."
+      ],
+      "summary_en": [
+        "Google discovered a backdoor planted a year ago in Debian's Anacron packages that allows threat actors to elevate their privileges to root on Linux systems.",
+        "Tracked as CVE-2026-159651, the vulnerability affects Anacron versions 2.3-46 through 2.3-53 distributed via Debian unstable, testing, and experimental branches and Ubuntu 26.10.",
+        "System administrators running affected Anacron versions must upgrade to a patched package and inspect their systems for signs of compromise."
+      ],
+      "originalTitle": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Google",
+        "Debian",
+        "Ubuntu",
+        "Kali Linux",
+        "Anacron"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-25T15:21:32.000Z",
+      "contentSnippet": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
+      "authorName": "Lawrence Abrams",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "87ffab68e5163d0b",
+      "title_vi": "Series Polling Bài 1: Polling là gì? Cơ chế hoạt động và bài toán thực tế đầu tiên",
+      "title_en": "Series Polling Part 1: What is Polling? Operating Mechanism and First Practical Problem",
+      "summary_vi": [
+        "Polling định nghĩa kỹ thuật trong đó một bên chủ động gửi yêu cầu lặp lại theo chu kỳ tới bên khác để kiểm tra trạng thái mới hoặc kết quả của tác vụ bất đồng bộ.",
+        "Client khởi tạo tác vụ qua HTTP POST nhận mã định danh rồi thực hiện các yêu cầu GET định kỳ mỗi 2000ms để kiểm tra trạng thái PENDING, PROCESSING, DONE hoặc FAILED.",
+        "Lập trình viên cần hiểu rõ mô hình này khi xử lý các tác vụ mất thời gian như xuất báo cáo PDF, thanh toán trung gian, nén video hoặc gọi API bên thứ ba."
+      ],
+      "summary_en": [
+        "Polling defines a technique where one party actively sends repeated requests at regular intervals to another party to check for new status or results of asynchronous tasks.",
+        "Clients initialize tasks via HTTP POST receiving an identifier and then execute periodic GET requests every 2000ms to check for PENDING, PROCESSING, DONE or FAILED states.",
+        "Developers need to understand this pattern when handling time-consuming tasks like exporting PDF reports, intermediary payments, video compression or calling third-party APIs."
+      ],
+      "originalTitle": "series Polling Bài 1: Polling là gì? Cơ chế hoạt động và bài toán thực tế đầu tiên",
+      "url": "https://viblo.asia/p/series-polling-bai-1-polling-la-gi-co-che-hoat-dong-va-bai-toan-thuc-te-dau-tien-ZoJje6Ne4Y7",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Node.js",
+        "Express",
+        "API",
+        "HTTP"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-25T14:30:45.000Z",
+      "contentSnippet": "Khi làm ứng dụng web hoặc backend, bạn sẽ sớm gặp những tác vụ không thể trả kết quả ngay lập tức: xuất báo cáo PDF hàng trăm trang, xử lý thanh toán ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "598b458f8b80bd2c",
+      "title_vi": "5 tính năng mới có trên Android dịp cuối năm",
+      "title_en": "5 new features coming to Android for the year-end holidays",
+      "summary_vi": [
+        "Google tung ra đợt cập nhật định kỳ hằng quý mang tên Android Drop tháng 12 để cải thiện trải nghiệm Android 17 cùng các công cụ tương tác mới.",
+        "Tính năng Tap to Share hỗ trợ đưa hai điện thoại Android lại gần nhau để trao đổi tệp và hiện khả dụng trên dòng Pixel, Xiaomi 17 và 18 Pro, Oppo Find X10 cùng Motorola Signature 27.",
+        "Người dùng Android cần kiểm tra thiết bị chạy Android 11 trở lên để dùng Gemini trên Android Auto hoặc cập nhật các tính năng quản lý gia đình và chỉnh sửa video mới."
+      ],
+      "summary_en": [
+        "Google releases the December Android Drop quarterly update package to improve the Android 17 experience and add interactive tools.",
+        "The Tap to Share feature allows bringing two Android phones close together to exchange files and is currently available on Pixel, Xiaomi 17 and 18 Pro, Oppo Find X10, and Motorola Signature 27 series.",
+        "Android users need to check devices running Android 11 or higher to use Gemini on Android Auto or access the new family management and video editing features."
+      ],
+      "originalTitle": "5 tính năng mới có trên Android dịp cuối năm",
+      "url": "https://thanhnien.vn/5-tinh-nang-moi-co-tren-android-dip-cuoi-nam-185261225115420222.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Android",
+        "Google",
+        "Gemini",
+        "Google Photos",
+        "Android Auto"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-25T14:11:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/25/android-1798177741626788352709-0-37-438-738-crop-17981778269191612808.jpg",
+      "contentSnippet": "Gói nâng cấp Android Drop bổ sung loạt công cụ chia sẻ, kết nối gia đình và giải trí cho mùa lễ hội cuối năm.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9946e3a54dc6a23f",
+      "title_vi": "Xử lý sự kiện đến sai thứ tự trong webhook bằng versioning và state machine",
+      "title_en": "Handling out-of-order webhook events using versioning and state machine",
+      "summary_vi": [
+        "Hệ thống xử lý webhook cần giải quyết bài toán sự kiện đến sai thứ tự thời gian trên kiến trúc phân tán thay vì chỉ dựa vào idempotency để tránh trạng thái đơn hàng zombie.",
+        "Kỹ sư phần mềm có thể dùng monotonic version kết hợp atomic conditional update trong cơ sở dữ liệu và finite state machine để chặn đứng các gói tin cũ ghi đè dữ liệu mới.",
+        "Nhóm phát triển ứng dụng cần lưu ý trường hợp đối tác không cung cấp số phiên bản mà chỉ gửi dấu thời gian vì vấn đề lệch đồng hồ và trùng thời điểm xảy ra sự kiện."
+      ],
+      "summary_en": [
+        "Webhook processing systems must handle out-of-order events in distributed architectures instead of relying solely on idempotency to prevent zombie order states.",
+        "Software engineers can use monotonic versions combined with atomic conditional updates in the database and finite state machines to block outdated packets from overwriting newer data.",
+        "Development teams must be cautious when partners provide only timestamps instead of version numbers due to clock skew issues and event collisions occurring within the same second."
+      ],
+      "originalTitle": "series Webhook Bài 13: Xử lý sự kiện đến sai thứ tự (Out-of-Order Delivery) bằng Versioning và State Machine",
+      "url": "https://viblo.asia/p/series-webhook-bai-13-xu-ly-su-kien-den-sai-thu-tu-out-of-order-delivery-bang-versioning-va-state-machine-1QLxnZrx4Aw",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Webhook",
+        "State Machine",
+        "Database",
+        "SQL",
+        "Architecture"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-25T13:58:47.000Z",
+      "contentSnippet": "Ở Bài 12, chúng ta đã giải quyết triệt để bài toán Idempotency: dù một sự kiện duy nhất (evt_001) bị gửi lặp lại 10 lần, hệ thống vẫn chỉ thực thi đún...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d3344275e767c164",
+      "title_vi": "Giải pháp Idempotency trong xử lý Webhook: Kết hợp Event ID, Unique Constraint và Distributed Lock",
+      "title_en": "Idempotency in Webhook Processing: Combining Event ID, Unique Constraint, and Distributed Lock",
+      "summary_vi": [
+        "Hệ thống Webhook trong môi trường phân tán thường gặp lỗi xử lý lặp do cơ chế At-Least-Once Delivery không thể đảm bảo Exactly-Once Delivery ở tầng mạng. Các kỹ sư Backend phải thiết kế tầng nghiệp vụ tuân thủ tính lũy đẳng để đảm bảo trạng thái Database vẫn chính xác dù sự kiện bị gửi nhiều lần.",
+        "Lỗ hổng TOCTOU trong mô hình Check-Then-Act được khắc phục bằng cách sử dụng Database Unique Constraint để tạo thao tác nguyên tử, đồng thời tận dụng tính năng ACID Transaction để tự động rollback nếu quá trình xử lý gặp lỗi phát sinh.",
+        "Nhóm phát triển cần kết hợp Distributed Lock trên Redis khi hệ thống tồn tại các tác động bên ngoài không nằm trong transaction DB như gọi API bên thứ ba, nhằm tránh việc nhiều Worker thực hiện song song các hành động trùng lặp."
+      ],
+      "summary_en": [
+        "Webhook systems in distributed environments frequently encounter duplicate processing issues because the At-Least-Once Delivery mechanism cannot guarantee Exactly-Once Delivery at the network layer. Backend engineers must design business logic that adheres to idempotency to ensure consistent database states regardless of event repetition.",
+        "The TOCTOU vulnerability in the Check-Then-Act pattern is mitigated by utilizing a Database Unique Constraint for atomic operations, while leveraging ACID transactions to automatically rollback if processing errors occur during the event handling workflow.",
+        "Developers must integrate distributed locking via Redis when systems involve external side effects outside of database transactions, such as calling third-party APIs, to prevent multiple workers from executing duplicate actions simultaneously."
+      ],
+      "originalTitle": "series Webhook Bài 12: Bài toán Idempotency (Chống xử lý lặp): Kết hợp Event ID, Database Unique Constraint và Distributed Lock",
+      "url": "https://viblo.asia/p/series-webhook-bai-12-bai-toan-idempotency-chong-xu-ly-lap-ket-hop-event-id-database-unique-constraint-va-distributed-lock-ym4009Xm491",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Webhook",
+        "PostgreSQL",
+        "Redis",
+        "Idempotency",
+        "Backend"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 7,
+      "publishedAt": "2026-12-25T13:52:58.000Z",
+      "contentSnippet": "Ở cuối Bài 11, chúng ta đã tách luồng nhận Webhook siêu tốc bằng kiến trúc Ack-First + Durable Queue. Nhưng ngay cả khi hạ tầng hoàn hảo đến đâu, câu ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b08804c798bcbad0",
+      "title_vi": "Quy tắc vàng Ack-First cho Webhook Consumer: Phản hồi 2xx siêu tốc và tách xử lý bằng Message Queue",
+      "title_en": "Ack-First Golden Rule for Webhook Consumers: Instant 2xx Response and Asynchronous Processing via Message Queue",
+      "summary_vi": [
+        "Hệ thống Webhook Consumer gặp rủi ro quá tải và vòng xoáy Retry Storm nếu chạy đồng thời các tác vụ nặng trong luồng HTTP Request.",
+        "Mô hình xử lý đồng bộ mất tới 6,5 giây khiến Producer vượt quá giới hạn Timeout và liên tục gửi lại sự kiện thanh toán gây sập hệ thống.",
+        "Lập trình viên cần áp dụng kiến trúc Ack-First kết hợp hàng đợi bền vững để xác thực nhanh chóng và trả về HTTP 2xx chỉ trong vài mili-giây."
+      ],
+      "summary_en": [
+        "Webhook Consumer systems face overload risks and Retry Storms when executing heavy tasks synchronously within the HTTP Request thread.",
+        "Synchronous processing takes up to 6.5 seconds, causing producers to exceed timeout limits and repeatedly resend payment events.",
+        "Developers must adopt the Ack-First architecture combined with a durable message queue for fast validation and instant HTTP 2xx responses."
+      ],
+      "originalTitle": "series Webhook Bài 11: Quy tắc vàng \"Ack-First\": Trả về 2xx siêu tốc và tách xử lý bất đồng bộ bằng Message Queue",
+      "url": "https://viblo.asia/p/series-webhook-bai-11-quy-tac-vang-ack-first-tra-ve-2xx-sieu-toc-va-tach-xu-ly-bat-dong-bo-bang-message-queue-AY4qQZ1w4Pw",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Webhook",
+        "Message Queue",
+        "Redis",
+        "Node.js",
+        "Golang"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-25T13:52:51.000Z",
+      "contentSnippet": "Kết thúc Module 2, Endpoint Webhook của bạn đã sở hữu bộ giáp bảo mật 5 lớp kiên cố. Nhưng bước sang Module 3 (Xây dựng Webhook Consumer chuẩn Product...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3efe7e1a3bda6338",
+      "title_vi": "Series Webhook Bài 10: Phòng thủ nhiều lớp: IP Allowlisting, mTLS, Rate Limiting và bẫy CSRF Middleware trên Web Framework",
+      "title_en": "Webhook Series Part 10: Defense in Depth: IP Allowlisting, mTLS, Rate Limiting, and CSRF Middleware Traps on Web Frameworks",
+      "summary_vi": [
+        "Mô hình phòng thủ nhiều lớp cho Webhook endpoint kết hợp năm lớp bảo vệ độc lập gồm IP Allowlisting hoặc WAF, mTLS, Rate Limiting, miễn trừ CSRF Middleware và bộ HMAC-SHA256 kèm Timestamp, Nonce.",
+        "Cơ chế IP Allowlisting nên lọc CIDR ngay tại Firewall hoặc Nginx để tránh bẫy giả mạo X-Forwarded-For, đổi IP động từ đối tác SaaS và chuỗi IPv4 ánh xạ trên IPv6 dạng ::ffff: gây lỗi 403.",
+        "Nhóm vận hành hệ thống Open Banking hoặc B2B đặt lớp kết thúc mTLS tại Nginx, Envoy hoặc API Gateway với ssl_verify_client on, đồng thời phải quản lý vòng đời chứng chỉ X.509 gồm cấp phát, gia hạn và thu hồi CRL/OCSP."
+      ],
+      "summary_en": [
+        "A defense-in-depth architecture for Webhook endpoints stacks five independent layers, covering IP Allowlisting or WAF, mTLS, Rate Limiting, CSRF Middleware exemptions, and HMAC-SHA256 signatures combined with Timestamp and Nonce checks.",
+        "IP Allowlisting should filter CIDR ranges at the Firewall or Nginx layer to avoid X-Forwarded-For spoofing, dynamic IP changes from SaaS partners, and unnormalized ::ffff: IPv4-mapped IPv6 addresses causing 403 errors.",
+        "Teams operating Open Banking or B2B systems terminate mTLS on Nginx, Envoy, or API Gateway using ssl_verify_client on, while managing the X.509 certificate lifecycle across issuance, renewal, and CRL/OCSP revocation."
+      ],
+      "originalTitle": "series Webhook Bài 10: Phòng thủ nhiều lớp: IP Allowlisting, mTLS, Rate Limiting và bẫy CSRF Middleware trên Web Framework",
+      "url": "https://viblo.asia/p/series-webhook-bai-10-phong-thu-nhieu-lop-ip-allowlisting-mtls-rate-limiting-va-bay-csrf-middleware-tren-web-framework-bNVQGyA2JvR",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Webhook",
+        "mTLS",
+        "Nginx",
+        "Envoy",
+        "HMAC-SHA256"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-25T13:52:43.000Z",
+      "contentSnippet": "Qua 3 bài học trước, chúng ta đã dựng nên bộ giáp mật mã vững chắc cho ứng dụng: chữ ký số HMAC-SHA256 (Bài 7), chống phát lại bằng Timestamp Toleranc...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "14147e74a441999b",
       "title_vi": "VNPT AI chia sẻ công nghệ để thúc đẩy phát triển AI có chủ quyền",
@@ -72,6 +377,40 @@
       "commentsCount": 0
     },
     {
+      "id": "e740d9ff934c7868",
+      "title_vi": "OpenAI có thể sắp mở cửa hàng bán thiết bị phần cứng",
+      "title_en": "OpenAI May Prepare to Open Hardware Retail Stores",
+      "summary_vi": [
+        "OpenAI tuyển dụng nhân sự cấp cao để phụ trách chiến lược bán lẻ và trưng bày sản phẩm phần cứng trong bối cảnh chuẩn bị ra mắt thiết bị mới.",
+        "Công ty tuyển trưởng kênh phần cứng tại San Francisco với mức lương lên tới 423.000 USD cùng cổ phần và chuyên viên trưng bày nhận lương tới 318.000 USD.",
+        "Lập trình viên và người dùng cần lưu ý sản phẩm phần cứng đầu tiên của OpenAI sẽ không được giao đến tay khách hàng trước cuối tháng 2/2027."
+      ],
+      "summary_en": [
+        "OpenAI is hiring senior personnel to lead retail strategy and hardware product displays as the company prepares to launch new hardware devices.",
+        "The company is hiring a hardware channel lead in San Francisco with a salary of up to 423,000 USD plus equity and a visual merchandiser offering up to 318,000 USD.",
+        "Developers and users should note that OpenAI's first hardware product will not be delivered to customers before the end of February 2027."
+      ],
+      "originalTitle": "OpenAI có thể sắp mở cửa hàng bán thiết bị phần cứng",
+      "url": "https://vnexpress.net/openai-co-the-sap-mo-cua-hang-ban-thiet-bi-phan-cung-5160086.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "Apple",
+        "Meta"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-25T12:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/20260629t000000z2040865915mt1n-4335-9736-1798171589.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=2lYQguD07fFuSBoIK74rag",
+      "contentSnippet": "OpenAI đăng hai tin tuyển dụng, tìm người phụ trách chiến lược bán lẻ và trưng bày sản phẩm, trong bối cảnh sắp tung ra phần cứng mới.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
       "id": "7a9f9f6cc730e76e",
       "title_vi": "Kỹ thuật nạp thêm nến khi kéo biểu đồ sang trái mà không làm lệch khung nhìn",
       "title_en": "Techniques for prepending candles when scrolling a financial chart without shifting the viewport",
@@ -99,6 +438,39 @@
       "publishedAt": "2026-12-25T11:56:42.000Z",
       "contentSnippet": "Bạn đang xem cây nến 09:32. Kéo sang trái một chút để tải lịch sử, API trả về 200 nến và cây 09:32 biến mất khỏi màn hình. Dữ liệu vẫn đúng. Cái sai n...",
       "authorName": "Bo Nguyen",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e85bf51c4b3b8365",
+      "title_vi": "VNeID tích hợp tiện ích tìm lộ trình và đặt vé giao thông",
+      "title_en": "VNeID integrates route planning and transport ticket booking utility",
+      "summary_vi": [
+        "Trung tâm Nghiên cứu, ứng dụng dữ liệu dân cư và căn cước công dân phối hợp cùng GoTRUST xây dựng nền tảng giao thông tập trung trên VNeID để người dân tra cứu lộ trình và đặt vé.",
+        "Hệ thống thí điểm từ ngày 14/9/2026 đã ghi nhận hơn 140.000 lượt truy cập, gần 3 triệu lượt tra cứu dịch vụ và hơn 2.000 vé metro bán qua VNeID từ ngày 15/10.",
+        "GoTRUST tiếp tục mở rộng kết nối các loại hình vận tải, dịch vụ cứu hộ, thanh toán giao thông không tiền mặt và triển khai các chương trình ưu đãi cho người dùng."
+      ],
+      "summary_en": [
+        "The Center for Research and Application of Population Data and Citizen Identification cooperated with GoTRUST to build a centralized transportation platform on VNeID for route searching and ticket booking.",
+        "The pilot system launched on September 14, 2026 recorded over 140,000 visits, nearly 3 million service lookup queries, and over 2,000 metro tickets sold via VNeID starting from October 15.",
+        "GoTRUST will continue expanding connections with various transport types, rescue services, cashless transport payments, and deploying promotional programs for users."
+      ],
+      "originalTitle": "VNeID thêm tiện ích tìm lộ trình, đặt vé phương tiện giao thông",
+      "url": "https://vnexpress.net/vneid-them-tien-ich-tim-lo-trinh-dat-ve-phuong-tien-giao-thong-5160282.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "VNeID",
+        "GoTRUST",
+        "RAR"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-25T11:34:14.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/wm1-wm1-lq-07932-2-1798195029-7842-1798195673.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=EYZgSKmeC0Gj0xM9aggkzw",
+      "contentSnippet": "Nền tảng giao thông tập trung trên VNeID cho phép người dân tìm lộ trình liên hoàn, tra cứu và đặt vé nhiều loại phương tiện, hướng tới kết nối các chặng di chuyển trên một ứng dụng.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -7385,6 +7757,41 @@
       "commentsCount": 0
     },
     {
+      "id": "24eed9cdb8f6b341",
+      "title_vi": "DEVengers Weekly: Cột mốc mã nguồn mở, Early Access Pro Org và các bản phát hành nổi bật",
+      "title_en": "DEVengers Weekly #2 | 6 Top 7 Wins, Early Access Pro Org & 200-Star Open Source",
+      "summary_vi": [
+        "Nhóm The DEVengers phát hành bản tin DEVengers Weekly số thứ hai tổng hợp các dự án, thảo luận và cột mốc mã nguồn mở từ ngày 17 tháng 11 đến ngày 18 tháng 12 năm 2026.",
+        "Thư viện is-kit ra mắt như một bộ công cụ TypeScript nhẹ, không phụ thuộc bên thứ ba giúp xây dựng các hàm kiểm tra kiểu dữ liệu tại thời điểm chạy.",
+        "Lập trình viên sử dụng is-kit cần kết hợp các hàm kiểm tra nhỏ thành các bộ bảo vệ tái sử dụng được trong khi vẫn duy trì tính năng thu hẹp kiểu của TypeScript."
+      ],
+      "summary_en": [
+        "The DEVengers squad published the second issue of DEVengers Weekly summarizing projects, discussions, and open-source milestones from November 17 through December 18, 2026.",
+        "The is-kit library launched as a lightweight, zero-dependency TypeScript toolkit designed to build reusable runtime type guards.",
+        "Developers utilizing is-kit need to compose small runtime checks into reusable guards while preserving natural TypeScript type narrowing during control flow."
+      ],
+      "originalTitle": "DEVengers Weekly #2 | 6 Top 7 Wins, Early Access Pro Org & 200-Star Open Source",
+      "url": "https://dev.to/devengers/devengers-weekly-2-6-top-7-wins-early-access-pro-org-200-star-open-source-1md1",
+      "sourceName": "Dev.to",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "TypeScript",
+        "GitHub",
+        "DEV",
+        "is-kit"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-22T13:28:37.000Z",
+      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgfuyrkjvr1ymdjg74uwd.png",
+      "contentSnippet": "DEVengers, Deploy! 🚀 Welcome to Issue #2 of DEVengers Weekly — our community-run digest spotlighting...",
+      "authorName": "Dhruv Jani",
+      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F3743406%2F227d53d3-1443-4ceb-9fb8-98c02ff9e60f.jpg",
+      "upvotes": 101,
+      "commentsCount": 12
+    },
+    {
       "id": "b2cc23a48d7bd792",
       "title_vi": "Xbox Live gặp sự cố nghiêm trọng khiến người dùng không thể đăng nhập",
       "title_en": "Xbox is down, stopping users from signing in and playing games",
@@ -7987,422 +8394,6 @@
       "publishedAt": "2026-12-22T10:42:00.000Z",
       "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/22/53b64a2d-c1db-4808-8fd1-fd7c564e9e280af50003-17979317971671155418969-34-0-784-1200-crop-1797931950582698651970.jpg",
       "contentSnippet": "Quốc hội Mỹ vừa thông qua gói dự luật siết xuất khẩu chip AI nghiêm ngặt chưa từng có nhằm vào Trung Quốc giữa tâm bão bê bối Nvidia, chờ Tổng thống Trump ký.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "274032c4af2c78e3",
-      "title_vi": "Apple vá lỗ hổng zero-day trong MobileBackup bị khai thác trong các cuộc tấn công tinh vi",
-      "title_en": "Apple patches MobileBackup zero-day flaw exploited in attacks",
-      "summary_vi": [
-        "Apple vừa phát hành các bản cập nhật bảo mật để khắc phục lỗ hổng zero-day nghiêm trọng trong MobileBackup, một framework hệ thống nội bộ dùng để quản lý sao lưu trên iPhone và iPad.",
-        "Lỗ hổng CVE-2026-145459 xuất phát từ lỗi SQL injection cho phép kẻ tấn công thực thi mã tùy ý thông qua việc xử lý cơ sở dữ liệu SQLite được tạo độc hại.",
-        "Người dùng iPhone và iPad cần cập nhật thiết bị lên phiên bản iOS 27.3.1 và iPadOS 27.3.1 ngay lập tức để ngăn chặn các cuộc tấn công nhắm mục tiêu tinh vi đang diễn ra."
-      ],
-      "summary_en": [
-        "Apple has released security updates to fix a high-severity zero-day flaw in MobileBackup, an internal system framework used for managing backups on iPhone and iPad devices.",
-        "The vulnerability, tracked as CVE-2026-145459, stems from an SQL injection weakness that allows attackers to execute arbitrary code by processing a maliciously crafted SQLite database.",
-        "Users of iPhone and iPad devices must install the security updates for iOS 27.3.1 and iPadOS 27.3.1 immediately to prevent potential ongoing, highly sophisticated targeted attacks."
-      ],
-      "originalTitle": "Apple patches MobileBackup zero-day flaw exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-      "sourceName": "BleepingComputer",
-      "sourceOrigin": "global",
-      "category": "Cybersecurity",
-      "tags": [
-        "Apple",
-        "iOS",
-        "MobileBackup",
-        "CVE-2026-145459",
-        "SQL injection"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-22T10:05:05.000Z",
-      "contentSnippet": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
-      "authorName": "Sergiu Gatlan",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "47599db85175d791",
-      "title_vi": "Bộ Khoa học và Công nghệ đặt 4 thước đo cho năm 2027",
-      "title_en": "Ministry of Science and Technology sets 4 metrics for 2027",
-      "summary_vi": [
-        "Bộ KH&CN đặt 4 thước đo cho năm 2027 gồm triển khai 20 nhiệm vụ công nghệ chiến lược, vận hành sàn giao dịch công nghệ, sử dụng khoảng 120.000 tỷ đồng và hoàn tất kết nối về Trung tâm Dữ liệu quốc gia.",
-        "Việt Nam hiện mới vận hành 37/79 nền tảng số dùng chung và còn 6/104 cơ sở dữ liệu chưa kết nối với Trung tâm Dữ liệu quốc gia, trong khi Khung kiến trúc số phải hoàn thành trước ngày 29/1/2027.",
-        "Bộ KH&CN sẽ thực thi gắn nhãn nội dung AI và quản lý AI theo mức độ rủi ro, cấp phép chữ ký số công cộng tích hợp VNeID trong quý II/2027, đồng thời vận hành sàn giao dịch công nghệ từ tháng 7/2027."
-      ],
-      "summary_en": [
-        "Vietnam's Ministry of Science and Technology set 4 metrics for 2027, covering 20 strategic technology tasks, operating a technology exchange, utilizing about 120,000 billion VND, and completing connections to the National Data Center.",
-        "Vietnam currently operates 37/79 shared digital platforms and leaves 6/104 databases unconnected to the National Data Center, while the digital architecture framework must be completed before January 29, 2027.",
-        "Vietnam's Ministry of Science and Technology will enforce AI-generated content labeling and risk-based AI management, license VNeID-integrated public digital signatures in Q2 2027, and operate the national technology exchange from July 2027."
-      ],
-      "originalTitle": "Bộ Khoa học và Công nghệ đặt 4 thước đo cho năm 2027",
-      "url": "https://znews.vn/bo-khoa-hoc-va-cong-nghe-dat-4-thuoc-do-cho-nam-2027-post1705184.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "AI",
-        "VNeID",
-        "5G",
-        "MoMo",
-        "Sky Mavis"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T09:08:31.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/lce_jwquc/2026_12_22/Le_Xuan_Dinh_Bo_KHCN.jpeg",
-      "contentSnippet": "Năm 2027, Bộ Khoa học và Công nghệ sẽ đo kết quả điều hành bằng 4 chỉ số định lượng, thay vì đếm số đầu việc hoàn thành.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "59c52668090fc17c",
-      "title_vi": "Facebook cảnh báo người dùng iPhone cập nhật iOS",
-      "title_en": "Facebook warns iPhone users to update iOS",
-      "summary_vi": [
-        "Meta phát cảnh báo bảo mật tới người dùng iPhone sau khi phát hiện tin tặc khai thác lỗ hổng trên các phiên bản iOS cũ để xâm nhập thiết bị.",
-        "Meta xác nhận đội ngũ bảo mật của hãng đã phát hiện mã độc nhắm đến những chiếc iPhone và iPad chạy phiên bản hệ điều hành cũ trong tài liệu cập nhật ngày 17/12.",
-        "Người dùng iPhone cần truy cập Cài đặt và cập nhật hệ điều hành lên phiên bản mới nhất để khắc phục lỗ hổng bảo mật và bảo vệ dữ liệu."
-      ],
-      "summary_en": [
-        "Meta issues security alerts to iPhone users after discovering hackers exploiting vulnerabilities on older iOS versions to compromise devices.",
-        "Meta confirms its security team detected malware targeting iPhones and iPads running older operating system versions in a document updated on December 17.",
-        "iPhone users need to access Settings and update their operating system to the latest version to patch security vulnerabilities and protect data."
-      ],
-      "originalTitle": "Facebook cảnh báo người dùng iPhone cập nhật iOS",
-      "url": "https://znews.vn/facebook-canh-bao-nguoi-dung-iphone-cap-nhat-ios-post1705137.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Facebook",
-        "Apple",
-        "iPhone",
-        "iOS",
-        "WhatsApp"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-22T09:07:01.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/qjizd/2026_12_22/STK040_VRG_Illo_N_Barclay_5_facebook_1__1.jpg",
-      "contentSnippet": "Meta phát cảnh báo bảo mật tới người dùng iPhone sau khi phát hiện tin tặc khai thác lỗ hổng trên các phiên bản iOS cũ để xâm nhập thiết bị.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4e36fb013931816c",
-      "title_vi": "Người dùng iPhone cần cập nhật ngay sau cảnh báo khẩn từ Apple",
-      "title_en": "iPhone users need to update immediately after urgent warning from Apple",
-      "summary_vi": [
-        "Apple chính thức phát hành bản cập nhật iOS 27.3.1 và iPadOS 27.3.1 nhằm khắc phục một lỗ hổng bảo mật nghiêm trọng trên các thiết bị iPhone và iPad tương thích.",
-        "Bản vá này giải quyết sự cố trong thành phần MobileBackup cho phép thực thi mã độc thông qua cơ sở dữ liệu SQLite, đồng thời xử lý các lỗi chặn lưu lượng mạng.",
-        "Người dùng iPhone được khuyến nghị cập nhật ngay lập tức thông qua phần Cài đặt chung vì Apple đã nhận được báo cáo về việc lỗ hổng này bị khai thác thực tế."
-      ],
-      "summary_en": [
-        "Apple officially released the iOS 27.3.1 and iPadOS 27.3.1 updates to fix a critical security vulnerability on compatible iPhone and iPad devices to protect user data.",
-        "This patch addresses an issue in the MobileBackup component that allows malicious code execution via SQLite databases, while also fixing network traffic interception and IP exposure.",
-        "iPhone users are recommended to update immediately via General Settings as Apple has received reports that this vulnerability was exploited in real-world targeted attacks."
-      ],
-      "originalTitle": "Người dùng iPhone cần cập nhật ngay sau cảnh báo khẩn từ Apple",
-      "url": "https://thanhnien.vn/nguoi-dung-iphone-can-cap-nhat-ngay-sau-canh-bao-khan-tu-apple-185261222103610105.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Cybersecurity",
-      "tags": [
-        "Apple",
-        "iOS 27.3.1",
-        "SQLite",
-        "MobileBackup",
-        "Security"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 2,
-      "publishedAt": "2026-12-22T08:35:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/22/tnw-1-17979101604841916154468-56-0-856-1280-crop-17979101885001655732952-17979102049121722578776.jpg",
-      "contentSnippet": "Apple phát hành bản cập nhật khẩn cấp cho iPhone và iPad sau khi phát hiện lỗ hổng có thể đã bị tin tặc khai thác.",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "ca645f1cbdf74e07",
-      "title_vi": "Meta bị cáo buộc vi phạm bản quyền lớn nhất trong lịch sử nước Mỹ",
-      "title_en": "Meta accused of largest copyright infringement in US history",
-      "summary_vi": [
-        "Meta đối mặt với cáo buộc vi phạm bản quyền nghiêm trọng liên quan đến việc sử dụng dữ liệu trái phép để huấn luyện các mô hình trí tuệ nhân tạo.",
-        "Tài liệu tòa án công bố đầu năm 2025 cho thấy Meta đã tải xuống hơn 81,7 TB tài liệu có bản quyền từ các nguồn lưu trữ không chính thức như Z-Library và LibGen thông qua giao thức BitTorrent.",
-        "Các công ty phát triển AI cần lưu ý rủi ro pháp lý về việc thu thập dữ liệu huấn luyện, khi các hành vi sao chép trái phép có thể dẫn đến những vụ kiện tụng quy mô lớn tại Mỹ."
-      ],
-      "summary_en": [
-        "Meta faces serious copyright infringement allegations regarding the unauthorized use of data to train its artificial intelligence models.",
-        "Court documents released in early 2025 reveal that Meta downloaded over 81.7 TB of copyrighted materials from unofficial repositories like Z-Library and LibGen via the BitTorrent protocol.",
-        "AI development companies must be aware of legal risks regarding training data collection, as unauthorized data acquisition practices can lead to massive lawsuits in the United States."
-      ],
-      "originalTitle": "Meta bị cáo buộc vi phạm bản quyền lớn nhất trong lịch sử nước Mỹ",
-      "url": "https://thanhnien.vn/meta-bi-cao-buoc-vi-pham-ban-quyen-lon-nhat-trong-lich-su-nuoc-my-185261222134728708.htm",
-      "sourceName": "Thanh Niên Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Meta",
-        "AI",
-        "BitTorrent",
-        "Copyright"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-22T07:27:00.000Z",
-      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/22/1-1797921435029936588949-15-0-765-1200-crop-17979214918771546691847.jpg",
-      "contentSnippet": "Meta bị cáo buộc chia sẻ 82 TB sách có bản quyền qua BitTorrent để phục vụ hoạt động huấn luyện AI (trí tuệ nhân tạo).",
-      "authorName": "Thanh Niên Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "587db2cf9ac6b53c",
-      "title_vi": "Thủ tướng nêu 6 nhiệm vụ khoa học công nghệ trọng tâm năm 2027",
-      "title_en": "Prime Minister outlines 6 key science and technology tasks for 2027",
-      "summary_vi": [
-        "Thủ tướng Lê Minh Hưng yêu cầu ngành khoa học công nghệ tạo đột phá thực chất trong năm 2027 thông qua việc chuyển hóa thể chế và nguồn lực thành các sản phẩm giá trị cụ thể.",
-        "Bộ Khoa học và Công nghệ cần tập trung vào sáu nhóm nhiệm vụ bao gồm hoàn thiện thể chế, làm chủ công nghệ lõi, đẩy mạnh giải ngân vốn và phát triển hạ tầng số liên thông.",
-        "Các doanh nghiệp công nghệ và đơn vị nghiên cứu cần chú trọng thương mại hóa kết quả nghiên cứu, đồng thời thu hút nhân tài để nâng cao năng lực tự chủ chiến lược quốc gia."
-      ],
-      "summary_en": [
-        "Prime Minister Le Minh Hung has directed the science and technology sector to achieve substantive breakthroughs in 2027 by transforming institutional frameworks and resources into concrete, value-added products.",
-        "The Ministry of Science and Technology must focus on six key tasks, including refining policies, mastering core technologies, accelerating capital disbursement, and developing integrated digital infrastructure.",
-        "Tech enterprises and research institutions are expected to prioritize the commercialization of research outcomes and attract high-quality talent to enhance the nation's strategic self-reliance."
-      ],
-      "originalTitle": "Thủ tướng nêu 6 nhiệm vụ khoa học công nghệ trọng tâm năm 2027",
-      "url": "https://vnexpress.net/thu-tuong-neu-6-nhiem-vu-khoa-hoc-cong-nghe-trong-tam-nam-2027-5158891.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "AI",
-        "Chip",
-        "5G",
-        "Viettel",
-        "Chuyển đổi số"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T07:20:48.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/22/huy-copy-1797922798-5375-1797922889.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=28jmc6j-tSoiqoaSjWVXzA",
-      "contentSnippet": "Thủ tướng Lê Minh Hưng ghi nhận những đóng góp của ngành khoa học công nghệ, yêu cầu tạo chuyển biến đột phá trong năm sau, chuyển hóa thể chế, nguồn lực thành sản phẩm, giá trị cụ thể.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "4ef64ca4e69a5a76",
-      "title_vi": "Anthropic, OpenAI ra mô hình mới giữa 'bão' tranh luận",
-      "title_en": "Anthropic and OpenAI release new models amidst controversy",
-      "summary_vi": [
-        "OpenAI và Anthropic đồng loạt công bố các mô hình AI mới vào ngày 21/12 nhằm tăng cường khả năng bảo mật và hiệu suất lập trình.",
-        "OpenAI giới thiệu GPT-6.2 Cyber chuyên tìm lỗ hổng firmware và GPT-Ada hỗ trợ thiết kế bán dẫn, trong khi Anthropic ra mắt Claude Opus 5.6 và Claude Sonnet 5.6 với các biện pháp an toàn nâng cao.",
-        "Nhà phát triển cần lưu ý các cơ chế bảo vệ mới của Anthropic có thể gây ra cảnh báo nhầm cho các truy vấn vô hại trong giai đoạn đầu triển khai."
-      ],
-      "summary_en": [
-        "OpenAI and Anthropic simultaneously announced new AI models on December 21 to enhance security capabilities and programming performance.",
-        "OpenAI introduced GPT-6.2 Cyber for firmware vulnerability analysis and GPT-Ada for semiconductor design, while Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 with upgraded safety measures.",
-        "Developers should note that Anthropic's new safety mechanisms may trigger false positives for harmless queries during the initial rollout phase."
-      ],
-      "originalTitle": "Anthropic, OpenAI ra mô hình mới giữa 'bão' tranh luận",
-      "url": "https://vnexpress.net/anthropic-openai-ra-mo-hinh-moi-giua-bao-tranh-luan-5158865.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "OpenAI",
-        "Anthropic",
-        "GPT-6.2 Cyber",
-        "Claude Opus 5.6",
-        "AI"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T07:05:49.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/22/dsc00358jpg-1797916918-9843-1797917827.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=xdS9QdtD_eJezqKGNhiGzQ",
-      "contentSnippet": "Anthropic và OpenAI công bố các mô hình mới ngay sau khi vấp phải nhiều ý kiến trái chiều liên quan đến an toàn AI.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "91cbaf5fa333f1f0",
-      "title_vi": "Sang 2027, nhiều người phải đổi thẻ CCCD",
-      "title_en": "Many people must renew their CCCD cards by 2027",
-      "summary_vi": [
-        "Công dân sinh các năm 1967, 1987 và 2002 đối mặt nguy cơ bị khóa tài khoản ngân hàng khi CCCD hết hạn trong năm 2027.",
-        "Ngân hàng Nhà nước yêu cầu tạm ngưng dịch vụ tại quầy, ứng dụng Mobile Banking, Internet Banking và ATM đối với giấy tờ hết hạn.",
-        "Người dân cần kiểm tra thời điểm cấp thẻ trên VNeID và cập nhật thông tin để tránh gián đoạn giao dịch tài chính."
-      ],
-      "summary_en": [
-        "Citizens born in 1967, 1987, and 2002 face bank account suspension risks when their CCCD cards expire in 2027.",
-        "The State Bank of Vietnam requires suspending services at counters, mobile banking, internet banking, and ATMs for expired documents.",
-        "Users must check card issuance dates on VNeID and update information to avoid financial transaction disruptions."
-      ],
-      "originalTitle": "Sang 2027, nhiều người phải đổi thẻ CCCD",
-      "url": "https://znews.vn/sang-2027-nhieu-nguoi-phai-doi-the-cccd-post1704986.html",
-      "sourceName": "Zing News Công nghệ",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "CCCD",
-        "Internet Banking",
-        "ngân hàng",
-        "căn cước"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-22T06:58:18.000Z",
-      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/qjizd/2026_06_09/CCCD_znews.jpg",
-      "contentSnippet": "Những công dân sinh vào các năm 1967, 1987 và 2002 đối mặt nguy cơ bị khóa tài khoản hoặc tạm dừng giao dịch tại các ngân hàng khi CCCD hết hạn.",
-      "authorName": "Zing News Công nghệ",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "a8448841091eb998",
-      "title_vi": "Máy đào hầm đá cứng lớn nhất Trung Quốc xuất xưởng",
-      "title_en": "China's largest hard rock tunnel boring machine rolls off the production line",
-      "summary_vi": [
-        "Viện Hàn lâm Khoa học Trung Quốc (CAS) vừa xuất xưởng Phá Bích, cỗ máy đào hầm đá cứng dạng hở có bề ngang 13,23 m lớn nhất trong phân khúc nội địa.",
-        "Thiết bị này sở hữu ổ trục chính đường kính 7,6 m với tuổi thọ thiết kế đạt 15.000 giờ hoạt động, được tích hợp hệ thống cảm biến theo dõi áp suất, nhiệt độ và độ rung theo thời gian thực.",
-        "Các kỹ sư tại CCCC Tianhe sử dụng hệ thống giám sát dữ liệu đa quy mô để chẩn đoán lỗi và dự báo tuổi thọ linh kiện trước khi triển khai thực tế tại cao tốc Tân Duệ - Tân Hưng vào năm 2027."
-      ],
-      "summary_en": [
-        "The Chinese Academy of Sciences (CAS) has launched Po Bi, an open-type hard rock tunnel boring machine featuring a 13.23-meter diameter, marking the largest model in its domestic segment.",
-        "This machine utilizes a 7.6-meter main bearing with a design life of 15,000 operating hours, equipped with an integrated sensor system to monitor pressure, temperature, and vibration in real-time.",
-        "Engineers at CCCC Tianhe employ a multi-scale data analysis system to diagnose faults and predict component lifespan before the machine begins field testing at the Xinrui-Xinxing expressway in 2027."
-      ],
-      "originalTitle": "Máy đào hầm đá cứng lớn nhất Trung Quốc xuất xưởng",
-      "url": "https://vnexpress.net/may-dao-ham-da-cung-lon-nhat-trung-quoc-xuat-xuong-5158853.html",
-      "sourceName": "VnExpress Số Hóa",
-      "sourceOrigin": "vietnam",
-      "category": "Tech Trends & Startups",
-      "tags": [
-        "CAS",
-        "CCCC Tianhe",
-        "TBM",
-        "IoT",
-        "Data Analysis"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T05:13:32.000Z",
-      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/22/VNETunnel-1797915135-4818-1797915203.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=nBj4BKV51o6t-fuZKX5hEA",
-      "contentSnippet": "Trung Quốc ra mắt cỗ máy đào hầm khổng lồ rộng hơn 13 m, sở hữu ổ trục chính có tuổi thọ thiết kế lên tới 15.000 giờ hoạt động.",
-      "authorName": "VnExpress Số Hóa",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "71cd3353b5bb94bc",
-      "title_vi": "Mở rộng Cloud Server thế nào để hạn chế gián đoạn?",
-      "title_en": "How to scale Cloud Server to minimize disruption?",
-      "summary_vi": [
-        "Doanh nghiệp đối mặt với nguy cơ phản hồi chậm, giao dịch thất bại hoặc gián đoạn dịch vụ khi tăng trưởng kinh doanh tạo áp lực lên hạ tầng công nghệ.",
-        "Bizfly Cloud cung cấp các giải pháp gồm nâng cấp cấu hình máy chủ, phân phối lưu lượng với Load Balancer, tự động mở rộng với Auto Scaling và giám sát tài nguyên.",
-        "Đất Xanh Miền Bắc đã sử dụng Cloud Server cho ứng dụng, phần mềm kế toán và 50 website vệ tinh để hệ thống có thể điều chỉnh cấu hình khi cao điểm."
-      ],
-      "summary_en": [
-        "Businesses face the risk of slow responses, failed transactions, or service disruptions when business growth puts pressure on technology infrastructure.",
-        "Bizfly Cloud provides solutions including server configuration upgrades, traffic distribution with Load Balancer, automatic scaling with Auto Scaling, and resource monitoring.",
-        "Dat Xanh Mien Bac used Cloud Server for applications, accounting software, and 50 satellite websites so the system can adjust configurations during peak times."
-      ],
-      "originalTitle": "Mở rộng Cloud Server thế nào để hạn chế gián đoạn?",
-      "url": "https://genk.vn/mo-rong-cloud-server-the-nao-de-han-che-gian-doan-165261222105438583.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Cloud Server",
-        "Bizfly Cloud",
-        "Load Balancer",
-        "Auto Scaling"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 3,
-      "publishedAt": "2026-12-22T04:30:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/22/photo1797851442777-1797851443056809814584-179791168122074654948.jpg",
-      "contentSnippet": "Sự gia tăng khách hàng, giao dịch và dữ liệu đặt ra yêu cầu mở rộng hạ tầng. Cloud Server có khả năng mở rộng linh hoạt giúp doanh nghiệp đáp ứng nhu cầu tăng trưởng và hạn chế gián đoạn dịch vụ.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "9ed53a488e3a4c27",
-      "title_vi": "Cùng cấu hình, khác hiệu năng: Chọn Cloud Server thế nào?",
-      "title_en": "Same Configuration, Different Performance: How to Choose a Cloud Server?",
-      "summary_vi": [
-        "Bizfly Cloud phân tích các nguyên nhân khiến Cloud Server cùng cấu hình phần cứng có thể mang lại hiệu năng thực tế khác nhau.",
-        "Doanh nghiệp thử nghiệm hai Cloud Server cùng cấu hình có giá thuê 4 triệu và 5 triệu đồng mỗi tháng đạt năng lực xử lý tương ứng 1.000 và 1.500 yêu cầu mỗi giây.",
-        "Đội ngũ kỹ thuật cần đánh giá hiệu năng ứng dụng thực tế dựa trên năng lực tính toán, lưu trữ, kết nối mạng và tính ổn định."
-      ],
-      "summary_en": [
-        "Bizfly Cloud analyzes the reasons why Cloud Servers with identical hardware configurations can deliver different practical performance.",
-        "Businesses testing two Cloud Servers with the same configuration priced at 4 million and 5 million VND per month achieved processing capacities of 1,000 and 1,500 requests per second respectively.",
-        "Technical teams need to evaluate actual application performance based on computing capacity, storage, network connectivity, and stability."
-      ],
-      "originalTitle": "Cùng cấu hình, khác hiệu năng: Chọn Cloud Server thế nào?",
-      "url": "https://genk.vn/cung-cau-hinh-khac-hieu-nang-chon-cloud-server-the-nao-16526122210535635.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "DevOps & Cloud",
-      "tags": [
-        "Cloud Server",
-        "Bizfly Cloud",
-        "Intel Xeon",
-        "AMD EPYC",
-        "NVMe"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T04:30:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/22/photo1797851399344-1797851399543960116879-1797911638851277072568.jpg",
-      "contentSnippet": "Cùng cấu hình CPU, RAM và dung lượng lưu trữ, Cloud Server vẫn có thể cho hiệu năng khác nhau. Doanh nghiệp cần đánh giá nền tảng phần cứng và cơ chế phân bổ tài nguyên để tối ưu chi phí đầu tư.",
-      "authorName": "GenK",
-      "upvotes": 0,
-      "commentsCount": 0
-    },
-    {
-      "id": "f1fe86f9fdae26cf",
-      "title_vi": "Công nghệ nhận diện và tổng hợp giọng nói tiếng Việt trong giải pháp Tổng đài AI Bizfly Cloud",
-      "title_en": "Vietnamese speech recognition and synthesis technology in Bizfly Cloud AI Switchboard solution",
-      "summary_vi": [
-        "Tổng đài AI Bizfly Cloud sử dụng nền tảng AiTP do VCCorp phát triển để kết hợp mô hình ngôn ngữ lớn nội địa với công nghệ nhận dạng và tổng hợp giọng nói tiếng Việt.",
-        "Hệ thống cung cấp hơn 50 giọng đọc ba miền, hỗ trợ tính năng nhân bản giọng nói Voice Cloning và cam kết SLA uptime 99,5% theo tháng với độ trễ phản hồi p95 từ 0,5 đến 1,5 giây.",
-        "Doanh nghiệp có thể tích hợp giải pháp này với các hệ thống CRM, ERP, HIS, OMS, Core Banking qua API mở, Webhook và Webphone SDK."
-      ],
-      "summary_en": [
-        "Bizfly Cloud AI Switchboard utilizes the AiTP platform developed by VCCorp to combine local large language models with Vietnamese speech recognition and synthesis technologies.",
-        "The system provides over 50 regional voices, supports Voice Cloning, and commits to a monthly SLA uptime of 99,5% with a p95 response latency of 0,5 to 1,5 seconds.",
-        "Businesses can integrate this solution with CRM, ERP, HIS, OMS, and Core Banking systems via open APIs, Webhooks, and Webphone SDKs."
-      ],
-      "originalTitle": "Công nghệ nhận diện và tổng hợp giọng nói tiếng Việt trong giải pháp Tổng đài AI Bizfly Cloud",
-      "url": "https://genk.vn/cong-nghe-nhan-dien-va-tong-hop-giong-noi-tieng-viet-trong-giai-phap-tong-dai-ai-bizfly-cloud-16526122210485964.chn",
-      "sourceName": "GenK",
-      "sourceOrigin": "vietnam",
-      "category": "AI & Machine Learning",
-      "tags": [
-        "Bizfly Cloud",
-        "VCCorp",
-        "AI",
-        "ASR",
-        "TTS"
-      ],
-      "hotScore": 50,
-      "readTimeMinutes": 5,
-      "publishedAt": "2026-12-22T04:30:00.000Z",
-      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/22/photo1797851270618-17978512708161562871867-1797911341769421093683.png",
-      "contentSnippet": "Với hơn 50 giọng đọc tiếng Việt, hỗ trợ ba miền và công nghệ AI do VCCorp phát triển, Tổng đài AI Bizfly Cloud giúp doanh nghiệp xây dựng trải nghiệm chăm sóc khách hàng tự nhiên, nhất quán.",
       "authorName": "GenK",
       "upvotes": 0,
       "commentsCount": 0
