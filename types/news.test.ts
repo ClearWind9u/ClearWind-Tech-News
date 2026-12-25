@@ -1,25 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { isArticleInTimeRange, isTimeFilterOption, NewsItemSchema } from './news';
-
-const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
-
-describe('isArticleInTimeRange', () => {
-  test('24h keeps only the last day', () => {
-    expect(isArticleInTimeRange(hoursAgo(23), '24h')).toBe(true);
-    expect(isArticleInTimeRange(hoursAgo(25), '24h')).toBe(false);
-  });
-  test('7d keeps the last week', () => {
-    expect(isArticleInTimeRange(hoursAgo(24 * 6), '7d')).toBe(true);
-    expect(isArticleInTimeRange(hoursAgo(24 * 8), '7d')).toBe(false);
-  });
-  test('all keeps 30 days and drops older stories', () => {
-    expect(isArticleInTimeRange(hoursAgo(24 * 29), 'all')).toBe(true);
-    expect(isArticleInTimeRange(hoursAgo(24 * 31), 'all')).toBe(false);
-  });
-  test('unparseable dates are kept rather than hidden', () => {
-    expect(isArticleInTimeRange('not-a-date', '24h')).toBe(true);
-  });
-});
+import { isTimeFilterOption, NewsItemSchema } from './news';
 
 describe('isTimeFilterOption', () => {
   test.each([['all', true], ['24h', true], ['7d', true], ['3d', false], ['archived', false], [null, false]])(

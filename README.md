@@ -25,7 +25,8 @@ flowchart LR
 
 - **Tự động hóa 24/7**: Chạy hoàn toàn tự động qua GitHub Actions, tự commit dữ liệu mới mà không cần can thiệp thủ công.
 - **Song ngữ hoàn chỉnh (VI / EN)**: Mọi bài viết đều có tiêu đề và 3 điểm tóm tắt kỹ thuật ở cả hai ngôn ngữ. Chuyển đổi ngôn ngữ chỉ với một phím bấm (`L`).
-- **Tìm kiếm & lọc**: lọc theo chuyên mục, nguồn, khoảng thời gian, tag; tìm kiếm không dấu qua Spotlight (`Ctrl + K`).
+- **Tìm kiếm & lọc** (`Ctrl + K`): không cần gõ dấu, tự sửa lỗi gõ; lọc theo ngày, chuyên mục, nguồn, chủ đề, trạng thái đọc, độ dài; cú pháp `nguồn:`, `tag:`, `từ:`, `"cụm từ"`, `-loại trừ`, `OR`. Bộ lọc nằm trong URL nên chia sẻ được.
+- **Linh vật Sáo**: cánh diều đồng hành, mục tiêu đọc 5 bài mỗi ngày; có nút tắt chuyển động và tôn trọng `prefers-reduced-motion`.
 - **Đọc nhanh**: giao diện sáng/tối theo hệ điều hành, đọc tóm tắt trong cửa sổ đọc (phím `J`/`K` chuyển bài, vuốt trên mobile), nghe tóm tắt bằng giọng đọc.
 - **Không cần tài khoản**: bài đã lưu (giữ cả khi bài rời kho tin), lịch sử đọc và gợi ý "Dành cho bạn" nằm trong trình duyệt.
 - **Độ nổi bật có căn cứ**: xếp hạng dựa trên điểm/bình luận thật từ Hacker News, Dev.to và số nguồn cùng đưa tin, không dùng điểm ngẫu nhiên.
@@ -36,7 +37,7 @@ flowchart LR
 
 - **Frontend**: Next.js 15 (App Router, React 18), TypeScript, Tailwind CSS, Lucide Icons.
 - **Chất lượng**: Vitest, ESLint, GitHub Actions CI (typecheck, lint, test, build).
-- **AI & Dịch thuật**: Google Gemini API (chuỗi model dự phòng trong `scripts/fetch_news.ts`), đa kênh dịch dự phòng Google Translate + MyMemory.
+- **AI & Dịch thuật**: Google Gemini API (gọi thẳng REST, chuỗi model dự phòng trong `scripts/gemini_models.ts`), đa kênh dịch dự phòng Google Translate + MyMemory.
 - **Xử lý dữ liệu**: `rss-parser`, Zod Schema Validation, SHA-256 URL Deduplication.
 - **Lưu trữ & CI/CD**: Git-as-Database, GitHub Actions Workflow, Vercel Platform.
 
@@ -99,7 +100,7 @@ Mở trình duyệt tại `http://localhost:3000` để xem kết quả.
 ```text
 ├── .agents/          # Quy chuẩn kiến trúc, skills và prompt templates
 ├── app/              # Next.js App Router (trang chủ, API routes, RSS feed)
-├── components/       # Các UI components (NewsCard, Spotlight, Modal, Filters)
+├── components/       # Các UI components (brand, home, search, reader)
 ├── data/
 │   └── news.json     # 250 bài mới nhất (Git-as-Database)
 ├── lib/              # Logic truy xuất database và lưu trữ phân vùng

@@ -1,189 +1,136 @@
-import { NewsItem } from '../types/news';
+import type { NewsItem } from '../types/news';
 import { normalizeVietnamese } from './search_utils';
 
 export interface MultiSourceInfo {
+  /** Different outlets covering the same story; 1 when nobody else has it. */
   sourcesCount: number;
   sourceNames: string[];
-  sources: string[];
-  topicCluster: string;
-  clusterLabel: string;
+  /** Every article about the story, this one included, newest first. */
+  articleIds: string[];
   boostScore: number;
 }
 
+/** Follow-ups later than this are usually a new development, not the same story. */
+const MAX_GAP_MS = 3 * 24 * 3_600_000;
 /**
- * Standard technical entities and subject anchors to cluster coverage across multiple news sources.
+ * Minimum similarity, calibrated by eye on data/news.json. Pairs about the same event score 0.33-0.55;
+ * pairs that only share a company or a product mostly stay below 0.25. Missing a pair is fine, a wrong badge is not.
  */
-const TECH_CLUSTER_PATTERNS: Array<{ id: string; name: string; pattern: RegExp }> = [
-  { id: 'deepseek', name: 'DeepSeek', pattern: /\b(deepseek|r1|v3|deep seek)\b/i },
-  { id: 'openai', name: 'OpenAI & ChatGPT', pattern: /\b(openai|chatgpt|gpt-4|gpt-5|sora|o1|o3|altman)\b/i },
-  { id: 'claude', name: 'Anthropic Claude', pattern: /\b(anthropic|claude|sonnet|opus|haiku)\b/i },
-  { id: 'gemini', name: 'Google Gemini', pattern: /\b(gemini|deepmind|google ai|gemma)\b/i },
-  { id: 'apple', name: 'Apple Ecosystem', pattern: /\b(apple|iphone|ios|macbook|m4|m5|vision pro|tim cook)\b/i },
-  { id: 'nvidia', name: 'Nvidia & AI Chips', pattern: /\b(nvidia|blackwell|h100|b200|cuda|jensen huang)\b/i },
-  { id: 'semiconductor', name: 'Bán dẫn & Chip', pattern: /\b(bán dẫn|semiconductor|tsmc|intel|qualcomm|snapdragon|vi mạch|dimensity)\b/i },
-  { id: 'cybersecurity', name: 'An ninh mạng & Bảo mật', pattern: /\b(lỗ hổng|zero-day|cve-|ransomware|malware|tấn công mạng|tin tặc|bảo mật|cybersecurity)\b/i },
-  { id: 'cloud_devops', name: 'Cloud & DevOps', pattern: /\b(kubernetes|k8s|docker|aws|azure|gcp|devops|ci\/cd|cloudflare|debezium)\b/i },
-  { id: 'laravel_php', name: 'Laravel & PHP', pattern: /\b(laravel|php|eloquent|artisan|composer|symfony|middleware)\b/i },
-  { id: 'golang', name: 'Go (Golang)', pattern: /\b(golang|go zero|goroutine)\b/i },
-  { id: 'software_architecture', name: 'Kiến trúc phần mềm & Backend', pattern: /\b(kiến trúc phần mềm|architecture constraints|clean architecture|microservices|rest api|opentelemetry|tracing|design pattern)\b/i },
-  { id: 'testing_qa', name: 'Kiểm thử & QA', pattern: /\b(playwright|cypress|selenium|jest|automation test|kiểm thử)\b/i },
-  { id: 'rust_systems', name: 'Rust & Low-level Systems', pattern: /\b(rust|c\+\+|linux kernel|steamos|io_uring)\b/i },
-  { id: 'web_frontend', name: 'Web & Frameworks', pattern: /\b(next\.?js|react|vue|typescript|javascript|tailwind|vite)\b/i },
-  { id: 'database', name: 'Databases & SQL', pattern: /\b(postgres|postgresql|mysql|sqlite|mongodb|redis|database|cơ sở dữ liệu)\b/i },
-  { id: 'ai_agents', name: 'AI Agents & Automation', pattern: /\b(ai agent|agents|tác nhân ai|vibe coding|mcp|mã nguồn mở ai|open source ai)\b/i },
-  { id: 'telecom_5g', name: 'Viễn thông & 5G', pattern: /\b(5g|6g|viễn thông|open ran|make in viet nam|vnpt|viettel|mobifone)\b/i },
-];
+const MIN_SIMILARITY = 0.33;
 
-/**
- * Generic tags that are too broad to represent a genuine multi-source convergence event.
- */
-const GENERIC_CLUSTER_BLACKLIST = new Set([
-  'ai',
-  'software',
-  'tech',
-  'congnghe',
-  'vietnam',
-  'tintuc',
-  'news',
-  'mobile',
-  'web',
-  'devops',
-  'hardware',
-  'programming',
-  'developer',
-]);
+/** Term weights: names in titles and tags identify an event better than words in the summary. */
+const FIELD_WEIGHTS = { titleEn: 3, tags: 2, titleVi: 1.5, summary: 1 };
 
-/**
- * Normalizes text to extract cluster keys
- */
-function extractArticleClusterKeys(article: NewsItem): string[] {
-  const text = `${article.title_vi} ${article.title_en} ${article.originalTitle || ''} ${(article.tags || []).join(' ')} ${article.category || ''}`;
-  const normalized = normalizeVietnamese(text);
-  const matchedKeys: string[] = [];
+const BOOST_BY_SOURCES: Record<number, number> = { 1: 0, 2: 6, 3: 10 };
+const MAX_BOOST = 14;
 
-  for (const cluster of TECH_CLUSTER_PATTERNS) {
-    if (cluster.pattern.test(text) || cluster.pattern.test(normalized)) {
-      matchedKeys.push(cluster.id);
+function words(text: string): string[] {
+  return normalizeVietnamese(text).match(/[a-z0-9]+(?:[.-][a-z0-9]+)*/g) ?? [];
+}
+
+function termWeights(article: NewsItem): Map<string, number> {
+  const weights = new Map<string, number>();
+  const add = (text: string, weight: number) => {
+    for (const word of words(text)) weights.set(word, (weights.get(word) ?? 0) + weight);
+  };
+  add(article.title_en, FIELD_WEIGHTS.titleEn);
+  add(article.tags.join(' '), FIELD_WEIGHTS.tags);
+  add(article.title_vi, FIELD_WEIGHTS.titleVi);
+  add(article.summary_en.join(' '), FIELD_WEIGHTS.summary);
+  return weights;
+}
+
+/** Unit TF-IDF vectors: a word used by many stories ("AI", "OpenAI") counts for little, a rare one for a lot. */
+function buildVectors(articles: readonly NewsItem[]): Array<Map<string, number>> {
+  const bags = articles.map(termWeights);
+  const documentCount = new Map<string, number>();
+  for (const bag of bags) bag.forEach((_, word) => documentCount.set(word, (documentCount.get(word) ?? 0) + 1));
+
+  return bags.map((bag) => {
+    const vector = new Map<string, number>();
+    let squared = 0;
+    bag.forEach((weight, word) => {
+      const value = (1 + Math.log(weight)) * Math.log(articles.length / documentCount.get(word)!);
+      vector.set(word, value);
+      squared += value * value;
+    });
+    const length = Math.sqrt(squared) || 1;
+    vector.forEach((value, word) => vector.set(word, value / length));
+    return vector;
+  });
+}
+
+function similarity(a: Map<string, number>, b: Map<string, number>): number {
+  const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+  let sum = 0;
+  small.forEach((value, word) => {
+    const other = large.get(word);
+    if (other !== undefined) sum += value * other;
+  });
+  return sum;
+}
+
+/** Groups of article indexes about one story, each covered by at least two outlets. */
+function groupStories(articles: readonly NewsItem[]): number[][] {
+  const vectors = buildVectors(articles);
+  const times = articles.map((a) => Date.parse(a.publishedAt));
+  const pairs: Array<{ a: number; b: number; score: number }> = [];
+  for (let a = 0; a < articles.length; a++) {
+    for (let b = a + 1; b < articles.length; b++) {
+      if (articles[a].sourceName === articles[b].sourceName) continue;
+      if (!(Math.abs(times[a] - times[b]) <= MAX_GAP_MS)) continue; // also skips unreadable dates
+      const score = similarity(vectors[a], vectors[b]);
+      if (score >= MIN_SIMILARITY) pairs.push({ a, b, score });
     }
   }
+  pairs.sort((x, y) => y.score - x.score);
 
-  // Fallback: If no predefined entity matched, use specific non-generic primary tag
-  if (matchedKeys.length === 0 && article.tags && article.tags[0]) {
-    const rawTag = normalizeVietnamese(article.tags[0]).toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (rawTag && rawTag.length >= 3 && !GENERIC_CLUSTER_BLACKLIST.has(rawTag)) {
-      matchedKeys.push(`tag_${rawTag}`);
-    }
+  // Merge from the most similar pair down. Comparing whole groups (average, not best pair) stops chains
+  // where A resembles B and B resembles C but A and C are different stories.
+  const groupOf = new Map<number, number[]>();
+  for (const { a, b } of pairs) {
+    const groupA = groupOf.get(a) ?? [a];
+    const groupB = groupOf.get(b) ?? [b];
+    if (groupA === groupB) continue;
+    let total = 0;
+    for (const i of groupA) for (const j of groupB) total += similarity(vectors[i], vectors[j]);
+    if (total / (groupA.length * groupB.length) < MIN_SIMILARITY) continue;
+    const merged = [...groupA, ...groupB];
+    for (const i of merged) groupOf.set(i, merged);
   }
-
-  return matchedKeys;
+  return Array.from(new Set(groupOf.values()));
 }
 
 /**
- * Computes multi-source coverage convergence for a list of articles.
- * Detects stories/topics covered simultaneously by multiple newsrooms and tech platforms.
- * 
- * Returns a Map of articleId -> MultiSourceInfo
+ * Finds stories covered by several outlets within a few days, by comparing titles, tags and summaries.
+ * Returns an entry for every article id.
  */
 export function computeMultiSourceConvergence(articles: NewsItem[]): Map<string, MultiSourceInfo> {
-  const clusterMap: Record<
-    string,
-    {
-      sourceNames: Set<string>;
-      articleIds: string[];
-      clusterLabel: string;
-      totalInteractions: number;
-    }
-  > = {};
-
-  // 1. Group articles by tech clusters
-  articles.forEach((art) => {
-    const keys = extractArticleClusterKeys(art);
-    const sourceName = art.sourceName || 'General Media';
-    const interactions = (art.upvotes || 0) + (art.commentsCount || 0);
-
-    keys.forEach((key) => {
-      if (!clusterMap[key]) {
-        const patternDef = TECH_CLUSTER_PATTERNS.find((p) => p.id === key);
-        let friendlyLabel = patternDef ? patternDef.name : '';
-        if (!friendlyLabel) {
-          if (key.startsWith('tag_')) {
-            const rawTag = key.replace(/^tag_/, '');
-            const matchingTag = art.tags?.find(
-              (t) => normalizeVietnamese(t).toLowerCase().replace(/[^a-z0-9]/g, '') === rawTag
-            );
-            friendlyLabel = matchingTag || (rawTag.charAt(0).toUpperCase() + rawTag.slice(1));
-          } else {
-            friendlyLabel = art.category || 'Công nghệ';
-          }
-        }
-
-        clusterMap[key] = {
-          sourceNames: new Set<string>(),
-          articleIds: [],
-          clusterLabel: friendlyLabel,
-          totalInteractions: 0,
-        };
-      }
-      clusterMap[key].sourceNames.add(sourceName);
-      clusterMap[key].articleIds.push(art.id);
-      clusterMap[key].totalInteractions += interactions;
-    });
-  });
-
-  // 2. Build MultiSourceInfo lookup for each article
-  const resultMap = new Map<string, MultiSourceInfo>();
-
-  articles.forEach((art) => {
-    const keys = extractArticleClusterKeys(art);
-    let maxSourcesCount = 1;
-    let bestSourcesList: string[] = [art.sourceName];
-    let bestTopic = art.category || 'Công nghệ';
-    let bestBoost = 0;
-
-    keys.forEach((k) => {
-      const cluster = clusterMap[k];
-      if (cluster && cluster.sourceNames.size > maxSourcesCount) {
-        maxSourcesCount = cluster.sourceNames.size;
-        bestSourcesList = Array.from(cluster.sourceNames);
-        bestTopic = cluster.clusterLabel;
-      }
-    });
-
-    // Multi-source boost scoring formula:
-    // >= 2 distinct sources: +6 points
-    // >= 3 distinct sources: +10 points
-    // >= 4 distinct sources: +14 points
-    if (maxSourcesCount >= 4) {
-      bestBoost = 14;
-    } else if (maxSourcesCount === 3) {
-      bestBoost = 10;
-    } else if (maxSourcesCount === 2) {
-      bestBoost = 6;
-    }
-
-    resultMap.set(art.id, {
-      sourcesCount: maxSourcesCount,
-      sourceNames: bestSourcesList,
-      sources: bestSourcesList,
-      topicCluster: bestTopic,
-      clusterLabel: bestTopic,
-      boostScore: bestBoost,
-    });
-  });
-
-  return resultMap;
+  const result = new Map<string, MultiSourceInfo>();
+  for (const article of articles) {
+    result.set(article.id, { sourcesCount: 1, sourceNames: [article.sourceName], articleIds: [article.id], boostScore: 0 });
+  }
+  for (const group of groupStories(articles)) {
+    const members = group
+      .map((index) => articles[index])
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    const sourceNames = Array.from(new Set(members.map((a) => a.sourceName)));
+    const info: MultiSourceInfo = {
+      sourcesCount: sourceNames.length,
+      sourceNames,
+      articleIds: members.map((a) => a.id),
+      boostScore: BOOST_BY_SOURCES[sourceNames.length] ?? MAX_BOOST,
+    };
+    for (const article of members) result.set(article.id, info);
+  }
+  return result;
 }
 
-/**
- * Calculates effective ranking score incorporating Multi-Source Trend Elevation
- */
+/** Ranking score for "trending": real engagement plus a bonus for stories several outlets cover. */
 export function getEffectiveHotScore(
   article: NewsItem,
   infoOrMap?: MultiSourceInfo | Map<string, MultiSourceInfo>
 ): number {
-  const baseScore = article.hotScore ?? 80;
-  if (!infoOrMap) return baseScore;
-  const info = 'boostScore' in infoOrMap ? infoOrMap : infoOrMap.get(article.id);
-  const boost = info ? info.boostScore : 0;
-  return Math.min(99, baseScore + boost);
+  const info = infoOrMap instanceof Map ? infoOrMap.get(article.id) : infoOrMap;
+  return Math.min(99, article.hotScore + (info?.boostScore ?? 0));
 }

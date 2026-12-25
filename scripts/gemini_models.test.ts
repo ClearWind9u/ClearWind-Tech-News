@@ -34,7 +34,7 @@ describe('classifyGeminiError', () => {
   test('overload and network trouble are transient', () => {
     expect(classifyGeminiError('[503 Service Unavailable] This model is currently experiencing high demand.')).toBe('overloaded');
     expect(classifyGeminiError('timeout 30s')).toBe('timeout');
-    expect(classifyGeminiError('[GoogleGenerativeAI Error]: Request aborted when fetching https://x')).toBe('timeout');
+    expect(classifyGeminiError('The operation was aborted due to timeout')).toBe('timeout');
   });
   test('bad answers are not capacity problems', () => {
     expect(classifyGeminiError('invalid shape at summary_en: Array must contain 3')).toBe('other');
@@ -199,9 +199,9 @@ describe('Gemini 4 and discovered ids', () => {
   });
 
   test('without any Gemini 4 model on the key it is reported missing and the rest of the chain still works', () => {
-    const { models, missing } = resolveAvailable(GEMINI_MODEL_SPECS, ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash']);
+    const { models, missing } = resolveAvailable(GEMINI_MODEL_SPECS, ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash']);
     expect(missing).toContain('gemini-4-hydrogen');
-    expect(models.map((m) => m.id)).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash']);
+    expect(models.map((m) => m.id)).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash']);
   });
 
   test('models without free quota (0 per day) are ignored', () => {

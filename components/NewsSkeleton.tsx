@@ -1,91 +1,46 @@
-'use client';
-
 import React from 'react';
 
-export const CardSkeleton: React.FC = () => {
-  return (
-    <div className="rounded-2xl bg-surface border border-slate-200 dark:border-white/10 p-5 flex flex-col justify-between motion-safe:animate-pulse">
-      <div>
-        {/* Thumbnail skeleton */}
-        <div className="w-full aspect-[16/9] rounded-xl bg-slate-200 dark:bg-white/[0.06] mb-4" />
+/** Placeholder block; colour comes from the theme, the pulse stops with reduced motion. */
+export const Bone: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div className={`rounded-xs bg-slate-200 motion-safe:animate-pulse dark:bg-white/10 ${className}`} />
+);
 
-        {/* Category & meta pills */}
-        <div className="flex items-center gap-2 mb-3">
-          <div className="w-20 h-4 rounded-md bg-slate-200 dark:bg-white/[0.06]" />
-          <div className="w-16 h-4 rounded-md bg-slate-200 dark:bg-white/[0.06]" />
-        </div>
-
-        {/* Headline skeleton */}
-        <div className="space-y-2 mb-4">
-          <div className="w-full h-5 rounded-md bg-slate-200 dark:bg-white/[0.08]" />
-          <div className="w-3/4 h-5 rounded-md bg-slate-200 dark:bg-white/[0.08]" />
-        </div>
-
-        {/* Takeaways skeleton */}
-        <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5 space-y-2 mb-4">
-          <div className="w-24 h-3 rounded bg-slate-200 dark:bg-white/[0.06]" />
-          <div className="w-full h-3 rounded bg-slate-200 dark:bg-white/[0.04]" />
-          <div className="w-5/6 h-3 rounded bg-slate-200 dark:bg-white/[0.04]" />
-        </div>
-      </div>
-
-      {/* Footer skeleton */}
-      <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10">
-        <div className="w-24 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
-        <div className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-white/[0.06]" />
+/** Same frames as HomeHero: lead story on the left, greeting strip and two stories on the right. */
+export const HeroSkeleton: React.FC = () => (
+  <div className="grid gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-5">
+    <div className="h-[74px] rounded-lg bg-emerald-100 dark:bg-emerald-950 sm:h-[218px] lg:col-span-5 lg:col-start-8 lg:row-start-1" />
+    <div className="rounded-lg border border-line bg-surface lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      <Bone className="aspect-[2/1] !rounded-b-none !rounded-t-[15px] lg:aspect-[21/10]" />
+      <div className="space-y-3 px-4 py-5 sm:px-5">
+        <Bone className="h-8 w-full" />
+        <Bone className="h-8 w-3/5" />
+        <Bone className="h-4 w-11/12" />
+        <Bone className="h-4 w-4/5" />
       </div>
     </div>
-  );
-};
-
-export const HeroSkeleton: React.FC = () => {
-  return (
-    <div className="mb-10 rounded-2xl bg-surface border border-slate-200 dark:border-white/10 p-5 sm:p-7 shadow-xs motion-safe:animate-pulse">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-        {/* Main Lead Story skeleton */}
-        <div className="lg:col-span-8 flex flex-col justify-between pr-0 lg:pr-6 lg:border-r border-slate-200 dark:border-white/10">
-          <div>
-            <div className="w-full aspect-[16/9] rounded-xl bg-slate-200 dark:bg-white/[0.06] mb-5" />
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-24 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
-              <div className="w-20 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
-            </div>
-            <div className="space-y-2 mb-4">
-              <div className="w-full h-7 rounded bg-slate-200 dark:bg-white/[0.08]" />
-              <div className="w-3/4 h-7 rounded bg-slate-200 dark:bg-white/[0.08]" />
-            </div>
-            <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/[0.02] space-y-2">
-              <div className="w-full h-3.5 rounded bg-slate-200 dark:bg-white/[0.04]" />
-              <div className="w-5/6 h-3.5 rounded bg-slate-200 dark:bg-white/[0.04]" />
-              <div className="w-4/5 h-3.5 rounded bg-slate-200 dark:bg-white/[0.04]" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10">
-            <div className="w-32 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
-            <div className="w-20 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:grid-cols-1">
+      {[0, 1].map((i) => (
+        <div key={i} className="flex gap-4 rounded-lg border border-line bg-surface p-2.5">
+          <Bone className="min-h-[104px] w-28 shrink-0 sm:w-36" />
+          <div className="flex-1 space-y-2.5 pt-2">
+            <Bone className="h-3 w-20" />
+            <Bone className="h-4 w-full" />
+            <Bone className="h-4 w-4/5" />
           </div>
         </div>
-
-        {/* Secondary Stories skeleton */}
-        <div className="lg:col-span-4 flex flex-col justify-between gap-6">
-          <div className="w-32 h-4 rounded bg-slate-200 dark:bg-white/[0.06]" />
-          <div className="flex-1 flex flex-col justify-around gap-6">
-            <div className="space-y-3">
-              <div className="w-20 h-3.5 rounded bg-slate-200 dark:bg-white/[0.06]" />
-              <div className="w-full h-5 rounded bg-slate-200 dark:bg-white/[0.08]" />
-              <div className="w-4/5 h-5 rounded bg-slate-200 dark:bg-white/[0.08]" />
-              <div className="w-28 h-3 rounded bg-slate-200 dark:bg-white/[0.04]" />
-            </div>
-            <div className="h-px bg-slate-200 dark:bg-white/10" />
-            <div className="space-y-3">
-              <div className="w-20 h-3.5 rounded bg-slate-200 dark:bg-white/[0.06]" />
-              <div className="w-full h-5 rounded bg-slate-200 dark:bg-white/[0.08]" />
-              <div className="w-4/5 h-5 rounded bg-slate-200 dark:bg-white/[0.08]" />
-              <div className="w-28 h-3 rounded bg-slate-200 dark:bg-white/[0.04]" />
-            </div>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
-  );
-};
+  </div>
+);
+
+/** Same frames as NewsCard: a text row with a small picture on phones, a tile from sm up. */
+export const CardSkeleton: React.FC = () => (
+  <div className="flex gap-3 border-b border-line py-4 sm:block sm:rounded-lg sm:border sm:bg-surface sm:py-0">
+    <Bone className="order-last h-20 w-28 shrink-0 sm:aspect-[16/9] sm:h-auto sm:w-full sm:!rounded-b-none sm:!rounded-t-[15px]" />
+    <div className="flex-1 space-y-2.5 sm:p-4">
+      <Bone className="h-4 w-full" />
+      <Bone className="h-4 w-3/4" />
+      <Bone className="h-3 w-2/5" />
+    </div>
+  </div>
+);

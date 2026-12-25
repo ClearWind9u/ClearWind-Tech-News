@@ -74,18 +74,8 @@ export const TIME_FILTER_OPTIONS: readonly TimeFilterOption[] = ['all', '24h', '
 /** Time range shown on first visit and restored by "reset filters". */
 export const DEFAULT_TIME_FILTER: TimeFilterOption = 'all';
 
-/** "All" still hides stories older than this, so the feed stays about current news. */
-const ALL_WINDOW_HOURS = 24 * 30;
-const RANGE_HOURS: Record<TimeFilterOption, number> = { all: ALL_WINDOW_HOURS, '24h': 24, '7d': 24 * 7 };
-
 export function isTimeFilterOption(value: string | null): value is TimeFilterOption {
   return value !== null && (TIME_FILTER_OPTIONS as readonly string[]).includes(value);
-}
-
-export function isArticleInTimeRange(publishedAt: string, filter: TimeFilterOption): boolean {
-  const articleTime = new Date(publishedAt).getTime();
-  if (isNaN(articleTime)) return true;
-  return (Date.now() - articleTime) / 3_600_000 <= RANGE_HOURS[filter];
 }
 
 export function isArticleOlderThanDays(publishedAt: string, days = 30): boolean {

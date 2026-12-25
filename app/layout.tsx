@@ -46,7 +46,6 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
-    apple: '/icon.svg',
   },
   robots: {
     index: true,
@@ -94,10 +93,10 @@ export const viewport = {
 };
 
 /**
- * Runs before first paint so the page never flashes the wrong theme.
+ * Runs before first paint so the page never flashes the wrong theme or plays motion the reader turned off.
  * Stored choice wins; otherwise follow the OS setting.
  */
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('tech_news_theme');var d=s?s==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;var c=document.documentElement.classList;c.add(d?'dark':'light');c.remove(d?'light':'dark');}catch(e){document.documentElement.classList.add('dark');}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('tech_news_theme');var d=s?s==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;var c=document.documentElement.classList;c.add(d?'dark':'light');c.remove(d?'light':'dark');if(localStorage.getItem('clearwind_motion')==='off')document.documentElement.dataset.motion='off';}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
