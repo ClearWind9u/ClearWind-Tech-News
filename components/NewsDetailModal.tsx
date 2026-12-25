@@ -1,13 +1,21 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { NewsItem, getCategoryLabel } from '../types/news';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { NewsItem, formatRelativeTime } from '../types/news';
 import { useBilingual } from './BilingualContext';
+import { useCategoryName } from './home/StoryMeta';
+import { getCategoryVisual } from '../lib/category_visuals';
+import { formatPublishedAt } from '../lib/reader_text';
 import { recordUserAction, getRelatedArticles } from '../lib/user_interest_tracker';
-import { useTextToSpeech } from '../lib/speech_synthesizer';
 import { useDialogFocus } from '../lib/use_dialog_focus';
-import { optimizeThumbnailUrl } from '../lib/thumbnail';
-import { X, ExternalLink, Bookmark, Link2, Check, Headphones, Play, Pause, Square, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Cover } from './reader/Cover';
+import { ListenControls, ListenPanel } from './reader/Listen';
+import { ReaderActions } from './reader/ReaderActions';
+import { StoryLinks } from './reader/StoryLinks';
+import { Takeaways } from './reader/Takeaways';
+import { useArticleReader } from './reader/useArticleReader';
+import { backdrop, iconButton, primaryButton } from './reader/styles';
+import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface NewsDetailModalProps {
   article: NewsItem | null;
@@ -23,10 +31,6 @@ interface NewsDetailModalProps {
   hasPrev?: boolean;
 }
 
-const focusRing =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400';
-const iconButton = `inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-muted hover:text-body hover:bg-surface-hover disabled:opacity-30 disabled:pointer-events-none ${focusRing}`;
-const secondaryButton = `inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-line px-3 text-sm text-body hover:bg-surface-hover ${focusRing}`;
 /** A horizontal swipe shorter than this is treated as a scroll, not navigation. */
 const SWIPE_MIN_PX = 50;
 
@@ -43,19 +47,15 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
   hasNext = false,
   hasPrev = false,
 }) => {
-  const { lang, t, toggleBookmark, isBookmarked } = useBilingual();
-  const tts = useTextToSpeech(lang);
-  const [copied, setCopied] = useState(false);
+  const { lang, t } = useBilingual();
+  const categoryName = useCategoryName();
+  const reader = useArticleReader(article);
+  const { title, summary, speech, startSpeech, toggleSpeech, toggleSave } = reader;
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   useDialogFocus(Boolean(article), panelRef, closeButtonRef);
 
-  const title = article ? (lang === 'vi' ? article.title_vi : article.title_en) || article.title_vi : '';
-  const summary = useMemo(
-    () => (article ? (lang === 'vi' ? article.summary_vi : article.summary_en) : []),
-    [article, lang]
-  );
   const relatedArticles = useMemo(
     () => (article ? getRelatedArticles(article, allArticles, 3) : []),
     [article, allArticles]
@@ -66,30 +66,18 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
     if (!article) return;
     panelRef.current?.scrollTo({ top: 0 });
     recordUserAction(article, 'read');
-    setCopied(false);
   }, [article]);
-
-  // Stop speech when the article changes or the modal closes. `tts` is recreated each render; only the id matters.
-  const { stop: stopSpeech, speak } = tts;
-  useEffect(() => () => stopSpeech(), [article?.id, stopSpeech]);
 
   // Opened through a card's "listen" button: start reading right away.
   useEffect(() => {
-    if (!autoPlayAudio || !article) return;
-    const timer = setTimeout(() => speak(title, summary, article.sourceName), 150);
+    if (!autoPlayAudio) return;
+    const timer = setTimeout(startSpeech, 150);
     return () => clearTimeout(timer);
-  }, [article, autoPlayAudio, speak, title, summary]);
+  }, [autoPlayAudio, startSpeech]);
 
   const close = () => {
-    tts.stop();
+    speech.stop();
     onClose();
-  };
-
-  const toggleSpeech = () => {
-    if (!article) return;
-    if (!tts.isPlaying) tts.speak(title, summary, article.sourceName);
-    else if (tts.isPaused) tts.resume();
-    else tts.pause();
   };
 
   // Reader shortcuts: j/k or arrows move, b saves, space listens, o opens the original, Esc closes.
@@ -110,8 +98,7 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
         onPrev?.();
       } else if (key === 'b') {
         e.preventDefault();
-        toggleBookmark(article);
-        recordUserAction(article, 'bookmark');
+        toggleSave();
       } else if (key === 'o') {
         e.preventDefault();
         window.open(article.url, '_blank', 'noopener,noreferrer');
@@ -126,27 +113,6 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
 
   if (!article) return null;
 
-  const shareUrl = `${window.location.origin}/article/${encodeURIComponent(article.id)}`;
-
-  const handleShare = async () => {
-    recordUserAction(article, 'share');
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title, url: shareUrl });
-        return;
-      } catch {
-        // Share sheet dismissed or unavailable: fall back to copying the link.
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
-      console.warn('[NewsDetailModal] Could not copy the link:', error);
-    }
-  };
-
   const handleTouchEnd = (e: React.TouchEvent) => {
     const start = touchStart.current;
     touchStart.current = null;
@@ -158,16 +124,12 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
     if (dx > 0 && hasPrev) onPrev?.();
   };
 
-  const locale = lang === 'vi' ? 'vi-VN' : 'en-US';
-  const published = new Date(article.publishedAt);
-  // Date and time are formatted separately: vi-VN's combined format starts with a lowercase "lúc".
-  const publishedLabel = `${published.toLocaleDateString(locale, { dateStyle: 'long' })}, ${published.toLocaleTimeString(locale, { timeStyle: 'short' })}`;
-  const saved = isBookmarked(article.id);
+  const { icon: CategoryIcon, tone, tint } = getCategoryVisual(article.category);
   const position = currentIndex >= 0 && totalArticles > 0 ? `${currentIndex + 1} / ${totalArticles}` : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-black/60 sm:p-6">
-      <div className="absolute inset-0" onClick={close} aria-hidden="true" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:p-6">
+      <div className={backdrop} onClick={close} aria-hidden="true" />
 
       <div
         ref={panelRef}
@@ -177,175 +139,88 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
         tabIndex={-1}
         onTouchStart={(e) => (touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
         onTouchEnd={handleTouchEnd}
-        className="relative z-10 flex h-full w-full flex-col overflow-y-auto bg-surface sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl sm:border sm:border-line sm:shadow-xl"
+        className="panel-in relative z-10 flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-surface outline-none sm:max-h-[50rem] sm:max-w-5xl sm:rounded-xl sm:border sm:border-line sm:shadow-xl"
       >
-        <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-surface px-4 py-2 sm:px-6">
-          <p className="min-w-0 flex-1 truncate text-sm text-muted">
-            <span className="font-medium text-body">{article.sourceName}</span>
-            <span aria-hidden="true"> · </span>
-            {getCategoryLabel(article.category, lang)}
+        <header className="sticky top-0 z-10 flex items-center gap-1 border-b border-line bg-surface py-2 pl-4 pr-2 sm:pl-6 sm:pr-4">
+          <p className={`mr-auto flex min-w-0 items-center gap-2 text-sm font-semibold ${tone}`}>
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xs ${tint}`}>
+              <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="truncate">{categoryName(article.category)}</span>
           </p>
-          {position && <span className="hidden text-xs text-faint tabular-nums sm:inline">{position}</span>}
-          <button type="button" onClick={onPrev} disabled={!hasPrev} className={`${iconButton} hidden sm:inline-flex`} aria-label={t.prevStory} title={`${t.prevStory} (K)`}>
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          {position && <span className="px-2 whitespace-nowrap text-sm text-muted tabular-nums">{position}</span>}
+          <button type="button" onClick={onPrev} disabled={!hasPrev} className={iconButton} aria-label={t.prevStory} title={`${t.prevStory} (K)`}>
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
-          <button type="button" onClick={onNext} disabled={!hasNext} className={`${iconButton} hidden sm:inline-flex`} aria-label={t.nextStory} title={`${t.nextStory} (J)`}>
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <button type="button" onClick={onNext} disabled={!hasNext} className={iconButton} aria-label={t.nextStory} title={`${t.nextStory} (J)`}>
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
           <button ref={closeButtonRef} type="button" onClick={close} className={iconButton} aria-label={t.close} title={`${t.close} (Esc)`}>
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </header>
 
-        <article className="flex-1 px-4 py-5 sm:px-6">
-          {article.thumbnailUrl && (
-            <img
-              src={optimizeThumbnailUrl(article.thumbnailUrl, 1200)}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="mb-5 aspect-[16/9] w-full rounded-xl bg-subtle object-cover"
-              onError={(e) => (e.currentTarget.style.display = 'none')}
-            />
-          )}
+        {/* Keyed by story so moving to the next one replays the entrance. */}
+        <article key={article.id} className="grid flex-1 content-start gap-x-10 gap-y-6 px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:grid-rows-[auto_1fr]">
+          <Cover article={article} width={720} priority className="reveal aspect-[2/1] w-full rounded-lg lg:col-start-2 lg:row-start-1 lg:aspect-[16/10]" />
 
-          <h2 id="reader-title" className="mb-2 text-xl font-bold leading-snug text-body sm:text-2xl">
-            {title}
-          </h2>
-          <p className="mb-6 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
-            <time dateTime={article.publishedAt}>{publishedLabel}</time>
-            {article.authorName && article.authorName !== article.sourceName && <span>{article.authorName}</span>}
-            <span>
-              {article.readTimeMinutes} {t.readTime}
-            </span>
-          </p>
+          <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <h2 id="reader-title" className="text-balance font-display text-2xl font-extrabold leading-[1.25] text-body sm:text-[1.75rem] sm:leading-[1.25]">
+              {title}
+            </h2>
+            <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+              <span className="font-semibold text-body">{article.sourceName}</span>
+              <time dateTime={article.publishedAt} title={formatPublishedAt(article.publishedAt, lang)}>
+                {formatRelativeTime(article.publishedAt, lang)}
+              </time>
+              <span>
+                {article.readTimeMinutes} {t.readTime}
+              </span>
+              {article.authorName && article.authorName !== article.sourceName && <span>{article.authorName}</span>}
+            </p>
 
-          <section aria-labelledby="reader-summary" className="mb-6">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 id="reader-summary" className="text-sm font-semibold text-body">
-                {t.summaryHeading}
-              </h3>
-              {tts.isSupported && (
-                <div className="flex items-center gap-1">
-                  <button type="button" onClick={toggleSpeech} className={secondaryButton}>
-                    {!tts.isPlaying ? (
-                      <Headphones className="h-4 w-4" aria-hidden="true" />
-                    ) : tts.isPaused ? (
-                      <Play className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Pause className="h-4 w-4" aria-hidden="true" />
-                    )}
-                    {!tts.isPlaying ? t.listenSummary : tts.isPaused ? t.resumeAudio : t.pauseAudio}
-                  </button>
-                  {tts.isPlaying && (
-                    <>
-                      <button type="button" onClick={tts.stop} className={iconButton} aria-label={t.stopAudio} title={t.stopAudio}>
-                        <Square className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={tts.cyclePlaybackRate}
-                        className={`${iconButton} px-2 text-xs tabular-nums`}
-                        aria-label={`${t.audioSpeed} ${tts.playbackRate}x`}
-                        title={t.audioSpeed}
-                      >
-                        {tts.playbackRate}x
-                      </button>
-                    </>
-                  )}
+            <section aria-labelledby="reader-summary" className="mt-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h3 id="reader-summary" className="font-display text-lg font-bold text-body">
+                  {summary.length} {t.readerKeyPoints}
+                </h3>
+                <div className="lg:hidden">
+                  <ListenControls reader={reader} />
                 </div>
-              )}
-            </div>
-            <ol className="list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-body marker:text-faint sm:text-base">
-              {summary.map((point, index) => (
-                <li
-                  key={index}
-                  className={tts.isPlaying && tts.currentTakeawayIndex === index ? 'rounded-md bg-emerald-500/10 -mx-2 px-2' : undefined}
-                  aria-current={tts.isPlaying && tts.currentTakeawayIndex === index ? 'true' : undefined}
-                >
-                  {point}
-                </li>
-              ))}
-            </ol>
-          </section>
+              </div>
+              <Takeaways points={summary} activeIndex={speech.isPlaying ? speech.currentTakeawayIndex : null} size="dialog" />
+            </section>
 
-          {article.tags.length > 0 && (
-            <ul className="mb-6 flex flex-wrap gap-1.5" aria-label={t.techTags}>
-              {article.tags.map((tag) => (
-                <li key={tag} className="rounded-md border border-line px-2 py-0.5 text-xs text-muted">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {relatedArticles.length > 0 && (
-            <section aria-labelledby="reader-related" className="border-t border-line pt-5">
-              <h3 id="reader-related" className="mb-2 text-sm font-semibold text-body">
-                {t.relatedArticles}
-              </h3>
-              <ul className="divide-y divide-line">
-                {relatedArticles.map((rel) => (
-                  <li key={rel.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectArticle?.(rel)}
-                      className={`block w-full py-2.5 text-left ${focusRing}`}
-                    >
-                      <span className="block text-sm font-medium leading-snug text-body hover:underline underline-offset-2">
-                        {(lang === 'vi' ? rel.title_vi : rel.title_en) || rel.title_vi}
-                      </span>
-                      <span className="text-xs text-faint">{rel.sourceName}</span>
-                    </button>
-                  </li>
+            {article.tags.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-4 text-sm text-muted" aria-label={t.techTags}>
+                {article.tags.map((tag) => (
+                  <li key={tag}>#{tag}</li>
                 ))}
               </ul>
-            </section>
-          )}
+            )}
+          </div>
+
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+            <div className="mb-6 hidden lg:block">
+              <ListenPanel reader={reader} />
+            </div>
+            {relatedArticles.length > 0 && (
+              <section aria-labelledby="reader-related">
+                <h3 id="reader-related" className="mb-2 font-display text-base font-bold text-body">
+                  {t.relatedArticles}
+                </h3>
+                <StoryLinks stories={relatedArticles} onSelect={onSelectArticle} />
+              </section>
+            )}
+          </div>
         </article>
 
-        <footer className="sticky bottom-0 border-t border-line bg-surface px-4 py-3 sm:px-6">
-          {(hasPrev || hasNext) && (
-            <div className="mb-2 flex items-center justify-between gap-2 sm:hidden">
-              <button type="button" onClick={onPrev} disabled={!hasPrev} className={`${secondaryButton} flex-1 disabled:opacity-30`}>
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                {t.prevStory}
-              </button>
-              {position && <span className="px-2 text-xs text-faint tabular-nums">{position}</span>}
-              <button type="button" onClick={onNext} disabled={!hasNext} className={`${secondaryButton} flex-1 disabled:opacity-30`}>
-                {t.nextStory}
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                toggleBookmark(article);
-                recordUserAction(article, 'bookmark');
-              }}
-              aria-pressed={saved}
-              className={`${secondaryButton} ${saved ? 'text-emerald-700 dark:text-emerald-400' : ''}`}
-            >
-              <Bookmark className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
-              <span className="hidden sm:inline">{saved ? t.removeBookmark : t.saveArticle}</span>
-              <span className="sr-only sm:hidden">{saved ? t.removeBookmark : t.saveArticle}</span>
-            </button>
-            <button type="button" onClick={handleShare} className={secondaryButton}>
-              {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
-              <span className="hidden sm:inline">{copied ? t.copied : t.share}</span>
-              <span className="sr-only sm:hidden">{copied ? t.copied : t.share}</span>
-            </button>
-            <a
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`ml-auto inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 ${focusRing}`}
-            >
-              {t.openOriginal}
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+        <footer className="sticky bottom-0 flex items-center gap-1 border-t border-line bg-surface px-2 py-2.5 sm:px-4">
+          <ReaderActions reader={reader} />
+          <a href={article.url} target="_blank" rel="noopener noreferrer" className={`${primaryButton} group ml-auto mr-2`}>
+            {t.openOriginal}
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </footer>
       </div>
     </div>

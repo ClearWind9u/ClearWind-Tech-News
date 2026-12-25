@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useBilingual } from './BilingualContext';
 import { useDialogFocus } from '../lib/use_dialog_focus';
+import { Mascot } from './brand/Mascot';
+import { backdrop, iconButton } from './reader/styles';
 import { X } from 'lucide-react';
 
 interface ShortcutsModalProps {
@@ -10,46 +12,67 @@ interface ShortcutsModalProps {
   onClose: () => void;
 }
 
+/** Text on the key cap → `KeyboardEvent.key` in lower case, where the two differ. */
+const EVENT_KEYS: Record<string, string> = { Space: ' ', '←': 'arrowleft', '→': 'arrowright', Esc: 'escape', Ctrl: 'control', '⌘': 'meta' };
+const eventKeyOf = (cap: string) => EVENT_KEYS[cap] ?? cap.toLowerCase();
+
 export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose }) => {
   const { t } = useBilingual();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [pressedKey, setPressedKey] = useState<string | null>(null);
   useDialogFocus(isOpen, panelRef, closeButtonRef);
+
+  // Lights up the matching key caps while a key is held, so the list can be tried out.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onDown = (e: KeyboardEvent) => setPressedKey(e.key.toLowerCase());
+    const onUp = () => setPressedKey(null);
+    window.addEventListener('keydown', onDown);
+    window.addEventListener('keyup', onUp);
+    window.addEventListener('blur', onUp);
+    return () => {
+      window.removeEventListener('keydown', onDown);
+      window.removeEventListener('keyup', onUp);
+      window.removeEventListener('blur', onUp);
+      setPressedKey(null);
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   // Mirrors the handlers in NewsAppClient (feed) and NewsDetailModal (reader).
-  const groups: Array<{ title: string; items: Array<[keys: string, description: string]> }> = [
+  const groups: Array<{ title: string; items: Array<[keys: string[], description: string]> }> = [
     {
       title: t.shortcutsFeed,
       items: [
-        ['J / K', t.scMoveFocus],
-        ['Enter', t.scOpen],
-        ['Space', t.scListenFocused],
-        ['B', t.scSaveFocused],
-        ['O', t.scOpenOriginal],
-        ['[ / ]', t.scPage],
+        [['J', 'K'], t.scMoveFocus],
+        [['Enter'], t.scOpen],
+        [['Space'], t.scListenFocused],
+        [['B'], t.scSaveFocused],
+        [['O'], t.scOpenOriginal],
+        [['[', ']'], t.scPage],
       ],
     },
     {
       title: t.shortcutsReader,
       items: [
-        ['J / K  ← / →', t.scNextPrevArticle],
-        ['Space', t.scListen],
-        ['B', t.scSave],
-        ['O', t.scOpenOriginal],
-        ['Esc', t.scCloseReader],
+        [['J', 'K', '←', '→'], t.scNextPrevArticle],
+        [['Space'], t.scListen],
+        [['B'], t.scSave],
+        [['O'], t.scOpenOriginal],
+        [['Esc'], t.scCloseReader],
       ],
     },
     {
       title: t.shortcutsApp,
       items: [
-        ['Ctrl / ⌘ + K', t.scSearch],
-        ['P', t.scBriefing],
-        ['V', t.scView],
-        ['L', t.scLang],
-        ['T', t.scTheme],
-        ['?', t.scHelp],
+        [['Ctrl', '⌘', 'K'], t.scSearch],
+        [['P'], t.scBriefing],
+        [['V'], t.scView],
+        [['L'], t.scLang],
+        [['T'], t.scTheme],
+        [['?'], t.scHelp],
       ],
     },
   ];
@@ -63,41 +86,51 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
         onClose();
       }}
     >
-      <div className="absolute inset-0 bg-slate-900/50 dark:bg-black/60" onClick={onClose} aria-hidden="true" />
+      <div className={backdrop} onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="shortcuts-title"
-        className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-xl sm:p-6"
+        className="panel-in relative z-10 max-h-[90vh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-xl border border-line bg-surface shadow-xl"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 id="shortcuts-title" className="text-base font-semibold text-body">
-            {t.shortcuts}
-          </h2>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-muted hover:text-body hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-            aria-label={t.close}
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
+        <div className="sticky top-0 z-10 flex items-center gap-4 border-b border-line bg-surface py-3 pl-5 pr-3 sm:pl-6">
+          <Mascot mood={pressedKey ? 'happy' : 'idle'} size={44} className="shrink-0" />
+          <div className="mr-auto">
+            <h2 id="shortcuts-title" className="font-display text-xl font-bold text-body">
+              {t.shortcuts}
+            </h2>
+            <p className="hidden text-sm text-muted sm:block">{t.readerTryKey}</p>
+          </div>
+          <button ref={closeButtonRef} type="button" onClick={onClose} className={iconButton} aria-label={t.close} title={`${t.close} (Esc)`}>
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="space-y-5">
+        <div className="grid gap-x-10 gap-y-6 p-5 sm:p-6 lg:grid-cols-3">
           {groups.map((group) => (
             <section key={group.title}>
-              <h3 className="mb-1.5 text-xs font-medium text-faint">{group.title}</h3>
+              <h3 className="mb-2 font-semibold text-body">{group.title}</h3>
               <dl className="divide-y divide-line">
                 {group.items.map(([keys, description]) => (
-                  <div key={`${group.title}-${keys}`} className="flex items-center justify-between gap-4 py-2 text-sm">
+                  <div key={`${group.title}-${keys.join()}`} className="flex min-h-[48px] items-center justify-between gap-4 py-2 text-sm">
                     {/* Term = the key (shown on the right), definition = what it does. */}
-                    <dt className="order-last">
-                      <kbd className="whitespace-nowrap rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted">{keys}</kbd>
+                    <dt className="order-last flex shrink-0 gap-1">
+                      {keys.map((cap) => {
+                        const isPressed = pressedKey === eventKeyOf(cap);
+                        return (
+                          <kbd
+                            key={cap}
+                            className={`inline-flex h-7 min-w-[28px] items-center justify-center rounded-xs border border-b-[3px] px-1.5 font-mono text-xs font-semibold transition-transform duration-100 ${
+                              isPressed ? 'translate-y-0.5 border-emerald-700 bg-emerald-700 text-white' : 'border-line-strong bg-canvas text-body'
+                            }`}
+                          >
+                            {cap}
+                          </kbd>
+                        );
+                      })}
                     </dt>
-                    <dd className="text-body">{description}</dd>
+                    <dd className="text-muted">{description}</dd>
                   </div>
                 ))}
               </dl>

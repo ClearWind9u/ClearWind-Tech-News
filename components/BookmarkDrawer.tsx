@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NewsItem, formatRelativeTime } from '../types/news';
 import { enrichBookmarkEntries, BookmarkEntry } from '../lib/bookmarks';
 import { useBilingual } from './BilingualContext';
 import { useDialogFocus } from '../lib/use_dialog_focus';
-import { X, Bookmark, Trash2, ArrowUpRight } from 'lucide-react';
+import { Mascot } from './brand/Mascot';
+import { WindLines } from './brand/WindLines';
+import { Cover } from './reader/Cover';
+import { backdrop, dangerButton, focusRing, iconButton, primaryButton, secondaryButton } from './reader/styles';
+import { X, ArrowUpRight, BookmarkX, Check, Newspaper, Trash2 } from 'lucide-react';
 
 interface BookmarkDrawerProps {
   isOpen: boolean;
@@ -20,18 +24,29 @@ export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({
   allArticles,
   onSelectArticle,
 }) => {
-  const { lang, t, bookmarkEntries, toggleBookmark, clearBookmarks } = useBilingual();
+  const { lang, t, bookmarkEntries, toggleBookmark, clearBookmarks, isRead } = useBilingual();
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false);
 
   const articlesById = useMemo(() => new Map(allArticles.map((a) => [a.id, a])), [allArticles]);
   const entries = useMemo(
     () => enrichBookmarkEntries(bookmarkEntries, allArticles).slice().reverse(), // newest first
     [bookmarkEntries, allArticles]
   );
+  const readCount = entries.filter((entry) => isRead(entry.id)).length;
 
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const keepButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useDialogFocus(isOpen, panelRef, closeButtonRef);
+
+  useEffect(() => {
+    if (!isOpen) setIsConfirmingClear(false);
+  }, [isOpen]);
+  // The safe answer gets the focus.
+  useEffect(() => {
+    if (isConfirmingClear) keepButtonRef.current?.focus();
+  }, [isConfirmingClear]);
 
   if (!isOpen) return null;
 
@@ -54,104 +69,137 @@ export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({
       sourceName: entry.sourceName ?? '',
       publishedAt: entry.publishedAt ?? '',
     });
-  };
-
-  const handleClearAll = () => {
-    if (window.confirm(t.confirmClearBookmarks)) clearBookmarks();
+    closeButtonRef.current?.focus(); // the pressed button is about to disappear
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="bookmark-drawer-title">
-      <div className="absolute inset-0 bg-slate-900/50 dark:bg-black/60" onClick={onClose} aria-hidden="true" />
+    <div
+      className="fixed inset-0 z-50 overflow-hidden"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return;
+        e.stopPropagation(); // the page-level Esc handler must not also act
+        if (isConfirmingClear) {
+          setIsConfirmingClear(false);
+          closeButtonRef.current?.focus();
+        } else onClose();
+      }}
+    >
+      <div className={backdrop} onClick={onClose} aria-hidden="true" />
 
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-md">
-        <div ref={panelRef} className="flex w-full flex-col border-l border-line bg-surface shadow-xl">
-          <header className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-line">
-            <div>
-              <h2 id="bookmark-drawer-title" className="text-base font-bold text-body">
-                {t.bookmarks}
-              </h2>
-              <p className="text-xs text-muted">
-                {entries.length} {t.savedCount}
-              </p>
-            </div>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-              aria-label={t.close}
-            >
-              <X className="w-5 h-5" />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bookmark-drawer-title"
+        className="drawer-in absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-line bg-surface shadow-xl"
+      >
+        <header className="border-b border-line px-4 pb-4 pt-3 sm:px-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="bookmark-drawer-title" className="font-display text-xl font-bold text-body">
+              {t.bookmarks}
+            </h2>
+            <button ref={closeButtonRef} type="button" onClick={onClose} className={`${iconButton} -mr-2`} aria-label={t.close} title={`${t.close} (Esc)`}>
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
-          </header>
-
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
-            {entries.length === 0 ? (
-              <div className="py-16 text-center">
-                <Bookmark className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-3" />
-                <p className="text-sm text-slate-600 dark:text-slate-300">{t.noBookmarks}</p>
+          </div>
+          {entries.length > 0 && (
+            <>
+              <p className="text-sm text-muted tabular-nums">
+                {entries.length} {t.savedCount}, {readCount} {t.readerReadCount}
+              </p>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-emerald-500/15" aria-hidden="true">
+                <div className="h-full origin-left rounded-pill bg-emerald-600 transition-transform duration-500 dark:bg-emerald-400" style={{ transform: `scaleX(${readCount / entries.length})` }} />
               </div>
-            ) : (
-              <ul className="space-y-2">
-                {entries.map((entry) => {
-                  const isLoaded = articlesById.has(entry.id);
-                  // `||` on purpose: an empty translated title must fall back to the other language.
-                  const title = (lang === 'vi' ? entry.title_vi : entry.title_en) || entry.title_vi || entry.title_en;
-                  const canOpen = isLoaded || Boolean(entry.url);
-                  return (
-                    <li
-                      key={entry.id}
-                      className="flex items-start gap-2 rounded-xl border border-line hover:border-slate-300 dark:hover:border-white/20 transition-colors"
+            </>
+          )}
+        </header>
+
+        {entries.length === 0 ? (
+          <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-8 pb-16 text-center">
+            <div className="absolute inset-x-0 top-1/4 h-40">
+              <WindLines />
+            </div>
+            <Mascot interactive mood="reading" size={128} className="relative mb-6" />
+            <h3 className="font-display text-lg font-bold text-body">{t.readerEmptyTitle}</h3>
+            <p className="mt-2 max-w-xs text-balance text-sm leading-relaxed text-muted">{t.readerEmptyBody}</p>
+            <button type="button" onClick={onClose} className={`${primaryButton} mt-6`}>
+              {t.readerEmptyAction}
+            </button>
+          </div>
+        ) : (
+          <>
+            <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-2 sm:px-4">
+              {entries.map((entry, index) => {
+                const loaded = articlesById.get(entry.id);
+                // `||` on purpose: an empty translated title must fall back to the other language.
+                const title = (lang === 'vi' ? entry.title_vi : entry.title_en) || entry.title_vi || entry.title_en;
+                const canOpen = Boolean(loaded ?? entry.url);
+                const isDone = isRead(entry.id);
+                return (
+                  <li key={entry.id} className="reveal flex items-center gap-1 py-1.5" style={{ '--i': index } as React.CSSProperties}>
+                    <button
+                      type="button"
+                      onClick={() => handleOpen(entry)}
+                      disabled={!canOpen}
+                      className={`group flex min-w-0 flex-1 items-start gap-3 rounded-md p-2 text-left transition-colors enabled:hover:bg-surface-hover disabled:cursor-default ${focusRing}`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => handleOpen(entry)}
-                        disabled={!canOpen}
-                        className="flex-1 min-w-0 text-left p-3 rounded-xl disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-                      >
-                        <span className="block text-sm font-semibold text-body line-clamp-2 leading-snug">
-                          {title ?? t.bookmarkGone}
+                      {loaded ? (
+                        <Cover article={loaded} width={240} className="h-16 w-24 shrink-0 rounded-sm" />
+                      ) : (
+                        <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-sm bg-subtle text-faint">
+                          <Newspaper className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
                         </span>
-                        <span className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
+                      )}
+                      <span className="min-w-0">
+                        <span className={`line-clamp-2 text-sm font-semibold leading-snug ${isDone ? 'text-muted' : 'text-body'}`}>{title ?? t.bookmarkGone}</span>
+                        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
                           {entry.sourceName && <span>{entry.sourceName}</span>}
-                          {entry.publishedAt && <span>· {formatRelativeTime(entry.publishedAt, lang)}</span>}
-                          {!isLoaded && canOpen && (
-                            <span className="inline-flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400">
-                              · {t.openOriginal}
-                              <ArrowUpRight className="w-3 h-3" />
+                          {entry.publishedAt && <span>{formatRelativeTime(entry.publishedAt, lang)}</span>}
+                          {isDone && (
+                            <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                              {t.readerRead}
+                            </span>
+                          )}
+                          {!loaded && canOpen && (
+                            <span className="inline-flex items-center gap-0.5 font-medium text-emerald-700 dark:text-emerald-400">
+                              {t.openOriginal}
+                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                             </span>
                           )}
                         </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleRemove(entry)}
-                        className="m-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
-                        aria-label={t.removeBookmark}
-                        title={t.removeBookmark}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
+                      </span>
+                    </button>
+                    <button type="button" onClick={() => handleRemove(entry)} className={iconButton} aria-label={`${t.removeBookmark}: ${title ?? t.bookmarkGone}`} title={t.removeBookmark}>
+                      <BookmarkX className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-          {entries.length > 0 && (
-            <footer className="px-4 sm:px-6 py-4 border-t border-line">
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="w-full py-2.5 text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-rose-500/20 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
-              >
-                {t.clearAll}
-              </button>
+            <footer className="border-t border-line px-4 py-3 sm:px-6">
+              {isConfirmingClear ? (
+                <div role="alertdialog" aria-label={t.readerClearConfirm}>
+                  <p className="mb-3 text-sm text-body">{t.readerClearConfirm}</p>
+                  <div className="flex gap-2">
+                    <button ref={keepButtonRef} type="button" onClick={() => { setIsConfirmingClear(false); closeButtonRef.current?.focus(); }} className={`${secondaryButton} flex-1`}>
+                      {t.readerCancel}
+                    </button>
+                    <button type="button" onClick={() => { clearBookmarks(); setIsConfirmingClear(false); closeButtonRef.current?.focus(); }} className={`${dangerButton} flex-1`}>
+                      {t.readerClearYes}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button type="button" onClick={() => setIsConfirmingClear(true)} className={`${iconButton} w-full gap-2 text-sm font-medium text-rose-700 dark:text-rose-400`}>
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  {t.clearAll}
+                </button>
+              )}
             </footer>
-          )}
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

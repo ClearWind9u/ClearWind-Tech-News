@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ArticleView } from '@/components/ArticleView';
 import { getNewsDatabase } from '@/lib/db';
+import { toClientArticle } from '@/lib/feed';
 import { getCategoryLabel } from '@/types/news';
 import { Metadata } from 'next';
 import { SITE_URL, articleUrl } from '@/lib/site';
@@ -74,8 +75,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
   const article = db.articles.find((a) => a.id === id);
   if (!article) notFound();
 
-  const related = db.articles
-    .filter((a) => a.id !== article.id && a.category === article.category)
+  const byDate = [...db.articles].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+  const position = byDate.findIndex((a) => a.id === article.id);
+  const newer = byDate[position - 1];
+  const older = byDate[position + 1];
+
+  // Neighbours already have their own links on the page.
+  const related = byDate
+    .filter((a) => a.category === article.category && ![article.id, newer?.id, older?.id].includes(a.id))
     .sort((a, b) => b.hotScore - a.hotScore)
     .slice(0, 3);
 
@@ -116,7 +123,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
-      <ArticleView article={article} related={related} />
+      <ArticleView
+        article={toClientArticle(article)}
+        related={related.map(toClientArticle)}
+        newer={newer && toClientArticle(newer)}
+        older={older && toClientArticle(older)}
+      />
     </>
   );
 }

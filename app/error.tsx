@@ -2,7 +2,10 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { RotateCcw } from 'lucide-react';
 import { useBilingual } from '@/components/BilingualContext';
+import { StatusPage } from '@/components/reader/StatusPage';
+import { primaryButton, secondaryButton } from '@/components/reader/styles';
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
@@ -17,26 +20,19 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center text-body">
-      <img src="/icon.svg" alt="" className="mb-6 h-10 w-10" />
-      <h1 className="mb-2 text-2xl font-bold">{t.errorTitle}</h1>
-      <p className="mb-8 max-w-md text-muted">{t.errorBody}</p>
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={reset}
-          className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-        >
+    <StatusPage mood="sleeping">
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t.errorTitle}</h1>
+      <p className="mt-3 max-w-md text-balance text-muted">{t.errorBody}</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={reset} className={`${primaryButton} group`}>
+          <RotateCcw className="h-4 w-4 transition-transform duration-500 group-hover:-rotate-180" aria-hidden="true" />
           {t.retry}
         </button>
-        <Link
-          href="/"
-          className="inline-flex min-h-[40px] items-center rounded-lg border border-line px-4 text-sm text-body hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-        >
+        <Link href="/" className={secondaryButton}>
           {t.backHome}
         </Link>
       </div>
       {error.digest && <p className="mt-6 font-mono text-xs text-faint">{error.digest}</p>}
-    </main>
+    </StatusPage>
   );
 }

@@ -45,6 +45,11 @@ describe('normalizeArticles', () => {
     expect(normalizeArticles([valid, twoPoints]).map((a) => a.id)).toEqual(['a1']);
   });
 
+  test('strips emoji from the author name', () => {
+    const authors = ['TÂM DƯƠNG⭐', '⭐', 'Jess 2nd', undefined].map((authorName) => normalizeArticles([{ ...valid, authorName }])[0].authorName);
+    expect(authors).toEqual(['TÂM DƯƠNG', undefined, 'Jess 2nd', undefined]);
+  });
+
   test('replaces stored hotScore with the engagement-based score', () => {
     const [noEngagement] = normalizeArticles([valid]);
     expect(noEngagement.hotScore).toBe(50);

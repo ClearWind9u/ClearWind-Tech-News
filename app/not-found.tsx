@@ -1,23 +1,27 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { StatusPage } from '@/components/reader/StatusPage';
+import { primaryButton } from '@/components/reader/styles';
+
+export const metadata: Metadata = { title: '404 | ClearWind' };
 
 // Server-rendered without the reader's language preference, so the message is shown in both languages.
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center text-body">
-      <img src="/icon.svg" alt="" className="mb-6 h-10 w-10" />
-      <p className="mb-2 text-sm font-medium text-faint tabular-nums">404</p>
-      <h1 lang="vi" className="mb-2 text-2xl font-bold">Không tìm thấy trang</h1>
-      <p lang="vi" className="mb-1 max-w-md text-muted">Bài viết có thể đã bị gỡ hoặc đổi đường dẫn.</p>
-      <p lang="en" className="mb-8 max-w-md text-sm text-faint">
+    <StatusPage mood="lost">
+      <h1 lang="vi" className="font-display text-3xl font-extrabold sm:text-4xl">Sáo bay lạc mất rồi</h1>
+      <p lang="vi" className="mt-3 max-w-md text-balance text-muted">
+        Không tìm thấy trang này (404). Bài viết có thể đã bị gỡ hoặc đổi đường dẫn.
+      </p>
+      <p lang="en" className="mt-2 max-w-md text-balance text-sm text-muted">
         Page not found. The article may have been removed or moved.
       </p>
-      <Link
-        href="/"
-        className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-      >
-        <span lang="vi">Về trang chủ</span>&nbsp;/&nbsp;<span lang="en">Home</span>
+      <Link href="/" className={`${primaryButton} mt-8`}>
+        <span lang="vi">Về trang chủ</span>
+        <span aria-hidden="true">/</span>
+        <span lang="en">Home</span>
       </Link>
-    </main>
+    </StatusPage>
   );
 }

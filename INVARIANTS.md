@@ -9,7 +9,9 @@ Tài liệu lưu trữ các yêu cầu kiến trúc và tính năng mang tính *
 ### 1. Giao Diện & Thẩm Mỹ (UI/UX Invariants)
 - **Dark / Light Mode**: 100% component hỗ trợ 2 theme qua class `.dark` (`bg-slate-50 dark:bg-[#090A0F]`, `border-slate-200 dark:border-white/10`). Cấm hardcode màu chết.
 - **Thư Viện Icon Thống Nhất**: 100% icon sử dụng **`lucide-react`**. **CẤM TUYỆT ĐỐI** chèn emoji thô (`🇻🇳`, `🌐`, `🔥`, `⚡`, `✨`...) vào JSX làm icon.
-- **Tìm Kiếm Duy Nhất (Single Search Capsule)**: Duy nhất một ô tìm kiếm Spotlight (`⌘K` / `Ctrl+K`) trên Navbar. Thanh lọc dưới Feed chỉ phục vụ filter, không tạo thêm ô search thứ hai.
+- **Nhận Diện Thương Hiệu**: Logo và linh vật là **Sáo**, con diều bo tròn có đuôi cuộn thành luồng gió (`public/icon.svg`, `components/brand/`). Chỉ phần thương hiệu và tranh bìa chuyên mục được dùng SVG tự vẽ; icon chức năng vẫn là `lucide-react`.
+- **Chuyển Động**: Chỉ animate `transform`/`opacity`, dùng các class có sẵn trong `app/globals.css`. Mọi chuyển động phải dừng khi hệ điều hành bật giảm chuyển động hoặc độc giả tắt bằng công tắc trên web.
+- **Tìm Kiếm Duy Nhất (Single Search Capsule)**: Duy nhất một ô tìm kiếm Spotlight (`⌘K` / `Ctrl+K`) trên Navbar. Tìm kiếm và bộ lọc nâng cao dùng chung hộp thoại này và một `FeedFilters` (`lib/filters.ts`); không tạo ô search thứ hai.
 - **`hotScore` từ tín hiệu thật**: Tính tất định bằng `computeHotScore` (`lib/hot_score.ts`) từ upvotes/bình luận; cấm `Math.random` hoặc để LLM đoán. Giao diện không hiển thị điểm thô; chỉ hiện số điểm/bình luận gốc khi nguồn có (HN, Dev.to).
 
 ### 2. Dữ Liệu & Song Ngữ (Data & Language Invariants)

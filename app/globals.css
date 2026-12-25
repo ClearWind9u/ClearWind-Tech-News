@@ -39,7 +39,7 @@ html.light {
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that makes body a scroll container and breaks position: sticky */
 }
 
 body {
@@ -104,4 +104,159 @@ body {
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/*
+ * Motion. Ambient loops (sway, tail, wind, marquee) are decoration; hover/press/reveal are feedback.
+ * Everything animates transform/opacity only and stops for the OS setting or the reader's own switch.
+ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mascot g {
+  transform-box: view-box;
+}
+.mascot-eyes {
+  transform: translate(var(--eye-x, 0), var(--eye-y, 0));
+  transition: transform 0.15s ease-out;
+}
+.anim-sway {
+  transform-origin: 60px 100px;
+  animation: mascot-sway 4.5s ease-in-out infinite;
+}
+.anim-tail {
+  transform-origin: 60px 98px;
+  animation: mascot-tail 2.2s ease-in-out infinite;
+}
+.anim-blink {
+  transform-origin: 60px 46px;
+  animation: mascot-blink 5s infinite;
+}
+.anim-note {
+  animation: mascot-note 2.4s ease-in-out infinite;
+}
+.anim-search {
+  animation: mascot-search 3.2s ease-in-out infinite;
+}
+.anim-loop {
+  transform-origin: 60px 60px;
+  animation: mascot-loop 0.9s var(--ease-out);
+}
+button:hover > .mascot .anim-tail {
+  animation-duration: 0.7s;
+}
+button:hover > .mascot .anim-sway {
+  animation-duration: 1.6s;
+}
+@keyframes mascot-sway {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-6px) rotate(6deg); }
+}
+@keyframes mascot-tail {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(11deg); }
+}
+@keyframes mascot-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes mascot-note {
+  0%, 100% { transform: translateY(2px); opacity: 0.55; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes mascot-search {
+  0%, 100% { transform: translate(-13px, 1px); }
+  50% { transform: translate(3px, -2px); }
+}
+@keyframes mascot-loop {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* Wind streaks: dashes travelling along a path (use pathLength="100"). */
+.anim-wind {
+  stroke-dasharray: 26 74;
+  animation: wind-drift 7s linear infinite;
+}
+@keyframes wind-drift {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Endless ticker: render the items twice inside; pauses on hover and keyboard focus. */
+.anim-marquee {
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.anim-marquee:hover,
+.anim-marquee:focus-within {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Card/tile that rises toward the pointer and settles when pressed. */
+.lift {
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.2s;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -14px rgba(6, 42, 36, 0.35);
+  }
+}
+.lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+/* Buttons and chips. */
+.press {
+  transition: transform 0.15s var(--ease-out), background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.press:active {
+  transform: scale(0.94);
+}
+/* Staggered entrance; set style={{ '--i': index }} on list items. */
+.reveal {
+  animation: reveal 0.45s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 11) * 35ms);
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+}
+/* One-shot confirmation (saved, added to queue, goal reached). */
+.pop {
+  animation: pop 0.35s var(--ease-out);
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+}
+.panel-in {
+  animation: panel-in 0.25s var(--ease-out);
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+.drawer-in {
+  animation: drawer-in 0.3s var(--ease-out);
+}
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

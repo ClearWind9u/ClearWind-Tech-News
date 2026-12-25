@@ -1,43 +1,49 @@
 'use client';
 
-import React, { useEffect } from 'react';
-import { AlertTriangle, RotateCcw } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
+import { primaryButton } from '@/components/reader/styles';
+import './globals.css';
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
+interface GlobalErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
-}) {
+}
+
+/** Replaces the root layout when that layout itself fails, so nothing here may depend on its providers. */
+export default function GlobalError({ error, reset }: GlobalErrorProps) {
+  const [theme, setTheme] = useState('dark');
+
   useEffect(() => {
-    console.error('[Root Layout Global Error Captured]:', error);
+    console.error('[ClearWind] Root layout error:', error);
   }, [error]);
 
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('tech_news_theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      setTheme(stored ?? (prefersLight ? 'light' : 'dark'));
+    } catch {
+      // Storage blocked: stay on the dark default.
+    }
+  }, []);
+
   return (
-    <html lang="vi" className="dark">
-      <body className="min-h-screen bg-[#090A0F] text-slate-100 flex items-center justify-center p-4 font-sans antialiased">
-        <div className="max-w-md w-full rounded-2xl bg-[#111522] border border-white/10 p-8 text-center shadow-2xl">
-          <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mx-auto mb-4">
-            <AlertTriangle className="w-7 h-7" />
-          </div>
-
-          <h2 className="text-xl font-bold text-white mb-2">
-            Sự Cố Hệ Thống Nghiêm Trọng
-          </h2>
-
-          <p className="text-xs text-slate-400 mb-6 leading-relaxed">
-            Trang không tải được. Bấm Thử lại; nếu vẫn lỗi, hãy tải lại trang.
-          </p>
-
-          <button
-            onClick={() => reset()}
-            className="w-full px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center justify-center gap-2"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Thử lại</span>
-          </button>
-        </div>
+    <html lang="vi" className={theme === 'light' ? 'light' : 'dark'}>
+      {/* The web font is set by the root layout, so name a system one here. */}
+      <body style={{ '--font-sans': 'system-ui' } as React.CSSProperties} className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center font-sans text-body antialiased">
+        <img src="/icon.svg" alt="" className="mb-8 h-24 w-24" />
+        <h1 className="text-3xl font-extrabold">Trang không tải được</h1>
+        <p className="mt-3 max-w-md text-muted">Bấm Thử lại. Nếu vẫn lỗi, hãy tải lại trang.</p>
+        <p lang="en" className="mt-2 max-w-md text-sm text-muted">
+          The page failed to load. Try again, or reload it.
+        </p>
+        <button type="button" onClick={reset} className={`${primaryButton} mt-8`}>
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <span>Thử lại</span>
+          <span aria-hidden="true">/</span>
+          <span lang="en">Try again</span>
+        </button>
       </body>
     </html>
   );
