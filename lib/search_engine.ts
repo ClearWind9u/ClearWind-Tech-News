@@ -8,8 +8,6 @@ export interface SearchContext {
   isSaved: (id: string) => boolean;
   /** Epoch ms used by the time filters; defaults to the current time. */
   now?: number;
-  /** Story kept in the list even when `status` would hide it (the one open in the reader). */
-  keepId?: string | null;
 }
 
 export interface FacetCounts {
@@ -49,7 +47,7 @@ interface IndexedArticle {
   tags: string[];
 }
 
-// Normalizing 250 stories on every keystroke would be the slow part, so each story is prepared once.
+// Normalizing the whole feed on every keystroke would be the slow part, so each story is prepared once.
 const indexCache = new WeakMap<NewsItem, IndexedArticle>();
 const vocabularyCache = new WeakMap<readonly NewsItem[], Map<string, number>>();
 
@@ -257,7 +255,7 @@ function createPredicates(articles: readonly NewsItem[], filters: FeedFilters, c
     tags: (item) => tags.size === 0 || item.tags.some((tag) => tags.has(tag)),
     origin: ({ article }) => filters.origin === 'all' || article.sourceOrigin === filters.origin,
     time: (item) => isInRange(item, filters.status),
-    status: ({ article }) => article.id === ctx.keepId || hasStatus(article.id, filters.status, ctx),
+    status: ({ article }) => hasStatus(article.id, filters.status, ctx),
     length: ({ article }) => filters.length === 'all' || lengthOf(article.readTimeMinutes) === filters.length,
     discussed: ({ article }) => !filters.discussed || isDiscussed(article),
   };
@@ -266,7 +264,7 @@ function createPredicates(articles: readonly NewsItem[], filters: FeedFilters, c
 
 const byNewest = (a: IndexedArticle, b: IndexedArticle) => (b.publishedAt || 0) - (a.publishedAt || 0);
 
-/** Narrows and orders the feed. `trending` and `forYou` come back newest first; the caller reorders them. */
+/** Narrows and orders the feed. `trending` comes back newest first; the caller reorders it. */
 export function filterArticles(articles: readonly NewsItem[], filters: FeedFilters, ctx: SearchContext): NewsItem[] {
   const { groups, clauses } = createPredicates(articles, filters, ctx);
   const predicates = Object.values(groups);
@@ -303,7 +301,7 @@ export function countFacets(articles: readonly NewsItem[], filters: FeedFilters,
     // Statuses first: "saved" also lifts the 30-day window, so the time group depends on it.
     if (failed.every((name) => name === 'status' || name === 'time')) {
       for (const status of ['all', 'unread', 'read', 'saved'] as const) {
-        if ((article.id === ctx.keepId || hasStatus(article.id, status, ctx)) && isInRange(item, status)) counts.status[status]++;
+        if (hasStatus(article.id, status, ctx) && isInRange(item, status)) counts.status[status]++;
       }
     }
     if (failed.length > 1) continue;

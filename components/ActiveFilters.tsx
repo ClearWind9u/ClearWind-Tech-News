@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { RotateCcw, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { DEFAULT_FILTERS, toggleValue, type FeedFilters } from '@/lib/filters';
 import { getCategoryLabel } from '@/types/news';
 import { useBilingual, type Language } from './BilingualContext';
@@ -22,7 +22,7 @@ function formatDay(day: string, lang: Language): string {
   });
 }
 
-const chip = `press reveal inline-flex min-h-[40px] max-w-full items-center gap-1.5 rounded-pill px-3 text-xs font-medium ${focusRing}`;
+const chip = `press inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-pill px-3 text-sm sm:min-h-[36px] ${focusRing}`;
 
 /** One removable chip per active choice. Renders nothing when the feed is not narrowed. */
 export const ActiveFilters: React.FC<ActiveFiltersProps> = ({ filters, onChange, onReset }) => {
@@ -71,17 +71,16 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({ filters, onChange,
             type="button"
             onClick={() => remove(index)}
             aria-label={`${t.searchRemoveFilter}: ${label}`}
-            className={`${chip} group bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-300`}
+            className={`${chip} border border-line-strong text-body hover:border-accent hover:text-accent`}
           >
             <span className="truncate">{label}</span>
-            <X className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:rotate-90" aria-hidden="true" />
+            <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </button>
         </li>
       ))}
       {chips.length > 1 && (
         <li>
-          <button type="button" onClick={onReset} className={`${chip} text-muted hover:bg-surface-hover hover:text-body`}>
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <button type="button" onClick={onReset} className={`${chip} text-accent underline-offset-4 hover:underline`}>
             {t.resetFilters}
           </button>
         </li>

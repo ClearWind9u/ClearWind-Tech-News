@@ -1,34 +1,39 @@
 import { describe, expect, test } from 'vitest';
 import type { NewsItem } from '../types/news';
-import { countRecent, orderFeed, pageWindow, pickDiscussed, pickTopOfWeek } from './home_feed';
+import { DEFAULT_FILTERS } from './filters';
+import { isPlainFeed, needsFullFeed, orderFeed, pageWindow } from './home_feed';
 
-const NOW = Date.parse('2026-12-25T12:00:00Z');
-const story = (id: string, hoursOld: number, extra: Partial<NewsItem> = {}): NewsItem => ({
+const story = (id: string, hotScore: number): NewsItem => ({
   id, title_vi: id, title_en: id, summary_vi: ['x'], summary_en: ['x'], originalTitle: id, url: `https://e.com/${id}`,
-  sourceName: 'S', sourceOrigin: 'global', category: 'Cybersecurity', tags: [], hotScore: 50, readTimeMinutes: 2,
-  publishedAt: new Date(NOW - hoursOld * 3_600_000).toISOString(), upvotes: 0, commentsCount: 0, ...extra,
-});
-const ids = (list: NewsItem[]) => list.map((a) => a.id);
-
-test('countRecent counts only stories inside the window', () => {
-  expect(countRecent([story('a', 1), story('b', 23.9), story('c', 24.1)], 24, NOW)).toBe(2);
-});
-
-test('pickDiscussed keeps only stories with real points or comments, hottest first', () => {
-  const list = [story('quiet', 1), story('few', 1, { upvotes: 5 }), story('many', 90, { commentsCount: 40 }), story('old', 24 * 31, { upvotes: 900 })];
-  expect(ids(pickDiscussed(list, 10, NOW))).toEqual(['many', 'few']);
-  expect(ids(pickDiscussed(list, 1, NOW))).toEqual(['many']);
-});
-
-test('pickTopOfWeek ranks by score, skips excluded and older stories', () => {
-  const list = [story('low', 1, { hotScore: 10 }), story('hero', 1, { hotScore: 99 }), story('top', 50, { hotScore: 90 }), story('old', 200, { hotScore: 95 })];
-  expect(ids(pickTopOfWeek(list, new Map(), new Set(['hero']), 5, NOW))).toEqual(['top', 'low']);
+  sourceName: 'S', sourceOrigin: 'global', category: 'Cybersecurity', tags: [], hotScore, readTimeMinutes: 2,
+  publishedAt: '2026-12-25T12:00:00Z', upvotes: 0, commentsCount: 0,
 });
 
 test('orderFeed reorders trending only', () => {
-  const list = [story('new', 1, { hotScore: 20 }), story('hot', 9, { hotScore: 80 })];
-  expect(ids(orderFeed(list, 'trending', new Map()))).toEqual(['hot', 'new']);
+  const list = [story('new', 20), story('hot', 80)];
+  expect(orderFeed(list, 'trending', new Map()).map((a) => a.id)).toEqual(['hot', 'new']);
   expect(orderFeed(list, 'latest', new Map())).toBe(list);
+});
+
+test('isPlainFeed is false for any filter or another order', () => {
+  expect(isPlainFeed(DEFAULT_FILTERS)).toBe(true);
+  expect(isPlainFeed({ ...DEFAULT_FILTERS, sort: 'trending' })).toBe(false);
+  expect(isPlainFeed({ ...DEFAULT_FILTERS, status: 'unread' })).toBe(false);
+  expect(isPlainFeed({ ...DEFAULT_FILTERS, query: ' ' })).toBe(true);
+});
+
+describe('needsFullFeed', () => {
+  test('a plain first visit lives on the server payload', () => {
+    expect(needsFullFeed(DEFAULT_FILTERS, 1, false)).toBe(false);
+  });
+  test.each([
+    ['a dialog is open', DEFAULT_FILTERS, 1, true],
+    ['another page', DEFAULT_FILTERS, 2, false],
+    ['a category', { ...DEFAULT_FILTERS, categories: ['Cybersecurity'] }, 1, false],
+    ['another order', { ...DEFAULT_FILTERS, sort: 'discussed' as const }, 1, false],
+  ])('loads everything when %s', (_, filters, page, isPanelOpen) => {
+    expect(needsFullFeed(filters, page, isPanelOpen)).toBe(true);
+  });
 });
 
 describe('pageWindow', () => {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { BilingualProvider } from '@/components/BilingualContext';
 import { SITE_URL } from '@/lib/site';
@@ -7,15 +7,8 @@ import { toJsonLd } from '@/lib/json_ld';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '600', '800'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -93,10 +86,10 @@ export const viewport = {
 };
 
 /**
- * Runs before first paint so the page never flashes the wrong theme or plays motion the reader turned off.
+ * Runs before first paint so the page never flashes the wrong theme.
  * Stored choice wins; otherwise follow the OS setting.
  */
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('tech_news_theme');var d=s?s==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;var c=document.documentElement.classList;c.add(d?'dark':'light');c.remove(d?'light':'dark');if(localStorage.getItem('clearwind_motion')==='off')document.documentElement.dataset.motion='off';}catch(e){document.documentElement.classList.add('dark');}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('tech_news_theme');var d=s?s==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;var c=document.documentElement.classList;c.add(d?'dark':'light');c.remove(d?'light':'dark');}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -139,7 +132,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={plusJakartaSans.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
@@ -157,7 +150,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
         />
       </head>
-      <body className="antialiased selection:bg-emerald-500 selection:text-white relative bg-canvas text-body font-sans">
+      <body className="antialiased selection:bg-emerald-500 selection:text-white relative bg-canvas text-base text-body font-sans">
         <BilingualProvider>{children}</BilingualProvider>
       </body>
     </html>

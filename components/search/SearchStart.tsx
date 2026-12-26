@@ -1,23 +1,25 @@
 'use client';
 
 import React from 'react';
-import { History, Trash2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useBilingual } from '../BilingualContext';
-import { Mascot } from '../brand/Mascot';
 import { focusRing } from '../home/styles';
 
 interface SearchStartProps {
   recent: string[];
+  topics: string[];
   onPickRecent: (query: string) => void;
   onClearRecent: () => void;
+  onPickTopic: (tag: string) => void;
   /** Adds an operator to the search text. */
   onInsert: (text: string) => void;
 }
 
-const row = `press flex min-h-[40px] items-center gap-2.5 rounded-md px-2 text-left text-[13px] hover:bg-surface-hover ${focusRing}`;
+const option = `press inline-flex min-h-[44px] max-w-full items-center rounded text-left text-sm text-body hover:text-accent ${focusRing}`;
+const heading = 'text-sm font-semibold text-muted';
 
-/** What the dialog offers before anything is typed: recent searches and the search operators. */
-export const SearchStart: React.FC<SearchStartProps> = ({ recent, onPickRecent, onClearRecent, onInsert }) => {
+/** What the dialog offers before anything is typed: recent searches, popular topics and, on request, the operators. */
+export const SearchStart: React.FC<SearchStartProps> = ({ recent, topics, onPickRecent, onClearRecent, onPickTopic, onInsert }) => {
   const { lang, t } = useBilingual();
   const isVi = lang === 'vi';
   const operators: Array<[text: string, meaning: string]> = [
@@ -37,33 +39,19 @@ export const SearchStart: React.FC<SearchStartProps> = ({ recent, onPickRecent, 
   const shown: Record<string, string> = { '"': '"…"', '-': '-…', OR: '… OR …' };
 
   return (
-    <div className="space-y-5 px-4 pb-2 pt-4 sm:px-5">
-      <div className="flex items-center gap-4">
-        <Mascot mood="searching" size={64} className="shrink-0 text-faint" />
-        <div>
-          <h3 className="font-display text-lg font-bold text-body">{t.searchStartTitle}</h3>
-          <p className="mt-0.5 text-sm text-muted">{t.searchStartHint}</p>
-        </div>
-      </div>
-
+    <div className="space-y-6 px-4 py-5 sm:px-6">
       {recent.length > 0 && (
         <section aria-label={t.searchRecent}>
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-body">{t.searchRecent}</h4>
-            <button type="button" onClick={onClearRecent} className={`${row} text-muted hover:text-body`}>
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3">
+            <h3 className={heading}>{t.searchRecent}</h3>
+            <button type="button" onClick={onClearRecent} className={`min-h-[44px] rounded text-xs text-muted underline-offset-4 hover:underline ${focusRing}`}>
               {t.searchRecentClear}
             </button>
           </div>
-          <ul className="flex flex-wrap gap-1.5">
+          <ul>
             {recent.map((query) => (
-              <li key={query} className="max-w-full">
-                <button
-                  type="button"
-                  onClick={() => onPickRecent(query)}
-                  className={`press inline-flex min-h-[40px] max-w-full items-center gap-1.5 rounded-pill border border-line px-3 text-[13px] text-body hover:border-emerald-600 dark:hover:border-emerald-400 ${focusRing}`}
-                >
-                  <History className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
+              <li key={query}>
+                <button type="button" onClick={() => onPickRecent(query)} className={`${option} w-full`}>
                   <span className="truncate">{query}</span>
                 </button>
               </li>
@@ -72,19 +60,37 @@ export const SearchStart: React.FC<SearchStartProps> = ({ recent, onPickRecent, 
         </section>
       )}
 
-      <section aria-label={t.searchOperators}>
-        <h4 className="mb-1 text-sm font-semibold text-body">{t.searchOperators}</h4>
-        <ul className="-mx-2 grid grid-cols-2 lg:grid-cols-3">
+      {topics.length > 0 && (
+        <section aria-label={t.searchPopular}>
+          <h3 className={heading}>{t.searchPopular}</h3>
+          <ul className="flex flex-wrap gap-x-5">
+            {topics.map((tag) => (
+              <li key={tag} className="max-w-full">
+                <button type="button" onClick={() => onPickTopic(tag)} className={option}>
+                  <span className="truncate">{tag}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <details className="group border-t border-line">
+        <summary className={`flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded text-sm text-muted hover:text-body [&::-webkit-details-marker]:hidden ${focusRing}`}>
+          {t.searchOperators}
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <ul className="grid gap-x-6 sm:grid-cols-2">
           {operators.map(([text, meaning]) => (
             <li key={text}>
-              <button type="button" onClick={() => onInsert(text)} className={`${row} h-full w-full max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:py-1.5`}>
-                <code className="shrink-0 rounded-[6px] bg-emerald-500/10 px-1.5 py-0.5 font-mono text-xs text-emerald-800 dark:text-emerald-300">{shown[text] ?? text}</code>
-                <span className="max-w-full truncate text-muted">{meaning}</span>
+              <button type="button" onClick={() => onInsert(text)} className={`${option} w-full gap-3`}>
+                <code className="shrink-0 font-sans font-semibold">{shown[text] ?? text}</code>
+                <span className="min-w-0 text-muted">{meaning}</span>
               </button>
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </div>
   );
 };

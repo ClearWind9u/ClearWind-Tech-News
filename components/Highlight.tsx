@@ -13,7 +13,7 @@ export const Highlight: React.FC<HighlightProps> = ({ text, query }) => {
   for (const [start, end] of highlightRanges(text, query)) {
     parts.push(
       text.slice(position, start),
-      <mark key={start} className="rounded-[3px] bg-emerald-500/20 text-inherit dark:bg-emerald-400/25">
+      <mark key={start} className="bg-emerald-500/20 text-inherit dark:bg-emerald-400/25">
         {text.slice(start, end)}
       </mark>
     );

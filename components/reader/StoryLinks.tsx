@@ -3,50 +3,27 @@
 import React from 'react';
 import Link from 'next/link';
 import type { NewsItem } from '../../types/news';
+import { formatPublishedAt } from '../../lib/reader_text';
 import { useBilingual } from '../BilingualContext';
-import { Cover } from './Cover';
-import { focusRing } from './styles';
+import { focusRing } from '../home/styles';
 
-interface StoryLinksProps {
-  stories: NewsItem[];
-  /** Opens the story in place; without it every row links to the article page. */
-  onSelect?: (article: NewsItem) => void;
-}
-
-/** Compact list of stories with thumbnails. */
-export const StoryLinks: React.FC<StoryLinksProps> = ({ stories, onSelect }) => {
-  const { lang, t } = useBilingual();
-  const rowClass = `group -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-md p-2 text-left transition-colors hover:bg-surface-hover ${focusRing}`;
+/** Headlines separated by hairlines. */
+export const StoryLinks: React.FC<{ stories: NewsItem[] }> = ({ stories }) => {
+  const { lang } = useBilingual();
   return (
-    <ul className="space-y-1">
-      {stories.map((story, index) => {
-        const content = (
-          <>
-            <Cover article={story} width={240} className="h-16 w-24 shrink-0 rounded-sm" />
-            <span className="min-w-0">
-              <span className="line-clamp-3 text-sm font-semibold leading-snug text-body group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
-                {(lang === 'vi' ? story.title_vi : story.title_en) || story.title_vi}
-              </span>
-              <span className="mt-1 block text-xs text-muted">
-                {story.sourceName} · {story.readTimeMinutes} {t.readTime}
-              </span>
+    <ul className="divide-y divide-line">
+      {stories.map((story) => (
+        <li key={story.id}>
+          <Link href={`/article/${story.id}`} className={`group block rounded py-3 ${focusRing}`}>
+            <span className="line-clamp-3 text-sm font-semibold text-body group-hover:text-accent">
+              {(lang === 'vi' ? story.title_vi : story.title_en) || story.title_vi}
             </span>
-          </>
-        );
-        return (
-          <li key={story.id} className="reveal" style={{ '--i': index } as React.CSSProperties}>
-            {onSelect ? (
-              <button type="button" onClick={() => onSelect(story)} className={rowClass}>
-                {content}
-              </button>
-            ) : (
-              <Link href={`/article/${story.id}`} className={rowClass}>
-                {content}
-              </Link>
-            )}
-          </li>
-        );
-      })}
+            <span className="mt-1 block text-xs text-muted">
+              {story.sourceName} · {formatPublishedAt(story.publishedAt, lang)}
+            </span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 };

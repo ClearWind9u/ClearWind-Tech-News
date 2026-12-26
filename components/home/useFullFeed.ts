@@ -1,34 +1,67 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { z } from 'zod';
 import { NewsDatabaseSchema, type NewsItem } from '@/types/news';
 import { mergeFeeds } from '@/lib/feed';
 
-/** First paint uses the server-selected subset; the full feed replaces it once /api/feed responds. */
-export function useFullFeed(initial: NewsItem[]) {
-  const [articles, setArticles] = useState(initial);
-  const [isFeedComplete, setIsFeedComplete] = useState(false);
+const FullFeedSchema = z.object({
+  articles: NewsDatabaseSchema.shape.articles,
+  /** Missing in responses cached before this field existed. */
+  groups: z.array(z.array(z.string())).optional().catch(undefined),
+});
+type FullFeed = z.infer<typeof FullFeedSchema>;
 
+/** Kept for the whole visit, so coming Back from an article shows the same page at once. */
+let cachedFeed: FullFeed | null = null;
+let pendingFeed: Promise<FullFeed> | null = null;
+
+async function fetchFeed(): Promise<FullFeed> {
+  const res = await fetch('/api/feed');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return FullFeedSchema.parse(await res.json());
+}
+
+function loadFeed(): Promise<FullFeed> {
+  pendingFeed ??= fetchFeed()
+    .then((feed) => (cachedFeed = feed))
+    .catch((error: unknown) => {
+      pendingFeed = null; // the next attempt asks again
+      throw error;
+    });
+  return pendingFeed;
+}
+
+/** The stories of the first paint until `isNeeded`; then every story, loaded once per visit. */
+export function useFullFeed(initialArticles: NewsItem[], initialGroups: string[][], isNeeded: boolean) {
+  const [feed, setFeed] = useState(cachedFeed);
+  const [hasFailed, setHasFailed] = useState(false);
+
+  const isMissing = isNeeded && !feed && !hasFailed;
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/feed', { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: { articles?: unknown }) => {
-        const parsed = NewsDatabaseSchema.shape.articles.safeParse(data.articles);
-        if (parsed.success) setArticles((prev) => mergeFeeds(prev, parsed.data));
-        else console.warn('[useFullFeed] /api/feed returned invalid articles; keeping the initial subset');
-        setIsFeedComplete(true);
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        console.warn('[useFullFeed] Full feed failed to load; showing the initial subset:', err);
-        setIsFeedComplete(true);
-      });
-    return () => controller.abort();
-  }, []);
+    if (!isMissing) return;
+    let isCurrent = true;
+    loadFeed().then(
+      (loaded) => isCurrent && setFeed(loaded),
+      (error: unknown) => {
+        console.warn('[useFullFeed] /api/feed failed:', error);
+        if (isCurrent) setHasFailed(true);
+      }
+    );
+    return () => {
+      isCurrent = false;
+    };
+  }, [isMissing]);
 
-  return { articles, isFeedComplete };
+  // A failure is not final: opening search or another page tries again.
+  useEffect(() => {
+    if (!isNeeded) setHasFailed(false);
+  }, [isNeeded]);
+
+  return {
+    articles: useMemo(() => (feed ? mergeFeeds(initialArticles, feed.articles) : initialArticles), [feed, initialArticles]),
+    groups: feed?.groups ?? initialGroups,
+    status: feed ? ('ready' as const) : hasFailed ? ('failed' as const) : ('loading' as const),
+    retry: useCallback(() => setHasFailed(false), []),
+  };
 }
