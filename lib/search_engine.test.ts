@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { NewsItem } from '../types/news';
 import { DEFAULT_FILTERS, type FeedFilters } from './filters';
 import { correctQuery, countFacets, filterArticles } from './search_engine';
+import { topicKey } from './topics';
 
 const NOW = new Date(2026, 11, 25, 12).getTime();
 const HOUR = 3_600_000;
@@ -179,7 +180,7 @@ describe('countFacets', () => {
       for (const length of ['all', 'short', 'medium', 'long'] as const) expect(f.length[length]).toBe(size({ length }));
       for (const origin of ['all', 'vietnam', 'global'] as const) expect(f.origin[origin]).toBe(size({ origin }));
       for (const s of FEED.map((a) => a.sourceName)) expect(f.sources[s] ?? 0).toBe(size({ sources: [s] }));
-      for (const tag of ['Rust', 'OpenAI', 'Okta']) expect(f.tags[tag] ?? 0).toBe(size({ tags: [tag] }));
+      for (const tag of ['Rust', 'OpenAI', 'openai', 'Okta']) expect(f.tags[topicKey(tag)] ?? 0).toBe(size({ tags: [tag] }));
       expect(f.discussed).toBe(size({ discussed: true }));
     }
   });

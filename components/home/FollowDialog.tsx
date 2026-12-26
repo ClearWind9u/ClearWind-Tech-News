@@ -3,8 +3,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import type { NewsItem } from '@/types/news';
-import { isFollowed, MAX_TOPICS, toggleMutedSource, toggleTopic, type Follows } from '@/lib/follows';
-import { followableTopics } from '@/lib/topics';
+import { MAX_TOPICS, toggleMutedSource, toggleTopic, type Follows } from '@/lib/follows';
+import { followableTopics, topicKey } from '@/lib/topics';
 import { useDialogFocus } from '@/lib/use_dialog_focus';
 import { useBilingual } from '../BilingualContext';
 import { backdrop } from '../reader/styles';
@@ -37,8 +37,8 @@ export const FollowDialog: React.FC<FollowDialogProps> = ({ onClose, articles, s
   const isReady = status === 'ready';
   const topics = useMemo(() => {
     const popular = isReady ? followableTopics(articles.map((a) => a.tags)) : [];
-    const isPopular = (topic: string) => isFollowed({ ...atOpening, topics: popular }, topic);
-    return [...atOpening.topics.filter((topic) => !isPopular(topic)), ...popular];
+    const popularKeys = new Set(popular.map(topicKey));
+    return [...atOpening.topics.filter((topic) => !popularKeys.has(topicKey(topic))), ...popular];
   }, [articles, isReady, atOpening]);
   const sources = useMemo(() => {
     const perSource = new Map(atOpening.mutedSources.map((source) => [source, 0]));
@@ -46,6 +46,7 @@ export const FollowDialog: React.FC<FollowDialogProps> = ({ onClose, articles, s
     return Array.from(perSource).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([source]) => source);
   }, [articles, isReady, atOpening]);
 
+  const followedKeys = new Set(follows.topics.map(topicKey));
   const changeTopic = (topic: string) => {
     const next = toggleTopic(follows, topic);
     setIsFull(next === null);
@@ -92,7 +93,7 @@ export const FollowDialog: React.FC<FollowDialogProps> = ({ onClose, articles, s
             <p className="mb-2 text-xs text-muted">{t.homeFollowTopicsHint}</p>
             <div role="group" aria-labelledby="follow-topics" className="-mx-2.5 flex flex-wrap gap-1">
               {topics.map((topic) => (
-                <Chip key={topic} label={topic} isActive={isFollowed(follows, topic)} onClick={() => changeTopic(topic)} className="!min-h-[44px] min-w-[44px] justify-center" />
+                <Chip key={topic} label={topic} isActive={followedKeys.has(topicKey(topic))} onClick={() => changeTopic(topic)} className="!min-h-[44px] min-w-[44px] justify-center" />
               ))}
             </div>
           </section>

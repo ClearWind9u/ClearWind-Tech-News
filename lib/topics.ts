@@ -26,26 +26,18 @@ export function isTopicTag(tag: string): boolean {
 /** Spellings with the same key (Nvidia, NVIDIA) are one topic, as in the tag filter. */
 export const topicKey = (tag: string) => normalizeVietnamese(tag).replace(/\s+/g, ' ');
 
-/** Specific tags with enough stories to follow, most used first. */
-export function followableTopics(tagLists: ReadonlyArray<readonly string[]>): string[] {
+/** Most used specific tags, most frequent first, each story counted once. */
+export function topTopics(tagLists: ReadonlyArray<readonly string[]>, limit: number): Array<{ tag: string; count: number }> {
   const topics = new Map<string, { tag: string; count: number }>();
   for (const tags of tagLists) {
     const inStory = new Map(tags.filter(isTopicTag).map((tag) => [topicKey(tag), tag]));
     inStory.forEach((tag, key) => topics.set(key, { tag: topics.get(key)?.tag ?? tag, count: (topics.get(key)?.count ?? 0) + 1 }));
   }
   return Array.from(topics.values())
-    .filter(({ count }) => count >= MIN_TOPIC_STORIES)
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
-    .map(({ tag }) => tag);
-}
-
-/** Most used specific tags, most frequent first. */
-export function topTopics(tagLists: ReadonlyArray<readonly string[]>, limit: number): Array<{ tag: string; count: number }> {
-  const counts = new Map<string, number>();
-  for (const tags of tagLists) {
-    for (const tag of tags) if (isTopicTag(tag)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  }
-  return Array.from(counts, ([tag, count]) => ({ tag, count }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
     .slice(0, limit);
 }
+
+/** Specific tags with enough stories to follow, most used first. */
+export const followableTopics = (tagLists: ReadonlyArray<readonly string[]>): string[] =>
+  topTopics(tagLists, Infinity).filter(({ count }) => count >= MIN_TOPIC_STORIES).map(({ tag }) => tag);

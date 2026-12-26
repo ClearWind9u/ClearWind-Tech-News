@@ -18,10 +18,13 @@ interface TopicTagsProps {
 export const TopicTags: React.FC<TopicTagsProps> = ({ tags, followable }) => {
   const { t, follows, saveFollows } = useBilingual();
   const [isFull, setIsFull] = useState(false);
+  /** A pressed button stays, so unfollowing can be undone and keyboard focus is not lost. */
+  const [pressed, setPressed] = useState<string[]>([]);
 
   const toggle = (tag: string) => {
     const next = toggleTopic(follows, tag);
     setIsFull(next === null);
+    setPressed((prev) => [...prev, tag]);
     if (next) saveFollows(next);
   };
 
@@ -36,7 +39,7 @@ export const TopicTags: React.FC<TopicTagsProps> = ({ tags, followable }) => {
               <Link href={`/?tag=${encodeURIComponent(tag)}`} className={`inline-flex min-h-[44px] items-center text-sm ${textLink}`}>
                 {tag}
               </Link>
-              {followed || followable.includes(tag) ? (
+              {followed || followable.includes(tag) || pressed.includes(tag) ? (
                 <button type="button" onClick={() => toggle(tag)} className={`${iconButton} ${followed ? '!text-accent' : ''}`} aria-label={label} title={label}>
                   {followed ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
                 </button>

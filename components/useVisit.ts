@@ -5,6 +5,9 @@ import { leaveVisit, parseVisit, recordVisit, VISIT_STORAGE_KEY, type Visit } fr
 import { readStored, writeStored } from '@/lib/safe_storage';
 import { useBilingual } from './BilingualContext';
 
+/** Often enough that a tab in use is never taken for a reader who was away. */
+const ACTIVE_EVERY_MS = 5 * 60_000;
+
 const loadVisit = () => parseVisit(readStored(VISIT_STORAGE_KEY), Date.now());
 const saveVisit = (visit: Visit | null) => {
   if (visit) writeStored(VISIT_STORAGE_KEY, JSON.stringify(visit));
@@ -28,8 +31,10 @@ export function useVisit(newestShown: string | null): string | null {
     };
     const onVisibilityChange = () => (document.visibilityState === 'visible' ? arrive() : leave());
     arrive();
+    const timer = window.setInterval(() => document.visibilityState === 'visible' && arrive(), ACTIVE_EVERY_MS);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
+      window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       leave();
     };

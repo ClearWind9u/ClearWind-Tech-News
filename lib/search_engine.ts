@@ -18,6 +18,7 @@ export interface FacetCounts {
   /** Per option: stories matching it with all other groups applied. Options without stories are absent. */
   categories: Record<string, number>;
   sources: Record<string, number>;
+  /** By topicKey: spellings of one topic share a count. */
   tags: Record<string, number>;
   origin: Record<FeedFilters['origin'], number>;
   time: Record<FeedFilters['time'], number>;
@@ -324,7 +325,7 @@ export function countFacets(articles: readonly NewsItem[], filters: FeedFilters,
     const isOpen = (name: Group) => failed.length === 0 || failed[0] === name;
     if (isOpen('categories')) add(counts.categories, article.category);
     if (isOpen('sources')) add(counts.sources, article.sourceName);
-    if (isOpen('tags')) new Set(article.tags).forEach((tag) => add(counts.tags, tag));
+    if (isOpen('tags')) new Set(item.tags).forEach((key) => add(counts.tags, key));
     if (isOpen('origin')) {
       counts.origin.all++;
       counts.origin[article.sourceOrigin]++;

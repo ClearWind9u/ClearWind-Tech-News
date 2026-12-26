@@ -7,7 +7,7 @@ import { replaceMutedTop } from '@/lib/briefing';
 import { PAGE_SIZE } from '@/lib/feed';
 import { readerClock, vietnamClock } from '@/lib/feed_days';
 import { countActiveFilters, DEFAULT_FILTERS, type FeedFilters } from '@/lib/filters';
-import { isFollowingFeed, type Follows } from '@/lib/follows';
+import { isFollowingFeed } from '@/lib/follows';
 import { isPlainFeed, needsFullFeed, orderFeed } from '@/lib/home_feed';
 import { findReadMarker, newestDate, type DatedStory } from '@/lib/last_visit';
 import { filterArticles } from '@/lib/search_engine';
@@ -19,6 +19,7 @@ import { FeedToolbar, useSortLabels } from './FeedToolbar';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import { FeedList } from './home/FeedList';
+import { FeedNotice } from './home/FeedNotice';
 import { Pagination } from './home/Pagination';
 import { TopStories } from './home/TopStories';
 import { container, focusRing } from './home/styles';
@@ -30,6 +31,9 @@ import { useVisit } from './useVisit';
 const BookmarkDrawer = dynamic(() => import('./BookmarkDrawer').then((m) => m.BookmarkDrawer), { ssr: false });
 const FollowDialog = dynamic(() => import('./home/FollowDialog').then((m) => m.FollowDialog), { ssr: false });
 const SpotlightSearchModal = dynamic(() => import('./SpotlightSearchModal').then((m) => m.SpotlightSearchModal), { ssr: false });
+
+/** Topics of the Following feed when it was last on screen; kept while the reader opens a story. */
+let topicsOnScreen: string[] | null = null;
 
 interface NewsAppClientProps {
   /** Everything the plain front page shows; the rest arrives from /api/feed when it is needed. */
@@ -47,8 +51,8 @@ interface NewsAppClientProps {
 }
 
 export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, topStoryIds, storyGroups, plainFeedCount, recentStories, renderedAt }) => {
-  const { lang, t, bookmarks, isRead, isBookmarked, toggleBookmark, backfillBookmarks, follows, saveFollows } = useBilingual();
-  const { filters, page, setFeed, urlListener } = useFeedUrl();
+  const { lang, t, bookmarks, isRead, isBookmarked, toggleBookmark, backfillBookmarks, follows, saveFollows, isRestored } = useBilingual();
+  const { filters, page, isReady, setFeed, urlListener } = useFeedUrl();
   const [openPanel, setOpenPanel] = useState<'saved' | 'search' | 'filters' | 'follows' | null>(null);
   const closePanel = useCallback(() => setOpenPanel(null), []);
   const openSearch = useCallback(() => setOpenPanel('search'), []);
@@ -100,8 +104,16 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
     () => (isComplete && isPlain ? found : recentStories.filter((story) => !mutedSources.includes(story.sourceName))),
     [isComplete, isPlain, found, recentStories, mutedSources]
   );
-  const marker = useVisit(isFrontPage ? newestDate(latestStories, clock.now) : null);
+  const marker = useVisit(isReady && isFrontPage ? newestDate(latestStories, clock.now) : null);
   const { newCount, lastNewId } = findReadMarker(isPlain ? marker : null, latestStories, feed, topStories, clock.now);
+
+  // The topics can change in the dialog, on an article page or in another tab: Following stays Following.
+  useEffect(() => {
+    if (!isReady || !isRestored) return;
+    if (isFollowing) topicsOnScreen = topics;
+    else if (topicsOnScreen && isFollowingFeed(filters, topicsOnScreen)) setFeed({ filters: { ...filters, tags: topics }, page: 1 });
+    else topicsOnScreen = null;
+  }, [isReady, isRestored, isFollowing, topics, filters, setFeed]);
 
   useEffect(() => {
     if (isComplete && page > totalPages) setFeed({ filters, page: totalPages });
@@ -126,18 +138,12 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
     setOpenPanel('follows');
   };
   const openFollowing = () => (topics.length > 0 ? changeFilters({ ...DEFAULT_FILTERS, tags: topics }) : openFollows());
-  const changeFollows = (next: Follows) => {
-    saveFollows(next);
-    // The Following feed behind the dialog keeps showing the current choices.
-    if (isFollowing && next.topics.length > 0) setFeed({ filters: { ...filters, tags: next.topics }, page: 1 });
-  };
   const closeFollows = () => {
     closePanel();
     // The button that opened the dialog may be gone; when it is not, the dialog gives the focus back to it.
     feedRef.current?.focus({ preventScroll: true });
     const before = beforeDialog.current;
     if (topics.length > 0 && !isFollowing && (before.isFollowing || !before.hasTopics)) openFollowing();
-    else if (topics.length === 0 && before.isFollowing) changeFilters(DEFAULT_FILTERS);
   };
   /** Stories the Following feed would show; the dialog says so before it opens. */
   const followingCount = useMemo(() => {
@@ -150,7 +156,7 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
     ? { title: isFollowing ? t.homeFollowEmpty : t.homeMuteEmpty, hint: t.homeFollowEmptyHint, action: t.homeFollowEdit, onAction: openFollows }
     : { title: t.noResults, hint: t.noResultsHint, action: t.resetFilters, onAction: resetFilters };
 
-  useFeedShortcuts({ articles, isPanelOpen: openPanel !== null, onClosePanel: closePanel, onSave: toggleBookmark });
+  useFeedShortcuts({ articles, isPanelOpen: openPanel !== null, onClosePanel: openPanel === 'follows' ? closeFollows : closePanel, onSave: toggleBookmark });
 
   // With muted sources the first stories are only part of the page, but already worth showing.
   const listStatus = isFrontPage && (feed.length > 0 || !isEverythingNeeded) ? 'ready' : status;
@@ -218,6 +224,8 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
               )}
             </div>
           )}
+          {/* Without the stories of muted sources the first page is short until the rest arrives. */}
+          {isFrontPage && status === 'failed' && feed.length > 0 && <FeedNotice status={status} onRetry={retry} />}
           {/* The key replays the entrance; stories that had to load get it when they arrive. */}
           <div key={`${feedChanges} ${listStatus}`} className={feedChanges > 0 && listStatus === 'ready' ? 'list-in' : ''}>
             <FeedList
@@ -241,7 +249,7 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
 
       <BookmarkDrawer isOpen={openPanel === 'saved'} onClose={closePanel} allArticles={articles} status={status} onRetry={retry} />
       {openPanel === 'follows' && (
-        <FollowDialog onClose={closeFollows} articles={articles} status={status} onRetry={retry} onChange={changeFollows} storyCount={followingCount} />
+        <FollowDialog onClose={closeFollows} articles={articles} status={status} onRetry={retry} onChange={saveFollows} storyCount={followingCount} />
       )}
       <SpotlightSearchModal
         isOpen={openPanel === 'search' || openPanel === 'filters'}
