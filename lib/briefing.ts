@@ -38,3 +38,10 @@ export function pickTopStories(
   if (leadIndex > 0) picked.unshift(...picked.splice(leadIndex, 1));
   return picked;
 }
+
+/** The slot of a story from a muted source goes to the newest visible story that is not on top already. */
+export function replaceMutedTop(topStories: NewsItem[], newestVisible: readonly NewsItem[], mutedSources: readonly string[]): NewsItem[] {
+  if (mutedSources.length === 0) return topStories;
+  const spare = newestVisible.filter((article) => !topStories.some((top) => top.id === article.id));
+  return topStories.flatMap((article) => (mutedSources.includes(article.sourceName) ? spare.shift() ?? [] : article));
+}

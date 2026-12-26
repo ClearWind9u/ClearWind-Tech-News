@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { isTopicTag, topTopics } from './topics';
+import { followableTopics, isTopicTag, topTopics } from './topics';
 
 describe('topics', () => {
   test('category-like and generic tags are not topics', () => {
@@ -14,5 +14,10 @@ describe('topics', () => {
       { tag: 'OpenAI', count: 2 },
       { tag: 'Rust', count: 1 },
     ]);
+  });
+
+  test('a topic can be followed from three stories on, whatever the case of its tag', () => {
+    const tags = [['Nvidia', 'AI'], ['NVIDIA', 'nvidia', 'AI'], ['Nvidia', 'Rust', 'AI'], ['Rust']];
+    expect(followableTopics(tags)).toEqual(['Nvidia']);
   });
 });

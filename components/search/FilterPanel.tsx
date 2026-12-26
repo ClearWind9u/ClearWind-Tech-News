@@ -29,7 +29,7 @@ interface ChipProps {
   className?: string;
 }
 
-const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, className = '' }) => (
+export const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, className = '' }) => (
   <button
     type="button"
     aria-pressed={isActive}

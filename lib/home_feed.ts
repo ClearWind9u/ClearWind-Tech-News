@@ -7,9 +7,9 @@ export function isPlainFeed(filters: FeedFilters): boolean {
   return countActiveFilters(filters) === 0 && filters.sort === 'latest';
 }
 
-/** The first plain page is complete in the server payload; everything else needs all stories. */
-export function needsFullFeed(filters: FeedFilters, page: number, isPanelOpen: boolean): boolean {
-  return isPanelOpen || page > 1 || !isPlainFeed(filters);
+/** The first plain page is complete in the server payload unless sources are muted; everything else needs all stories. */
+export function needsFullFeed(filters: FeedFilters, page: number, isPanelOpen: boolean, hasMutedSources = false): boolean {
+  return isPanelOpen || hasMutedSources || page > 1 || !isPlainFeed(filters);
 }
 
 /** `trending` needs signals the search engine does not have; other sorts are already ordered. */

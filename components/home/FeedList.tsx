@@ -19,12 +19,19 @@ interface FeedListProps {
   showCategory: boolean;
   convergence: Map<string, MultiSourceInfo>;
   clock: Clock;
-  onReset: () => void;
+  /** Said when there are no stories, with a way out. */
+  empty: { title: string; hint: string; action: string; onAction: () => void };
   onRetry: () => void;
+  /** Stories published since the last visit. */
+  newCount: number;
+  /** The last of them in this list. */
+  lastNewId?: string;
 }
 
+const MAX_COUNT = 99;
+
 /** One page of stories, or an explanation when there are none. */
-export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, showCategory, convergence, clock, onReset, onRetry }) => {
+export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, showCategory, convergence, clock, empty, onRetry, newCount, lastNewId }) => {
   const { lang, t } = useBilingual();
 
   if (status === 'loading') {
@@ -47,9 +54,9 @@ export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, sh
     return (
       <div className="flex flex-col items-center py-12 text-center">
         <Mascot size={88} />
-        <h2 className="mt-5 text-lg font-extrabold">{t.noResults}</h2>
-        <p className="mb-5 mt-1 max-w-sm text-sm text-muted">{t.noResultsHint}</p>
-        <button type="button" onClick={onReset} className={primaryButton}>{t.resetFilters}</button>
+        <h2 className="mt-5 text-lg font-extrabold">{empty.title}</h2>
+        <p className="mb-5 mt-1 max-w-sm text-sm text-muted">{empty.hint}</p>
+        <button type="button" onClick={empty.onAction} className={primaryButton}>{empty.action}</button>
       </div>
     );
   }
@@ -57,8 +64,14 @@ export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, sh
   const list = (items: NewsItem[]) => (
     <ul className="divide-y divide-line">
       {items.map((article) => (
-        <li key={article.id}>
+        <li key={article.id} className="relative">
           <StoryRow article={article} clock={clock} coverage={convergence.get(article.id)} isUnderDay={isByDay} showCategory={showCategory} />
+          {/* Lies over the border between two rows, so nothing moves when it appears after the page has loaded. */}
+          {article.id === lastNewId && (
+            <p className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-1/2 gap-3 bg-canvas text-xs font-semibold text-accent before:mt-[9px] before:h-px before:flex-1 before:bg-accent after:mt-[9px] after:h-px after:flex-1 after:bg-accent">
+              {t.homeReadUpTo}
+            </p>
+          )}
         </li>
       ))}
     </ul>
@@ -68,11 +81,18 @@ export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, sh
   const today = localDay(clock.now, clock);
   return (
     <>
-      {groupByDay(stories, clock).map(({ day, stories: sameDay }) => (
+      {groupByDay(stories, clock).map(({ day, stories: sameDay }, index) => (
         <section key={day} className="mt-4 border-t-2 border-body">
-          <h2 className="pt-2 text-sm font-extrabold">
-            {dayHeading(day, today, lang, { today: t.homeToday, yesterday: t.homeYesterday })}
-          </h2>
+          <div className="flex items-baseline justify-between gap-3 pt-2 text-sm">
+            <h2 className="font-extrabold">
+              {dayHeading(day, today, lang, { today: t.homeToday, yesterday: t.homeYesterday })}
+            </h2>
+            {index === 0 && newCount > 0 && (
+              <p className="shrink-0 font-semibold tabular-nums text-accent">
+                {t.homeNewStories.replace('{n}', newCount > MAX_COUNT ? `${MAX_COUNT}+` : String(newCount))}
+              </p>
+            )}
+          </div>
           {list(sameDay)}
         </section>
       ))}

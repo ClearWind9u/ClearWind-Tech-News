@@ -26,6 +26,9 @@ describe('needsFullFeed', () => {
   test('a plain first visit lives on the server payload', () => {
     expect(needsFullFeed(DEFAULT_FILTERS, 1, false)).toBe(false);
   });
+  test('muted sources leave gaps in the server payload', () => {
+    expect(needsFullFeed(DEFAULT_FILTERS, 1, false, true)).toBe(true);
+  });
   test.each([
     ['a dialog is open', DEFAULT_FILTERS, 1, true],
     ['another page', DEFAULT_FILTERS, 2, false],

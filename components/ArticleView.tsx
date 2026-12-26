@@ -15,8 +15,10 @@ import { Listen } from './reader/Listen';
 import { ReaderActions } from './reader/ReaderActions';
 import { StoryLinks } from './reader/StoryLinks';
 import { Takeaways } from './reader/Takeaways';
+import { TopicTags } from './reader/TopicTags';
 import { useArticleReader } from './reader/useArticleReader';
 import { textLink } from './reader/styles';
+import { useVisit } from './useVisit';
 
 interface ArticleViewProps {
   article: NewsItem;
@@ -24,6 +26,8 @@ interface ArticleViewProps {
   /** Neighbours by publish time. */
   newer?: NewsItem;
   older?: NewsItem;
+  /** Tags of this story with enough stories to follow. */
+  followable: string[];
 }
 
 /** Goes back in history so the list keeps its page, filters and scroll position; otherwise a normal link to "/". */
@@ -39,9 +43,10 @@ const returnToList = (e: React.MouseEvent) => {
  * Body of /article/[id]. Rendered on the server in Vietnamese (the default) and switched to the
  * reader's chosen language on the client; metadata and JSON-LD stay in the server page.
  */
-export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newer, older }) => {
+export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newer, older, followable }) => {
   const { lang, t } = useBilingual();
   const reader = useArticleReader(article);
+  useVisit(null);
   const { title, summary, speech } = reader;
 
   const other = lang === 'vi' ? 'en' : 'vi';
@@ -118,17 +123,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
               </div>
             </details>
 
-            {article.tags.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-x-5" aria-label={t.techTags}>
-                {article.tags.map((tag) => (
-                  <li key={tag}>
-                    <Link href={`/?tag=${encodeURIComponent(tag)}`} className={`inline-flex min-h-[44px] items-center text-sm ${textLink}`}>
-                      {tag}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {article.tags.length > 0 && <TopicTags tags={article.tags} followable={followable} />}
           </article>
 
           {related.length > 0 && (

@@ -6,6 +6,8 @@ import { indexOfWord, normalizeVietnamese } from './search_utils';
 export interface SearchContext {
   isRead: (id: string) => boolean;
   isSaved: (id: string) => boolean;
+  /** Hidden from the feed, but not from a text search, a chosen source or the saved stories. */
+  mutedSources?: readonly string[];
   /** Epoch ms used by the time filters; defaults to the current time. */
   now?: number;
 }
@@ -253,6 +255,10 @@ function createPredicates(articles: readonly NewsItem[], filters: FeedFilters, c
     // Old stories stay reachable for readers who search for them or saved them.
     return clauses.length > 0 || status === 'saved' || !(age > FEED_WINDOW_MS);
   };
+  const isFromSource = ({ article }: IndexedArticle, status: StatusFilter): boolean => {
+    if (sources.size > 0) return sources.has(article.sourceName);
+    return clauses.length > 0 || status === 'saved' || !ctx.mutedSources?.includes(article.sourceName);
+  };
   const isInRange = (item: IndexedArticle, status: StatusFilter): boolean => {
     if (from === null && to === null) return isInTime(item, filters.time, status);
     return (from === null || item.publishedAt >= from) && (to === null || item.publishedAt < to);
@@ -261,7 +267,7 @@ function createPredicates(articles: readonly NewsItem[], filters: FeedFilters, c
   const groups: Record<Group, (item: IndexedArticle) => boolean> = {
     query: (item) => matchesClauses(item, clauses, ctx),
     categories: ({ article }) => categories.size === 0 || categories.has(article.category),
-    sources: ({ article }) => sources.size === 0 || sources.has(article.sourceName),
+    sources: (item) => isFromSource(item, filters.status),
     tags: (item) => tags.size === 0 || item.tags.some((tag) => tags.has(tag)),
     origin: ({ article }) => filters.origin === 'all' || article.sourceOrigin === filters.origin,
     time: (item) => isInRange(item, filters.status),
@@ -269,7 +275,7 @@ function createPredicates(articles: readonly NewsItem[], filters: FeedFilters, c
     length: ({ article }) => filters.length === 'all' || lengthOf(article.readTimeMinutes) === filters.length,
     discussed: ({ article }) => !filters.discussed || isDiscussed(article),
   };
-  return { groups, clauses, isInTime, isInRange };
+  return { groups, clauses, isInTime, isInRange, isFromSource };
 }
 
 const byNewest = (a: IndexedArticle, b: IndexedArticle) => (b.publishedAt || 0) - (a.publishedAt || 0);
@@ -291,7 +297,7 @@ export function filterArticles(articles: readonly NewsItem[], filters: FeedFilte
 
 /** Live numbers for the filter panel. */
 export function countFacets(articles: readonly NewsItem[], filters: FeedFilters, ctx: SearchContext): FacetCounts {
-  const { groups, isInTime, isInRange } = createPredicates(articles, filters, ctx);
+  const { groups, isInTime, isInRange, isFromSource } = createPredicates(articles, filters, ctx);
   const names = Object.keys(groups) as Group[];
   const counts: FacetCounts = {
     total: 0, categories: {}, sources: {}, tags: {},
@@ -308,10 +314,10 @@ export function countFacets(articles: readonly NewsItem[], filters: FeedFilters,
     const failed = names.filter((name) => !groups[name](item));
     if (failed.length === 0) counts.total++;
 
-    // Statuses first: "saved" also lifts the 30-day window, so the time group depends on it.
-    if (failed.every((name) => name === 'status' || name === 'time')) {
+    // Statuses first: "saved" also lifts the 30-day window and shows muted sources, so those groups depend on it.
+    if (failed.every((name) => name === 'status' || name === 'time' || name === 'sources')) {
       for (const status of ['all', 'unread', 'read', 'saved'] as const) {
-        if (hasStatus(article.id, status, ctx) && isInRange(item, status)) counts.status[status]++;
+        if (hasStatus(article.id, status, ctx) && isInRange(item, status) && isFromSource(item, status)) counts.status[status]++;
       }
     }
     if (failed.length > 1) continue;

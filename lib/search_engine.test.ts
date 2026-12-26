@@ -184,3 +184,25 @@ describe('countFacets', () => {
     }
   });
 });
+
+describe('muted sources', () => {
+  const muted = { mutedSources: ['Tuổi Trẻ', 'Dev.to'] };
+  const allFacets = (over: Partial<FeedFilters>) => countFacets(FEED, { ...DEFAULT_FILTERS, ...over }, { ...ctx, ...muted });
+
+  test('are left out of the feed, category tabs and topics', () => {
+    expect(ids({}, muted)).toEqual(['hn', 'bc']);
+    expect(ids({ categories: ['AI & Machine Learning'] }, muted)).toEqual([]);
+    expect(ids({ tags: ['openai', 'Rust'] }, muted)).toEqual(['hn']);
+  });
+  test('come back for a text search, a chosen source and saved stories', () => {
+    expect(ids({ query: 'openai' }, muted)).toEqual(['tt', 'dv']);
+    expect(ids({ sources: ['Tuổi Trẻ'] }, muted)).toEqual(['tt']);
+    expect(ids({ status: 'saved' }, muted)).toEqual(['tt', 'dv']);
+  });
+  test('counts say what each choice would show', () => {
+    const counts = allFacets({});
+    expect(counts.total).toBe(2);
+    expect(counts.sources).toEqual({ 'Hacker News': 1, 'Tuổi Trẻ': 1, BleepingComputer: 1 });
+    expect(counts.status).toEqual({ all: 2, unread: 1, read: 1, saved: 2 });
+  });
+});
