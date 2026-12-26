@@ -5,7 +5,9 @@ import { getNewsDatabase, saveNewsDatabase } from '../lib/db';
 import { computeHotScore } from '../lib/hot_score';
 import { isTemplateSummary } from '../lib/summary_quality';
 import { isScrapableUrl, isShoppingContent } from './content_filters';
-import { extractArticleText, type ExtractedPage } from './article_text';
+import { extractArticleText, extractPageImage, type ExtractedPage } from './article_text';
+import { findImagesForStories } from './backfill_images';
+import { findMissingNames } from './gemini_response';
 import { isSuppressed, loadRejected, recordRejection, saveRejected, type RejectedCache } from './rejected_cache';
 import { activeModelPool, callGeminiWithFallback, GeminiUnavailableError, type GeminiPrompt } from './gemini_client';
 import { GEMINI_MODEL_SPECS, listGenerativeModels, MAX_GEMINI_CALLS_PER_RUN, resolveAvailable } from './gemini_models';
@@ -212,7 +214,7 @@ async function readTextCapped(response: Response, maxBytes: number): Promise<str
   return new TextDecoder().decode(Buffer.concat(chunks).subarray(0, maxBytes));
 }
 
-type ScrapedPage = ExtractedPage;
+type ScrapedPage = ExtractedPage & { imageUrl?: string };
 
 const EMPTY_PAGE: ScrapedPage = { text: '', isAffiliate: false };
 
@@ -234,7 +236,7 @@ export async function fetchFullArticleText(url: string): Promise<ScrapedPage> {
     if (!response.ok || !(response.headers.get('content-type') ?? '').includes('html')) return EMPTY_PAGE;
     const html = await readTextCapped(response, MAX_PAGE_BYTES);
 
-    return extractArticleText(html, MAX_ARTICLE_CHARS);
+    return { ...extractArticleText(html, MAX_ARTICLE_CHARS), imageUrl: extractPageImage(html, response.url || url) };
   } catch {
     return EMPTY_PAGE;
   } finally {
@@ -288,7 +290,7 @@ QUY TẮC CHÍNH XÁC (bắt buộc):
 1. Mọi tên, con số, phiên bản, ngày tháng, giá phải có nguyên văn trong bài. Không làm tròn, không đổi đơn vị, không tự tính. Không chắc một con số có trong bài thì bỏ con số đó, đừng đoán.
 2. Không suy đoán, không thêm bối cảnh ngoài bài, không dùng từ "có thể", "dự kiến" nếu bài không nói vậy.
 3. Bài là tin đồn/rò rỉ/ý kiến cá nhân → nói rõ trong câu 1 ("theo tin rò rỉ", "theo tác giả").
-4. Mỗi câu (cả 3 câu, cả hai ngôn ngữ) phải mở đầu bằng chủ thể của sự kiện: công ty, sản phẩm, người, hoặc cơ quan trong bài. Không bao giờ mở đầu bằng "Bài viết…", "Bài báo…", "Tác giả…", "Trong bài…", "The article…", "This post…", "The author…", kể cả ở câu 2 và câu 3.
+4. Mỗi câu (cả 3 câu, cả hai ngôn ngữ) phải mở đầu bằng chủ thể của sự kiện: công ty, sản phẩm, người, hoặc cơ quan trong bài. Không bao giờ mở đầu bằng "Bài viết…", "Bài báo…", "Tác giả…", "Trong bài…", "The article…", "This post…", "The author…", kể cả ở câu 2 và câu 3. Cũng không dùng chủ ngữ chung chung như "Lập trình viên bài viết…".
    Sai: "Bài viết giải thích cách Neovim dùng proxy công ty." → Đúng: "Neovim đọc biến HTTPS_PROXY để Mason và lazy.nvim tải được plugin sau proxy công ty."
    Sai: "The author argues that hashCode must match equals." → Đúng: "Java requires equal objects to return equal hashCode values, or HashMap lookups can miss."
    Câu 3 cũng vậy: viết điều người đọc cần làm ("Nhóm dùng Neovim sau proxy cần đặt…"), không viết "Bài viết khuyên…".
@@ -312,7 +314,7 @@ type SummaryFields = Pick<NewsItem, 'title_vi' | 'title_en' | 'summary_vi' | 'su
  * failed: our side could not do it (Gemini overloaded, text too short today): worth retrying on a later run.
  */
 type SummaryOutcome =
-  | ({ status: 'ok'; generatedBy: string } & SummaryFields)
+  | ({ status: 'ok'; generatedBy: string; /** Set when the article page was read. */ page?: ScrapedPage } & SummaryFields)
   | { status: 'skipped'; reason: string; final: boolean }
   | { status: 'failed'; reason: string; outage: boolean; fatal: boolean };
 
@@ -327,8 +329,9 @@ async function summarizeWithGemini(
 ): Promise<SummaryOutcome> {
   let fullText = contentSnippet;
   let isAffiliatePage = false;
+  let page: ScrapedPage | undefined;
   if (url && contentSnippet.length < SCRAPE_WHEN_SHORTER_THAN) {
-    const page = await fetchFullArticleText(url);
+    page = await fetchFullArticleText(url);
     if (page.text.length > contentSnippet.length) fullText = page.text;
     isAffiliatePage = page.isAffiliate;
   }
@@ -352,7 +355,7 @@ async function summarizeWithGemini(
 
   if (!apiKey) {
     const fallback = await generateFallbackSummary(title, fallbackText, origin, defaultCategory);
-    return { status: 'ok', generatedBy: 'fallback (no API key)', ...fallback };
+    return { status: 'ok', generatedBy: 'fallback (no API key)', page, ...fallback };
   }
 
   if (fullText.length < MIN_ARTICLE_CHARS) {
@@ -363,7 +366,7 @@ async function summarizeWithGemini(
   const isVietnamSource = origin === 'vietnam';
   try {
     const prompt = buildSummaryPrompt({ title, articleText: fullText, sourceName, isVietnamSource, url });
-    const { result, model } = await callGeminiWithFallback(apiKey, prompt, `${title} ${fullText}`);
+    const { result, model } = await callGeminiWithFallback(apiKey, prompt, `${title} ${fullText}`, { originalTitle: title });
 
     if (!result.isITRelated) {
       console.log(`[Gemini Filter] ${model} skipped "${title}" (${result.skipReason}, ${fullText.length} chars of text)`);
@@ -372,7 +375,11 @@ async function summarizeWithGemini(
 
     const summary = { ...result };
     // Bilingual guards: structured output fixes the shape, not the language of each field.
-    if (!hasVietnameseDiacritics(summary.title_vi)) summary.title_vi = await translateTitleToVietnameseAsync(summary.title_vi);
+    if (!hasVietnameseDiacritics(summary.title_vi)) {
+      const translated = await translateTitleToVietnameseAsync(summary.title_vi);
+      // The machine translator turns "Freenet 1.0" into "Mạng miễn phí 1.0": then the name itself is the right title.
+      if (findMissingNames(title, translated).length === 0) summary.title_vi = translated;
+    }
     if (hasVietnameseSpecificLetters(summary.title_en)) summary.title_en = await translateTitleToEnglishAsync(summary.title_en);
     if (!summary.summary_vi.every(hasVietnameseDiacritics)) {
       summary.summary_vi = await translateSummaryPointsToVietnameseAsync(summary.summary_vi);
@@ -381,7 +388,7 @@ async function summarizeWithGemini(
       summary.summary_en = await translateSummaryPointsToEnglishAsync(summary.summary_en);
     }
     const { title_vi, title_en, summary_vi, summary_en, category, tags, readTimeMinutes } = summary;
-    return { status: 'ok', generatedBy: model, title_vi, title_en, summary_vi, summary_en, category, tags, readTimeMinutes };
+    return { status: 'ok', generatedBy: model, page, title_vi, title_en, summary_vi, summary_en, category, tags, readTimeMinutes };
   } catch (error) {
     // With a key we never publish extractive text for a Gemini failure: the item is retried on a later run.
     // An outage (capacity, network, retired model, bad key) says nothing about the article: no strike.
@@ -458,7 +465,9 @@ export async function resummarizeStoredArticle(
     url: article.url,
   });
   try {
-    const { result } = await callGeminiWithFallback(apiKey, prompt, `${article.originalTitle} ${text}`);
+    const { result } = await callGeminiWithFallback(apiKey, prompt, `${article.originalTitle} ${text}`, {
+      originalTitle: article.originalTitle,
+    });
     if (!result.isITRelated) return null;
     if (!result.summary_vi.every(hasVietnameseDiacritics) || result.summary_en.some(hasVietnameseSpecificLetters)) return null;
     const { title_vi, title_en, summary_vi, summary_en, category, tags } = result;
@@ -480,6 +489,8 @@ interface RunOptions {
   source?: string;
   /** Print the models this API key can call and which of them the crawler uses, then exit. */
   listModels: boolean;
+  /** Only look up photos for stored stories without one (no Gemini calls), then exit. */
+  backfillImages: boolean;
 }
 
 interface PipelineContext {
@@ -599,6 +610,9 @@ async function processCandidate(ctx: PipelineContext, c: Candidate): Promise<voi
   }
   if (!hasPublishableSummaries(guarded)) return reject('no real 3-point summary', false);
   if (!NewsItemSchema.safeParse(guarded).success) return reject('schema validation failed', false);
+
+  // After every gate, so no page is fetched for a rejected story; a failed lookup only means no photo.
+  guarded.thumbnailUrl ??= (summary.page ?? (await fetchFullArticleText(c.url))).imageUrl;
 
   ctx.accepted.push({ article: guarded, generatedBy: summary.generatedBy });
   ctx.existingIds.add(id);
@@ -746,20 +760,45 @@ async function printAvailableModels(apiKey: string | undefined): Promise<void> {
   for (const id of listed.filter((name) => !configured.has(name)).sort()) console.log(`  ${id}`);
 }
 
+async function backfillImages(options: RunOptions): Promise<void> {
+  const db = await getNewsDatabase();
+  const filter = options.source?.toLowerCase() ?? '';
+  const missing = db.articles
+    .filter((a) => !a.thumbnailUrl && a.sourceName.toLowerCase().includes(filter))
+    .slice(0, options.limit);
+  console.log(`[Backfill] Looking up photos for ${missing.length} stories${options.dryRun ? ' (DRY RUN)' : ''}...`);
+  const images = await findImagesForStories(missing, db.articles, async (url) => (await fetchFullArticleText(url)).imageUrl);
+
+  for (const source of Array.from(new Set(missing.map((a) => a.sourceName)))) {
+    const stories = missing.filter((a) => a.sourceName === source);
+    console.log(`  ${source}: ${stories.filter((a) => images.has(a.id)).length}/${stories.length} found`);
+  }
+  if (options.dryRun) {
+    for (const a of missing) console.log(`  ${images.get(a.id) ?? '-'}  <- ${a.url}`);
+    return;
+  }
+  if (images.size === 0) return;
+  // lastUpdated stays: it tells readers when news last arrived, and no news arrived here.
+  const articles = db.articles.map((a) => (images.has(a.id) ? { ...a, thumbnailUrl: images.get(a.id) } : a));
+  if (!(await saveNewsDatabase({ ...db, articles }))) throw new Error('could not save the photos');
+  console.log(`[Backfill] Saved ${images.size} photos.`);
+}
+
 export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
   const startedAt = Date.now();
   const apiKey = process.env.GEMINI_API_KEY || undefined; // '' (unset CI secret) means no key
   if (options.listModels) return printAvailableModels(apiKey);
+  const sourceFilter = options.source?.toLowerCase();
+  if (sourceFilter && !KNOWN_SOURCES.some((name) => name.toLowerCase().includes(sourceFilter))) {
+    throw new Error(`--source=${options.source} matches no source. Known: ${KNOWN_SOURCES.join(', ')}`);
+  }
+  if (options.backfillImages) return backfillImages(options);
   console.log(
     apiKey
       ? `[News Pipeline] Gemini enabled. Model chain: ${GEMINI_MODEL_SPECS.map((m) => m.id).join(' -> ')}`
       : '[News Pipeline] GEMINI_API_KEY not set: using the extractive fallback (lower quality).'
   );
   if (options.dryRun) console.log(`[News Pipeline] DRY RUN · limit ${options.limit} · source ${options.source ?? 'all'}`);
-  const sourceFilter = options.source?.toLowerCase();
-  if (sourceFilter && !KNOWN_SOURCES.some((name) => name.toLowerCase().includes(sourceFilter))) {
-    throw new Error(`--source=${options.source} matches no source. Known: ${KNOWN_SOURCES.join(', ')}`);
-  }
 
   const db: NewsDatabase = await getNewsDatabase();
   const ctx: PipelineContext = {
@@ -815,15 +854,16 @@ export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
 
 /** Throws on unknown flags: a typo like `--dryrun` must not silently turn into a saving run. */
 export function parseRunOptions(argv: readonly string[]): RunOptions {
-  const unknown = argv.filter((arg) => arg !== '--dry-run' && arg !== '--list-models' && !/^--(?:limit|source)=/.test(arg));
+  const unknown = argv.filter((arg) => arg !== '--dry-run' && arg !== '--list-models' && arg !== '--backfill-images' && !/^--(?:limit|source)=/.test(arg));
   if (unknown.length > 0) {
-    throw new Error(`Unknown option(s): ${unknown.join(' ')}. Allowed: --dry-run --list-models --limit=N --source=text`);
+    throw new Error(`Unknown option(s): ${unknown.join(' ')}. Allowed: --dry-run --list-models --backfill-images --limit=N --source=text`);
   }
   const value = (name: string) => argv.find((arg) => arg.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
   const limit = Number(value('limit'));
   return {
     dryRun: argv.includes('--dry-run'),
     listModels: argv.includes('--list-models'),
+    backfillImages: argv.includes('--backfill-images'),
     limit: Number.isInteger(limit) && limit > 0 ? limit : Number.POSITIVE_INFINITY,
     source: value('source') || undefined,
   };
@@ -833,6 +873,7 @@ export function parseRunOptions(argv: readonly string[]): RunOptions {
 const KNOWN_SOURCES = ['Dev.to', 'Hacker News', ...RSS_FEEDS.map((feed) => feed.name)];
 
 // Direct execution: npm run fetch-news [-- --dry-run --limit=5 --source=verge]
+// Photos for stored stories that have none: npm run fetch-news -- --backfill-images [--dry-run] [--source=viblo]
 if (require.main === module) {
   // runMain exits explicitly when the work is done (no lingering sockets can keep the job alive) and
   // enforces a hard time limit.
