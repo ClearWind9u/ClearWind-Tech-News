@@ -10,6 +10,9 @@ import { toJsonLd } from '@/lib/json_ld';
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
 
+/** Enough to count the new stories up to "99+" before the full feed is loaded. */
+const RECENT_COUNT = 100;
+
 export default async function HomePage() {
   const { articles } = await getNewsDatabase();
   const renderedAt = Date.now();
@@ -60,6 +63,7 @@ export default async function HomePage() {
         topStoryIds={topStoryIds}
         storyGroups={storyGroups}
         plainFeedCount={plainFeed.filter((a) => !topStoryIds.includes(a.id)).length}
+        recentStories={plainFeed.slice(0, RECENT_COUNT).map(({ publishedAt, sourceName }) => ({ publishedAt, sourceName }))}
         renderedAt={renderedAt}
       />
     </>

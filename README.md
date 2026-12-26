@@ -17,7 +17,7 @@ flowchart LR
 1. **Thu thập dữ liệu** (mỗi 6 giờ): nguồn Việt Nam (VnExpress Số Hóa, GenK, Zing News, Thanh Niên, Tuổi Trẻ, Viblo) và quốc tế (The Verge, TechCrunch, The Register, BleepingComputer, GitHub Blog, Cloudflare Blog, Hacker News, Dev.to). Mỗi nguồn được chọn sau khi đo lượng văn bản bài viết thật sự lấy được. Danh sách và tiêu chí chọn nguồn: `scripts/fetch_news.ts`, skill `rss-crawler-pipeline`.
 2. **Xử lý nội dung**: tải toàn văn khi mô tả RSS quá ngắn (bài dưới 400 ký tự bị bỏ qua, không tốn quota), loại bài bán hàng/không phải tin công nghệ, Gemini tóm tắt 3 ý song ngữ theo schema cố định. Gemini lỗi thì bài được thử lại ở lần chạy sau, không xuất bản bản tóm tắt chất lượng thấp. Câu trả lời bị loại nếu có con số không có trong bài gốc hoặc câu mẫu sáo rỗng.
 3. **Lưu trữ**: `data/news.json` giữ 1.000 bài mới nhất (khoảng 2 tuần); bài cũ hơn được loại khi có tin mới.
-4. **Hiển thị**: Next.js ISR; tin đã lưu và lịch sử đọc lưu trong `localStorage` của trình duyệt.
+4. **Hiển thị**: Next.js ISR; tin đã lưu, lịch sử đọc, chủ đề theo dõi, nguồn đang ẩn và mốc đã xem lưu trong `localStorage` của trình duyệt.
 
 ---
 
@@ -26,8 +26,9 @@ flowchart LR
 - **Tự động hóa 24/7**: Chạy hoàn toàn tự động qua GitHub Actions, tự commit dữ liệu mới mà không cần can thiệp thủ công.
 - **Song ngữ hoàn chỉnh (VI / EN)**: Mọi bài viết đều có tiêu đề và 3 điểm tóm tắt kỹ thuật ở cả hai ngôn ngữ.
 - **Tìm kiếm & lọc** (`Ctrl + K`): không cần gõ dấu, tự sửa lỗi gõ; lọc theo ngày, chuyên mục, nguồn, chủ đề, trạng thái đọc, độ dài; cú pháp `nguồn:`, `tag:`, `từ:`, `"cụm từ"`, `-loại trừ`, `OR`. Bộ lọc nằm trong URL nên chia sẻ được.
+- **Bảng tin của bạn**: mục "Theo dõi" gom tin thuộc các chủ đề đã chọn (tối đa 20); nguồn đã ẩn không hiện ở trang chủ, chuyên mục và mục Theo dõi nhưng vẫn tìm thấy khi tìm kiếm; vạch "Đã xem tới đây" và số tin mới cho biết lần trước đọc đến đâu (rời trang quá 30 phút tính là lần mới).
 - **Đọc nhanh**: giao diện sáng/tối theo hệ điều hành, mỗi tin có một trang riêng với 3 ý chính, liên kết bài gốc và giọng đọc tóm tắt. Phím tắt: `J`/`K` chọn tin, `Enter` mở, `B` lưu, `O` mở bài gốc.
-- **Không cần tài khoản**: bài đã lưu (giữ cả khi bài rời kho tin), lịch sử đọc nằm trong trình duyệt.
+- **Không cần tài khoản**: bài đã lưu (giữ cả khi bài rời kho tin), lịch sử đọc và lựa chọn theo dõi nằm trong trình duyệt.
 - **Độ nổi bật có căn cứ**: xếp hạng dựa trên điểm/bình luận thật từ Hacker News, Dev.to và số nguồn cùng đưa tin, không dùng điểm ngẫu nhiên.
 
 ---

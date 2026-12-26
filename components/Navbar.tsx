@@ -6,6 +6,7 @@ import { Bookmark, Search } from 'lucide-react';
 import { useBilingual } from './BilingualContext';
 import { container, focusRing, iconButton } from './home/styles';
 import { LanguageButton, ThemeButton } from './PreferenceButtons';
+import { usePopOnIncrease } from './usePopOnIncrease';
 
 interface NavbarProps {
   /** Logo click: back to the plain front page without a reload. */
@@ -16,6 +17,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBookmarks }) => {
   const { t, bookmarks } = useBilingual();
+  const pop = usePopOnIncrease(bookmarks.length);
   const [shortcutHint, setShortcutHint] = useState('Ctrl K');
 
   useEffect(() => {
@@ -70,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBo
         >
           <Bookmark className="h-5 w-5" aria-hidden="true" />
           {bookmarks.length > 0 && (
-            <span className="absolute right-0.5 top-0.5 min-w-[18px] rounded-pill bg-emerald-700 px-1 text-center text-xs font-semibold text-white tabular-nums" aria-hidden="true">
+            <span key={bookmarks.length} className={`absolute right-0.5 top-0.5 min-w-[18px] rounded-pill bg-emerald-700 px-1 text-center text-xs font-semibold text-white tabular-nums ![animation-duration:200ms] ${pop}`} aria-hidden="true">
               {bookmarks.length}
             </span>
           )}

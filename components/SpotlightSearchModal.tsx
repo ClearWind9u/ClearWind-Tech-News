@@ -59,7 +59,7 @@ function loadRecent(): string[] {
 const optionId = (index: number) => `spotlight-option-${index}`;
 
 function SearchDialog({ onClose, articles, filters, onApply, convergence, status, onRetry, startWithFilters = false }: SearchDialogProps) {
-  const { lang, t, readArticles, bookmarks } = useBilingual();
+  const { lang, t, readArticles, bookmarks, follows: { mutedSources } } = useBilingual();
   const [draft, setDraft] = useState(filters);
   /** What everything below the input shows: a keystroke is painted first, the search follows. */
   const searched = useDeferredValue(draft);
@@ -76,8 +76,8 @@ function SearchDialog({ onClose, articles, filters, onApply, convergence, status
   const ctx = useMemo(() => {
     const read = new Set(readArticles);
     const saved = new Set(bookmarks);
-    return { isRead: (id: string) => read.has(id), isSaved: (id: string) => saved.has(id) };
-  }, [readArticles, bookmarks]);
+    return { isRead: (id: string) => read.has(id), isSaved: (id: string) => saved.has(id), mutedSources };
+  }, [readArticles, bookmarks, mutedSources]);
 
   const { found, counts, corrected } = useMemo(
     () => ({

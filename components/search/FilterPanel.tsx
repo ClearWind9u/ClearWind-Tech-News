@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { CANONICAL_CATEGORIES, getCategoryLabel, type NewsItem } from '@/types/news';
 import { toggleValue, type FeedFilters } from '@/lib/filters';
 import type { FacetCounts } from '@/lib/search_engine';
-import { topTopics } from '@/lib/topics';
+import { topicKey, topTopics } from '@/lib/topics';
 import { useBilingual } from '../BilingualContext';
 import { focusRing } from '../home/styles';
 
@@ -29,7 +29,7 @@ interface ChipProps {
   className?: string;
 }
 
-const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, className = '' }) => (
+export const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, className = '' }) => (
   <button
     type="button"
     aria-pressed={isActive}
@@ -100,10 +100,10 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
   // Topics follow the current results: hundreds exist, only those that lead somewhere are worth showing.
   const topics = useMemo(() => {
     const live = allTopics
-      .map(({ tag }) => ({ value: tag, count: counts.tags[tag] ?? 0 }))
+      .map(({ tag }) => ({ value: tag, count: counts.tags[topicKey(tag)] ?? 0 }))
       .filter((o) => o.count > 0 || filters.tags.includes(o.value))
       .sort((a, b) => b.count - a.count);
-    const missing = filters.tags.filter((tag) => !live.some((o) => o.value === tag)).map((value) => ({ value, count: counts.tags[value] ?? 0 }));
+    const missing = filters.tags.filter((tag) => !live.some((o) => o.value === tag)).map((value) => ({ value, count: counts.tags[topicKey(value)] ?? 0 }));
     return [...missing, ...live.filter((o, i) => i < MAX_TOPICS || filters.tags.includes(o.value))];
   }, [allTopics, counts.tags, filters.tags]);
 

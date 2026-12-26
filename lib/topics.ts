@@ -1,3 +1,8 @@
+import { normalizeVietnamese } from './search_utils';
+
+/** Fewer stories than this is not a topic yet. */
+const MIN_TOPIC_STORIES = 3;
+
 /**
  * Tags that only restate a category or are too generic to filter by. Topic chips skip them so the
  * row shows concrete technologies and companies (Rust, OpenAI, Kubernetes…), not a second category bar.
@@ -18,13 +23,21 @@ export function isTopicTag(tag: string): boolean {
   return !GENERIC_TAGS.has(tag.trim().toLowerCase());
 }
 
-/** Most used specific tags, most frequent first. */
+/** Spellings with the same key (Nvidia, NVIDIA) are one topic, as in the tag filter. */
+export const topicKey = (tag: string) => normalizeVietnamese(tag).replace(/\s+/g, ' ');
+
+/** Most used specific tags, most frequent first, each story counted once. */
 export function topTopics(tagLists: ReadonlyArray<readonly string[]>, limit: number): Array<{ tag: string; count: number }> {
-  const counts = new Map<string, number>();
+  const topics = new Map<string, { tag: string; count: number }>();
   for (const tags of tagLists) {
-    for (const tag of tags) if (isTopicTag(tag)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    const inStory = new Map(tags.filter(isTopicTag).map((tag) => [topicKey(tag), tag]));
+    inStory.forEach((tag, key) => topics.set(key, { tag: topics.get(key)?.tag ?? tag, count: (topics.get(key)?.count ?? 0) + 1 }));
   }
-  return Array.from(counts, ([tag, count]) => ({ tag, count }))
+  return Array.from(topics.values())
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
     .slice(0, limit);
 }
+
+/** Specific tags with enough stories to follow, most used first. */
+export const followableTopics = (tagLists: ReadonlyArray<readonly string[]>): string[] =>
+  topTopics(tagLists, Infinity).filter(({ count }) => count >= MIN_TOPIC_STORIES).map(({ tag }) => tag);

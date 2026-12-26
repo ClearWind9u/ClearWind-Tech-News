@@ -15,6 +15,19 @@ const vi = {
   homePage: 'Trang',
   homeLoadingStories: 'Đang tải tin…',
   homeLoadFailed: 'Chưa tải được tin. Kiểm tra kết nối mạng rồi thử lại.',
+  homeFollowing: 'Theo dõi',
+  homeFollowEdit: 'Chỉnh sửa',
+  homeFollowTopics: 'Chủ đề theo dõi',
+  homeFollowTopicsHint: 'Tin thuộc các chủ đề bạn chọn sẽ nằm trong mục Theo dõi. Lựa chọn chỉ lưu trên trình duyệt này.',
+  homeFollowFull: 'Bạn theo dõi được tối đa {n} chủ đề. Hãy bỏ bớt một chủ đề trước.',
+  homeFollowDone: 'Xong',
+  homeFollowEmpty: 'Chưa có tin nào thuộc chủ đề bạn theo dõi',
+  homeFollowEmptyHint: 'Chọn thêm chủ đề, hoặc bỏ bớt nguồn đang ẩn.',
+  homeMuteSources: 'Nguồn muốn ẩn',
+  homeMuteSourcesHint: 'Tin từ nguồn đã chọn sẽ không hiện ở trang chủ, chuyên mục và mục Theo dõi. Bạn vẫn tìm thấy khi tìm kiếm.',
+  homeMuteEmpty: 'Không còn tin nào để hiện',
+  homeNewStories: '{n} tin mới',
+  homeReadUpTo: 'Đã xem tới đây',
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -33,6 +46,19 @@ const en: Record<keyof typeof vi, string> = {
   homePage: 'Page',
   homeLoadingStories: 'Loading stories…',
   homeLoadFailed: 'Stories could not be loaded. Check your connection and try again.',
+  homeFollowing: 'Following',
+  homeFollowEdit: 'Edit',
+  homeFollowTopics: 'Topics to follow',
+  homeFollowTopicsHint: 'Stories about the topics you choose appear under Following. Your choices are kept in this browser only.',
+  homeFollowFull: 'You can follow up to {n} topics. Remove one first.',
+  homeFollowDone: 'Done',
+  homeFollowEmpty: 'No stories about the topics you follow yet',
+  homeFollowEmptyHint: 'Follow more topics, or unhide a source.',
+  homeMuteSources: 'Sources to hide',
+  homeMuteSourcesHint: 'Stories from the sources you choose are left out of the front page, the categories and Following. Search still finds them.',
+  homeMuteEmpty: 'No stories left to show',
+  homeNewStories: '{n} new',
+  homeReadUpTo: 'Seen up to here',
 };
 
 export const homeStrings = { vi, en };

@@ -16,7 +16,7 @@ export const NoResults: React.FC<{ waysOut: WayOut[] }> = ({ waysOut }) => {
   const { t } = useBilingual();
   return (
     <div className="flex items-start gap-6 px-4 py-8 sm:px-6">
-      <Mascot size={64} className="shrink-0" />
+      <Mascot size={64} className="tilt shrink-0" />
       <div>
         <h3 className="text-lg font-extrabold text-body">{t.searchNoResultTitle}</h3>
         <p className="mt-1 text-sm text-muted">{t.searchNoResultHint}</p>
