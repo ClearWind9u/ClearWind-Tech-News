@@ -155,6 +155,8 @@ function safeImageUrl(raw: string, pageUrl: string): string | undefined {
   if (isPrivateHost || host.startsWith('[')) return undefined;
   const file = url.pathname.split('/').pop() ?? '';
   if (/\.svgz?$/i.test(file) || GENERIC_IMAGE_FILE.test(file)) return undefined;
+  // Viblo renders a PNG card that only repeats the title (57 of 59 stories on 2026-12-26); real covers are JPEGs.
+  if (host === 'images.viblo.asia' && /\.png$/i.test(file)) return undefined;
   return NewsItemSchema.shape.thumbnailUrl.parse(url.href);
 }
 

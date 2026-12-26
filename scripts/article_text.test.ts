@@ -125,3 +125,9 @@ describe('extractPageImage', () => {
     expect(Date.now() - started).toBeLessThan(2_000);
   });
 });
+
+test('extractPageImage skips the title card Viblo generates, not a real cover', () => {
+  const meta = (file: string) => `<meta property="og:image" content="https://images.viblo.asia/${file}">`;
+  expect(extractPageImage(meta('18c821a8.png'), 'https://viblo.asia/p/a')).toBeUndefined();
+  expect(extractPageImage(meta('9ea16661.jpg'), 'https://viblo.asia/p/a')).toBe('https://images.viblo.asia/9ea16661.jpg');
+});
