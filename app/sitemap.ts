@@ -1,29 +1,31 @@
 import { MetadataRoute } from 'next';
 import { CANONICAL_CATEGORIES } from '@/types/news';
+import { getNewsDatabase } from '@/lib/db';
+import { SITE_URL, articleUrl } from '@/lib/site';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://windtech-sandy.vercel.app';
-  const lastModified = new Date();
+export const revalidate = 3600;
 
-  // 1. Homepage
-  const routes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: 'hourly',
-      priority: 1.0,
-    },
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { lastUpdated, articles } = await getNewsDatabase();
+  const siteModified = new Date(lastUpdated);
+
+  const home: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: siteModified, changeFrequency: 'hourly', priority: 1.0 },
   ];
 
-  // 2. Canonical categories
-  for (const category of CANONICAL_CATEGORIES) {
-    routes.push({
-      url: `${baseUrl}?category=${encodeURIComponent(category)}`,
-      lastModified,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    });
-  }
+  const categories: MetadataRoute.Sitemap = CANONICAL_CATEGORIES.map((category) => ({
+    url: `${SITE_URL}/?category=${encodeURIComponent(category)}`,
+    lastModified: siteModified,
+    changeFrequency: 'daily',
+    priority: 0.6,
+  }));
 
-  return routes;
+  const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: articleUrl(article.id),
+    lastModified: new Date(article.publishedAt),
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  return [...home, ...categories, ...articlePages];
 }

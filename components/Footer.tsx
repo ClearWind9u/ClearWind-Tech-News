@@ -1,52 +1,44 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { CANONICAL_CATEGORIES, getCategoryLabel } from '../types/news';
 import { useBilingual } from './BilingualContext';
+import { container, focusRing } from './home/styles';
 
-interface FooterProps {
-  lastUpdated: string;
-}
+const linkClass = `inline-flex min-h-[44px] items-center rounded underline-offset-4 hover:text-accent hover:underline sm:min-h-[36px] ${focusRing}`;
 
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC = () => {
   const { lang, t } = useBilingual();
 
   return (
-    <footer className="mt-16 border-t border-slate-200/80 dark:border-white/10 bg-slate-50/50 dark:bg-[#06080D] py-8 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          {/* Brand & Tagline */}
-          <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-bold shadow-xs p-1 shrink-0">
-              <svg viewBox="0 0 100 100" className="w-full h-full text-white" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round">
-                <path d="M25 35 C 36 22, 62 22, 70 32 C 76 40, 70 50, 60 50 C 50 50, 48 42, 56 40" />
-                <path d="M18 52 C 30 52, 70 52, 78 52 C 86 52, 88 64, 78 66 C 70 68, 68 60, 76 58" />
-                <path d="M25 70 C 38 70, 50 70, 56 76 C 60 80, 56 86, 50 86 C 44 86, 42 80, 48 78" />
-              </svg>
-            </div>
-            <div>
-              <span className="font-bold text-sm text-slate-900 dark:text-white font-display">
-                Clear<span className="text-emerald-500 dark:text-emerald-400">Wind</span> Tech
-              </span>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t.subTagline}
-              </p>
-            </div>
-          </div>
-
-          {/* Status Indicator */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span>{lang === 'vi' ? 'Tự động 24/7' : 'Live 24/7'}</span>
-          </div>
+    <footer className="mt-10 border-t border-line text-sm text-muted">
+      <div className={`${container} grid gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] md:gap-12`}>
+        <div>
+          <p className="text-base font-extrabold text-body">ClearWind</p>
+          <p className="mt-1 max-w-xs">{t.subTagline}</p>
         </div>
-
-        {/* Minimal Copyright */}
-        <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 gap-2 font-mono">
-          <span>ClearWind Tech © 2026 • {lang === 'vi' ? 'Bản tin Công nghệ & IT Tinh Gọn' : 'Curated Tech & IT Digest'}</span>
-          <span>{lang === 'vi' ? 'Không cần đăng nhập • Bảo mật trên thiết bị' : 'Zero Login Friction • Client-Side Privacy'}</span>
-        </div>
+        <nav aria-label={t.categoryLabel}>
+          <ul className="grid grid-cols-2 gap-x-6">
+            {CANONICAL_CATEGORIES.map((category) => (
+              <li key={category}>
+                <Link href={`/?category=${encodeURIComponent(category)}`} className={linkClass}>
+                  {getCategoryLabel(category, lang)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="flex gap-6 md:block">
+          {(['vi', 'en'] as const).map((feedLang) => (
+            <li key={feedLang}>
+              <a href={`/api/rss?lang=${feedLang}`} className={linkClass}>
+                RSS {feedLang === 'vi' ? 'tiếng Việt' : 'English'}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
 };
-

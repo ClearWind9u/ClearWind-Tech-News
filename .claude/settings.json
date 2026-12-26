@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [ { "type": "command", "command": "python .claude/skills/session/scripts/memory.py hook", "timeout": 20 } ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [ { "type": "command", "command": "python .claude/skills/session/scripts/memory.py precompact", "timeout": 20 } ]
+      }
+    ]
+  }
+}

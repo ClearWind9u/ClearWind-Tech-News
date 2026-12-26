@@ -1,371 +1,411 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { NewsItem, getCategoryLabel } from '@/types/news';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { formatRelativeTime, getCategoryLabel, type NewsItem } from '@/types/news';
+import { DEFAULT_FILTERS, countActiveFilters, type FeedFilters, type SortFilter } from '@/lib/filters';
+import { highlightRanges } from '@/lib/highlight';
+import { orderFeed } from '@/lib/home_feed';
+import { RECENT_SEARCHES_KEY, addRecentSearch, parseRecentSearches } from '@/lib/recent_searches';
+import { correctQuery, countFacets, filterArticles, prepareSearch } from '@/lib/search_engine';
+import { parseQuery } from '@/lib/search_query';
+import { topTopics } from '@/lib/topics';
+import type { MultiSourceInfo } from '@/lib/trend_clustering';
+import { useDialogFocus } from '@/lib/use_dialog_focus';
+import { ActiveFilters } from './ActiveFilters';
 import { useBilingual } from './BilingualContext';
-import { Search, X, TrendingUp, CornerDownLeft, Hash } from 'lucide-react';
-import { matchSearchQuery } from '@/lib/search_utils';
+import { Highlight } from './Highlight';
+import { FeedNotice, type FeedStatus } from './home/FeedNotice';
+import { focusRing, iconButton, primaryButton } from './home/styles';
+import { backdrop } from './reader/styles';
+import { FilterPanel } from './search/FilterPanel';
+import { NoResults, type WayOut } from './search/NoResults';
+import { SearchStart } from './search/SearchStart';
 
-// Category accent colors — used inside category chips
-const CATEGORY_ACCENTS: Record<string, { dot: string; label: string }> = {
-  'AI & Machine Learning': { dot: '#38bdf8', label: 'AI' },
-  'Software Engineering': { dot: '#10b981', label: 'Eng' },
-  'DevOps & Cloud': { dot: '#f59e0b', label: 'Cloud' },
-  'Cybersecurity': { dot: '#f43f5e', label: 'Sec' },
-  'Mobile & Web': { dot: '#8b5cf6', label: 'Web' },
-  'Tech Trends & Startups': { dot: '#ec4899', label: 'Trend' },
-};
-
-function getCategoryAccent(cat: string) {
-  return CATEGORY_ACCENTS[cat] ?? { dot: '#94a3b8', label: cat.slice(0, 4) };
-}
-
-interface SpotlightSearchModalProps {
-  isOpen: boolean;
+interface SearchDialogProps {
   onClose: () => void;
   articles: NewsItem[];
-  onSelectArticle: (article: NewsItem) => void;
+  /** Filters of the feed; the dialog edits a copy until the reader applies it. */
+  filters: FeedFilters;
+  /** Shows the chosen filters in the main feed. */
+  onApply: (filters: FeedFilters) => void;
+  /** Stories covered by several outlets; needed to order by "trending". */
+  convergence: Map<string, MultiSourceInfo>;
+  status: FeedStatus;
+  onRetry: () => void;
+  /** Opened from the "Filters" button: phones show the filter sheet first instead of the keyboard. */
+  startWithFilters?: boolean;
 }
 
-export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
-  isOpen,
-  onClose,
-  articles,
-  onSelectArticle,
-}) => {
-  const { lang, t, setSelectedTag } = useBilingual();
-  const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedIndex, setSelectedIndex] = useState(0);
+interface SpotlightSearchModalProps extends SearchDialogProps {
+  isOpen: boolean;
+}
+
+const MAX_RESULTS = 20;
+const POPULAR_TOPICS = 8;
+
+/** Tailwind `md`: filters and results side by side. */
+const TWO_PANES = '(min-width: 768px)';
+
+function loadRecent(): string[] {
+  try {
+    return parseRecentSearches(localStorage.getItem(RECENT_SEARCHES_KEY));
+  } catch {
+    return []; // storage blocked
+  }
+}
+
+const optionId = (index: number) => `spotlight-option-${index}`;
+
+function SearchDialog({ onClose, articles, filters, onApply, convergence, status, onRetry, startWithFilters = false }: SearchDialogProps) {
+  const { lang, t, readArticles, bookmarks } = useBilingual();
+  const [draft, setDraft] = useState(filters);
+  /** What everything below the input shows: a keystroke is painted first, the search follows. */
+  const searched = useDeferredValue(draft);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(() => startWithFilters && !window.matchMedia(TWO_PANES).matches);
+  const [recent, setRecent] = useState(loadRecent);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const [initialFocusRef] = useState(isFilterSheetOpen ? panelRef : inputRef);
+  useDialogFocus(true, panelRef, initialFocusRef);
 
-  // Popular tech tags for empty-state discovery
-  const trendingTags = useMemo(() => {
-    const tagCount: Record<string, number> = {};
-    articles.forEach((a) => {
-      (a.tags ?? []).forEach((tag) => {
-        tagCount[tag] = (tagCount[tag] || 0) + 1;
-      });
+  useEffect(() => prepareSearch(articles), [articles]);
+
+  const ctx = useMemo(() => {
+    const read = new Set(readArticles);
+    const saved = new Set(bookmarks);
+    return { isRead: (id: string) => read.has(id), isSaved: (id: string) => saved.has(id) };
+  }, [readArticles, bookmarks]);
+
+  const { found, counts, corrected } = useMemo(
+    () => ({
+      found: filterArticles(articles, searched, ctx),
+      counts: countFacets(articles, searched, ctx),
+      corrected: correctQuery(articles, searched.query),
+    }),
+    [articles, searched, ctx]
+  );
+  const results = useMemo(() => orderFeed(found, searched.sort, convergence), [found, searched.sort, convergence]);
+  const popularTopics = useMemo(() => topTopics(articles.map((a) => a.tags), POPULAR_TOPICS).map(({ tag }) => tag), [articles]);
+
+  // "nguồn:" on its own is still a question, so the tips stay until the text says something.
+  const hasQuery = useMemo(() => parseQuery(searched.query).length > 0, [searched.query]);
+  const panelFilters: FeedFilters = { ...searched, query: '' };
+  const panelFilterCount = countActiveFilters(panelFilters);
+  const isStart = !hasQuery && panelFilterCount === 0;
+  const usedQuery = corrected ?? searched.query;
+
+  const shown = isStart ? [] : results.slice(0, MAX_RESULTS);
+  /** Nothing chosen here and nothing to undo in the feed: the button would do nothing. */
+  const canApply = !isStart || countActiveFilters(filters) > 0;
+
+  useEffect(() => setActiveIndex(0), [searched]);
+  useEffect(() => {
+    document.getElementById(optionId(activeIndex))?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
+
+  const focusInput = () => inputRef.current?.focus();
+
+  const setQuery = (query: string) =>
+    setDraft((prev) => {
+      // Words are ranked by match unless the reader already chose an order.
+      const isSearching = parseQuery(query).some((clause) => clause.some((term) => term.match.field === 'text'));
+      let sort = prev.sort;
+      if (isSearching && !prev.query.trim() && sort === 'latest') sort = 'relevance';
+      if (!query.trim() && sort === 'relevance') sort = 'latest';
+      return { ...prev, query, sort };
     });
-    return Object.entries(tagCount)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 8)
-      .map(([tag]) => tag);
-  }, [articles]);
 
-  // Filter articles based on query and category
-  const filteredArticles = useMemo(() => {
-    let result = articles;
-
-    if (selectedCategory !== 'all') {
-      result = result.filter((a) => a.category === selectedCategory);
+  const saveRecent = (next: string[]) => {
+    setRecent(next);
+    try {
+      localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(next));
+    } catch {
+      // Storage full or blocked: the search itself still works.
     }
+  };
+  const rememberQuery = () => {
+    if (hasQuery) saveRecent(addRecentSearch(recent, usedQuery));
+  };
 
-    if (query.trim()) {
-      result = result.filter((a) =>
-        matchSearchQuery(
-          query,
-          a.title_vi,
-          a.title_en,
-          a.originalTitle,
-          a.summary_vi,
-          a.summary_en,
-          a.tags,
-          a.sourceName,
-          a.authorName,
-          a.category
-        )
-      );
-    } else {
-      result = [...result].sort((a, b) => b.hotScore - a.hotScore).slice(0, 7);
+  const apply = () => {
+    if (results.length === 0 || !canApply) return;
+    rememberQuery();
+    onApply({ ...searched, query: hasQuery ? usedQuery.trim() : '' });
+    onClose();
+  };
+  const openResult = (e: React.MouseEvent) => {
+    rememberQuery();
+    if (!(e.ctrlKey || e.metaKey || e.shiftKey)) onClose(); // a new tab leaves the results in place
+  };
+
+  /** Replaces the choices and keeps focus in the dialog when the clicked button disappears. */
+  const setAndFocus = (next: FeedFilters) => {
+    setDraft(next);
+    focusInput();
+  };
+  const resetPanel = () => setAndFocus({ ...DEFAULT_FILTERS, query: draft.query, sort: draft.sort });
+
+  const waysOut = (): WayOut[] => {
+    const options: Array<[string, FeedFilters]> = [];
+    if (hasQuery && panelFilterCount > 0) {
+      options.push([t.searchDropFilters, { ...DEFAULT_FILTERS, query: searched.query, sort: searched.sort }]);
+      options.push([t.searchDropQuery, { ...panelFilters, sort: 'latest' }]);
     }
+    options.push([t.searchDropAll, DEFAULT_FILTERS]);
+    return options
+      .map(([label, next]) => ({ label, count: filterArticles(articles, next, ctx).length, onClick: () => setAndFocus(next) }))
+      .filter((option) => option.count > 0);
+  };
 
-    return result.slice(0, 8); // Top 8 results for ultra-fast browsing
-  }, [articles, query, selectedCategory]);
-
-  // Reset selection index when query or category changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query, selectedCategory]);
-
-  // Auto focus input on modal open
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-    } else {
-      setQuery('');
-      setSelectedCategory('all');
-      setSelectedIndex(0);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isFilterSheetOpen) setIsFilterSheetOpen(false);
+      else onClose();
+      return;
     }
-  }, [isOpen]);
-
-  // Handle keyboard navigation (ArrowUp, ArrowDown, Enter, Esc)
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setSelectedIndex((prev) =>
-          prev < filteredArticles.length - 1 ? prev + 1 : 0
-        );
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setSelectedIndex((prev) =>
-          prev > 0 ? prev - 1 : filteredArticles.length - 1
-        );
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        if (filteredArticles[selectedIndex]) {
-          onSelectArticle(filteredArticles[selectedIndex]);
-          onClose();
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, filteredArticles, selectedIndex, onSelectArticle, onClose]);
-
-  // Scroll active item into view
-  useEffect(() => {
-    const listEl = listRef.current;
-    if (!listEl) return;
-    const activeItem = listEl.children[selectedIndex] as HTMLElement;
-    if (activeItem) {
-      activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      apply();
+      return;
     }
-  }, [selectedIndex]);
+    // Arrows and Enter belong to the list only while typing; elsewhere they drive the focused control.
+    // Enter that confirms Vietnamese IME text must not open a story.
+    if (e.target !== inputRef.current || e.nativeEvent.isComposing || shown.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((i) => (i + 1) % shown.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) => (i - 1 + shown.length) % shown.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById(optionId(activeIndex))?.click();
+    }
+  };
 
-  if (!isOpen) return null;
+  const sortLabels: Record<SortFilter, string> = {
+    relevance: t.homeSortRelevance,
+    latest: t.tabLatest,
+    trending: t.tabTrending,
+    discussed: t.homeSortDiscussed,
+  };
+  const sortOptions = (Object.keys(sortLabels) as SortFilter[]).filter((value) => value !== 'relevance' || hasQuery || searched.sort === 'relevance');
+  const resultLabel = `${results.length} ${results.length === 1 ? t.searchResultOne : t.searchResults}`;
+  const applyLabel =
+    results.length === 0 ? t.searchShowNone
+    : results.length === 1 ? t.searchShowInFeedOne
+    : t.searchShowInFeed.replace('{n}', String(results.length));
 
-  const scopeCategories = [
-    'AI & Machine Learning',
-    'Software Engineering',
-    'DevOps & Cloud',
-    'Cybersecurity',
-    'Mobile & Web',
-  ];
+  const renderStory = (article: NewsItem, index: number) => {
+    const title = (lang === 'vi' ? article.title_vi : article.title_en) || article.title_vi;
+    const points = lang === 'vi' ? article.summary_vi : article.summary_en;
+    // Show the point that explains the match, not always the first one.
+    const excerpt = hasQuery ? points.find((point) => highlightRanges(point, usedQuery).length > 0) : undefined;
+    return (
+      <Link
+        key={article.id}
+        id={optionId(index)}
+        href={`/article/${article.id}`}
+        prefetch={false}
+        role="option"
+        aria-selected={index === activeIndex}
+        tabIndex={-1}
+        onMouseMove={() => index !== activeIndex && setActiveIndex(index)}
+        onClick={openResult}
+        className={`block border-b border-line px-4 py-3 last:border-b-0 focus:outline-none sm:px-6 ${index === activeIndex ? 'bg-surface-hover' : ''}`}
+      >
+        <span className="line-clamp-2 text-sm font-semibold text-body">
+          <Highlight text={title} query={usedQuery} />
+        </span>
+        {excerpt && (
+          <span className="mt-1 line-clamp-1 text-xs text-muted">
+            <Highlight text={excerpt} query={usedQuery} />
+          </span>
+        )}
+        <span className="mt-1 block truncate text-xs text-muted">
+          <Highlight text={article.sourceName} query={usedQuery} />
+          {` · ${formatRelativeTime(article.publishedAt, lang)} · ${getCategoryLabel(article.category, lang)}`}
+        </span>
+      </Link>
+    );
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-[12vh] px-2.5 sm:px-4 animate-in fade-in duration-150">
-      {/* Backdrop: Adaptive dark/light overlay with subtle blur */}
-      <div
-        className="fixed inset-0 bg-slate-900/40 dark:bg-black/75 backdrop-blur-xs transition-opacity"
-        onClick={onClose}
-      />
+    <div className="fixed inset-0 z-50 flex items-start justify-center md:px-6 md:pt-[7vh]" onKeyDown={onKeyDown}>
+      <div className={backdrop} onClick={onClose} aria-hidden="true" />
 
-      {/* Command Palette Window — Adaptive Surface */}
       <div
-        className="relative w-full max-w-[640px] z-10 flex flex-col overflow-hidden bg-white dark:bg-[#11141E] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl dark:shadow-[0_32px_64px_rgba(0,0,0,0.7)] max-h-[85vh] sm:max-h-[72vh] transition-colors"
-        onClick={(e) => e.stopPropagation()}
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
+        aria-label={t.searchDialogTitle}
+        className="panel-in relative z-10 flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-surface focus:outline-none md:h-[min(84vh,780px)] md:rounded-lg md:border md:border-line md:shadow-xl"
       >
-        {/* ── Search Input Row ── */}
-        <div className="flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3 sm:py-3.5 border-b border-slate-200 dark:border-white/10">
-          <Search className="w-4 h-4 shrink-0 text-emerald-500 dark:text-emerald-400" />
+        <div className="flex shrink-0 items-center gap-1 border-b border-line pl-4 pr-1 focus-within:border-accent sm:pl-6 sm:pr-3">
+          <Search className="mr-2 h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
-            value={query}
+            inputMode="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            value={draft.query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              lang === 'vi'
-                ? 'Tìm kiếm bản tin công nghệ...'
-                : 'Search tech news...'
-            }
-            className="flex-1 bg-transparent text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden"
+            onFocus={() => setIsFilterSheetOpen(false)}
+            placeholder={t.searchPlaceholder}
+            role="combobox"
+            aria-label={t.searchPlaceholder}
+            aria-expanded={shown.length > 0}
+            aria-controls="spotlight-results"
+            aria-activedescendant={shown.length > 0 ? optionId(activeIndex) : undefined}
+            aria-autocomplete="list"
+            className="h-14 min-w-0 flex-1 bg-transparent text-base text-body placeholder:text-faint focus:outline-none"
           />
-          {query && (
+          {draft.query && (
             <button
-              onClick={() => setQuery('')}
-              className="shrink-0 p-1.5 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
-              title={lang === 'vi' ? 'Xóa nội dung' : 'Clear'}
+              type="button"
+              onClick={() => {
+                setQuery('');
+                focusInput();
+              }}
+              className={`press min-h-[44px] shrink-0 rounded px-3 text-xs text-muted hover:text-body ${focusRing}`}
             >
-              <X className="w-4 h-4" />
+              {t.clearSearch}
             </button>
           )}
-          {/* Mobile Close Button */}
-          <button
-            onClick={onClose}
-            className="sm:hidden shrink-0 px-2 py-1 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-          >
-            {lang === 'vi' ? 'Đóng' : 'Done'}
+          <button type="button" onClick={onClose} className={iconButton} aria-label={t.close} title={`${t.close} (Esc)`}>
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
-          {/* Desktop ESC Keycap */}
-          <kbd className="hidden sm:inline-block shrink-0 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 shadow-2xs">
-            ESC
-          </kbd>
         </div>
 
-        {/* ── Scope Filter Pills ── */}
-        <div className="flex items-center gap-1.5 px-3.5 py-2 overflow-x-auto scrollbar-none border-b border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-black/20">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-medium transition-all ${
-              selectedCategory === 'all'
-                ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white font-semibold shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5'
-            }`}
+        <div className="flex min-h-0 flex-1">
+          <aside
+            id="spotlight-filters"
+            aria-label={t.filters}
+            className={`w-full shrink-0 overflow-y-auto overscroll-contain px-4 py-5 md:block md:w-[300px] md:px-6 md:border-r md:border-line ${isFilterSheetOpen ? '' : 'hidden'}`}
           >
-            {t.allCategories ?? 'All'}
-          </button>
-          {scopeCategories.map((cat) => {
-            const accent = getCategoryAccent(cat);
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(isActive ? 'all' : cat)}
-                className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all ${
-                  isActive
-                    ? 'bg-slate-900 text-white dark:bg-white/15 dark:text-white font-semibold shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5'
-                }`}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ background: accent.dot }}
+            <FilterPanel articles={articles} filters={draft} counts={counts} onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))} />
+          </aside>
+
+          <div className={`min-w-0 flex-1 flex-col md:flex ${isFilterSheetOpen ? 'hidden' : 'flex'}`}>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <FeedNotice status={status} onRetry={onRetry} />
+              {isStart ? (
+                <SearchStart
+                  recent={recent}
+                  topics={popularTopics}
+                  onPickTopic={(tag) => setAndFocus({ ...draft, tags: [tag] })}
+                  onPickRecent={(query) => {
+                    setQuery(query);
+                    focusInput();
+                  }}
+                  onClearRecent={() => {
+                    saveRecent([]);
+                    focusInput();
+                  }}
+                  onInsert={(text) => {
+                    setQuery(draft.query.trim() ? `${draft.query.trimEnd()} ${text}` : text);
+                    focusInput();
+                  }}
                 />
-                {getCategoryLabel(cat, lang)}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* ── Results Body ── */}
-        <div className="flex-1 overflow-y-auto p-2 scrollbar-thin">
-          {/* Empty state: Trending tags */}
-          {!query && (
-            <div className="px-2 pt-1 pb-2.5 mb-1.5 border-b border-slate-200/80 dark:border-white/5">
-              <div className="flex items-center gap-1.5 mb-2 px-1 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider font-mono">
-                <TrendingUp className="w-3 h-3 text-indigo-500 dark:text-indigo-400" />
-                <span>{lang === 'vi' ? 'Chủ đề nổi bật' : 'Trending Tags'}</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {trendingTags.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => {
-                      setQuery(tag);
-                      setSelectedTag(tag);
-                    }}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 transition-colors font-mono"
-                  >
-                    <Hash className="w-2.5 h-2.5 text-slate-400" />
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Section label */}
-          <div className="px-2.5 py-1 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider font-mono">
-            {query
-              ? `${filteredArticles.length} ${lang === 'vi' ? 'kết quả' : 'results'}`
-              : lang === 'vi'
-              ? 'Tiêu điểm hôm nay'
-              : 'Featured Highlights'}
-          </div>
-
-          {/* Result rows */}
-          {filteredArticles.length === 0 ? (
-            <div className="py-12 text-center">
-              <Search className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'vi' ? 'Không tìm thấy bản tin phù hợp.' : 'No articles found.'}
-              </p>
-            </div>
-          ) : (
-            <div ref={listRef} className="space-y-0.5">
-              {filteredArticles.map((article, idx) => {
-                const title =
-                  (lang === 'vi' ? article.title_vi : article.title_en) ??
-                  article.title_vi ??
-                  article.originalTitle;
-                const isSelected = idx === selectedIndex;
-                const accent = getCategoryAccent(article.category ?? '');
-
-                return (
-                  <div
-                    key={article.id}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    onClick={() => {
-                      onSelectArticle(article);
-                      onClose();
-                    }}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all ${
-                      isSelected
-                        ? 'bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white shadow-2xs'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {/* Category accent tile */}
-                    <div className="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-                      <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ background: accent.dot }}
-                      />
-                    </div>
-
-                    {/* Text */}
-                    <div className="flex-1 min-w-0">
-                      <div className="mb-0.5 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">
-                          {article.sourceName}
-                        </span>
-                        <span>·</span>
-                        <span style={{ color: accent.dot }} className="font-mono font-medium">
-                          {accent.label}
-                        </span>
-                      </div>
-                      <div className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                        {title}
-                      </div>
-                    </div>
-
-                    {/* Enter hint when selected */}
-                    {isSelected && (
-                      <kbd className="shrink-0 flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 shadow-2xs">
-                        <CornerDownLeft className="w-3 h-3" />
-                      </kbd>
-                    )}
+              ) : (
+                panelFilterCount > 0 && (
+                  <div className="px-4 pt-3 sm:px-6">
+                    <ActiveFilters
+                      filters={panelFilters}
+                      onChange={(next) => {
+                        const merged = { ...next, query: draft.query };
+                        if (countActiveFilters(next) === 0) setAndFocus(merged);
+                        else setDraft(merged);
+                      }}
+                      onReset={resetPanel}
+                    />
                   </div>
-                );
-              })}
+                )
+              )}
+
+              {shown.length > 0 && (
+                <div className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line px-4 sm:px-6">
+                  <h3 className="text-sm font-semibold tabular-nums text-body">{resultLabel}</h3>
+                  <label className="flex items-center gap-2 text-xs text-muted">
+                    <span className="max-sm:sr-only">{t.sortBy}</span>
+                    <select
+                      value={draft.sort}
+                      onChange={(e) => {
+                        const sort = e.target.value as SortFilter;
+                        setDraft((prev) => ({ ...prev, sort }));
+                      }}
+                      className={`h-11 rounded border border-line-strong bg-surface px-2 text-xs text-body ${focusRing}`}
+                    >
+                      {sortOptions.map((value) => (
+                        <option key={value} value={value}>
+                          {sortLabels[value]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
+              {corrected && shown.length > 0 && (
+                <p className="border-b border-line px-4 py-2 text-xs text-body sm:px-6">
+                  {t.searchCorrected.replace('{typed}', searched.query.trim()).replace('{used}', corrected.trim())}
+                </p>
+              )}
+
+              <div id="spotlight-results" role="listbox" aria-label={t.searchResults} hidden={shown.length === 0}>
+                {shown.map(renderStory)}
+              </div>
+              {!isStart && results.length === 0 && status === 'ready' && <NoResults waysOut={waysOut()} />}
             </div>
-          )}
+          </div>
         </div>
 
-        {/* ── Footer Keyboard Hints ── */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0E1018] text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-3">
-            {[
-              { key: '↑↓', label: lang === 'vi' ? 'Điều hướng' : 'Navigate' },
-              { key: '↵', label: lang === 'vi' ? 'Mở bài' : 'Open' },
-            ].map(({ key, label }) => (
-              <span key={key} className="flex items-center gap-1.5 text-[11px]">
-                <kbd className="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-500 dark:text-slate-400 shadow-2xs">
-                  {key}
-                </kbd>
-                <span>{label}</span>
+        <p className="sr-only" role="status">
+          {isStart || status !== 'ready' ? '' : resultLabel}
+        </p>
+
+        <div className={`flex shrink-0 items-center gap-2 border-t border-line px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-6 ${canApply ? '' : 'md:hidden'}`}>
+          <button
+            type="button"
+            aria-expanded={isFilterSheetOpen}
+            aria-controls="spotlight-filters"
+            onClick={() => setIsFilterSheetOpen(!isFilterSheetOpen)}
+            className={`press inline-flex min-h-[44px] items-center gap-2 rounded border px-4 text-sm font-semibold text-body md:hidden ${focusRing} ${isFilterSheetOpen ? 'border-accent' : 'border-line-strong'}`}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            {t.filters}
+            {panelFilterCount > 0 && (
+              <span className="min-w-[20px] rounded-pill bg-emerald-700 px-1.5 text-center text-xs tabular-nums text-white">
+                {panelFilterCount}
               </span>
-            ))}
-          </div>
-          <span className="flex items-center gap-1.5 text-[11px]">
-            <kbd className="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-500 dark:text-slate-400 shadow-2xs">
-              ESC
-            </kbd>
-            <span>{lang === 'vi' ? 'Đóng' : 'Close'}</span>
-          </span>
+            )}
+          </button>
+          {/* The chips above the results have their own reset; the phone filter sheet hides them. */}
+          {isFilterSheetOpen && panelFilterCount > 0 && (
+            <button type="button" onClick={resetPanel} className={`${iconButton} md:hidden`} aria-label={t.resetFilters} title={t.resetFilters}>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+          {canApply && (results.length > 0 || status === 'ready') && (
+            <button type="button" onClick={apply} disabled={results.length === 0} title="Ctrl Enter" className={`${primaryButton} ml-auto tabular-nums disabled:pointer-events-none disabled:opacity-50`}>
+              {applyLabel}
+            </button>
+          )}
         </div>
       </div>
     </div>
   );
-};
+}
+
+/** The one search of the app: type, filter, open a story, or show the whole result in the feed. */
+export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({ isOpen, ...props }) =>
+  // Mounted only while open, so every opening starts from the current feed filters.
+  isOpen ? <SearchDialog {...props} /> : null;

@@ -33,7 +33,7 @@ Mục tiêu tối thượng: **Không sao chép rập khuôn — Không bịa đ
 ### ✅ 4. Đánh giá tính phù hợp ngữ cảnh (Strict Contextual Fit)
 Mọi giải pháp dù hay ở nguồn tham khảo cũng phải được soi chiếu qua "bộ lọc" thực tế của ClearWind Tech News:
 1. **0đ Chi phí vận hành (100% Free Tier)**: Serverless, Static Generation (SSG), Client-side computation, Edge Functions, GitHub Actions.
-2. **Git-as-Database**: Dữ liệu lưu trong Git (`data/news.json`, `data/archive/*.json`), không có database server chuyên dụng đắt đỏ.
+2. **Git-as-Database**: Dữ liệu lưu trong Git (`data/news.json`, the newest 250 articles), không có database server chuyên dụng đắt đỏ.
 3. **Zero Login Friction**: Độc giả không cần tài khoản, mọi tracking và bookmark dựa trên `localStorage` và client-side vectors.
 4. **Tasteful Dark Mode Aesthetics**: Phong cách tối giản, tương phản cao, micro-interactions tinh xảo, không giật lag (CLS = 0).
 
