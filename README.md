@@ -16,19 +16,18 @@ flowchart LR
 
 1. **Thu thập dữ liệu** (mỗi 6 giờ): nguồn Việt Nam (VnExpress Số Hóa, GenK, Zing News, Thanh Niên, Tuổi Trẻ, Viblo) và quốc tế (The Verge, TechCrunch, The Register, BleepingComputer, GitHub Blog, Cloudflare Blog, Hacker News, Dev.to). Mỗi nguồn được chọn sau khi đo lượng văn bản bài viết thật sự lấy được. Danh sách và tiêu chí chọn nguồn: `scripts/fetch_news.ts`, skill `rss-crawler-pipeline`.
 2. **Xử lý nội dung**: tải toàn văn khi mô tả RSS quá ngắn (bài dưới 400 ký tự bị bỏ qua, không tốn quota), loại bài bán hàng/không phải tin công nghệ, Gemini tóm tắt 3 ý song ngữ theo schema cố định. Gemini lỗi thì bài được thử lại ở lần chạy sau, không xuất bản bản tóm tắt chất lượng thấp. Câu trả lời bị loại nếu có con số không có trong bài gốc hoặc câu mẫu sáo rỗng.
-3. **Lưu trữ**: `data/news.json` giữ 250 bài mới nhất (khoảng 2–3 tuần); bài cũ hơn được loại khi có tin mới.
-4. **Hiển thị**: Next.js ISR; bookmark, lịch sử đọc và sở thích lưu trong `localStorage` của trình duyệt.
+3. **Lưu trữ**: `data/news.json` giữ 1.000 bài mới nhất (khoảng 2 tuần); bài cũ hơn được loại khi có tin mới.
+4. **Hiển thị**: Next.js ISR; tin đã lưu và lịch sử đọc lưu trong `localStorage` của trình duyệt.
 
 ---
 
 ## Tính năng chính
 
 - **Tự động hóa 24/7**: Chạy hoàn toàn tự động qua GitHub Actions, tự commit dữ liệu mới mà không cần can thiệp thủ công.
-- **Song ngữ hoàn chỉnh (VI / EN)**: Mọi bài viết đều có tiêu đề và 3 điểm tóm tắt kỹ thuật ở cả hai ngôn ngữ. Chuyển đổi ngôn ngữ chỉ với một phím bấm (`L`).
+- **Song ngữ hoàn chỉnh (VI / EN)**: Mọi bài viết đều có tiêu đề và 3 điểm tóm tắt kỹ thuật ở cả hai ngôn ngữ.
 - **Tìm kiếm & lọc** (`Ctrl + K`): không cần gõ dấu, tự sửa lỗi gõ; lọc theo ngày, chuyên mục, nguồn, chủ đề, trạng thái đọc, độ dài; cú pháp `nguồn:`, `tag:`, `từ:`, `"cụm từ"`, `-loại trừ`, `OR`. Bộ lọc nằm trong URL nên chia sẻ được.
-- **Linh vật Sáo**: cánh diều đồng hành, mục tiêu đọc 5 bài mỗi ngày; có nút tắt chuyển động và tôn trọng `prefers-reduced-motion`.
-- **Đọc nhanh**: giao diện sáng/tối theo hệ điều hành, đọc tóm tắt trong cửa sổ đọc (phím `J`/`K` chuyển bài, vuốt trên mobile), nghe tóm tắt bằng giọng đọc.
-- **Không cần tài khoản**: bài đã lưu (giữ cả khi bài rời kho tin), lịch sử đọc và gợi ý "Dành cho bạn" nằm trong trình duyệt.
+- **Đọc nhanh**: giao diện sáng/tối theo hệ điều hành, mỗi tin có một trang riêng với 3 ý chính, liên kết bài gốc và giọng đọc tóm tắt. Phím tắt: `J`/`K` chọn tin, `Enter` mở, `B` lưu, `O` mở bài gốc.
+- **Không cần tài khoản**: bài đã lưu (giữ cả khi bài rời kho tin), lịch sử đọc nằm trong trình duyệt.
 - **Độ nổi bật có căn cứ**: xếp hạng dựa trên điểm/bình luận thật từ Hacker News, Dev.to và số nguồn cùng đưa tin, không dùng điểm ngẫu nhiên.
 
 ---
@@ -75,6 +74,9 @@ npm run fetch-news
 # Chạy thử, in kết quả, không ghi dữ liệu
 npm run fetch-news -- --dry-run --limit=5 --source=verge
 
+# Tìm ảnh cho các bài đã lưu chưa có ảnh, không gọi Gemini
+npm run fetch-news -- --backfill-images [--dry-run] [--source=verge]
+
 # Đo lượng văn bản bài viết lấy được của từng nguồn (dùng khi thêm/bớt nguồn)
 npm run probe-sources
 
@@ -102,7 +104,7 @@ Mở trình duyệt tại `http://localhost:3000` để xem kết quả.
 ├── app/              # Next.js App Router (trang chủ, API routes, RSS feed)
 ├── components/       # Các UI components (brand, home, search, reader)
 ├── data/
-│   └── news.json     # 250 bài mới nhất (Git-as-Database)
+│   └── news.json     # 1.000 bài mới nhất (Git-as-Database)
 ├── lib/              # Logic truy xuất database và lưu trữ phân vùng
 ├── scripts/          # Pipeline cào tin, bộ dịch IT và công cụ kiểm định
 └── types/            # Định nghĩa kiểu dữ liệu TypeScript và Zod schema

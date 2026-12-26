@@ -106,10 +106,9 @@ describe('panel filters', () => {
     expect(ids({ length: 'medium' })).toEqual(['bc']);
     expect(ids({ length: 'long' })).toEqual(['hn']);
   });
-  test('status, with the open story kept in place', () => {
+  test('status', () => {
     expect(ids({ status: 'read' })).toEqual(['hn']);
     expect(ids({ status: 'unread' })).toEqual(['tt', 'bc']);
-    expect(ids({ status: 'unread' }, { keepId: 'hn' })).toEqual(['tt', 'hn', 'bc']);
   });
   test('the plain feed hides stories older than 30 days; searching, saved and dates reach them', () => {
     expect(ids({})).not.toContain('dv');

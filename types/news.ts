@@ -13,12 +13,12 @@ export const CANONICAL_CATEGORIES = [
 export type CanonicalCategory = (typeof CANONICAL_CATEGORIES)[number];
 
 const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
-  'AI & Machine Learning': { vi: 'Trí tuệ nhân tạo', en: 'AI & Machine Learning' },
-  'Software Engineering': { vi: 'Kỹ thuật phần mềm', en: 'Software Engineering' },
-  'Cybersecurity': { vi: 'An ninh mạng', en: 'Cybersecurity' },
-  'DevOps & Cloud': { vi: 'Điện toán đám mây', en: 'DevOps & Cloud' },
-  'Mobile & Web': { vi: 'Lập trình Web & Mobile', en: 'Mobile & Web' },
-  'Tech Trends & Startups': { vi: 'Xu hướng công nghệ', en: 'Tech Trends & Startups' },
+  'AI & Machine Learning': { vi: 'AI', en: 'AI' },
+  'Software Engineering': { vi: 'Phần mềm', en: 'Software' },
+  'Cybersecurity': { vi: 'Bảo mật', en: 'Security' },
+  'DevOps & Cloud': { vi: 'Cloud', en: 'Cloud' },
+  'Mobile & Web': { vi: 'Web & Mobile', en: 'Web & Mobile' },
+  'Tech Trends & Startups': { vi: 'Xu hướng', en: 'Trends' },
 };
 
 export function getCategoryLabel(category: string, lang: 'vi' | 'en'): string {
@@ -76,13 +76,6 @@ export const DEFAULT_TIME_FILTER: TimeFilterOption = 'all';
 
 export function isTimeFilterOption(value: string | null): value is TimeFilterOption {
   return value !== null && (TIME_FILTER_OPTIONS as readonly string[]).includes(value);
-}
-
-export function isArticleOlderThanDays(publishedAt: string, days = 30): boolean {
-  const articleTime = new Date(publishedAt).getTime();
-  if (isNaN(articleTime)) return false;
-  const diffMs = Date.now() - articleTime;
-  return diffMs > days * 24 * 60 * 60 * 1000;
 }
 
 export function formatRelativeTime(publishedAt: string, lang: 'vi' | 'en'): string {

@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import type { NewsItem } from '../types/news';
-import { computeMultiSourceConvergence, getEffectiveHotScore } from './trend_clustering';
+import { convergenceFromGroups, findStoryGroups, getEffectiveHotScore } from './trend_clustering';
+
+const computeMultiSourceConvergence = (articles: NewsItem[]) => convergenceFromGroups(articles, findStoryGroups(articles));
 
 let nextId = 0;
 function story(sourceName: string, title_en: string, tags: string[], summary: string, publishedAt = '2026-12-23T08:00:00.000Z'): NewsItem {
@@ -62,4 +64,16 @@ test('getEffectiveHotScore adds the coverage bonus and stays below 100', () => {
   expect(getEffectiveHotScore(openAiMath, map.get(openAiMath.id))).toBe(50);
   expect(getEffectiveHotScore({ ...cybercabTc, hotScore: 97 }, map)).toBe(99);
   expect(getEffectiveHotScore(cybercabTc)).toBe(50);
+});
+
+describe('convergenceFromGroups', () => {
+  test('rebuilds the same result from ids alone', () => {
+    const groups: string[][] = JSON.parse(JSON.stringify(findStoryGroups(FEED)));
+    expect(convergenceFromGroups(FEED, groups)).toEqual(computeMultiSourceConvergence(FEED));
+  });
+  test('a group with one story left in the list is a single source', () => {
+    const map = convergenceFromGroups([cybercabVerge, openAiMath], findStoryGroups(FEED));
+    expect(map.get(cybercabVerge.id)!.sourcesCount).toBe(1);
+    expect(map.size).toBe(2);
+  });
 });

@@ -93,6 +93,8 @@ export interface GeminiCallOptions {
   timeoutMs?: number;
   baseUrl?: string;
   itemDeadlineMs?: number;
+  /** Title as published by the source; its names must survive in title_vi. */
+  originalTitle?: string;
   sleep?: (ms: number) => Promise<void>;
 }
 
@@ -128,7 +130,7 @@ export function getModelPool(apiKey: string): Promise<ModelPool> {
  * - 404 / daily quota: the model is dropped for the run.
  * - 429 per minute, 503 overload, timeout: the model rests briefly; after a full pass fails this way the
  *   call waits for the first model to recover (if soon) and goes round once more.
- * - A rejected answer (shape, template text, meta opening, invented numbers): next model, no penalty.
+ * - A rejected answer (shape, template text, meta opening, lost names, invented numbers): next model, no penalty.
  */
 export async function callGeminiWithFallback(
   apiKey: string,
@@ -153,7 +155,8 @@ export async function callGeminiWithFallback(
       if (wait > 0) await sleep(wait);
 
       try {
-        const result = parseGeminiResponse(await generateContent(apiKey, spec.id, prompt, baseUrl, timeoutMs), sourceText);
+        const answer = await generateContent(apiKey, spec.id, prompt, baseUrl, timeoutMs);
+        const result = parseGeminiResponse(answer, sourceText, options.originalTitle);
         pool.recordSuccess(spec.id);
         return { result, model: spec.id };
       } catch (err) {

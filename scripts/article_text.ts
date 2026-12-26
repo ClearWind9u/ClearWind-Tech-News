@@ -1,3 +1,4 @@
+import { NewsItemSchema } from '../types/news';
 import { decodeHtml } from './it_translator';
 import { isBoilerplateParagraph, isShoppingContent } from './content_filters';
 
@@ -125,4 +126,55 @@ export function extractArticleText(rawHtml: string, maxChars: number): Extracted
   const seen = new Set<string>();
   const unique = paragraphs.filter((paragraph) => !seen.has(paragraph) && seen.add(paragraph));
   return { text: unique.join(' ').slice(0, maxChars), isAffiliate };
+}
+
+/** Best first; the first one with a usable URL wins. */
+const IMAGE_META_NAMES = ['og:image', 'og:image:secure_url', 'twitter:image'];
+/** A longer meta tag is an inline data: image or hostile. */
+const MAX_META_CHARS = 4096;
+const GENERIC_IMAGE_FILE = /(?:^|[^a-z])(?:logo|favicon|default|placeholder|avatar)(?![a-z])/i;
+
+function metaAttribute(tag: string, name: 'property' | 'name' | 'content'): string | undefined {
+  const match = tag.match(new RegExp(`[\\s"']${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i'));
+  return match?.[1] ?? match?.[2] ?? match?.[3];
+}
+
+/** The page is untrusted: only a public https image URL that is not a site logo may reach readers. */
+function safeImageUrl(raw: string, pageUrl: string): string | undefined {
+  if (!raw.trim()) return undefined;
+  let url: URL;
+  try {
+    url = new URL(decodeHtml(raw).trim(), pageUrl);
+  } catch {
+    return undefined;
+  }
+  if (url.protocol === 'http:') url.protocol = 'https:';
+  if (url.protocol !== 'https:' || url.username || url.password) return undefined;
+  const host = url.hostname.replace(/\.$/, '');
+  const isPrivateHost = !host.includes('.') || /^[\d.]+$/.test(host) || /\.(?:local|localhost|internal)$/.test(host);
+  if (isPrivateHost || host.startsWith('[')) return undefined;
+  const file = url.pathname.split('/').pop() ?? '';
+  if (/\.svgz?$/i.test(file) || GENERIC_IMAGE_FILE.test(file)) return undefined;
+  // Viblo renders a PNG card that only repeats the title (57 of 59 stories on 2026-12-26); real covers are JPEGs.
+  if (host === 'images.viblo.asia' && /\.png$/i.test(file)) return undefined;
+  return NewsItemSchema.shape.thumbnailUrl.parse(url.href);
+}
+
+/** The share image a page declares in its meta tags (og:image, then twitter:image). */
+export function extractPageImage(rawHtml: string, pageUrl: string): string | undefined {
+  const html = rawHtml.slice(0, MAX_HTML_CHARS);
+  const found = new Map<string, string>();
+  // indexOf plus a capped window per tag keeps this linear on pages full of unclosed tags.
+  const lower = html.toLowerCase();
+  for (let start = lower.indexOf('<meta'); start >= 0; start = lower.indexOf('<meta', start + 5)) {
+    const window = html.slice(start, start + MAX_META_CHARS);
+    const end = window.indexOf('>');
+    if (end < 0) continue;
+    const tag = window.slice(0, end);
+    const name = (metaAttribute(tag, 'property') ?? metaAttribute(tag, 'name'))?.toLowerCase();
+    if (!name || !IMAGE_META_NAMES.includes(name) || found.has(name)) continue;
+    const url = safeImageUrl(metaAttribute(tag, 'content') ?? '', pageUrl);
+    if (url) found.set(name, url);
+  }
+  return IMAGE_META_NAMES.map((name) => found.get(name)).find(Boolean);
 }

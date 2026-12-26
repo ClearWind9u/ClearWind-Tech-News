@@ -9,6 +9,8 @@ import { normalizeArticles } from './normalize_articles';
 const LOCAL_DATA_FILE = path.join(process.cwd(), 'data', 'news.json');
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'clearwind_news'; // || on purpose: CI passes unset secrets as ''
 const MONGODB_COLLECTION = 'articles';
+/** About two weeks of news. The browser downloads this list to search and filter, so measure /api/feed before raising it. */
+export const MAX_STORED_ARTICLES = 1000;
 
 /** Validates a stored database blob article by article, so one bad record cannot hide the whole feed. */
 function parseStoredDatabase(raw: unknown): NewsDatabase | null {
@@ -43,7 +45,7 @@ export async function getNewsDatabase(): Promise<NewsDatabase> {
       const docs = await collection
         .find({})
         .sort({ publishedAt: -1, hotScore: -1 })
-        .limit(250)
+        .limit(MAX_STORED_ARTICLES)
         .toArray();
 
       const articles = normalizeArticles(docs);
@@ -219,8 +221,8 @@ export async function saveNewsDatabase(db: NewsDatabase): Promise<boolean> {
     fs.mkdirSync(path.dirname(LOCAL_DATA_FILE), { recursive: true });
     const activeDb: NewsDatabase = {
       lastUpdated: db.lastUpdated,
-      totalArticles: Math.min(db.articles.length, 250),
-      articles: db.articles.slice(0, 250),
+      totalArticles: Math.min(db.articles.length, MAX_STORED_ARTICLES),
+      articles: db.articles.slice(0, MAX_STORED_ARTICLES),
     };
     fs.writeFileSync(LOCAL_DATA_FILE, JSON.stringify(activeDb, null, 2), 'utf-8');
     return true;

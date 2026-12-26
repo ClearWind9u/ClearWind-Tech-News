@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { extractArticleText } from './article_text';
+import { extractArticleText, extractPageImage } from './article_text';
 
 const para = (text: string) => `<p>${text}</p>`;
 const LONG1 = 'Chrome 154 adds a frame-sizing CSS property so embedded iframes can resize themselves without postMessage.';
@@ -75,4 +75,59 @@ describe('extractArticleText', () => {
     extractArticleText(hostile, 6000);
     expect(Date.now() - started).toBeLessThan(1500);
   });
+});
+
+describe('extractPageImage', () => {
+  const page = 'https://news.example.com/2026/post';
+  const og = (content: string) => `<head><meta property="og:image" content="${content}"></head>`;
+
+  test.each([
+    ['property first', '<meta property="og:image" content="https://cdn.example.com/a.jpg">'],
+    ['content first, single quotes', "<META content='https://cdn.example.com/a.jpg' property='og:image' />"],
+    ['unquoted', '<meta property=og:image content=https://cdn.example.com/a.jpg>'],
+    ['secure_url', '<meta property="og:image:secure_url" content="https://cdn.example.com/a.jpg">'],
+    ['twitter', '<meta name="twitter:image" content="https://cdn.example.com/a.jpg">'],
+    ['http is upgraded', og('http://cdn.example.com/a.jpg')],
+    ['og wins over an earlier twitter image', `<meta name="twitter:image" content="https://cdn.example.com/t.jpg">${og('https://cdn.example.com/a.jpg')}`],
+    ['an unusable og image falls through to twitter', `${og('https://cdn.example.com/logo.png')}<meta name="twitter:image" content="https://cdn.example.com/a.jpg">`],
+  ])('%s', (_name, html) => {
+    expect(extractPageImage(html, page)).toBe('https://cdn.example.com/a.jpg');
+  });
+
+  test('decodes entities and resolves relative URLs', () => {
+    expect(extractPageImage(og('/img/a.jpg?w=1&amp;h=2'), page)).toBe('https://news.example.com/img/a.jpg?w=1&h=2');
+    expect(extractPageImage(og('//cdn.example.com/a.jpg'), page)).toBe('https://cdn.example.com/a.jpg');
+  });
+
+  test.each([
+    '', 'data:image/png;base64,AAAA', 'javascript:alert(1)', 'ftp://cdn.example.com/a.jpg', 'https://user:pw@cdn.example.com/a.jpg',
+    'https://localhost/a.jpg', 'https://localhost./a.jpg', 'https://127.0.0.1/a.jpg', 'https://0x7f000001/a.jpg', 'https://[::1]/a.jpg', 'https://nas.local/a.jpg',
+    'https://cdn.example.com/a.svg', 'https://cdn.example.com/site-logo.png', 'https://cdn.example.com/favicon.ico',
+    'https://cdn.example.com/default.jpg', 'https://cdn.example.com/placeholder_1200.png', 'https://cdn.example.com/avatar.png',
+  ])('refuses %s', (url) => {
+    expect(extractPageImage(og(url), page)).toBeUndefined();
+  });
+
+  test('only the file name decides what is generic', () => {
+    expect(extractPageImage(og('https://cdn.example.com/default/logos/chip.jpg'), page)).toBe('https://cdn.example.com/default/logos/chip.jpg');
+  });
+
+  test('no tag, or a tag past the head slice, gives nothing', () => {
+    expect(extractPageImage('<head><meta property="og:title" content="x"></head>', page)).toBeUndefined();
+    expect(extractPageImage(' '.repeat(500_000) + og('https://cdn.example.com/a.jpg'), page)).toBeUndefined();
+  });
+
+  test('stays fast on a hostile page', () => {
+    const started = Date.now();
+    extractPageImage('<meta '.repeat(400_000), page);
+    extractPageImage(`<meta${' content="'.repeat(250_000)}`, page);
+    extractPageImage(`<meta content${' '.repeat(2_000_000)}`, page);
+    expect(Date.now() - started).toBeLessThan(2_000);
+  });
+});
+
+test('extractPageImage skips the title card Viblo generates, not a real cover', () => {
+  const meta = (file: string) => `<meta property="og:image" content="https://images.viblo.asia/${file}">`;
+  expect(extractPageImage(meta('18c821a8.png'), 'https://viblo.asia/p/a')).toBeUndefined();
+  expect(extractPageImage(meta('9ea16661.jpg'), 'https://viblo.asia/p/a')).toBe('https://images.viblo.asia/9ea16661.jpg');
 });

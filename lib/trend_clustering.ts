@@ -103,18 +103,25 @@ function groupStories(articles: readonly NewsItem[]): number[][] {
 
 /**
  * Finds stories covered by several outlets within a few days, by comparing titles, tags and summaries.
- * Returns an entry for every article id.
+ * Server only: about half a second for 1,000 stories. The browser gets the ids and uses `convergenceFromGroups`.
  */
-export function computeMultiSourceConvergence(articles: NewsItem[]): Map<string, MultiSourceInfo> {
+export function findStoryGroups(articles: readonly NewsItem[]): string[][] {
+  return groupStories(articles).map((group) => group.map((index) => articles[index].id));
+}
+
+/** An entry for every article id. Members that are not in `articles` are ignored. */
+export function convergenceFromGroups(articles: readonly NewsItem[], groups: readonly string[][]): Map<string, MultiSourceInfo> {
+  const byId = new Map(articles.map((article) => [article.id, article]));
   const result = new Map<string, MultiSourceInfo>();
   for (const article of articles) {
     result.set(article.id, { sourcesCount: 1, sourceNames: [article.sourceName], articleIds: [article.id], boostScore: 0 });
   }
-  for (const group of groupStories(articles)) {
+  for (const group of groups) {
     const members = group
-      .map((index) => articles[index])
+      .flatMap((id) => byId.get(id) ?? [])
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
     const sourceNames = Array.from(new Set(members.map((a) => a.sourceName)));
+    if (sourceNames.length < 2) continue;
     const info: MultiSourceInfo = {
       sourcesCount: sourceNames.length,
       sourceNames,

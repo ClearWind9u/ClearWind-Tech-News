@@ -6,7 +6,7 @@ export type BookmarkSource = Pick<NewsItem, 'id' | 'title_vi' | 'title_en' | 'ur
 
 /**
  * A saved article keeps its own snapshot, so it stays readable after the article
- * leaves the 250-article window of news.json.
+ * leaves news.json.
  */
 export interface BookmarkEntry extends Partial<Omit<BookmarkSource, 'id'>> {
   id: string;

@@ -1,83 +1,59 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Check, Newspaper } from 'lucide-react';
-import { formatRelativeTime, getCategoryLabel, type NewsItem } from '@/types/news';
-import { getCategoryVisual } from '@/lib/category_visuals';
+import React from 'react';
+import { Bookmark } from 'lucide-react';
+import { getCategoryLabel, type NewsItem } from '@/types/news';
+import type { MultiSourceInfo } from '@/lib/trend_clustering';
 import { useBilingual } from '../BilingualContext';
+import { iconButton } from './styles';
 
-/** The page can be served from cache hours later: after mount the text is rendered again with the reader's clock. */
-export const TimeAgo: React.FC<{ iso: string }> = ({ iso }) => {
-  const { lang } = useBilingual();
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => setIsMounted(true), []);
+const SaveButton: React.FC<{ article: NewsItem }> = ({ article }) => {
+  const { t, toggleBookmark, isBookmarked } = useBilingual();
+  const saved = isBookmarked(article.id);
   return (
-    <time key={isMounted ? 'client' : 'server'} dateTime={iso} suppressHydrationWarning>
-      {formatRelativeTime(iso, lang)}
-    </time>
-  );
-};
-
-/** Short category names keep the tab bar and badges on one line; unknown categories use their full name. */
-export function useCategoryName(): (category: string) => string {
-  const { lang, t } = useBilingual();
-  const names: Record<string, string> = {
-    'AI & Machine Learning': t.homeCatAi,
-    'Software Engineering': t.homeCatCode,
-    Cybersecurity: t.homeCatSecurity,
-    'DevOps & Cloud': t.homeCatCloud,
-    'Mobile & Web': t.homeCatMobile,
-    'Tech Trends & Startups': t.homeCatTrends,
-  };
-  return (category) => names[category] ?? getCategoryLabel(category, lang);
-}
-
-export const CategoryBadge: React.FC<{ category: string; className?: string }> = ({ category, className = '' }) => {
-  const nameOf = useCategoryName();
-  const { icon: Icon, tone } = getCategoryVisual(category);
-  return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${tone} ${className}`}>
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      {nameOf(category)}
-    </span>
+    <button
+      type="button"
+      onClick={() => toggleBookmark(article)}
+      className={`${iconButton} relative z-10 -my-3 -mr-3.5 ${saved ? '!text-accent' : ''}`}
+      aria-pressed={saved}
+      aria-label={t.saveArticle}
+      title={saved ? t.removeBookmark : t.saveArticle}
+    >
+      <Bookmark key={String(saved)} className={`h-4 w-4 ${saved ? 'pop fill-current' : ''}`} aria-hidden="true" />
+    </button>
   );
 };
 
 interface StoryMetaProps {
   article: NewsItem;
-  read?: boolean;
-  /** Different outlets covering the same story; shown from 2 up. */
-  sourcesCount?: number;
-  showReadTime?: boolean;
-  className?: string;
+  read: boolean;
+  /** Shown first; `timeClassName` hides it where the row has its own time column. */
+  time: string;
+  timeClassName?: string;
+  coverage?: MultiSourceInfo;
+  showCategory?: boolean;
 }
 
-/** One line: source, age, reading time. */
-export const StoryMeta: React.FC<StoryMetaProps> = ({ article, read = false, sourcesCount = 0, showReadTime = true, className = '' }) => {
-  const { t } = useBilingual();
+/** Last line of every teaser: time, source, number of outlets, comments, category, and the save button. */
+export const StoryMeta: React.FC<StoryMetaProps> = ({ article, read, time, timeClassName = '', coverage, showCategory = true }) => {
+  const { lang, t } = useBilingual();
   return (
-    <p className={`min-w-0 truncate text-xs text-faint ${className}`}>
-      {read && (
-        <span className="mr-1.5 inline-flex items-center gap-0.5 align-bottom text-emerald-700 dark:text-emerald-400">
-          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-          {t.homeRead}
-        </span>
-      )}
-      <span className="font-semibold text-muted">{article.sourceName}</span>
-      {' · '}
-      <TimeAgo iso={article.publishedAt} />
-      {showReadTime && (
-        <span className="hidden sm:inline">
+    <div className="flex items-center justify-between gap-2 text-xs text-muted">
+      <p className="min-w-0 truncate">
+        <span className={`tabular-nums ${timeClassName}`}>
+          <time dateTime={article.publishedAt}>{time}</time>
           {' · '}
-          {article.readTimeMinutes} {t.readTime}
         </span>
-      )}
-      {sourcesCount >= 2 && (
-        <span className="ml-1.5 inline-flex items-center gap-1 align-bottom font-medium text-amber-800 dark:text-amber-300">
-          <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
-          {sourcesCount} {t.multiSourceBadge}
-        </span>
-      )}
-    </p>
+        <span className="font-semibold">{article.sourceName}</span>
+        {coverage && coverage.sourcesCount >= 2 && (
+          <span title={coverage.sourceNames.join(', ')}> · {t.homeSources.replace('{n}', String(coverage.sourcesCount))}</span>
+        )}
+        {article.commentsCount > 0 && ` · ${t.homeComments.replace('{n}', String(article.commentsCount))}`}
+        {/* Next to a photo a phone has no room for it. */}
+        {showCategory && <span className={article.thumbnailUrl ? 'max-sm:hidden' : ''}> · {getCategoryLabel(article.category, lang)}</span>}
+        {read && <span className="sr-only"> · {t.homeRead}</span>}
+      </p>
+      <SaveButton article={article} />
+    </div>
   );
 };

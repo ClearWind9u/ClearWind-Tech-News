@@ -1,11 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Check, MessagesSquare } from 'lucide-react';
 import { CANONICAL_CATEGORIES, getCategoryLabel, type NewsItem } from '@/types/news';
 import { toggleValue, type FeedFilters } from '@/lib/filters';
 import type { FacetCounts } from '@/lib/search_engine';
-import { getCategoryVisual } from '@/lib/category_visuals';
 import { topTopics } from '@/lib/topics';
 import { useBilingual } from '../BilingualContext';
 import { focusRing } from '../home/styles';
@@ -20,37 +18,36 @@ interface FilterPanelProps {
 const VISIBLE_OPTIONS = 8;
 const MAX_TOPICS = 32;
 
-/** 40px for fingers, a little tighter where the pointer is a mouse. */
-const optionSize = 'min-h-[40px] [@media(pointer:fine)]:min-h-[34px]';
+/** 44px for fingers, tighter where the pointer is a mouse. */
+const optionSize = 'min-h-[44px] [@media(pointer:fine)]:min-h-[34px]';
 
 interface ChipProps {
   label: string;
   count?: number;
   isActive: boolean;
   onClick: () => void;
-  icon?: React.ReactNode;
+  className?: string;
 }
 
-const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, icon }) => (
+const Chip: React.FC<ChipProps> = ({ label, count, isActive, onClick, className = '' }) => (
   <button
     type="button"
     aria-pressed={isActive}
     onClick={onClick}
-    className={`press inline-flex max-w-full items-center gap-1.5 rounded-pill border px-3 text-[13px] ${optionSize} ${focusRing} ${
+    className={`press inline-flex max-w-full items-center gap-1.5 px-2.5 text-xs ${optionSize} ${focusRing} ${className} ${
       isActive
-        ? 'border-transparent bg-emerald-700 font-semibold text-white dark:bg-emerald-400 dark:text-emerald-950'
-        : `border-line bg-surface ${count === 0 ? 'text-faint' : 'text-body'} hover:border-emerald-600 dark:hover:border-emerald-400`
+        ? 'rounded-pill bg-emerald-700 font-semibold text-white dark:bg-emerald-400 dark:text-emerald-950'
+        : `rounded hover:text-accent ${count === 0 ? 'text-faint' : 'text-body'}`
     }`}
   >
-    {icon}
-    <span className="truncate">{label}</span>
-    {count !== undefined && <span className={`text-xs tabular-nums ${isActive ? '' : 'text-faint'}`}>{count}</span>}
+    <span className="min-w-0 truncate">{label}</span>
+    {count !== undefined && <span className={`tabular-nums ${isActive ? '' : 'text-faint'}`}>{count}</span>}
   </button>
 );
 
 const Group: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div role="group" aria-label={title}>
-    <h3 className="mb-2 text-sm font-semibold text-body">{title}</h3>
+    <h3 className="mb-1 text-sm font-semibold text-body">{title}</h3>
     {children}
   </div>
 );
@@ -62,7 +59,7 @@ function ExpandableChips({ options, selected, onToggle }: { options: Array<{ val
   const visible = isExpanded ? options : options.filter((o, i) => i < VISIBLE_OPTIONS || selected.includes(o.value));
   const hiddenCount = options.length - visible.length;
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="-mx-2.5 flex flex-wrap">
       {visible.map(({ value, count }) => (
         <Chip key={value} label={value} count={count} isActive={selected.includes(value)} onClick={() => onToggle(value)} />
       ))}
@@ -71,7 +68,7 @@ function ExpandableChips({ options, selected, onToggle }: { options: Array<{ val
           type="button"
           aria-expanded={isExpanded}
           onClick={() => setIsExpanded(!isExpanded)}
-          className={`press rounded-pill px-3 text-[13px] font-medium text-emerald-700 hover:bg-surface-hover dark:text-emerald-400 ${optionSize} ${focusRing}`}
+          className={`press rounded px-2.5 text-xs text-accent underline-offset-4 hover:underline ${optionSize} ${focusRing}`}
         >
           {isExpanded ? t.searchLess : t.searchMore.replace('{n}', String(hiddenCount))}
         </button>
@@ -124,7 +121,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
         type="date"
         value={filters[edge] ?? ''}
         onChange={(e) => setDate(edge, e.target.value)}
-        className={`mt-1 block h-10 w-full min-w-0 rounded-md border bg-surface px-2 text-[13px] tabular-nums text-body dark:[color-scheme:dark] ${filters[edge] ? 'border-emerald-600 dark:border-emerald-400' : 'border-line-strong'} ${focusRing}`}
+        className={`mt-1 block h-11 w-full min-w-0 rounded border bg-surface px-2 text-xs tabular-nums text-body dark:[color-scheme:dark] ${filters[edge] ? 'border-accent' : 'border-line-strong'} ${focusRing}`}
       />
     </label>
   );
@@ -132,7 +129,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
   return (
     <div className="space-y-6">
       <Group title={t.timeHorizon}>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-2.5 flex flex-wrap">
           {([['all', t.timeAll], ['24h', t.time24h], ['7d', t.time7d]] as const).map(([value, label]) => (
             <Chip
               key={value}
@@ -150,28 +147,17 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
       </Group>
 
       <Group title={t.searchCategories}>
-        <div className="-mx-2">
-          {categories.map((category) => {
-            const { icon: Icon, tone, tint } = getCategoryVisual(category);
-            const isActive = filters.categories.includes(category);
-            const count = counts.categories[category] ?? 0;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => onChange({ categories: toggleValue(filters.categories, category) })}
-                className={`press flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] ${focusRing} ${
-                  isActive ? `${tint} font-semibold text-body` : `${count === 0 ? 'text-faint' : 'text-body'} hover:bg-surface-hover`
-                }`}
-              >
-                <Icon className={`h-[18px] w-[18px] shrink-0 ${tone}`} aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{getCategoryLabel(category, lang)}</span>
-                {isActive && <Check className={`pop h-4 w-4 shrink-0 ${tone}`} aria-hidden="true" />}
-                <span className="text-xs tabular-nums text-faint">{count}</span>
-              </button>
-            );
-          })}
+        <div className="-mx-2.5">
+          {categories.map((category) => (
+            <Chip
+              key={category}
+              label={getCategoryLabel(category, lang)}
+              count={counts.categories[category] ?? 0}
+              isActive={filters.categories.includes(category)}
+              onClick={() => onChange({ categories: toggleValue(filters.categories, category) })}
+              className="w-full justify-between"
+            />
+          ))}
         </div>
       </Group>
 
@@ -190,7 +176,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
       )}
 
       <Group title={t.searchStatus}>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-2.5 flex flex-wrap">
           {([['all', t.searchAny], ['unread', t.searchUnread], ['read', t.searchRead], ['saved', t.searchSaved]] as const).map(([value, label]) => (
             <Chip key={value} label={label} count={counts.status[value]} isActive={filters.status === value} onClick={() => onChange({ status: value })} />
           ))}
@@ -198,7 +184,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
       </Group>
 
       <Group title={t.searchLength}>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-2.5 flex flex-wrap">
           {([['all', t.searchAny], ['short', t.searchShort], ['medium', t.searchMedium], ['long', t.searchLong]] as const).map(([value, label]) => (
             <Chip key={value} label={label} count={counts.length[value]} isActive={filters.length === value} onClick={() => onChange({ length: value })} />
           ))}
@@ -206,7 +192,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
       </Group>
 
       <Group title={t.searchOrigin}>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-2.5 flex flex-wrap">
           {([['all', t.searchAny], ['vietnam', t.vnOrigins], ['global', t.globalOrigins]] as const).map(([value, label]) => (
             <Chip key={value} label={label} count={counts.origin[value]} isActive={filters.origin === value} onClick={() => onChange({ origin: value })} />
           ))}
@@ -219,9 +205,9 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({ articles, filters, cou
           count={counts.discussed}
           isActive={filters.discussed}
           onClick={() => onChange({ discussed: !filters.discussed })}
-          icon={<MessagesSquare className="h-4 w-4 shrink-0" aria-hidden="true" />}
+          className="-mx-2.5"
         />
-        <p className="mt-1.5 text-xs text-faint">{t.searchDiscussedHint}</p>
+        <p className="text-xs text-muted">{t.searchDiscussedHint}</p>
       </div>
     </div>
   );

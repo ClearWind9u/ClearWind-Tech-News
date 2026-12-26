@@ -1,8 +1,7 @@
 import type { NewsItem } from '../types/news';
-import { pickDailyBriefing } from './briefing';
 
-/** Articles rendered on the server for the first paint; the rest arrive from /api/feed. */
-const INITIAL_LATEST_COUNT = 24;
+/** Stories per page of the feed, the top stories not counted. */
+export const PAGE_SIZE = 20;
 
 /** Merges the full feed with the first-paint subset; a newer copy of the same id wins, newest first. */
 export function mergeFeeds(initial: readonly NewsItem[], fetched: readonly NewsItem[]): NewsItem[] {
@@ -21,16 +20,17 @@ export function toClientArticle(article: NewsItem): NewsItem {
 }
 
 /**
- * Newest N plus today's briefing stories (deduplicated), newest first. Including the briefing
- * picks means the widget shows the same stories before and after the full feed loads.
+ * Everything the front page shows, newest first: the newest N, the top stories, and the other reports of
+ * those stories, so "covered by" links and source counts are right before the full feed is loaded.
  */
 export function selectInitialArticles(
   articles: readonly NewsItem[],
-  latestCount = INITIAL_LATEST_COUNT
+  topStories: readonly NewsItem[],
+  groups: readonly string[][],
+  latestCount = PAGE_SIZE + topStories.length
 ): NewsItem[] {
-  const byDate = [...articles].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
-  const selected = new Set([...byDate.slice(0, latestCount), ...pickDailyBriefing(articles)].map((a) => a.id));
+  const byDate = mergeFeeds([], articles);
+  const onPage = new Set([...byDate.slice(0, latestCount), ...topStories].map((a) => a.id));
+  const selected = new Set([...Array.from(onPage), ...groups.filter((group) => group.some((id) => onPage.has(id))).flat()]);
   return byDate.filter((article) => selected.has(article.id)).map(toClientArticle);
 }

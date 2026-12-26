@@ -7,6 +7,27 @@ module.exports = {
     './lib/**/*.ts',
   ],
   theme: {
+    // Replaces the default scales on purpose: a class outside these lists produces no CSS.
+    fontSize: {
+      xs: ['13px', '18px'],
+      sm: ['15px', '22px'],
+      base: ['17px', '26px'],
+      lg: ['20px', '26px'],
+      xl: ['24px', '31px'],
+      '2xl': ['28px', '35px'],
+      '3xl': ['36px', '43px'],
+    },
+    fontWeight: {
+      normal: '400',
+      semibold: '600',
+      extrabold: '800',
+    },
+    borderRadius: {
+      none: '0',
+      DEFAULT: '4px', // photos, buttons, inputs
+      lg: '8px', // dialogs, menus
+      pill: '9999px', // selected filter chips, count badges
+    },
     extend: {
       colors: {
         // Semantic tokens backed by CSS variables in app/globals.css (switch with html.light / html.dark)
@@ -19,62 +40,19 @@ module.exports = {
         body: 'var(--text-primary)',
         muted: 'var(--text-secondary)',
         faint: 'var(--text-muted)',
-        dark: {
-          bg: '#090A0F',
-          card: '#11141E',
-          hover: '#161B29',
-          subtle: '#0D1018',
-        },
-        light: {
-          bg: '#F8FAFC',
-          card: '#FFFFFF',
-          hover: '#F1F5F9',
-          subtle: '#F1F5F9',
-        },
-        emerald: {
-          DEFAULT: '#10B981',
-          hover: '#059669',
-          light: '#34D399',
-          glow: 'rgba(16, 185, 129, 0.15)',
-        },
-        cyan: {
-          DEFAULT: '#06B6D4',
-          light: '#22D3EE',
-          glow: 'rgba(6, 182, 212, 0.15)',
-        },
-        purple: {
-          DEFAULT: '#8B5CF6',
-          light: '#A78BFA',
-          glow: 'rgba(139, 92, 246, 0.15)',
-        },
+        accent: 'var(--accent)',
+      },
+      maxWidth: {
+        page: '1168px', // 1120px of content plus the side padding
       },
       fontFamily: {
-        sans: ['var(--font-sans)', '"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        display: ['var(--font-sans)', '"Plus Jakarta Sans"', 'Inter', '-apple-system', 'sans-serif'],
-        mono: ['var(--font-mono)', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-      },
-      borderRadius: {
-        xs: '8px',
-        sm: '10px',
-        md: '12px',
-        lg: '16px',
-        xl: '20px',
-        '2xl': '24px',
-        pill: '9999px',
+        sans: ['var(--font-sans)', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.2s ease-out forwards',
-        shimmer: 'shimmer 1.8s infinite linear',
+        'fade-in': 'fade-in 0.2s ease-out',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(4px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        shimmer: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
+        'fade-in': { from: { opacity: '0' } },
       },
     },
   },

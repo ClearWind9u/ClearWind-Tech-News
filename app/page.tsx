@@ -1,23 +1,23 @@
 import { getNewsDatabase } from '@/lib/db';
 import { NewsAppClient } from '@/components/NewsAppClient';
 import { articleUrl } from '@/lib/site';
-import { mergeFeeds, selectInitialArticles, toClientArticle } from '@/lib/feed';
-import { pickDailyBriefing } from '@/lib/briefing';
-import { countRecent, pickDiscussed, pickTopOfWeek, TICKER_SIZE, TOP_WEEK_SIZE } from '@/lib/home_feed';
-import { computeMultiSourceConvergence } from '@/lib/trend_clustering';
+import { selectInitialArticles } from '@/lib/feed';
+import { pickTopStories } from '@/lib/briefing';
+import { DEFAULT_FILTERS } from '@/lib/filters';
+import { filterArticles } from '@/lib/search_engine';
+import { convergenceFromGroups, findStoryGroups } from '@/lib/trend_clustering';
 import { toJsonLd } from '@/lib/json_ld';
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
 
 export default async function HomePage() {
-  const newsData = await getNewsDatabase();
+  const { articles } = await getNewsDatabase();
   const renderedAt = Date.now();
-  const briefingIds = pickDailyBriefing(newsData.articles).map((a) => a.id);
-  // Ticker and ranking are complete on first paint, so nothing jumps when the full feed arrives.
-  const frontPageExtras = [
-    ...pickDiscussed(newsData.articles, TICKER_SIZE, renderedAt),
-    ...pickTopOfWeek(newsData.articles, computeMultiSourceConvergence(newsData.articles), new Set(briefingIds), TOP_WEEK_SIZE, renderedAt),
-  ];
+  const storyGroups = findStoryGroups(articles);
+  const topStories = pickTopStories(articles, convergenceFromGroups(articles, storyGroups), renderedAt);
+  const topStoryIds = topStories.map((a) => a.id);
+  // Same rules as the feed in the browser, so the number of pages does not change when everything is loaded.
+  const plainFeed = filterArticles(articles, DEFAULT_FILTERS, { isRead: () => false, isSaved: () => false, now: renderedAt });
 
   // Generate ItemList JSON-LD for rich snippet indexing of the top 20 latest articles
   const itemListJsonLd = {
@@ -25,7 +25,7 @@ export default async function HomePage() {
     '@type': 'ItemList',
     name: 'Top Tin Tức Công Nghệ & IT Tinh Gọn',
     description: 'Danh sách các bài báo công nghệ, lập trình và AI nổi bật nhất hôm nay.',
-    itemListElement: (newsData.articles || []).slice(0, 20).map((art, index) => ({
+    itemListElement: articles.slice(0, 20).map((art, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
@@ -56,9 +56,10 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(itemListJsonLd) }}
       />
       <NewsAppClient
-        initialArticles={mergeFeeds(selectInitialArticles(newsData.articles), frontPageExtras.map(toClientArticle))}
-        briefingIds={briefingIds}
-        initialRecentCount={countRecent(newsData.articles, 24, renderedAt)}
+        initialArticles={selectInitialArticles(articles, topStories, storyGroups)}
+        topStoryIds={topStoryIds}
+        storyGroups={storyGroups}
+        plainFeedCount={plainFeed.filter((a) => !topStoryIds.includes(a.id)).length}
         renderedAt={renderedAt}
       />
     </>

@@ -1,7 +1,7 @@
 import { DEFAULT_TIME_FILTER, isTimeFilterOption, type TimeFilterOption } from '../types/news';
 
 export type OriginFilter = 'all' | 'vietnam' | 'global';
-export type SortFilter = 'latest' | 'trending' | 'forYou' | 'relevance' | 'discussed';
+export type SortFilter = 'latest' | 'trending' | 'relevance' | 'discussed';
 export type StatusFilter = 'all' | 'unread' | 'read' | 'saved';
 export type LengthFilter = 'all' | 'short' | 'medium' | 'long';
 
@@ -40,7 +40,7 @@ export const DEFAULT_FILTERS: FeedFilters = {
 };
 
 const ORIGINS: readonly OriginFilter[] = ['all', 'vietnam', 'global'];
-const SORTS: readonly SortFilter[] = ['latest', 'trending', 'forYou', 'relevance', 'discussed'];
+const SORTS: readonly SortFilter[] = ['latest', 'trending', 'relevance', 'discussed'];
 const STATUSES: readonly StatusFilter[] = ['all', 'unread', 'read', 'saved'];
 const LENGTHS: readonly LengthFilter[] = ['all', 'short', 'medium', 'long'];
 
@@ -76,6 +76,12 @@ export function readFilters(params: URLSearchParams): FeedFilters {
     discussed: params.get('discussed') === '1',
     sort: oneOf(params.get('sort'), SORTS, 'latest'),
   };
+}
+
+/** Page number in the URL; missing or invalid means the first page. */
+export function readPage(params: URLSearchParams): number {
+  const page = params.get('page') ?? '';
+  return /^[1-9]\d*$/.test(page) ? Number(page) : 1;
 }
 
 /** Writes only non-default values, so the plain feed keeps a clean URL. */

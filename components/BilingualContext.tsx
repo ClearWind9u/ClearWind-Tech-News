@@ -13,10 +13,8 @@ import {
 import { homeStrings } from '../lib/i18n/home';
 import { searchStrings } from '../lib/i18n/search';
 import { readerStrings } from '../lib/i18n/reader';
-import { brandStrings } from '../lib/i18n/brand';
 
 export type Language = 'vi' | 'en';
-export type ViewMode = 'grid' | 'compact';
 
 interface CoreTranslations {
   subTagline: string;
@@ -25,7 +23,6 @@ interface CoreTranslations {
   vnOrigins: string;
   globalOrigins: string;
   bookmarks: string;
-  savedCount: string;
   openOriginal: string;
   bookmarkGone: string;
   removeBookmark: string;
@@ -37,28 +34,6 @@ interface CoreTranslations {
   byAuthor: string;
   otherLanguageSummary: string;
   readFullAt: string;
-  moreInCategory: string;
-  seeAllInCategory: string;
-  readArticle: string;
-  shortcutsFeed: string;
-  shortcutsReader: string;
-  shortcutsApp: string;
-  scMoveFocus: string;
-  scOpen: string;
-  scListenFocused: string;
-  scSaveFocused: string;
-  scOpenOriginal: string;
-  scPage: string;
-  scNextPrevArticle: string;
-  scListen: string;
-  scSave: string;
-  scCloseReader: string;
-  scSearch: string;
-  scBriefing: string;
-  scView: string;
-  scLang: string;
-  scTheme: string;
-  scHelp: string;
   searchResults: string;
   clearSearch: string;
   resumeAudio: string;
@@ -79,14 +54,8 @@ interface CoreTranslations {
   copied: string;
   themeToggle: string;
   clearAll: string;
-  gridView: string;
-  compactView: string;
-  shortcuts: string;
   tabLatest: string;
   tabTrending: string;
-  tabForYou: string;
-  relatedArticles: string;
-  markAllRead: string;
   timeHorizon: string;
   timeAll: string;
   time24h: string;
@@ -98,22 +67,6 @@ interface CoreTranslations {
   stopAudio: string;
   pauseAudio: string;
   audioSpeed: string;
-  morningBriefing: string;
-  playBriefing: string;
-  prevStory: string;
-  nextStory: string;
-  storyCounter: string;
-  closeBriefing: string;
-  expandPlaylist: string;
-  playFilteredList: string;
-  addToQueue: string;
-  removeFromQueue: string;
-  multiSourceBadge: string;
-  customPlaylist: string;
-  filteredPlaylist: string;
-  clearAudioQueue: string;
-  dailyBriefingTitle: string;
-  briefingCollapse: string;
 }
 
 const coreStrings: Record<Language, CoreTranslations> = {
@@ -124,7 +77,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     vnOrigins: 'Việt Nam',
     globalOrigins: 'Quốc tế',
     bookmarks: 'Đã lưu',
-    savedCount: 'bài đã lưu',
     openOriginal: 'Mở bài gốc',
     bookmarkGone: 'Bài này không còn trong kho tin',
     removeBookmark: 'Bỏ lưu',
@@ -136,28 +88,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     byAuthor: 'Tác giả',
     otherLanguageSummary: 'Tóm tắt tiếng Anh',
     readFullAt: 'Đọc bài đầy đủ tại',
-    moreInCategory: 'Cùng chuyên mục',
-    seeAllInCategory: 'Xem tất cả bài',
-    readArticle: 'Đọc bài này',
-    shortcutsFeed: 'Danh sách tin',
-    shortcutsReader: 'Khi đang đọc bài',
-    shortcutsApp: 'Chung',
-    scMoveFocus: 'Chọn bài tiếp / trước',
-    scOpen: 'Mở bài đang chọn',
-    scListenFocused: 'Nghe bài đang chọn',
-    scSaveFocused: 'Lưu bài đang chọn, hoặc mở danh sách đã lưu',
-    scOpenOriginal: 'Mở bài gốc ở tab mới',
-    scPage: 'Trang trước / trang sau',
-    scNextPrevArticle: 'Bài sau / bài trước',
-    scListen: 'Nghe / tạm dừng tóm tắt',
-    scSave: 'Lưu / bỏ lưu bài',
-    scCloseReader: 'Đóng cửa sổ đọc',
-    scSearch: 'Tìm kiếm',
-    scBriefing: 'Bật / tắt bản tin',
-    scView: 'Đổi dạng lưới / danh sách',
-    scLang: 'Đổi ngôn ngữ',
-    scTheme: 'Đổi giao diện sáng / tối',
-    scHelp: 'Mở bảng phím tắt này',
     searchResults: 'kết quả',
     clearSearch: 'Bỏ tìm kiếm',
     resumeAudio: 'Nghe tiếp',
@@ -178,14 +108,8 @@ const coreStrings: Record<Language, CoreTranslations> = {
     copied: 'Đã sao chép',
     themeToggle: 'Đổi giao diện sáng/tối',
     clearAll: 'Xóa tất cả',
-    gridView: 'Lưới',
-    compactView: 'Danh sách',
-    shortcuts: 'Phím tắt',
     tabLatest: 'Mới nhất',
     tabTrending: 'Nổi bật',
-    tabForYou: 'Dành cho bạn',
-    relatedArticles: 'Có thể bạn quan tâm',
-    markAllRead: 'Đánh dấu tất cả đã đọc',
     timeHorizon: 'Thời gian đăng',
     timeAll: 'Mọi thời gian',
     time24h: '24 giờ qua',
@@ -197,22 +121,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     stopAudio: 'Dừng đọc',
     pauseAudio: 'Tạm dừng',
     audioSpeed: 'Tốc độ',
-    morningBriefing: 'Nghe tin nổi bật',
-    playBriefing: 'Phát',
-    prevStory: 'Bài trước',
-    nextStory: 'Bài tiếp',
-    storyCounter: 'Bài',
-    closeBriefing: 'Đóng trình phát',
-    expandPlaylist: 'Mở rộng danh sách phát',
-    playFilteredList: 'Nghe danh sách này',
-    addToQueue: 'Thêm vào danh sách nghe',
-    removeFromQueue: 'Bỏ khỏi danh sách nghe',
-    multiSourceBadge: 'nguồn cùng đưa tin',
-    customPlaylist: 'Danh sách nghe của bạn',
-    filteredPlaylist: 'Danh sách hiện tại',
-    clearAudioQueue: 'Xóa danh sách nghe',
-    dailyBriefingTitle: 'Tin nổi bật gần đây',
-    briefingCollapse: 'Thu gọn',
   },
   en: {
     subTagline: 'Tech news for developers, summarized in 3 points, in Vietnamese and English.',
@@ -221,7 +129,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     vnOrigins: 'Vietnam',
     globalOrigins: 'Global',
     bookmarks: 'Saved',
-    savedCount: 'saved',
     openOriginal: 'Open original',
     bookmarkGone: 'No longer in the news feed',
     removeBookmark: 'Unsave',
@@ -233,28 +140,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     byAuthor: 'By',
     otherLanguageSummary: 'Vietnamese summary',
     readFullAt: 'Read the full story at',
-    moreInCategory: 'More in',
-    seeAllInCategory: 'See all in',
-    readArticle: 'Read this story',
-    shortcutsFeed: 'Feed',
-    shortcutsReader: 'While reading',
-    shortcutsApp: 'General',
-    scMoveFocus: 'Move to next / previous story',
-    scOpen: 'Open the selected story',
-    scListenFocused: 'Listen to the selected story',
-    scSaveFocused: 'Save the selected story, or open saved',
-    scOpenOriginal: 'Open the original in a new tab',
-    scPage: 'Previous / next page',
-    scNextPrevArticle: 'Next / previous story',
-    scListen: 'Listen / pause the summary',
-    scSave: 'Save / unsave',
-    scCloseReader: 'Close the reader',
-    scSearch: 'Search',
-    scBriefing: 'Play / stop the briefing',
-    scView: 'Switch grid / list',
-    scLang: 'Switch language',
-    scTheme: 'Switch light / dark',
-    scHelp: 'Show this list',
     searchResults: 'results',
     clearSearch: 'Clear search',
     resumeAudio: 'Resume',
@@ -275,14 +160,8 @@ const coreStrings: Record<Language, CoreTranslations> = {
     copied: 'Copied',
     themeToggle: 'Toggle light/dark theme',
     clearAll: 'Clear all',
-    gridView: 'Grid',
-    compactView: 'Compact',
-    shortcuts: 'Shortcuts',
     tabLatest: 'Latest',
     tabTrending: 'Trending',
-    tabForYou: 'For you',
-    relatedArticles: 'You might also like',
-    markAllRead: 'Mark all as read',
     timeHorizon: 'Published',
     timeAll: 'Any time',
     time24h: 'Last 24 hours',
@@ -294,22 +173,6 @@ const coreStrings: Record<Language, CoreTranslations> = {
     stopAudio: 'Stop',
     pauseAudio: 'Pause',
     audioSpeed: 'Speed',
-    morningBriefing: 'Listen to top stories',
-    playBriefing: 'Play',
-    prevStory: 'Previous',
-    nextStory: 'Next',
-    storyCounter: 'Story',
-    closeBriefing: 'Close player',
-    expandPlaylist: 'Show playlist',
-    playFilteredList: 'Listen to this list',
-    addToQueue: 'Add to audio queue',
-    removeFromQueue: 'Remove from queue',
-    multiSourceBadge: 'sources covering this',
-    customPlaylist: 'Your queue',
-    filteredPlaylist: 'Current list',
-    clearAudioQueue: 'Clear audio queue',
-    dailyBriefingTitle: 'Top stories right now',
-    briefingCollapse: 'Collapse',
   },
 };
 
@@ -319,7 +182,6 @@ const stringsFor = (lang: Language) => ({
   ...homeStrings[lang],
   ...searchStrings[lang],
   ...readerStrings[lang],
-  ...brandStrings[lang],
 });
 type Translations = ReturnType<typeof stringsFor>;
 const translationsDict: Record<Language, Translations> = { vi: stringsFor('vi'), en: stringsFor('en') };
@@ -339,15 +201,9 @@ interface BilingualContextType {
   clearBookmarks: () => void;
   readArticles: string[];
   markAsRead: (id: string) => void;
-  markAllAsRead: (allIds: string[]) => void;
   isRead: (id: string) => boolean;
-  viewMode: ViewMode;
-  setViewMode: (mode: ViewMode) => void;
   isDark: boolean;
   toggleTheme: () => void;
-  /** Reader's own switch for ambient motion; the OS reduced-motion setting always wins in CSS. */
-  isMotionOn: boolean;
-  toggleMotion: () => void;
 }
 
 const BilingualContext = createContext<BilingualContextType | undefined>(undefined);
@@ -357,9 +213,7 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
   const [bookmarkEntries, setBookmarkEntries] = useState<BookmarkEntry[]>([]);
   const bookmarks = useMemo(() => bookmarkEntries.map((entry) => entry.id), [bookmarkEntries]);
   const [readArticles, setReadArticles] = useState<string[]>([]);
-  const [viewMode, setViewModeState] = useState<ViewMode>('grid');
   const [isDark, setIsDark] = useState<boolean>(true);
-  const [isMotionOn, setIsMotionOn] = useState(true);
 
   useEffect(() => {
     const savedLang = localStorage.getItem('tech_news_lang') as Language;
@@ -375,12 +229,8 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
       } catch (e) {}
     }
 
-    const savedView = localStorage.getItem('tech_news_view') as ViewMode;
-    if (savedView === 'grid' || savedView === 'compact') setViewModeState(savedView);
-
     // The class was already applied before first paint by THEME_INIT_SCRIPT in app/layout.tsx.
     setIsDark(document.documentElement.classList.contains('dark'));
-    setIsMotionOn(document.documentElement.dataset.motion !== 'off');
   }, []);
 
   useEffect(() => {
@@ -390,11 +240,6 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
   const setLang = useCallback((newLang: Language) => {
     setLangState(newLang);
     localStorage.setItem('tech_news_lang', newLang);
-  }, []);
-
-  const setViewMode = useCallback((mode: ViewMode) => {
-    setViewModeState(mode);
-    localStorage.setItem('tech_news_view', mode);
   }, []);
 
   const toggleBookmark = useCallback((article: BookmarkSource) => {
@@ -429,11 +274,6 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const markAllAsRead = useCallback((allIds: string[]) => {
-    setReadArticles(allIds);
-    localStorage.setItem('tech_news_read_articles', JSON.stringify(allIds));
-  }, []);
-
   const isRead = useCallback((id: string) => readArticles.includes(id), [readArticles]);
 
   const toggleTheme = useCallback(() => {
@@ -452,16 +292,6 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const toggleMotion = useCallback(() => {
-    setIsMotionOn((prev) => {
-      const next = !prev;
-      if (next) delete document.documentElement.dataset.motion;
-      else document.documentElement.dataset.motion = 'off';
-      localStorage.setItem('clearwind_motion', next ? 'on' : 'off');
-      return next;
-    });
-  }, []);
-
   return (
     <BilingualContext.Provider
       value={{
@@ -476,14 +306,9 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
         clearBookmarks,
         readArticles,
         markAsRead,
-        markAllAsRead,
         isRead,
-        viewMode,
-        setViewMode,
         isDark,
         toggleTheme,
-        isMotionOn,
-        toggleMotion,
       }}
     >
       {children}

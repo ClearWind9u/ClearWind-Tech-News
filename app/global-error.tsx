@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { primaryButton } from '@/components/reader/styles';
+import { primaryButton } from '@/components/home/styles';
 import './globals.css';
 
 interface GlobalErrorProps {
@@ -33,7 +33,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       {/* The web font is set by the root layout, so name a system one here. */}
       <body style={{ '--font-sans': 'system-ui' } as React.CSSProperties} className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center font-sans text-body antialiased">
         <img src="/icon.svg" alt="" className="mb-8 h-24 w-24" />
-        <h1 className="text-3xl font-extrabold">Trang không tải được</h1>
+        <h1 className="text-2xl font-extrabold">Trang không tải được</h1>
         <p className="mt-3 max-w-md text-muted">Bấm Thử lại. Nếu vẫn lỗi, hãy tải lại trang.</p>
         <p lang="en" className="mt-2 max-w-md text-sm text-muted">
           The page failed to load. Try again, or reload it.
