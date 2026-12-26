@@ -2,10 +2,12 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { NewsItem, getCategoryLabel } from '../types/news';
 import { stepsBackToList } from '../lib/list_history';
 import { formatPublishedAt } from '../lib/reader_text';
+import { articleParts, listParts, navigateWithStory } from '../lib/view_transition';
 import { ArticleMedia } from './ArticleMedia';
 import { useBilingual } from './BilingualContext';
 import { Footer } from './Footer';
@@ -30,15 +32,6 @@ interface ArticleViewProps {
   followable: string[];
 }
 
-/** Goes back in history so the list keeps its page, filters and scroll position; otherwise a normal link to "/". */
-const returnToList = (e: React.MouseEvent) => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  const steps = stepsBackToList();
-  if (steps === null) return;
-  e.preventDefault();
-  window.history.go(steps);
-};
-
 /**
  * Body of /article/[id]. Rendered on the server in Vietnamese (the default) and switched to the
  * reader's chosen language on the client; metadata and JSON-LD stay in the server page.
@@ -47,6 +40,17 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
   const { lang, t } = useBilingual();
   const reader = useArticleReader(article);
   useVisit(null);
+  const router = useRouter();
+  /** Goes back in history so the list keeps its page, filters and scroll position; otherwise to "/". */
+  const returnToList = (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    const steps = stepsBackToList();
+    navigateWithStory(
+      () => (steps === null ? router.push('/') : window.history.go(steps)),
+      articleParts(article.id) ?? [],
+      () => listParts(article.id)
+    );
+  };
   const { title, summary, speech } = reader;
 
   const other = lang === 'vi' ? 'en' : 'vi';
@@ -68,7 +72,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
     <div className="flex min-h-screen flex-col bg-canvas text-body">
       <header className="sticky top-0 z-40 border-b border-line bg-canvas">
         <div className={`${container} flex h-14 items-center sm:grid sm:h-16 sm:grid-cols-[1fr_auto_1fr]`}>
-          <Link href="/" onClick={returnToList} className={`press inline-flex min-h-[44px] shrink-0 items-center gap-2 justify-self-start rounded pr-2 text-sm font-semibold ${focusRing}`}>
+          <Link href="/" onNavigate={returnToList} className={`press inline-flex min-h-[44px] shrink-0 items-center gap-2 justify-self-start rounded pr-2 text-sm font-semibold ${focusRing}`}>
             <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
             {t.readerBack}
           </Link>
@@ -86,7 +90,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
 
       <main className={`${container} flex-1 pb-16 pt-6 sm:pt-10`}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,720px)_300px] lg:justify-between">
-          <article className="flex min-w-0 flex-col">
+          <article data-article={article.id} className="flex min-w-0 flex-col">
             <p>
               <Link href={`/?category=${encodeURIComponent(article.category)}`} className={`inline-flex min-h-[44px] items-center text-sm font-semibold sm:min-h-0 ${textLink}`}>
                 {getCategoryLabel(article.category, lang)}

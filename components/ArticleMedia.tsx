@@ -29,16 +29,18 @@ export const ArticleMedia: React.FC<ArticleMediaProps> = ({ src, width = 720, pr
 
   if (!src || failedSrc === src) return null;
   return (
-    <img
-      ref={imageRef}
-      src={optimizeThumbnailUrl(src, width)}
-      alt=""
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => setFailedSrc(src)}
-      className={`shrink-0 rounded bg-subtle object-cover ${className}`}
-    />
+    <span data-photo className={`block shrink-0 overflow-hidden rounded bg-subtle ${className}`}>
+      <img
+        ref={imageRef}
+        src={optimizeThumbnailUrl(src, width)}
+        alt=""
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailedSrc(src)}
+        className="h-full w-full object-cover"
+      />
+    </span>
   );
 };

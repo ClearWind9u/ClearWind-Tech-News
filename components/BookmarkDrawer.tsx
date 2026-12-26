@@ -129,7 +129,7 @@ export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({ isOpen, onClose,
 
         {entries.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
-            <Mascot className="mb-6" />
+            <Mascot className="tilt mb-6" />
             <h3 className="text-lg font-extrabold text-body">{t.readerEmptyTitle}</h3>
             <p className="mt-2 max-w-xs text-sm text-muted">{t.readerEmptyBody}</p>
           </div>

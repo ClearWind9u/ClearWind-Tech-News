@@ -84,7 +84,7 @@ body {
   scrollbar-width: none;
 }
 
-/* Motion is feedback only: transform/opacity, once, and off when the OS asks for reduced motion. */
+/* Motion is feedback only: transform/opacity (and the headline underline), once, and off when the OS asks for reduced motion. */
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -113,6 +113,81 @@ body {
 @keyframes drawer-in {
   from { transform: translateX(100%); }
 }
+.list-in {
+  animation: list-in 0.18s var(--ease-out);
+}
+@keyframes list-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+/* Behind the number of the point being read aloud. */
+.disc-in {
+  animation: disc-in 0.18s var(--ease-out);
+}
+@keyframes disc-in {
+  from { opacity: 0; transform: scale(0.5); }
+}
+/* The mascot, when an empty state opens. */
+.tilt {
+  animation: tilt 0.3s var(--ease-out);
+}
+@keyframes tilt {
+  50% { transform: rotate(-8deg); }
+}
+/* The line under the active tab. */
+.slide {
+  transition: transform 0.22s var(--ease-out);
+}
+
+/* Drawn below the letters, clear of the dots under Vietnamese vowels. The padding of an inline link moves nothing. */
+.story-link {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.22s var(--ease-out);
+}
+.story-link:focus-visible {
+  background-size: 100% 1px;
+}
+[data-photo] > img {
+  transition: transform 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .story-link:hover {
+    background-size: 100% 1px;
+  }
+  article:has(.story-link:hover) > [data-photo] > img {
+    transform: scale(1.03);
+  }
+}
+
+/* View transitions, started by lib/view_transition.ts. By default the whole page fades (theme switch). */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+/* List to article and back: the old page leaves first, while the headline and photo move to their new place. */
+[data-story-transition]::view-transition-old(root) {
+  animation-duration: 0.08s;
+}
+[data-story-transition]::view-transition-new(root) {
+  animation-duration: 0.18s;
+  animation-delay: 0.08s;
+}
+::view-transition-group(story-title),
+::view-transition-group(story-photo),
+::view-transition-old(story-photo),
+::view-transition-new(story-photo) {
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ease-out);
+}
+/* The headline has another size and line breaks on the other page; two of them at once would be unreadable. */
+::view-transition-old(story-title) {
+  display: none;
+}
+::view-transition-new(story-title) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

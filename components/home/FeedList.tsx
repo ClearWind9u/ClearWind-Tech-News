@@ -53,7 +53,7 @@ export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, sh
   if (stories.length === 0) {
     return (
       <div className="flex flex-col items-center py-12 text-center">
-        <Mascot size={88} />
+        <Mascot size={88} className="tilt" />
         <h2 className="mt-5 text-lg font-extrabold">{empty.title}</h2>
         <p className="mb-5 mt-1 max-w-sm text-sm text-muted">{empty.hint}</p>
         <button type="button" onClick={empty.onAction} className={primaryButton}>{empty.action}</button>

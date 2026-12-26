@@ -107,9 +107,12 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
     if (isComplete && page > totalPages) setFeed({ filters, page: totalPages });
   }, [isComplete, page, totalPages, filters, setFeed]);
 
+  /** Changes of filter, order or page made here; loading the page and coming Back are not among them. */
+  const [feedChanges, setFeedChanges] = useState(0);
   /** `moveFocus`: the control that was pressed disappears, so keyboard focus goes to the list. */
   const showFeed = (next: { filters: FeedFilters; page: number }, moveFocus = false) => {
     setFeed(next);
+    setFeedChanges((count) => count + 1);
     window.scrollTo(0, 0);
     if (moveFocus) feedRef.current?.focus({ preventScroll: true });
   };
@@ -148,6 +151,9 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
     : { title: t.noResults, hint: t.noResultsHint, action: t.resetFilters, onAction: resetFilters };
 
   useFeedShortcuts({ articles, isPanelOpen: openPanel !== null, onClosePanel: closePanel, onSave: toggleBookmark });
+
+  // With muted sources the first stories are only part of the page, but already worth showing.
+  const listStatus = isFrontPage && (feed.length > 0 || !isEverythingNeeded) ? 'ready' : status;
 
   const sortLabels = useSortLabels();
   const activeFilterCount = countActiveFilters(filters);
@@ -212,19 +218,21 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
               )}
             </div>
           )}
-          <FeedList
-            stories={feed.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
-            // With muted sources the first stories are only part of the page, but already worth showing.
-            status={isFrontPage && (feed.length > 0 || !isEverythingNeeded) ? 'ready' : status}
-            isByDay={filters.sort === 'latest'}
-            showCategory={!isOneCategory}
-            convergence={convergence}
-            clock={clock}
-            empty={empty}
-            onRetry={retry}
-            newCount={page === 1 ? newCount : 0}
-            lastNewId={lastNewId}
-          />
+          {/* The key replays the entrance; stories that had to load get it when they arrive. */}
+          <div key={`${feedChanges} ${listStatus}`} className={feedChanges > 0 && listStatus === 'ready' ? 'list-in' : ''}>
+            <FeedList
+              stories={feed.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
+              status={listStatus}
+              isByDay={filters.sort === 'latest'}
+              showCategory={!isOneCategory}
+              convergence={convergence}
+              clock={clock}
+              empty={empty}
+              onRetry={retry}
+              newCount={page === 1 ? newCount : 0}
+              lastNewId={lastNewId}
+            />
+          </div>
           <Pagination page={page} totalPages={totalPages} onChange={(next) => showFeed({ filters, page: next }, true)} />
         </div>
       </main>

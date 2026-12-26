@@ -8,7 +8,7 @@ interface MascotProps {
 
 const INK = '#0B2A24';
 
-/** Sáo, the rounded kite of the logo (public/icon.svg). One still drawing, for empty and error screens only. */
+/** Sáo, the rounded kite of the logo (public/icon.svg). For empty and error screens only; the drawing itself does not move. */
 export const Mascot: React.FC<MascotProps> = ({ size = 96, className = '' }) => {
   const clipId = useId();
   return (
