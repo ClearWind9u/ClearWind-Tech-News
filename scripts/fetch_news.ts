@@ -838,7 +838,7 @@ export async function runCrawlerPipeline(options: RunOptions): Promise<void> {
     return;
   }
 
-  // Merge new articles into the existing set, newest first (lib/db.ts keeps the newest 250)
+  // Merge new articles into the existing set, newest first (lib/db.ts keeps MAX_STORED_ARTICLES)
   const merged = new Map<string, NewsItem>();
   for (const a of db.articles) merged.set(a.id, a);
   for (const { article } of ctx.accepted) merged.set(article.id, article);

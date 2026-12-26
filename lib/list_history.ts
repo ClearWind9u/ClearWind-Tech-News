@@ -13,11 +13,8 @@ interface NavigationHistory {
   currentEntry: { index: number } | null;
 }
 
-/** Steps back to the list this reader came from; null when they did not come from it. */
+/** Steps back to the list this reader came from; null when they did not, or when an older browser cannot tell. */
 export function stepsBackToList(): number | null {
   const { navigation } = window as Window & { navigation?: NavigationHistory };
-  if (navigation) return stepsToList(navigation.entries().map((entry) => entry.url), navigation.currentEntry?.index ?? 0);
-  // Older browsers: a document first loaded at another address means the reader moved here inside the site.
-  const [load] = performance.getEntriesByType('navigation');
-  return load && new URL(load.name).pathname !== window.location.pathname ? -1 : null;
+  return navigation ? stepsToList(navigation.entries().map((entry) => entry.url), navigation.currentEntry?.index ?? 0) : null;
 }

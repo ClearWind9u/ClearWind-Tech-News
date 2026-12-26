@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, Moon, Search, Sun } from 'lucide-react';
+import { Bookmark, Search } from 'lucide-react';
 import { useBilingual } from './BilingualContext';
 import { container, focusRing, iconButton } from './home/styles';
+import { LanguageButton, ThemeButton } from './PreferenceButtons';
 
 interface NavbarProps {
   /** Logo click: back to the plain front page without a reload. */
@@ -14,7 +15,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBookmarks }) => {
-  const { lang, setLang, t, bookmarks, isDark, toggleTheme } = useBilingual();
+  const { t, bookmarks } = useBilingual();
   const [shortcutHint, setShortcutHint] = useState('Ctrl K');
 
   useEffect(() => {
@@ -31,9 +32,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBo
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onOpenSearch]);
-
-  const ThemeIcon = isDark ? Sun : Moon;
-  const otherLang = lang === 'vi' ? 'en' : 'vi';
 
   return (
     <header className="sticky top-0 z-40 bg-canvas">
@@ -62,15 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBo
           <kbd className="hidden font-sans text-xs md:block">{shortcutHint}</kbd>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setLang(otherLang)}
-          className={`${iconButton} text-sm font-semibold`}
-          aria-label={`${otherLang.toUpperCase()}, ${t.homeSwitchLang}`}
-          title={t.homeSwitchLang}
-        >
-          {otherLang.toUpperCase()}
-        </button>
+        <LanguageButton />
         <button
           type="button"
           onClick={onOpenBookmarks}
@@ -85,9 +75,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onGoHome, onOpenSearch, onOpenBo
             </span>
           )}
         </button>
-        <button type="button" onClick={toggleTheme} className={`${iconButton} -mr-3`} aria-label={t.themeToggle} title={t.themeToggle}>
-          <ThemeIcon className="h-5 w-5" aria-hidden="true" />
-        </button>
+        <div className="-mr-3">
+          <ThemeButton />
+        </div>
       </div>
     </header>
   );

@@ -1,7 +1,7 @@
 import type { NewsItem } from '../types/news';
 import { getEffectiveHotScore, type MultiSourceInfo } from './trend_clustering';
 
-const TOP_STORIES_COUNT = 5;
+const TOP_STORIES_COUNT = 6;
 const HOUR_MS = 3_600_000;
 /** Widen the window until there are enough candidates: 1 day, 2 days, 7 days, then everything. */
 const WINDOWS_HOURS = [24, 48, 24 * 7] as const;

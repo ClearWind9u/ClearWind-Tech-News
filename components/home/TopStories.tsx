@@ -36,7 +36,7 @@ const LeadStory: React.FC<StoryProps & { otherReports: NewsItem[] }> = ({ articl
   const { title, lead, read, linkProps } = useStory(article);
   return (
     <article className="relative scroll-mt-28">
-      <ArticleMedia src={article.thumbnailUrl} width={1280} priority className="mb-3 aspect-video w-full lg:aspect-[2/1]" />
+      <ArticleMedia src={article.thumbnailUrl} width={1280} priority className="mb-3 aspect-video w-full" />
       <h3 className="text-pretty text-2xl font-extrabold text-body lg:text-3xl">
         <Link {...linkProps} className={storyLink}>
           {title}
@@ -65,7 +65,7 @@ const SecondStory: React.FC<StoryProps> = ({ article, clock, coverage }) => {
   return (
     <article className="relative flex scroll-mt-28 gap-4">
       <div className="min-w-0 flex-1">
-        <h3 className={`line-clamp-3 text-pretty text-base font-semibold lg:line-clamp-4 lg:text-lg ${read ? 'text-muted' : 'text-body'}`}>
+        <h3 className={`line-clamp-3 text-pretty text-base font-semibold ${read ? 'text-muted' : 'text-body'}`}>
           <Link {...linkProps} className={storyLink}>
             {title}
           </Link>
@@ -74,7 +74,7 @@ const SecondStory: React.FC<StoryProps> = ({ article, clock, coverage }) => {
           <StoryMeta article={article} read={read} time={storyTime(article.publishedAt, clock)} coverage={coverage} />
         </div>
       </div>
-      <ArticleMedia src={article.thumbnailUrl} width={320} priority className="aspect-video w-24 self-start sm:w-40" />
+      <ArticleMedia src={article.thumbnailUrl} width={320} priority className="aspect-video w-24 self-start sm:w-40 lg:w-28" />
     </article>
   );
 };
@@ -88,7 +88,7 @@ interface TopStoriesProps {
   clock: Clock;
 }
 
-/** Front page opener: the lead on the left, the next four on the right; one column on small screens. */
+/** Front page opener: the lead on the left, the others on the right; one column on small screens. */
 export const TopStories: React.FC<TopStoriesProps> = ({ stories, articles, convergence, clock }) => {
   const { t } = useBilingual();
   const [lead, ...others] = stories;
@@ -103,9 +103,9 @@ export const TopStories: React.FC<TopStoriesProps> = ({ stories, articles, conve
     <section aria-labelledby="top-title" className="grid grid-cols-[minmax(0,1fr)] gap-x-10 pt-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <h2 id="top-title" className="sr-only">{t.homeTopStories}</h2>
       <LeadStory article={lead} clock={clock} coverage={leadCoverage} otherReports={otherReports} />
-      <ul className="divide-y divide-line lg:flex lg:flex-col max-lg:mt-4 max-lg:border-t max-lg:border-line">
+      <ul className="divide-y divide-line max-lg:mt-4 max-lg:border-t max-lg:border-line">
         {others.map((article) => (
-          <li key={article.id} className="py-3 lg:grow lg:first:pt-0 lg:last:pb-0">
+          <li key={article.id} className="py-3 lg:first:pt-0 lg:last:pb-0">
             <SecondStory article={article} clock={clock} coverage={convergence.get(article.id)} />
           </li>
         ))}

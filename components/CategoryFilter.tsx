@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { useBilingual } from './BilingualContext';
-import { useCategoryName } from './home/StoryMeta';
+import { getCategoryLabel } from '../types/news';
 
 interface CategoryFilterProps {
   categories: readonly string[];
@@ -13,8 +13,7 @@ interface CategoryFilterProps {
 
 /** Category tabs; scrolls sideways on small screens and keeps the active tab in view. */
 export const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, selected, onSelect }) => {
-  const { t } = useBilingual();
-  const nameOf = useCategoryName();
+  const { lang, t } = useBilingual();
   const rowRef = useRef<HTMLDivElement>(null);
   const firstSelected = selected[0];
 
@@ -30,7 +29,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, sele
       type="button"
       aria-pressed={isActive}
       onClick={() => onSelect(next)}
-      className={`-mb-px h-11 shrink-0 border-b-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent ${
+      className={`h-11 shrink-0 border-b-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent ${
         isActive ? 'border-accent font-semibold text-accent' : 'border-transparent text-muted hover:text-body'
       }`}
     >
@@ -43,10 +42,10 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({ categories, sele
       ref={rowRef}
       role="group"
       aria-label={t.categoryLabel}
-      className="scrollbar-none relative flex min-w-0 flex-1 gap-6 overflow-x-auto pr-6 max-lg:[mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
+      className="scrollbar-none relative -mb-px flex min-w-0 flex-1 gap-6 overflow-x-auto pr-6 max-lg:[mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)]"
     >
       {tab(t.allCategories, selected.length === 0, [])}
-      {categories.map((category) => tab(nameOf(category), selected.includes(category), [category]))}
+      {categories.map((category) => tab(getCategoryLabel(category, lang), selected.includes(category), [category]))}
     </div>
   );
 };

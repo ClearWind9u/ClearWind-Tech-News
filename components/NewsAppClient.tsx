@@ -48,7 +48,13 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
   const feedRef = useRef<HTMLDivElement>(null);
 
   const [clock, setClock] = useState(() => vietnamClock(renderedAt));
-  useEffect(() => setClock(readerClock()), [renderedAt]);
+  useEffect(() => {
+    const update = () => setClock(readerClock());
+    update();
+    // A tab left open overnight must not keep calling yesterday "today".
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  }, [renderedAt]);
 
   const { articles, groups, status, retry } = useFullFeed(initialArticles, storyGroups, needsFullFeed(filters, page, openPanel !== null));
   const convergence = useMemo(() => convergenceFromGroups(articles, groups), [articles, groups]);
@@ -109,7 +115,7 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
             sort={filters.sort}
             hasQuery={filters.query.trim() !== ''}
             onSortChange={(sort) => changeFilters({ ...filters, sort })}
-            activeFilterCount={activeFilterCount}
+            activeFilterCount={isOneCategory ? 0 : activeFilterCount}
             onOpenFilters={() => setOpenPanel('filters')}
           />
         </div>
@@ -141,6 +147,7 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
             stories={feed.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
             status={isFrontPage ? 'ready' : status}
             isByDay={filters.sort === 'latest'}
+            showCategory={!isOneCategory}
             convergence={convergence}
             clock={clock}
             onReset={resetFilters}
@@ -152,13 +159,15 @@ export const NewsAppClient: React.FC<NewsAppClientProps> = ({ initialArticles, t
 
       <Footer />
 
-      <BookmarkDrawer isOpen={openPanel === 'saved'} onClose={closePanel} allArticles={articles} />
+      <BookmarkDrawer isOpen={openPanel === 'saved'} onClose={closePanel} allArticles={articles} status={status} onRetry={retry} />
       <SpotlightSearchModal
         isOpen={openPanel === 'search' || openPanel === 'filters'}
         startWithFilters={openPanel === 'filters'}
         onClose={closePanel}
         articles={articles}
         convergence={convergence}
+        status={status}
+        onRetry={retry}
         filters={filters}
         onApply={(next) => showFeed({ filters: next, page: 1 }, true)}
       />

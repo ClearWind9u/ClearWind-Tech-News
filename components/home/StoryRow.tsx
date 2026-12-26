@@ -16,10 +16,11 @@ interface StoryRowProps {
   coverage?: MultiSourceInfo;
   /** The day heading above already says the date. */
   isUnderDay?: boolean;
+  showCategory?: boolean;
 }
 
 /** One line of the feed: time | headline, summary, source | photo. On phones the time moves into the last line. */
-export const StoryRow: React.FC<StoryRowProps> = ({ article, clock, coverage, isUnderDay = false }) => {
+export const StoryRow: React.FC<StoryRowProps> = ({ article, clock, coverage, isUnderDay = false, showCategory }) => {
   const { title, lead, read, linkProps } = useStory(article);
   const time = localTime(article.publishedAt, clock);
 
@@ -29,13 +30,13 @@ export const StoryRow: React.FC<StoryRowProps> = ({ article, clock, coverage, is
         {time}
         {!isUnderDay && <span className="block text-xs">{shortDate(article.publishedAt, clock)}</span>}
       </time>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 max-w-[720px] flex-1">
         <h3 className={`line-clamp-3 text-pretty text-base font-semibold sm:text-lg ${read ? 'text-muted' : 'text-body'}`}>
           <Link {...linkProps} className={storyLink}>
             {title}
           </Link>
         </h3>
-        <p className="mt-0.5 hidden truncate text-sm text-muted sm:block">{lead}</p>
+        <p className="mt-0.5 line-clamp-2 text-pretty text-sm text-muted max-sm:hidden">{lead}</p>
         <div className="mt-1.5">
           <StoryMeta
             article={article}
@@ -43,10 +44,11 @@ export const StoryRow: React.FC<StoryRowProps> = ({ article, clock, coverage, is
             time={isUnderDay ? time : storyTime(article.publishedAt, clock)}
             timeClassName="sm:hidden"
             coverage={coverage}
+            showCategory={showCategory}
           />
         </div>
       </div>
-      <ArticleMedia src={article.thumbnailUrl} width={320} className="aspect-video w-24 self-start sm:w-40" />
+      <ArticleMedia src={article.thumbnailUrl} width={320} className="ml-auto aspect-video w-24 self-start sm:w-40" />
     </article>
   );
 };

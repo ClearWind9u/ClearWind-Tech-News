@@ -7,20 +7,6 @@ import type { MultiSourceInfo } from '@/lib/trend_clustering';
 import { useBilingual } from '../BilingualContext';
 import { iconButton } from './styles';
 
-/** Short category names keep the tab bar and the meta line on one line; unknown categories use their full name. */
-export function useCategoryName(): (category: string) => string {
-  const { lang, t } = useBilingual();
-  const names: Record<string, string> = {
-    'AI & Machine Learning': t.homeCatAi,
-    'Software Engineering': t.homeCatCode,
-    Cybersecurity: t.homeCatSecurity,
-    'DevOps & Cloud': t.homeCatCloud,
-    'Mobile & Web': t.homeCatMobile,
-    'Tech Trends & Startups': t.homeCatTrends,
-  };
-  return (category) => names[category] ?? getCategoryLabel(category, lang);
-}
-
 const SaveButton: React.FC<{ article: NewsItem }> = ({ article }) => {
   const { t, toggleBookmark, isBookmarked } = useBilingual();
   const saved = isBookmarked(article.id);
@@ -45,12 +31,12 @@ interface StoryMetaProps {
   time: string;
   timeClassName?: string;
   coverage?: MultiSourceInfo;
+  showCategory?: boolean;
 }
 
-/** Last line of every teaser: time, source, number of outlets, category, and the save button. */
-export const StoryMeta: React.FC<StoryMetaProps> = ({ article, read, time, timeClassName = '', coverage }) => {
-  const { t } = useBilingual();
-  const nameOf = useCategoryName();
+/** Last line of every teaser: time, source, number of outlets, comments, category, and the save button. */
+export const StoryMeta: React.FC<StoryMetaProps> = ({ article, read, time, timeClassName = '', coverage, showCategory = true }) => {
+  const { lang, t } = useBilingual();
   return (
     <div className="flex items-center justify-between gap-2 text-xs text-muted">
       <p className="min-w-0 truncate">
@@ -59,14 +45,12 @@ export const StoryMeta: React.FC<StoryMetaProps> = ({ article, read, time, timeC
           {' · '}
         </span>
         <span className="font-semibold">{article.sourceName}</span>
-        {' · '}
         {coverage && coverage.sourcesCount >= 2 && (
-          <span title={coverage.sourceNames.join(', ')}>
-            {t.homeSources.replace('{n}', String(coverage.sourcesCount))}
-            {' · '}
-          </span>
+          <span title={coverage.sourceNames.join(', ')}> · {t.homeSources.replace('{n}', String(coverage.sourcesCount))}</span>
         )}
-        {nameOf(article.category)}
+        {article.commentsCount > 0 && ` · ${t.homeComments.replace('{n}', String(article.commentsCount))}`}
+        {/* Next to a photo a phone has no room for it. */}
+        {showCategory && <span className={article.thumbnailUrl ? 'max-sm:hidden' : ''}> · {getCategoryLabel(article.category, lang)}</span>}
         {read && <span className="sr-only"> · {t.homeRead}</span>}
       </p>
       <SaveButton article={article} />

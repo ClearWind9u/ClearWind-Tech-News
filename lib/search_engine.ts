@@ -55,10 +55,20 @@ const vocabularyCache = new WeakMap<readonly NewsItem[], Map<string, number>>();
 const normalizeAll = (values: ReadonlyArray<string | undefined>) =>
   values.filter(Boolean).map((v) => normalizeVietnamese(v!).replace(/\s+/g, ' ')).join('\n');
 
+/** Longer Vietnamese names that readers type; the labels on screen are shorter. */
+const CATEGORY_KEYWORDS: Record<string, string> = {
+  'AI & Machine Learning': 'Trí tuệ nhân tạo',
+  'Software Engineering': 'Kỹ thuật phần mềm',
+  Cybersecurity: 'An ninh mạng',
+  'DevOps & Cloud': 'Điện toán đám mây',
+  'Mobile & Web': 'Lập trình Web & Mobile',
+  'Tech Trends & Startups': 'Xu hướng công nghệ',
+};
+
 function indexArticle(article: NewsItem): IndexedArticle {
   const cached = indexCache.get(article);
   if (cached) return cached;
-  const category = normalizeAll([article.category, getCategoryLabel(article.category, 'vi'), getCategoryLabel(article.category, 'en')]);
+  const category = normalizeAll([article.category, getCategoryLabel(article.category, 'vi'), getCategoryLabel(article.category, 'en'), CATEGORY_KEYWORDS[article.category]]);
   const tags = article.tags.map((tag) => normalizeAll([tag]));
   const indexed: IndexedArticle = {
     article,

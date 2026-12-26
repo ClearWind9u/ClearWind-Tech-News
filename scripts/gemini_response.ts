@@ -52,11 +52,11 @@ export const GEMINI_RESPONSE_SCHEMA = {
 /** "Freenet 1.0", "Lantern v2": a capitalised word before a version. "1.1 million" and "4.8 GB" are amounts. */
 const NAME_BEFORE_VERSION = /(?<![\w-])([A-Z][\w-]*) (?:v\d+(?:\.\d+)*|\d+(?:\.\d+)+)\b(?! ?(?:%|(?:[Tt]housand|[MmBb]illion|[Tt]rillion|[Pp]ercent|[Tt]imes|[KMGTP]i?B|[MG]Hz|nm|x)\b))/g;
 /** Ordinary words that headlines capitalise in front of a version or a number. */
-const NOT_A_NAME = /^(?:version|release|update|over|under|top|hits|nearly|about|around|than|in|to|by|at|of|for|and|with|from|is|the)$/i;
+const NOT_A_NAME = /^(?:version|release|update|over|under|top|hits|nearly|about|around|than|in|to|by|at|of|for|and|with|from|is|the|rated|scores?|magnitude|cvss|january|february|march|april|may|june|july|august|september|october|november|december)$/i;
 /** GitHub, iPhone, hashCode; not three-letter acronyms such as DoD or PhD, which have Vietnamese names. */
-const MIXED_CASE = /^(?![A-Z][a-z][A-Z]$)[A-Za-z][\w-]*$/;
+const MIXED_CASE = /^(?![A-Z][a-z][A-Z]s?$)(?!e(?:Books?|Commerce|Sports?|Readers?)$)[A-Za-z][\w-]*$/;
 /** GPT-6.1, W3C, RDNA3; not quarters, fiscal years or "Under-16". */
-const NAME_WITH_DIGIT = /^(?!(?:Q[1-4]|H[12]|FY\d+)$)(?!(?:under|over|top|mid|pre|post|sub|late|early)-)[A-Z][\w.-]*\d/i;
+const NAME_WITH_DIGIT = /^(?!(?:Q[1-4]|H[12]|FY\d+)$)(?!(?:under|over|top|mid|pre|post|sub|late|early|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)-)[A-Z][\w.-]*\d/i;
 
 /** Names in an English title that title_vi lost, e.g. "Freenet 1.0" published as "Mạng miễn phí 1.0". */
 export function findMissingNames(originalTitle: string, titleVi: string): string[] {

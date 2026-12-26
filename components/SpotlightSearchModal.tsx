@@ -16,6 +16,7 @@ import { useDialogFocus } from '@/lib/use_dialog_focus';
 import { ActiveFilters } from './ActiveFilters';
 import { useBilingual } from './BilingualContext';
 import { Highlight } from './Highlight';
+import { FeedNotice, type FeedStatus } from './home/FeedNotice';
 import { focusRing, iconButton, primaryButton } from './home/styles';
 import { backdrop } from './reader/styles';
 import { FilterPanel } from './search/FilterPanel';
@@ -31,6 +32,8 @@ interface SearchDialogProps {
   onApply: (filters: FeedFilters) => void;
   /** Stories covered by several outlets; needed to order by "trending". */
   convergence: Map<string, MultiSourceInfo>;
+  status: FeedStatus;
+  onRetry: () => void;
   /** Opened from the "Filters" button: phones show the filter sheet first instead of the keyboard. */
   startWithFilters?: boolean;
 }
@@ -55,7 +58,7 @@ function loadRecent(): string[] {
 
 const optionId = (index: number) => `spotlight-option-${index}`;
 
-function SearchDialog({ onClose, articles, filters, onApply, convergence, startWithFilters = false }: SearchDialogProps) {
+function SearchDialog({ onClose, articles, filters, onApply, convergence, status, onRetry, startWithFilters = false }: SearchDialogProps) {
   const { lang, t, readArticles, bookmarks } = useBilingual();
   const [draft, setDraft] = useState(filters);
   /** What everything below the input shows: a keystroke is painted first, the search follows. */
@@ -294,6 +297,7 @@ function SearchDialog({ onClose, articles, filters, onApply, convergence, startW
 
           <div className={`min-w-0 flex-1 flex-col md:flex ${isFilterSheetOpen ? 'hidden' : 'flex'}`}>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <FeedNotice status={status} onRetry={onRetry} />
               {isStart ? (
                 <SearchStart
                   recent={recent}
@@ -359,13 +363,13 @@ function SearchDialog({ onClose, articles, filters, onApply, convergence, startW
               <div id="spotlight-results" role="listbox" aria-label={t.searchResults} hidden={shown.length === 0}>
                 {shown.map(renderStory)}
               </div>
-              {!isStart && results.length === 0 && <NoResults waysOut={waysOut()} />}
+              {!isStart && results.length === 0 && status === 'ready' && <NoResults waysOut={waysOut()} />}
             </div>
           </div>
         </div>
 
         <p className="sr-only" role="status">
-          {isStart ? '' : resultLabel}
+          {isStart || status !== 'ready' ? '' : resultLabel}
         </p>
 
         <div className={`flex shrink-0 items-center gap-2 border-t border-line px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-6 ${canApply ? '' : 'md:hidden'}`}>
@@ -390,7 +394,7 @@ function SearchDialog({ onClose, articles, filters, onApply, convergence, startW
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-          {canApply && (
+          {canApply && (results.length > 0 || status === 'ready') && (
             <button type="button" onClick={apply} disabled={results.length === 0} title="Ctrl Enter" className={`${primaryButton} ml-auto tabular-nums disabled:pointer-events-none disabled:opacity-50`}>
               {applyLabel}
             </button>

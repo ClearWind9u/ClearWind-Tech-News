@@ -7,14 +7,16 @@ import type { MultiSourceInfo } from '@/lib/trend_clustering';
 import { useBilingual } from '../BilingualContext';
 import { Mascot } from '../brand/Mascot';
 import { FeedSkeleton } from '../NewsSkeleton';
+import type { FeedStatus } from './FeedNotice';
 import { StoryRow } from './StoryRow';
 import { primaryButton } from './styles';
 
 interface FeedListProps {
   stories: NewsItem[];
-  status: 'loading' | 'failed' | 'ready';
+  status: FeedStatus;
   /** Day headings only make sense while the list is in time order. */
   isByDay: boolean;
+  showCategory: boolean;
   convergence: Map<string, MultiSourceInfo>;
   clock: Clock;
   onReset: () => void;
@@ -22,7 +24,7 @@ interface FeedListProps {
 }
 
 /** One page of stories, or an explanation when there are none. */
-export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, convergence, clock, onReset, onRetry }) => {
+export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, showCategory, convergence, clock, onReset, onRetry }) => {
   const { lang, t } = useBilingual();
 
   if (status === 'loading') {
@@ -56,7 +58,7 @@ export const FeedList: React.FC<FeedListProps> = ({ stories, status, isByDay, co
     <ul className="divide-y divide-line">
       {items.map((article) => (
         <li key={article.id}>
-          <StoryRow article={article} clock={clock} coverage={convergence.get(article.id)} isUnderDay={isByDay} />
+          <StoryRow article={article} clock={clock} coverage={convergence.get(article.id)} isUnderDay={isByDay} showCategory={showCategory} />
         </li>
       ))}
     </ul>

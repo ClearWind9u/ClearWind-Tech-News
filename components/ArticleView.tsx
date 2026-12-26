@@ -10,6 +10,7 @@ import { ArticleMedia } from './ArticleMedia';
 import { useBilingual } from './BilingualContext';
 import { Footer } from './Footer';
 import { container, focusRing, primaryButton } from './home/styles';
+import { LanguageButton, ThemeButton } from './PreferenceButtons';
 import { Listen } from './reader/Listen';
 import { ReaderActions } from './reader/ReaderActions';
 import { StoryLinks } from './reader/StoryLinks';
@@ -61,17 +62,19 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-body">
       <header className="sticky top-0 z-40 border-b border-line bg-canvas">
-        <div className={`${container} flex h-14 items-center sm:h-16`}>
-          <Link href="/" onClick={returnToList} className={`press inline-flex min-h-[44px] items-center gap-2 rounded pr-2 text-sm font-semibold ${focusRing}`}>
+        <div className={`${container} flex h-14 items-center sm:grid sm:h-16 sm:grid-cols-[1fr_auto_1fr]`}>
+          <Link href="/" onClick={returnToList} className={`press inline-flex min-h-[44px] shrink-0 items-center gap-2 justify-self-start rounded pr-2 text-sm font-semibold ${focusRing}`}>
             <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
             {t.readerBack}
           </Link>
-          <Link href="/" aria-label={t.backHome} className={`press mx-auto inline-flex min-h-[44px] items-center gap-2 rounded px-2 ${focusRing}`}>
+          <Link href="/" aria-label={t.backHome} className={`press inline-flex min-h-[44px] items-center gap-2 rounded px-2 ${focusRing}`}>
             <img src="/icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
             <span className="hidden text-lg font-extrabold sm:inline">ClearWind</span>
           </Link>
-          <div className="-mr-3 flex items-center gap-1">
+          <div className="-mr-3 ml-auto flex items-center justify-self-end lg:gap-1">
             <ReaderActions reader={reader} />
+            <LanguageButton />
+            <ThemeButton />
           </div>
         </div>
       </header>
@@ -90,14 +93,13 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
               {meta.map((part) => ` · ${part}`)}
             </p>
 
-            {/* Phones show the summary first, so the first point is visible without scrolling. */}
-            <ArticleMedia src={article.thumbnailUrl} width={1200} priority className="order-1 mt-8 aspect-video w-full sm:order-none" />
-
             <section aria-label={t.readerSummary} className="mt-6 sm:mt-8">
               <Takeaways points={summary} activeIndex={speech.currentPointIndex} />
             </section>
 
-            <div className="order-2 mt-8 flex flex-wrap items-center gap-3">
+            <ArticleMedia src={article.thumbnailUrl} width={1200} priority className="mt-8 aspect-video w-full" />
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={article.url} target="_blank" rel="noopener noreferrer" title={`${t.openOriginal} (O)`} className={primaryButton}>
                 {t.readFullAt} {article.sourceName}
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -105,7 +107,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
               <Listen reader={reader} />
             </div>
 
-            <details lang={other} className="group order-3 mt-8 border-y border-line">
+            <details lang={other} className="group mt-8 border-y border-line">
               <summary className={`flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 rounded text-sm font-semibold hover:text-accent [&::-webkit-details-marker]:hidden ${focusRing}`}>
                 <span lang={lang}>{t.otherLanguageSummary}</span>
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -117,7 +119,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ article, related, newe
             </details>
 
             {article.tags.length > 0 && (
-              <ul className="order-4 mt-4 flex flex-wrap gap-x-5" aria-label={t.techTags}>
+              <ul className="mt-4 flex flex-wrap gap-x-5" aria-label={t.techTags}>
                 {article.tags.map((tag) => (
                   <li key={tag}>
                     <Link href={`/?tag=${encodeURIComponent(tag)}`} className={`inline-flex min-h-[44px] items-center text-sm ${textLink}`}>

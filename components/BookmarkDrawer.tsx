@@ -8,6 +8,7 @@ import { useDialogFocus } from '../lib/use_dialog_focus';
 import { formatRelativeTime, type NewsItem } from '../types/news';
 import { useBilingual } from './BilingualContext';
 import { Mascot } from './brand/Mascot';
+import { FeedNotice, type FeedStatus } from './home/FeedNotice';
 import { focusRing, iconButton } from './home/styles';
 import { backdrop, dangerButton, secondaryButton } from './reader/styles';
 
@@ -15,9 +16,11 @@ interface BookmarkDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   allArticles: NewsItem[];
+  status: FeedStatus;
+  onRetry: () => void;
 }
 
-export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({ isOpen, onClose, allArticles }) => {
+export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({ isOpen, onClose, allArticles, status, onRetry }) => {
   const { lang, t, bookmarkEntries, toggleBookmark, clearBookmarks } = useBilingual();
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
 
@@ -62,7 +65,7 @@ export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({ isOpen, onClose,
 
   const renderStory = (entry: BookmarkEntry) => {
     // `||` on purpose: an empty translated title must fall back to the other language.
-    const title = (lang === 'vi' ? entry.title_vi : entry.title_en) || entry.title_vi || entry.title_en || t.bookmarkGone;
+    const title = (lang === 'vi' ? entry.title_vi : entry.title_en) || entry.title_vi || entry.title_en || (status === 'ready' ? t.bookmarkGone : t.bookmarks);
     const linkClass = `block text-sm font-semibold hover:text-accent rounded ${focusRing}`;
     const isLoaded = loadedIds.has(entry.id);
     // Snapshots come from localStorage, so only web addresses may become a link.
@@ -132,6 +135,7 @@ export const BookmarkDrawer: React.FC<BookmarkDrawerProps> = ({ isOpen, onClose,
           </div>
         ) : (
           <>
+            <FeedNotice status={status} onRetry={onRetry} />
             <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-4 sm:px-6">{entries.map(renderStory)}</ul>
 
             <footer className="border-t border-line px-4 py-3 sm:px-6">

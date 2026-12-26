@@ -26,15 +26,15 @@ function group(...members: NewsItem[]): Map<string, MultiSourceInfo> {
 const ids = (stories: NewsItem[]) => stories.map((a) => a.id);
 
 describe('pickTopStories', () => {
-  test('hottest first, newest first when scores are equal, five at most', () => {
-    const stories = [article('a', { ageHours: 3 }), article('b', { ageHours: 2 }), article('hot', { hotScore: 90, ageHours: 9 }), article('c'), article('d', { ageHours: 4 }), article('e', { ageHours: 5 })];
-    expect(ids(pickTopStories(stories, NO_GROUPS, NOW))).toEqual(['hot', 'c', 'b', 'a', 'd']);
+  test('hottest first, newest first when scores are equal, six at most', () => {
+    const stories = [article('a', { ageHours: 3 }), article('b', { ageHours: 2 }), article('hot', { hotScore: 90, ageHours: 9 }), article('c'), article('d', { ageHours: 4 }), article('e', { ageHours: 5 }), article('f', { ageHours: 6 })];
+    expect(ids(pickTopStories(stories, NO_GROUPS, NOW))).toEqual(['hot', 'c', 'b', 'a', 'd', 'e']);
   });
 
   test('a story several outlets cover beats an equal one, and is shown once', () => {
     const [verge, techcrunch] = [article('verge', { ageHours: 8 }), article('techcrunch', { ageHours: 7 })];
-    const picked = pickTopStories([article('solo'), article('solo2'), article('solo3'), article('solo4'), article('solo5'), verge, techcrunch], group(verge, techcrunch), NOW);
-    expect(ids(picked)).toEqual(['techcrunch', 'solo', 'solo2', 'solo3', 'solo4']);
+    const picked = pickTopStories([article('solo'), article('solo2'), article('solo3'), article('solo4'), article('solo5'), article('solo6'), verge, techcrunch], group(verge, techcrunch), NOW);
+    expect(ids(picked)).toEqual(['techcrunch', 'solo', 'solo2', 'solo3', 'solo4', 'solo5']);
   });
 
   test('the lead is the best story with a photo', () => {
@@ -44,13 +44,13 @@ describe('pickTopStories', () => {
 
   test('one outlet does not fill the list while others have news', () => {
     const viblo = ['v1', 'v2', 'v3', 'v4', 'v5'].map((id) => article(id, { sourceName: 'Viblo', hotScore: 80 }));
-    const picked = pickTopStories([...viblo, article('a'), article('b'), article('c'), article('d')], NO_GROUPS, NOW);
-    expect(ids(picked)).toEqual(['v1', 'a', 'b', 'c', 'd']);
+    const picked = pickTopStories([...viblo, article('a'), article('b'), article('c'), article('d'), article('e')], NO_GROUPS, NOW);
+    expect(ids(picked)).toEqual(['v1', 'a', 'b', 'c', 'd', 'e']);
   });
 
   test('widens the time window when the last day is too quiet, and fills up from one outlet if it must', () => {
-    const old = ['o1', 'o2', 'o3', 'o4'].map((id) => article(id, { sourceName: 'Viblo', ageHours: 40 }));
-    expect(pickTopStories([article('new'), ...old, article('ancient', { ageHours: 24 * 20, hotScore: 99 })], NO_GROUPS, NOW)).toHaveLength(5);
+    const old = ['o1', 'o2', 'o3', 'o4', 'o5'].map((id) => article(id, { sourceName: 'Viblo', ageHours: 40 }));
+    expect(pickTopStories([article('new'), ...old, article('ancient', { ageHours: 24 * 20, hotScore: 99 })], NO_GROUPS, NOW)).toHaveLength(6);
   });
 
   test('empty input yields nothing', () => {

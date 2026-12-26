@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Proxies Google Translate's text-to-speech endpoint (no API key, free).
- * Unofficial endpoint: it can change or rate-limit without notice; the client falls back to Web Speech.
+ * Unofficial endpoint: it can change or rate-limit without notice; the client skips a part that fails.
  */
 const MAX_TTS_CHARS = 200; // upstream limit per request
 

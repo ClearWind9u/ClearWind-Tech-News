@@ -85,3 +85,10 @@ describe('findMissingNames', () => {
     expect(findMissingNames(original, titleVi)).toEqual([]);
   });
 });
+
+test('ordinary words that only look like names may be translated', () => {
+  for (const title of ['Rated 4.5 stars by users', 'Magnitude 6.5 quake hits data center', 'Best eBook readers', 'PhDs leave AI labs', 'July-2026 patch notes']) {
+    expect(findMissingNames(title, 'Tiêu đề đã dịch'), title).toEqual([]);
+  }
+  expect(findMissingNames('Decoder-7 ships', 'Bộ giải mã ra mắt')).toEqual(['Decoder-7']);
+});

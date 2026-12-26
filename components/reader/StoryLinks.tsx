@@ -19,7 +19,7 @@ export const StoryLinks: React.FC<{ stories: NewsItem[] }> = ({ stories }) => {
               {(lang === 'vi' ? story.title_vi : story.title_en) || story.title_vi}
             </span>
             <span className="mt-1 block text-xs text-muted">
-              {story.sourceName} · {formatPublishedAt(story.publishedAt, lang)}
+              {story.sourceName} · {formatPublishedAt(story.publishedAt, lang).replace(' GMT+7', '')}
             </span>
           </Link>
         </li>
