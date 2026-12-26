@@ -63,6 +63,8 @@ export function useFeedUrl() {
 
   return {
     ...state,
+    /** The state above comes from the URL, no longer from the server's front page. */
+    isReady,
     setFeed: setState,
     urlListener: (
       <Suspense fallback={null}>

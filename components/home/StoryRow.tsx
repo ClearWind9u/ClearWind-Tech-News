@@ -31,7 +31,8 @@ export const StoryRow: React.FC<StoryRowProps> = ({ article, clock, coverage, is
         {!isUnderDay && <span className="block text-xs">{shortDate(article.publishedAt, clock)}</span>}
       </time>
       <div className="min-w-0 max-w-[720px] flex-1">
-        <h3 className={`line-clamp-3 text-pretty text-base font-semibold sm:text-lg ${read ? 'text-muted' : 'text-body'}`}>
+        {/* line-clamp cuts at the box; the 2px keep the underline of the last line inside it. */}
+        <h3 className={`line-clamp-3 text-pretty text-base font-semibold sm:-mb-0.5 sm:pb-0.5 sm:text-lg ${read ? 'text-muted' : 'text-body'}`}>
           <Link {...linkProps} className={storyLink}>
             {title}
           </Link>

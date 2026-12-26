@@ -5,11 +5,13 @@ import { Bookmark } from 'lucide-react';
 import { getCategoryLabel, type NewsItem } from '@/types/news';
 import type { MultiSourceInfo } from '@/lib/trend_clustering';
 import { useBilingual } from '../BilingualContext';
+import { usePopOnIncrease } from '../usePopOnIncrease';
 import { iconButton } from './styles';
 
 const SaveButton: React.FC<{ article: NewsItem }> = ({ article }) => {
   const { t, toggleBookmark, isBookmarked } = useBilingual();
   const saved = isBookmarked(article.id);
+  const pop = usePopOnIncrease(Number(saved));
   return (
     <button
       type="button"
@@ -19,7 +21,7 @@ const SaveButton: React.FC<{ article: NewsItem }> = ({ article }) => {
       aria-label={t.saveArticle}
       title={saved ? t.removeBookmark : t.saveArticle}
     >
-      <Bookmark key={String(saved)} className={`h-4 w-4 ${saved ? 'pop fill-current' : ''}`} aria-hidden="true" />
+      <Bookmark className={`h-4 w-4 ${pop} ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
     </button>
   );
 };

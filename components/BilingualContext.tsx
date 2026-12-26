@@ -10,6 +10,8 @@ import {
   toggleBookmarkEntry,
 } from '../lib/bookmarks';
 
+import { EMPTY_FOLLOWS, FOLLOWS_STORAGE_KEY, parseFollows, type Follows } from '../lib/follows';
+import { readStored, writeStored } from '../lib/safe_storage';
 import { homeStrings } from '../lib/i18n/home';
 import { searchStrings } from '../lib/i18n/search';
 import { readerStrings } from '../lib/i18n/reader';
@@ -202,6 +204,11 @@ interface BilingualContextType {
   readArticles: string[];
   markAsRead: (id: string) => void;
   isRead: (id: string) => boolean;
+  /** Followed topics and muted sources. */
+  follows: Follows;
+  saveFollows: (follows: Follows) => void;
+  /** False on the server and in the first render: nothing personal is known yet. */
+  isRestored: boolean;
   isDark: boolean;
   toggleTheme: () => void;
 }
@@ -213,21 +220,26 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
   const [bookmarkEntries, setBookmarkEntries] = useState<BookmarkEntry[]>([]);
   const bookmarks = useMemo(() => bookmarkEntries.map((entry) => entry.id), [bookmarkEntries]);
   const [readArticles, setReadArticles] = useState<string[]>([]);
+  const [follows, setFollows] = useState<Follows>(EMPTY_FOLLOWS);
+  const [isRestored, setIsRestored] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(true);
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('tech_news_lang') as Language;
+    const savedLang = readStored('tech_news_lang') as Language;
     if (savedLang === 'vi' || savedLang === 'en') setLangState(savedLang);
 
-    setBookmarkEntries(parseStoredBookmarks(localStorage.getItem(BOOKMARKS_STORAGE_KEY)));
+    setBookmarkEntries(parseStoredBookmarks(readStored(BOOKMARKS_STORAGE_KEY)));
 
-    const savedReads = localStorage.getItem('tech_news_read_articles');
+    const savedReads = readStored('tech_news_read_articles');
     if (savedReads) {
       try {
         const parsed = JSON.parse(savedReads);
         if (Array.isArray(parsed)) setReadArticles(parsed);
       } catch (e) {}
     }
+
+    setFollows(parseFollows(readStored(FOLLOWS_STORAGE_KEY)));
+    setIsRestored(true);
 
     // The class was already applied before first paint by THEME_INIT_SCRIPT in app/layout.tsx.
     setIsDark(document.documentElement.classList.contains('dark'));
@@ -237,15 +249,29 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // Articles are often opened in a new tab: a topic followed there must not be lost when this tab saves next.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === FOLLOWS_STORAGE_KEY) setFollows(parseFollows(e.newValue));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const saveFollows = useCallback((next: Follows) => {
+    setFollows(next);
+    writeStored(FOLLOWS_STORAGE_KEY, JSON.stringify(next));
+  }, []);
+
   const setLang = useCallback((newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem('tech_news_lang', newLang);
+    writeStored('tech_news_lang', newLang);
   }, []);
 
   const toggleBookmark = useCallback((article: BookmarkSource) => {
     setBookmarkEntries((prev) => {
       const next = toggleBookmarkEntry(prev, article);
-      localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
+      writeStored(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
       return next;
     });
   }, []);
@@ -253,14 +279,14 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
   const backfillBookmarks = useCallback((articles: readonly BookmarkSource[]) => {
     setBookmarkEntries((prev) => {
       const next = enrichBookmarkEntries(prev, articles);
-      if (next !== prev) localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
+      if (next !== prev) writeStored(BOOKMARKS_STORAGE_KEY, JSON.stringify(next));
       return next;
     });
   }, []);
 
   const clearBookmarks = useCallback(() => {
     setBookmarkEntries([]);
-    localStorage.removeItem(BOOKMARKS_STORAGE_KEY);
+    writeStored(BOOKMARKS_STORAGE_KEY, '[]');
   }, []);
 
   const isBookmarked = useCallback((id: string) => bookmarks.includes(id), [bookmarks]);
@@ -269,7 +295,7 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
     setReadArticles((prev) => {
       if (prev.includes(id)) return prev;
       const next = [...prev, id];
-      localStorage.setItem('tech_news_read_articles', JSON.stringify(next));
+      writeStored('tech_news_read_articles', JSON.stringify(next));
       return next;
     });
   }, []);
@@ -282,11 +308,11 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
       if (next) {
         document.documentElement.classList.add('dark');
         document.documentElement.classList.remove('light');
-        localStorage.setItem('tech_news_theme', 'dark');
+        writeStored('tech_news_theme', 'dark');
       } else {
         document.documentElement.classList.add('light');
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('tech_news_theme', 'light');
+        writeStored('tech_news_theme', 'light');
       }
       return next;
     });
@@ -307,6 +333,9 @@ export function BilingualProvider({ children }: { children: React.ReactNode }) {
         readArticles,
         markAsRead,
         isRead,
+        follows,
+        saveFollows,
+        isRestored,
         isDark,
         toggleTheme,
       }}

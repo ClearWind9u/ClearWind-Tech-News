@@ -38,7 +38,8 @@ const LeadStory: React.FC<StoryProps & { otherReports: NewsItem[] }> = ({ articl
     <article className="relative scroll-mt-28">
       <ArticleMedia src={article.thumbnailUrl} width={1280} priority className="mb-3 aspect-video w-full" />
       <h3 className="text-pretty text-2xl font-extrabold text-body lg:text-3xl">
-        <Link {...linkProps} className={storyLink}>
+        {/* Larger letters have lower dots: the underline moves down with them. */}
+        <Link {...linkProps} className={`${storyLink} !pb-[3px]`}>
           {title}
         </Link>
       </h3>

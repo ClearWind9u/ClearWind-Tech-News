@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { NewsItem } from '../types/news';
-import { pickTopStories } from './briefing';
+import { pickTopStories, replaceMutedTop } from './briefing';
 import type { MultiSourceInfo } from './trend_clustering';
 
 const NOW = Date.parse('2026-12-26T12:00:00.000Z');
@@ -55,5 +55,20 @@ describe('pickTopStories', () => {
 
   test('empty input yields nothing', () => {
     expect(pickTopStories([], NO_GROUPS, NOW)).toEqual([]);
+  });
+});
+
+describe('replaceMutedTop', () => {
+  const [a, viblo, b, c, d] = [article('a'), article('viblo', { sourceName: 'Viblo' }), article('b'), article('c'), article('d')];
+
+  test('the slot of a muted story goes to the newest visible story not on top yet', () => {
+    expect(ids(replaceMutedTop([viblo, a, b], [a, c, d, b], ['Viblo']))).toEqual(['c', 'a', 'b']);
+  });
+  test('the slot disappears when nothing is left', () => {
+    expect(ids(replaceMutedTop([a, viblo], [a], ['Viblo']))).toEqual(['a']);
+  });
+  test('nothing muted changes nothing', () => {
+    const top = [a, viblo];
+    expect(replaceMutedTop(top, [c], [])).toBe(top);
   });
 });

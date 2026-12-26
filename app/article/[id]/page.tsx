@@ -5,6 +5,7 @@ import { toClientArticle } from '@/lib/feed';
 import { pickRelated } from '@/lib/related_stories';
 import { getCategoryLabel, type NewsItem } from '@/types/news';
 import { Metadata } from 'next';
+import { followableTopics, topicKey } from '@/lib/topics';
 import { SITE_URL, articleUrl } from '@/lib/site';
 import { toJsonLd } from '@/lib/json_ld';
 
@@ -90,6 +91,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
   // Neighbours already have their own links on the page.
   const related = pickRelated(article, byDate.filter((a) => a !== newer && a !== older), RELATED_COUNT);
 
+  const followableKeys = followableTopics(db.articles.map((a) => a.tags)).map(topicKey);
+
   const catVi = getCategoryLabel(article.category, 'vi');
 
   const jsonLd = {
@@ -132,6 +135,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         related={related.map(toClientArticle)}
         newer={newer && toClientArticle(newer)}
         older={older && toClientArticle(older)}
+        followable={article.tags.filter((tag) => followableKeys.includes(topicKey(tag)))}
       />
     </>
   );

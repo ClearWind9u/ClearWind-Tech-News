@@ -12,6 +12,8 @@ const vi = {
   readerClearConfirm: 'Xóa tất cả tin đã lưu? Bạn sẽ không khôi phục lại được.',
   readerClearYes: 'Xóa tất cả',
   readerCancel: 'Giữ lại',
+  readerFollow: 'Theo dõi {topic}',
+  readerUnfollow: 'Bỏ theo dõi {topic}',
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -27,6 +29,8 @@ const en: Record<keyof typeof vi, string> = {
   readerClearConfirm: 'Remove all saved stories? This cannot be undone.',
   readerClearYes: 'Remove all',
   readerCancel: 'Keep them',
+  readerFollow: 'Follow {topic}',
+  readerUnfollow: 'Unfollow {topic}',
 };
 
 export const readerStrings = { vi, en };
