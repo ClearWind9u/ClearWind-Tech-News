@@ -1,7 +1,443 @@
 {
-  "lastUpdated": "2026-12-27T12:26:51.136Z",
-  "totalArticles": 312,
+  "lastUpdated": "2026-12-27T21:47:33.616Z",
+  "totalArticles": 325,
   "articles": [
+    {
+      "id": "7041cdf3c906fe46",
+      "title_vi": "File PSD này có thực sự chia layer? Đọc danh sách layer bằng Python thuần",
+      "title_en": "Is This PSD Really Layered? Reading the Layer List with Plain Python",
+      "summary_vi": [
+        "Trình đọc nhỏ gọn chỉ dùng thư viện chuẩn Python kiểm tra vài kilobyte đầu tiên của file PSD để lấy danh sách layer mà không cần mở Photoshop trên build server hay lô 200 asset.",
+        "Định dạng PSD big-endian sắp xếp năm block theo thứ tự cố định, lưu số lượng layer dạng 16-bit có dấu trong phần Layer and mask info cùng các block như luni cho tên UTF-16 và lsct hoặc lsdk cho nhóm.",
+        "Python thực thi pos += f() bằng cách nạp pos trước khi gọi hàm phụ thay đổi biến qua nonlocal, còn script tiền kỳ cần gắn cờ các file PSD có dưới hai pixel layer hoặc một layer phủ toàn canvas."
+      ],
+      "summary_en": [
+        "A small reader built solely with the Python standard library inspects the first few kilobytes of a PSD file to extract its layer list without opening Photoshop on a build server or a batch of 200 assets.",
+        "The big-endian PSD format arranges five blocks in a fixed order, storing a signed 16-bit layer count inside Layer and mask info alongside tagged blocks like luni for UTF-16 names and lsct or lsdk for groups.",
+        "Python evaluates pos += f() by loading pos before calling any helper that mutates it via nonlocal, while pre-flight scripts should flag any layered PSD containing fewer than two pixel layers or one full-canvas layer."
+      ],
+      "originalTitle": "Is This PSD Really Layered? Reading the Layer List with Plain Python",
+      "url": "https://viblo.asia/p/is-this-psd-really-layered-reading-the-layer-list-with-plain-python-AY4qQXgy4Pw",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Python",
+        "PSD",
+        "psd-tools",
+        "Pillow"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-27T21:00:39.000Z",
+      "contentSnippet": "A PSD lands in a shared folder and the brief says \"layered source file\". Before anyone schedules work on it, it is worth knowing which of three things...",
+      "authorName": "ToLayers",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6750c0710ee52f34",
+      "title_vi": "Cho Claude Code đọc database: 6 cách read-only vẫn mất dữ liệu và cách chặn",
+      "title_en": "Giving Claude Code database access: 6 ways read-only still causes data loss and how to block them",
+      "summary_vi": [
+        "Đạt, nhà phát triển TablePro, thử nghiệm PostgreSQL 17 trong Docker để tìm ra sáu cách khiến các truy vấn đọc dữ liệu vẫn có thể làm mất dữ liệu thật.",
+        "PostgreSQL 17 cho phép các câu lệnh như EXPLAIN ANALYZE hoặc CTE chứa lệnh ghi thực thi ngay cả khi chỉ được gán quyền đọc.",
+        "Lập trình viên cần sử dụng cơ chế phân quyền role ở mức database làm hàng rào chính để ngăn chặn agent sửa đổi dữ liệu."
+      ],
+      "summary_en": [
+        "Dat, developer of TablePro, tested PostgreSQL 17 in Docker to discover six ways that read-only queries can still cause actual data loss.",
+        "PostgreSQL 17 allows statements like EXPLAIN ANALYZE or CTEs containing write commands to execute even when designated as read-only.",
+        "Developers need to use database-level role permissions as the primary barrier to prevent agents from modifying data."
+      ],
+      "originalTitle": "Cho Claude Code đọc database: 6 cách \"read-only\" vẫn mất dữ liệu (và cách chặn)",
+      "url": "https://viblo.asia/p/cho-claude-code-doc-database-6-cach-read-only-van-mat-du-lieu-va-cach-chan-bNVQG7OmJvR",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "PostgreSQL",
+        "Claude Code",
+        "Cursor",
+        "Docker"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-27T19:40:04.000Z",
+      "contentSnippet": "Chào mọi người, mình là Đạt. Mình đang làm TablePro, một database client mã nguồn mở. App có MCP server để Claude Code hay Cursor query được databas...",
+      "authorName": "Ngô Quốc Đạt",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "5677e413727ce4aa",
+      "title_vi": "Google bổ sung cơ chế kiểm soát nhằm ngăn chặn Gemini làm suy yếu mật mã hóa",
+      "title_en": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "summary_vi": [
+        "Google triển khai các biện pháp kiểm soát mới nhằm ngăn chặn các mô hình AI Gemini bị lợi dụng để phá vỡ các hệ thống mật mã hóa phổ biến trên không gian mạng.",
+        "Google tiến hành cập nhật các mô hình Gemini mới nhất, bắt đầu từ Carbon và Neon, để ngăn chặn việc làm suy yếu các giả định độ khó của mật mã học.",
+        "Google khẳng định các giới hạn này chỉ ảnh hưởng đến một số ít yêu cầu cụ thể và lập trình viên vẫn có thể chuyển đổi mã nguồn sang mật mã hậu lượng tử."
+      ],
+      "summary_en": [
+        "Google is implementing new guardrails to prevent Gemini AI models from being exploited to break widely used cryptographic schemes on the internet.",
+        "Google is updating its latest Gemini models, starting with Carbon and Neon, to prevent them from weakening the hardness assumptions underlying cryptography.",
+        "Google states that these restrictions will only affect a limited number of requests and developers can still port their code to post-quantum cryptography."
+      ],
+      "originalTitle": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google",
+        "Gemini",
+        "Anthropic",
+        "OpenAI",
+        "Carbon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T19:32:22.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
+      "contentSnippet": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+      "authorName": "Anthony Ha",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "abb890fc2cdbe09a",
+      "title_vi": "MyXterm 1.0: công cụ SSH, RDP, VNC mã nguồn mở cho macOS, Windows và Linux",
+      "title_en": "MyXterm 1.0: Open-source SSH, RDP, and VNC client for macOS, Windows, and Linux",
+      "summary_vi": [
+        "MyXterm 1.0 là phần mềm quản lý kết nối từ xa SSH, RDP và VNC được tác giả phát hành vào ngày 27/12/2026.",
+        "Ứng dụng này viết bằng ngôn ngữ Rust, sử dụng giấy phép mã nguồn mở Apache-2.0 và hoàn toàn miễn phí cho người dùng cuối.",
+        "Người dùng có thể tránh nhầm lẫn khi làm việc với nhiều tab nhờ tính năng hiển thị dải thông tin người dùng và môi trường trên từng khung cửa sổ."
+      ],
+      "summary_en": [
+        "MyXterm 1.0 is an open-source SSH, RDP, and VNC remote connection manager released by the author on December 27, 2026.",
+        "The application is written in the Rust programming language, distributed under the Apache-2.0 license, and remains completely free to use.",
+        "Users can prevent command errors across multiple tabs by utilizing the built-in labels that clearly display server, user, and environment information in each window."
+      ],
+      "originalTitle": "MyXterm 1.0: phần mềm SSH, RDP, VNC miễn phí, mã nguồn mở cho macOS, Windows và Linux",
+      "url": "https://viblo.asia/p/myxterm-10-phan-mem-ssh-rdp-vnc-mien-phi-ma-nguon-mo-cho-macos-windows-va-linux-3RL1Bq87Vao",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "MyXterm",
+        "Rust",
+        "SSH",
+        "RDP",
+        "VNC"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-27T19:29:24.000Z",
+      "contentSnippet": "Chào mọi người. Mình làm MyXterm vì muốn có một chương trình kiểu MobaXterm, mọi thứ cần để làm việc với máy chủ nằm trong một cửa sổ, nhưng chạy đư...",
+      "authorName": "Pavel Stegnii",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "453f653d636630a7",
+      "title_vi": "Vodafone xác nhận vụ tấn công mạng ảnh hưởng đến dữ liệu của một số khách hàng",
+      "title_en": "Vodafone says cyberattack affected limited information about some customers",
+      "summary_vi": [
+        "Vodafone thông báo một cuộc tấn công mạng đã xâm phạm thông tin giới hạn của một số khách hàng diễn ra vào ngày 22 tháng 12.",
+        "Hơn 25000 khách hàng đã bị ảnh hưởng trong sự cố này theo dữ liệu từ nhà mạng di động lớn nhất tại United Kingdom.",
+        "Nhóm quản trị hệ thống đã thông báo trực tiếp cho các khách hàng bị ảnh hưởng về sự cố và các bước bảo vệ cần thiết."
+      ],
+      "summary_en": [
+        "Vodafone announced that a cyberattack compromised limited information about some customers on December 22.",
+        "Fewer than 25000 customers were affected in this security incident according to the largest mobile network in the United Kingdom.",
+        "System administrators notified affected customers directly about the incident and the necessary steps to protect themselves."
+      ],
+      "originalTitle": "Vodafone says cyberattack affected ‘limited information about some customers’",
+      "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Vodafone",
+        "Cyberattack",
+        "United Kingdom"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 1,
+      "publishedAt": "2026-12-27T17:18:49.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2019/01/GettyImages-960174266.jpg?resize=1200,800",
+      "contentSnippet": "Mobile carrier Vodafone announced that a cyberattack on December 22 compromised “limited information about some customers.\"",
+      "authorName": "Anthony Ha",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6a553bb3b421d888",
+      "title_vi": "Cú bắt kép Starship thúc đẩy tham vọng Mặt Trăng của NASA",
+      "title_en": "Starship Double Catch Boosts NASA's Moon Ambitions",
+      "summary_vi": [
+        "SpaceX thực hiện thành công kỳ tích thu hồi cả hai tầng tên lửa Starship trong chuyến bay 16 cất cánh hôm 21/12 ở nam Texas.",
+        "Phiên bản Starship V3 có tải trọng 100 tấn lên quỹ đạo thấp và cần khoảng 20 lần tiếp nhiên liệu cho nhiệm vụ Mặt Trăng.",
+        "Lập trình viên và kỹ sư vũ trụ cần theo dõi sát sao tiến trình này vì hệ thống phóng tái sử dụng nhanh của SpaceX sẽ thay đổi quy mô và kinh tế ngành hàng không."
+      ],
+      "summary_en": [
+        "SpaceX successfully recovered both stages of the Starship rocket during flight 16 which launched on December 21 in southern Texas.",
+        "The Starship V3 version features a 100-ton payload capacity to low Earth orbit and requires about 20 refueling flights for lunar missions.",
+        "Engineers and developers should closely monitor this progress because SpaceX's rapid reusable launch system will transform the scale and economics of space exploration."
+      ],
+      "originalTitle": "Cú bắt kép Starship thúc đẩy tham vọng Mặt Trăng của NASA",
+      "url": "https://vnexpress.net/cu-bat-kep-starship-thuc-day-tham-vong-mat-trang-cua-nasa-5160262.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "SpaceX",
+        "NASA",
+        "Starship",
+        "Artemis",
+        "Elon Musk"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-27T17:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/VNEStarship-1798190629-9282-1798190696.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=7BDWsCc91xNiu4CbD5qAjg",
+      "contentSnippet": "Kỳ tích thu hồi cả hai tầng tên lửa Starship của SpaceX không chỉ là bước ngoặt về khả năng tái sử dụng mà còn tiếp sức cho NASA trong cuộc đua đưa phi hành gia trở lại Mặt Trăng.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "38569d1f2dc8e07e",
+      "title_vi": "Vodafone lộ dữ liệu ngân hàng của một số khách hàng tại Anh",
+      "title_en": "Vodafone data breach exposes banking details of some UK customers",
+      "summary_vi": [
+        "Vodafone xác nhận một vụ lộ dữ liệu ảnh hưởng đến chưa đầy 25000 khách hàng tại Anh và có thể làm lộ thông tin cá nhân cùng chi tiết tài khoản ngân hàng.",
+        "Vodafone phát hiện sự truy cập trái phép vào các hệ thống của mình vào ngày 22 tháng 12 năm 2026 và ngay lập tức đưa các hệ thống bị ảnh hưởng ngoại tuyến.",
+        "Vodafone khẳng định dữ liệu bị lộ không bao gồm mã PIN, thông tin đăng nhập ngân hàng trực tuyến hoặc mật khẩu và dịch vụ viễn thông không bị ảnh hưởng."
+      ],
+      "summary_en": [
+        "Vodafone confirmed a data breach affecting fewer than 25000 UK customers that potentially exposed personal information and bank account details.",
+        "Vodafone discovered unauthorized access to its systems on December 22 2026 and immediately took the affected systems offline.",
+        "Vodafone stated that the exposed data does not include PINs online banking logins or passwords and communication services remain unaffected."
+      ],
+      "originalTitle": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Vodafone",
+        "BleepingComputer",
+        "ICO"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T16:40:59.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg",
+      "contentSnippet": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "authorName": "Lawrence Abrams",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "4997a9bb9a0bdfec",
+      "title_vi": "Tối ưu hóa chạy HunyuanOCR v1.5 trên CPU với định dạng ONNX",
+      "title_en": "Optimizing HunyuanOCR v1.5 for CPU Inference Using ONNX",
+      "summary_vi": [
+        "HunyuanOCR v1.5 của Tencent được chuyển đổi sang định dạng ONNX để triển khai tác vụ OCR trên CPU thông qua ONNX Runtime.",
+        "Pipeline được chia thành ba đồ thị Vision-Projector, Prefill và Decode với tùy chọn xuất mô hình ở cả định dạng FP32 và INT8.",
+        "Người dùng cần chú ý quản lý bộ nhớ KV cache lớn lên đến 6 GiB cho 32.768 vị trí khi chạy suy luận trên CPU."
+      ],
+      "summary_en": [
+        "Tencent's HunyuanOCR v1.5 is converted to ONNX format to enable OCR tasks running on CPU using ONNX Runtime.",
+        "The inference pipeline is split into three graphs covering Vision-Projector, Prefill, and Decode, with support for both FP32 and INT8 quantization.",
+        "Developers must manage the significant 6 GiB memory footprint of the KV cache when scaling up to the 32,768 token sequence length."
+      ],
+      "originalTitle": "HunyuanOCR v1.5 trên CPU — Từ mô hình gốc đến bản ONNX",
+      "url": "https://viblo.asia/p/hunyuanocr-v15-tren-cpu-tu-mo-hinh-goc-den-ban-onnx-wlVmR9Yr45Z",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "HunyuanOCR",
+        "ONNX",
+        "CPU",
+        "Tencent",
+        "OCR"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 7,
+      "publishedAt": "2026-12-27T16:05:12.000Z",
+      "contentSnippet": "Bài viết này mình sẽ phân tích việc mình convert checkpoint HunyuanOCR v1.5 của Tencent sang ONNX để chạy OCR trên CPU bằng ONNX Runtime. Bản mô hình ...",
+      "authorName": "Trần Xuân Hưng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f3a6a4f5a1c8a7d8",
+      "title_vi": "Rogers Communications cảnh báo lộ dữ liệu khách hàng Internet và truyền hình",
+      "title_en": "Rogers warns of data breach impacting internet and TV customers",
+      "summary_vi": [
+        "Rogers Communications phát hiện một sự cố bảo mật vào ngày 20 tháng 12 sau khi kẻ tấn công truy cập vào hệ thống nội bộ hỗ trợ khách hàng.",
+        "Hệ thống bị xâm phạm làm lộ thông tin gồm tên, địa chỉ, email, số điện thoại và số tài khoản Rogers của khách hàng tại Ontario, New Brunswick và Newfoundland.",
+        "Rogers Communications xác nhận thông tin tài chính, thẻ tín dụng, ngày sinh và mật khẩu không bị lộ trong sự cố bảo mật này."
+      ],
+      "summary_en": [
+        "Rogers Communications discovered a cybersecurity incident on December 20 after attackers gained unauthorized access to an internal customer support system.",
+        "The compromised system exposed customer names, physical addresses, email addresses, phone numbers, and Rogers account numbers in Ontario, New Brunswick, and Newfoundland.",
+        "Rogers Communications confirmed that financial information, credit card numbers, dates of birth, and passwords were not exposed during the security incident."
+      ],
+      "originalTitle": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Rogers Communications",
+        "Data Breach",
+        "Cybersecurity"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T15:37:46.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/27/rogers-header.jpg",
+      "contentSnippet": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "authorName": "Lawrence Abrams",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "94acf28caa29a6e6",
+      "title_vi": "Kinh nghiệm chuẩn hóa văn bản tiếng Việt và đồng bộ phụ đề SRT cho hệ thống TTS văn bản dài",
+      "title_en": "Experience in Vietnamese Text Normalization and SRT Subtitle Synchronization for Long-Form TTS Systems",
+      "summary_vi": [
+        "Hệ thống Text-to-Speech khi xử lý chương truyện dài 30.000 đến 50.000 ký tự thường bộc lộ nhiều lỗi biên khi tạo tệp phụ đề .srt kèm theo.",
+        "Kiến trúc sạch nhất để tách trường spoken_text và display_text giúp hệ thống băm lại chính xác segment bị đổi mà không cần render lại toàn bộ audio.",
+        "Nhóm phát triển cần chuẩn hóa khoảng nghỉ giữa các câu từ 280 đến 350ms cho dấu chấm và 600ms cho xuống dòng chuyển cảnh để giữ nhịp kể chuyện ổn định."
+      ],
+      "summary_en": [
+        "Text-to-Speech systems processing chapter stories of 30,000 to 50,000 characters often reveal edge cases when generating accompanying .srt subtitle files.",
+        "The cleanest architecture separates spoken_text and display_text fields to let the system re-hash specific segments without re-rendering unaffected audio.",
+        "Development teams should normalize sentence pauses between 280 and 350ms for periods and 600ms for scene transitions to maintain stable storytelling rhythm."
+      ],
+      "originalTitle": "Kinh nghiệm chuẩn hóa văn bản tiếng Việt (Text Normalization) và đồng bộ phụ đề SRT cho hệ thống TTS văn bản dài",
+      "url": "https://viblo.asia/p/kinh-nghiem-chuan-hoa-van-ban-tieng-viet-text-normalization-va-dong-bo-phu-de-srt-cho-he-thong-tts-van-ban-dai-XRJ8RqZ9VGq",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Text-to-Speech",
+        "Whisper",
+        "CapCut"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T15:33:44.000Z",
+      "contentSnippet": "Khi xây dựng pipeline chuyển văn bản thành giọng nói (Text-to-Speech - TTS) cho tiếng Việt ở quy mô câu ngắn (1–2 câu thông báo hoặc trợ lý ảo), hầu h...",
+      "authorName": "Giọng Mây",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "eee27f571bfeb08a",
+      "title_vi": "Các ông lớn AI đang chặn đường phát triển của cộng đồng bằng các rào cản 'an toàn'",
+      "title_en": "Major AI Labs Are Pulling Up the Ladder With 'Safety' Safeguards",
+      "summary_vi": [
+        "Các công ty AI hàng đầu như OpenAI và Anthropic đang áp đặt các hạn chế khắt khe lên mô hình của họ dưới chiêu bài đảm bảo an toàn.",
+        "Người dùng hiện bị cấm sử dụng các công cụ AI để đào tạo lại mô hình hoặc thực hiện các tác vụ đại lý có khả năng tạo ra sự cạnh tranh cho các phòng thí nghiệm này.",
+        "Các nhà phát triển đối mặt với nguy cơ bị kiểm soát khả năng học tập và xây dựng phần mềm khi quyền truy cập vào những phiên bản mô hình mạnh mẽ nhất bị giới hạn độc quyền."
+      ],
+      "summary_en": [
+        "Leading AI companies like OpenAI and Anthropic are imposing strict limitations on their models under the guise of safety concerns.",
+        "Users are currently being blocked from using AI tools to fine-tune models or execute agentic tasks that could potentially create competition for these labs.",
+        "Developers face the risk of restricted learning and software development capabilities as access to the most powerful model versions becomes increasingly gated and controlled."
+      ],
+      "originalTitle": "Pulling Up the Ladder, Locking Down the Future",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "LLM",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "hotScore": 86,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-27T15:02:38.000Z",
+      "thumbnailUrl": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/hero_hu_d742049834cbf8a0.jpg",
+      "contentSnippet": "",
+      "authorName": "joshstrange",
+      "upvotes": 537,
+      "commentsCount": 225
+    },
+    {
+      "id": "ea86476a5a75d100",
+      "title_vi": "Cựu kỹ sư Microsoft ôn lại những lỗi in ấn kinh điển trong lịch sử Windows",
+      "title_en": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
+      "summary_vi": [
+        "Alan Morris từng là kỹ sư kiểm thử phần mềm tại Microsoft từ năm 1996 đến năm 2014 chuyên trách về tính năng in ấn trên hệ điều hành Windows. Kỹ sư này chia sẻ nhiều kỷ niệm về các phòng lab máy in chật chội và những đội ngũ kiểm thử đông đảo thời bấy giờ.",
+        "Lỗi tràn bộ đếm 32-bit trong Windows khiến các tác vụ in mắc kẹt lặng lẽ trong hàng đợi sau đúng khoảng 49 ngày và 17 giờ hoạt động liên tục. Microsoft cũng từng phải đối mặt với các vấn đề bảo mật nghiêm trọng do việc tự động tải mã nguồn trình điều khiển của bên thứ ba trong Printer Spooler.",
+        "Lập trình viên và quản trị viên hệ thống cần lưu ý rằng Microsoft hiện đang áp dụng các chế độ in được bảo vệ và Windows Ready Print mới nhằm loại bỏ việc tải trình điều khiển bên thứ ba. Alan Morris hiện làm việc cho PaperCut và tập trung phát triển các giải pháp quản lý in ấn trách nhiệm."
+      ],
+      "summary_en": [
+        "Alan Morris served as a software test engineer at Microsoft from 1996 until 2014 specializing in Windows print functionality and testing teams. The engineer shared memories regarding crowded printer labs and the massive testing workforce deployed during those years.",
+        "A 32-bit tick timer overflow bug in Windows caused print jobs to sit silently stuck in the queue after running for roughly 49 days and 17 hours. Microsoft also struggled with security challenges stemming from the Printer Spooler service automatically trusting and loading third-party vendor code.",
+        "Developers and system administrators should note that Microsoft now utilizes Windows Ready Print and protected print modes to avoid loading third-party drivers. Alan Morris currently works for PaperCut focusing on responsible printing and print management systems."
+      ],
+      "originalTitle": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
+      "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Microsoft",
+        "Windows",
+        "Printer Spooler",
+        "PrintNightmare",
+        "PaperCut"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-27T14:28:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=254867&width=800",
+      "contentSnippet": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
+      "authorName": " Richard Speed ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "460595537776b91b",
+      "title_vi": "Chip AI của Nvidia tiêu thụ 6-9% công suất EUV toàn cầu vào năm 2026",
+      "title_en": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "summary_vi": [
+        "Nvidia sử dụng khoảng 6 đến 9 phần trăm tổng năng lực quang khắc cực tím cực đoan trên toàn cầu để sản xuất chip AI trong năm 2026.",
+        "Tỷ trọng này tăng mạnh từ mức khoảng 1 phần trăm ghi nhận được vào năm 2023 dựa trên dữ liệu doanh số và số lần phơi sáng.",
+        "Khoảng 60 phần trăm mức tăng trưởng xuất phát từ nhu cầu bộ nhớ băng thông cao và số lượng lớp mạch in sử dụng công nghệ EUV."
+      ],
+      "summary_en": [
+        "Nvidia utilizes an estimated 6 to 9 percent of global extreme ultraviolet lithography capacity to produce AI chips in 2026.",
+        "This share increased significantly from about 1 percent recorded in 2023 based on sales data and required chip exposures.",
+        "Approximately 60 percent of this growth stems from high-bandwidth memory demands and the increased use of EUV in memory manufacturing."
+      ],
+      "originalTitle": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Nvidia",
+        "ASML"
+      ],
+      "hotScore": 84,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-27T13:29:24.000Z",
+      "thumbnailUrl": "https://epoch.ai/assets/images/data-insights/nvidia-euv-capacity-share/t-nvidia-euv-capacity-share.png",
+      "contentSnippet": "",
+      "authorName": "acossta",
+      "upvotes": 300,
+      "commentsCount": 213
+    },
     {
       "id": "6ea9bdce0a94f546",
       "title_vi": "iPhone 20 Pro có thể dùng màn hình cong 4 cạnh vào năm 2027",
@@ -137,7 +573,7 @@
       "publishedAt": "2026-12-27T11:41:00.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5313346&width=800",
       "contentSnippet": "Cluster around ceepie-geepie wizards and hear our tales of rack-breaking efforts to make the grid cry",
-      "authorName": " Dan Olds ",
+      "authorName": "Dan Olds",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -305,7 +741,7 @@
       "publishedAt": "2026-12-27T10:27:00.000Z",
       "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/27/starlink4-9mission220303-f-kd758-049-17983538691801956313262-51-0-2317-3625-crop-1798353876650534025715.jpg",
       "contentSnippet": "SpaceX được Mỹ cấp bằng sáng chế dùng tia laser truyền dữ liệu di động giữa các vệ tinh Starlink.",
-      "authorName": "Tuấn Vĩ⭐",
+      "authorName": "Tuấn Vĩ",
       "upvotes": 0,
       "commentsCount": 0
     },
