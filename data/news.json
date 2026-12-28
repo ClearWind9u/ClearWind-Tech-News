@@ -1,7 +1,582 @@
 {
-  "lastUpdated": "2026-12-27T21:47:33.616Z",
-  "totalArticles": 325,
+  "lastUpdated": "2026-12-28T04:06:38.835Z",
+  "totalArticles": 343,
   "articles": [
+    {
+      "id": "f60cd14edf24ad84",
+      "title_vi": "Tích hợp tính năng đọc tiếng Việt offline trên Flutter bằng Piper và sherpa-onnx",
+      "title_en": "Integrating offline Vietnamese text-to-speech in Flutter with Piper and sherpa-onnx",
+      "summary_vi": [
+        "Nhà phát triển ứng dụng Săn Lịch tích hợp thành công tính năng chuyển văn bản thành giọng nói tiếng Việt offline trên Android bằng cách sử dụng bộ khung Piper và sherpa-onnx.",
+        "Gói dữ liệu gồm file model, tokens.txt và bảng tra lexicon.txt nặng 57 MiB được tải về sau khi cài đặt ứng dụng thay vì đóng gói trực tiếp vào file APK.",
+        "Lỗi âm thanh bị méo do ký hiệu ghép ký tự trong tokens.txt được khắc phục bằng cách ánh xạ chúng vào vùng Private Use của Unicode để đảm bảo sự đồng bộ giữa model và bảng tra."
+      ],
+      "summary_en": [
+        "The developers of the Hunt Lich app successfully integrated offline Vietnamese text-to-speech functionality on Android by utilizing the Piper engine and the sherpa-onnx framework.",
+        "The deployment package includes a model file, tokens.txt, and a 57 MiB lexicon.txt file, which are downloaded after the application is installed rather than being bundled in the APK.",
+        "Sound distortion issues caused by multi-character symbols in tokens.txt were resolved by mapping these symbols to Unicode Private Use Area characters to ensure consistent synchronization between the model and lexicon."
+      ],
+      "originalTitle": "Cho app Flutter đọc tiếng Việt khi mất mạng: Piper, sherpa-onnx và một lỗi không báo lỗi",
+      "url": "https://viblo.asia/p/cho-app-flutter-doc-tieng-viet-khi-mat-mang-piper-sherpa-onnx-va-mot-loi-khong-bao-loi-bA468qRMLKv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Flutter",
+        "Piper",
+        "sherpa-onnx",
+        "Android",
+        "Text-to-Speech"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-28T03:53:48.000Z",
+      "contentSnippet": "App mình làm phải đọc to một dòng chữ ngắn khi người dùng đang lái xe, kiểu \"14 giờ, Mỹ Đình đi Hải Phòng, bảy trăm nghìn\". Có máy Android mà TTS có s...",
+      "authorName": "Săn Lịch",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "90dcfa9142e16201",
+      "title_vi": "Phân biệt 4 trạng thái hệ thống: Busy, Idle, Failure và Inactive",
+      "title_en": "Distinguishing Four System States: Busy, Idle, Failure, and Inactive",
+      "summary_vi": [
+        "Lập trình viên và kỹ sư vận hành cần phân định rạch ròi bốn trạng thái vận hành cốt lõi gồm Busy, Idle, Failure và Inactive trong thiết kế hệ thống.",
+        "Trạng thái Busy biểu thị tài nguyên đang tiêu thụ năng lực xử lý cho câu lệnh SELECT FOR UPDATE hoặc tiến trình nén video.",
+        "Hệ thống giám sát và cân bằng tải sẽ gặp tình trạng báo động giả hoặc phân bổ sai lưu lượng nếu nhầm lẫn giữa các trạng thái này."
+      ],
+      "summary_en": [
+        "Developers and operations engineers must clearly distinguish four core operating states including Busy, Idle, Failure, and Inactive in system design.",
+        "The Busy state indicates that a resource is consuming processing capacity for a SELECT FOR UPDATE statement or video compression process.",
+        "Monitoring systems and load balancers will experience alert fatigue or misallocate traffic if these states are confused."
+      ],
+      "originalTitle": "Phân biệt 4 trạng thái hệ thống: Busy, Idle, Failure và Inactive",
+      "url": "https://viblo.asia/p/phan-biet-4-trang-thai-he-thong-busy-idle-failure-va-inactive-pPLkNz1GJRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "System Design",
+        "Database",
+        "Monitoring"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-28T03:40:27.000Z",
+      "contentSnippet": "Trong thiết kế hệ thống (System Design), lập trình backend, mạng máy tính hay vận hành thiết bị công nghiệp, Busy, Idle, Failure và Inactive là 4 trạn...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0557dd029cd8778f",
+      "title_vi": "Sao lưu dữ liệu cho công ty nhỏ: Áp dụng quy tắc 3-2-1 thực tế",
+      "title_en": "Data Backup for Small Businesses: Applying the 3-2-1 Rule in Practice",
+      "summary_vi": [
+        "Công ty nhỏ quy mô từ 10 đến 50 nhân sự cần thiết lập hệ thống sao lưu dữ liệu tự động để phòng tránh rủi ro mất mát từ mã độc tống tiền hoặc thao tác nhầm.",
+        "Hệ thống sao lưu thiết kế theo quy tắc 3-2-1 gồm bản gốc trên Google Workspace hoặc Microsoft 365, một thiết bị NAS tại văn phòng chạy tác vụ sao lưu hằng đêm và một bản ngoài văn phòng dùng dịch vụ lưu trữ đối tượng có bật khoá đối tượng tối thiểu 30 ngày.",
+        "Người làm công nghệ trong doanh nghiệp cần lập bảng phân loại dữ liệu để xác định chính xác RPO và RTO trước khi mua sắm thiết bị hoặc phần mềm."
+      ],
+      "summary_en": [
+        "Small businesses with 10 to 50 employees need to establish automated data backup systems to prevent data loss risks caused by ransomware or accidental deletion.",
+        "The backup system following the 3-2-1 rule consists of the primary data on Google Workspace or Microsoft 365, a local NAS device running nightly backups at the office, and an offsite backup using object storage with at least a 30-day object lock.",
+        "IT staff in enterprises must create a data classification table to determine precise RPO and RTO metrics before purchasing any hardware or software."
+      ],
+      "originalTitle": "Sao lưu dữ liệu cho công ty nhỏ: áp dụng quy tắc 3-2-1 thực tế",
+      "url": "https://viblo.asia/p/sao-luu-du-lieu-cho-cong-ty-nho-ap-dung-quy-tac-3-2-1-thuc-te-Nj4vgm60J6r",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Google Workspace",
+        "Microsoft 365",
+        "NAS"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-28T03:22:46.000Z",
+      "contentSnippet": "Nếu bạn là người \"biết về máy tính nhất\" trong một công ty 10 đến 50 người, sớm muộn gì cũng sẽ có ngày ai đó chạy đến hỏi: \"Em lỡ xoá thư mục hợp đồn...",
+      "authorName": "Wunlock",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2785bec1fed96db7",
+      "title_vi": "Bong bóng robot Trung Quốc gây lo ngại",
+      "title_en": "Chinese humanoid robot bubble raises concerns",
+      "summary_vi": [
+        "Ngành robot hình người Trung Quốc bắt đầu bộc lộ nhiều bất ổn khi gần 30 công ty sản xuất đã phá sản hoặc ngừng hoạt động trong hai năm qua.",
+        "Trung Quốc dự kiến xuất xưởng hơn 50.000 robot hình người trong năm 2026, nhưng chưa đến 20% số lượng tham gia vào hoạt động sản xuất và hậu cần thực tế.",
+        "Nhóm phát triển và nhà đầu tư cần theo dõi sát sao tiến độ thương mại hóa đa năng, trong bối cảnh thị giá cổ phiếu của Unitree và UBTech sụt giảm mạnh."
+      ],
+      "summary_en": [
+        "The humanoid robot industry in China begins to show instability as nearly 30 manufacturing companies have gone bankrupt or ceased operations over the past two years.",
+        "China expects to ship over 50,000 humanoid robots in 2026, yet fewer than 20% of these units participate in actual manufacturing and logistics operations.",
+        "Developers and investors need to closely monitor the progress of general-purpose commercialization amid sharp share price declines for companies like Unitree and UBTech."
+      ],
+      "originalTitle": "Bong bóng robot Trung Quốc gây lo ngại",
+      "url": "https://znews.vn/bong-bong-robot-trung-quoc-gay-lo-ngai-post1705726.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Unitree",
+        "UBTech",
+        "Matrix Robotics",
+        "Interact Analysis"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T03:07:58.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_24/Robot.jpg",
+      "contentSnippet": "Sau một năm bùng nổ, ngành robot hình người Trung Quốc bắt đầu bộc lộ những bất ổn khi phần lớn sản phẩm vẫn chỉ phục vụ biểu diễn và nghiên cứu.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ea1d113c10b346ab",
+      "title_vi": "Điểm tin lỗ hổng bảo mật 27/12/2026: Ycode 9.8, EasyDiscuss Joomla 9.3, Order Delivery Date WooCommerce 8.8, MinIO AIStor 8.7",
+      "title_en": "Security Vulnerability Bulletin December 27 2026: Ycode 9.8, EasyDiscuss Joomla 9.3, Order Delivery Date WooCommerce 8.8, MinIO AIStor 8.7",
+      "summary_vi": [
+        "Security Discovery VN công bố danh sách 15 lỗ hổng bảo mật mới qua ba khung giờ phát sóng trong ngày 27/12/2026 gồm các sản phẩm Ycode, EasyDiscuss, Dozzle, MinIO AIStor và Order Delivery Date.",
+        "Bản tin ghi nhận điểm CVSS cao nhất thuộc về Ycode với mức 9.8, EasyDiscuss cho Joomla đạt 9.3, Order Delivery Date cho WooCommerce đạt 8.8 và MinIO AIStor đạt 8.7.",
+        "Đội ngũ kỹ sư cần theo dõi danh sách CVE và áp dụng cách vá phòng thủ do các hãng phát hành vì kênh không chia sẻ mã khai thác."
+      ],
+      "summary_en": [
+        "Security Discovery VN published a list of 15 new security vulnerabilities across three broadcast slots on December 27 2026 covering products such as Ycode, EasyDiscuss, Dozzle, MinIO AIStor, and Order Delivery Date.",
+        "The bulletin recorded the highest CVSS score of 9.8 for Ycode, 9.3 for EasyDiscuss for Joomla, 8.8 for Order Delivery Date for WooCommerce, and 8.7 for MinIO AIStor.",
+        "Engineering teams must review the CVE list and apply defensive patching methods released by vendors since the channel does not share exploit code."
+      ],
+      "originalTitle": "Điểm tin lỗ hổng bảo mật 27/12/2026: Ycode 9.8, EasyDiscuss Joomla 9.3, Order Delivery Date WooCommerce 8.8, MinIO AIStor 8.7 — danh sách CVE và cách vá",
+      "url": "https://viblo.asia/p/diem-tin-lo-hong-bao-mat-27122026-ycode-98-easydiscuss-joomla-93-order-delivery-date-woocommerce-88-minio-aistor-87-danh-sach-cve-va-cach-va-ymJXD5EqJkq",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Ycode",
+        "EasyDiscuss",
+        "WooCommerce",
+        "MinIO",
+        "Dozzle"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T03:04:41.000Z",
+      "contentSnippet": "Ngày 27/12/2026 ghi nhận 15 CVE trong ba bản tin sáng, trưa và tối của Security Discovery VN. Nặng nhất là Ycode 9.8 điểm buổi sáng — thiếu cấu hình S...",
+      "authorName": "Security Discovery VN",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1cb1ad7dd6764c1c",
+      "title_vi": "Quy trình đối chiếu bản gốc khi dùng AI dịch tài liệu kỹ thuật",
+      "title_en": "Workflow for verifying AI translations of foreign technical documentation",
+      "summary_vi": [
+        "Việc sử dụng AI và các mô hình ngôn ngữ lớn giúp dịch tài liệu kỹ thuật nhanh chóng nhưng dễ gây sai lệch tên biến, cờ lệnh và các từ khóa logic.",
+        "Các lỗi phổ biến thường xuất hiện khi AI dịch nhầm các định danh như --dry-run, nhầm lẫn đơn vị đo lường hoặc làm mất đi các điều kiện ngoại lệ quan trọng.",
+        "Người dùng nên xây dựng bảng thuật ngữ riêng, yêu cầu AI trích dẫn câu gốc khi tóm tắt và sử dụng các công cụ hiển thị song ngữ để đối chiếu."
+      ],
+      "summary_en": [
+        "Using AI and large language models accelerates technical document translation but often leads to errors in variable names, command flags, and critical logical keywords.",
+        "Common mistakes occur when AI mistranslates identifiers like --dry-run, confuses measurement units, or omits essential conditional exceptions such as unless or must terms.",
+        "Developers should maintain glossaries, require AI to cite original sentences in summaries, and utilize bilingual display tools like Immersive Translate for easier verification."
+      ],
+      "originalTitle": "Đọc tài liệu kỹ thuật nước ngoài: quy trình đối chiếu bản gốc khi dùng AI dịch",
+      "url": "https://viblo.asia/p/doc-tai-lieu-ky-thuat-nuoc-ngoai-quy-trinh-doi-chieu-ban-goc-khi-dung-ai-dich-1j4lQngjJwl",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "AI",
+        "LLM",
+        "Documentation",
+        "Immersive Translate"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T03:04:27.000Z",
+      "contentSnippet": "Lời mở đầu Phần lớn tài liệu kỹ thuật chất lượng nhất hiện nay được viết bằng tiếng Anh, tiếng Trung hoặc tiếng Nhật: tài liệu API, RFC, ghi chú phát...",
+      "authorName": "Dwan",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "00234875e70cd3e7",
+      "title_vi": "Vì sao mã QR đen trắng luôn tối ưu hơn mã QR có màu?",
+      "title_en": "Why black and white QR codes remain superior to colored versions",
+      "summary_vi": [
+        "Mã QR đen trắng đảm bảo độ tương phản cao nhất giúp thiết bị quét mã hoạt động ổn định và chính xác trong nhiều môi trường ánh sáng khác nhau.",
+        "Các nhà thiết kế khi sử dụng màu sắc sáng hoặc hiệu ứng gradient có thể làm giảm khả năng nhận diện của thiết bị so với sự phân tách màu đen trên nền trắng truyền thống.",
+        "Người tạo mã nên tránh sử dụng mã trắng trên nền đen hoặc các phối màu có độ tương phản thấp để đảm bảo mọi dòng máy quét đều có thể giải mã thành công."
+      ],
+      "summary_en": [
+        "Black and white QR codes provide the highest possible contrast, ensuring that scanners can operate reliably and accurately across various lighting conditions.",
+        "Designers utilizing bright colors or gradient effects may reduce the recognition performance of scanners compared to the standard black-on-white high contrast combination.",
+        "Content creators should avoid using white-on-black designs or low-contrast color schemes to ensure that all scanner hardware can successfully decode the information."
+      ],
+      "originalTitle": "Vì sao mã QR đen trắng luôn vượt trội hơn mã có màu?",
+      "url": "https://thanhnien.vn/vi-sao-ma-qr-den-trang-luon-vuot-troi-hon-ma-co-mau-185261228091436858.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "QR code",
+        "Design",
+        "UX"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T03:01:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/28/do-qr-codes-have-to-be-black-and-white-17984241655051708314752-56-0-1016-1536-crop-179842420662861824154.jpg",
+      "contentSnippet": "Dù việc thêm màu sắc giúp thiết kế bắt mắt hơn, nhưng mã QR đen trắng vẫn là lựa chọn tối ưu cho người quét.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "5ab2b7f3f3d2f7c0",
+      "title_vi": "Google Antigravity bổ sung tính năng chạy tác vụ AI xuyên đêm trên đám mây",
+      "title_en": "Google Antigravity adds overnight cloud AI task execution feature",
+      "summary_vi": [
+        "Google phát hành phiên bản Google Antigravity 2.42.0 mang tính năng Remote Agents đến toàn bộ người dùng miễn phí, Plus và dùng thử Pro.",
+        "Google Antigravity 2.42.0 tích hợp mô hình Helium tiêu tốn ít hơn tới 30% hạn mức sử dụng và giảm 40% tỷ lệ hủy lệnh so với Hydrogen.",
+        "Người làm phần mềm cần kết nối Google Drive hoặc GitHub để trợ lý ảo tiếp tục xử lý mã nguồn trên đám mây ngay cả khi máy tính đã tắt."
+      ],
+      "summary_en": [
+        "Google released Google Antigravity version 2.42.0, bringing the Remote Agents feature to all free, Plus, and trial Pro users.",
+        "Google Antigravity version 2.42.0 integrates the Helium model, which consumes up to 30 percent less quota and reduces command cancellation rates by 40 percent compared to Hydrogen.",
+        "Software developers need to connect Google Drive or GitHub so the virtual assistant can continue processing source code in the cloud even when the computer is turned off."
+      ],
+      "originalTitle": "Antigravity của Google có thể chạy xuyên đêm kể cả khi tắt máy, nhưng vẫn lỗi thời so với thị trường",
+      "url": "https://genk.vn/antigravity-cua-google-co-the-chay-xuyen-dem-ke-ca-khi-tat-may-nhung-van-loi-thoi-so-voi-thi-truong-165261228092428728.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Google Antigravity",
+        "OpenAI",
+        "Anthropic",
+        "GitHub",
+        "Google Drive"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T02:34:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/28/avatar1798424656932-17984246605561071221483.jpg",
+      "contentSnippet": "Phiên bản mới của ứng dụng Google Antigravity vừa cho người dùng miễn phí giao việc cho AI chạy từ xa trên đám mây và điều khiển bằng điện thoại, đánh dấu nỗ lực đuổi kịp OpenAI cùng Anthropic vốn đã đi trước từ năm 2025.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "53d422d49b802db6",
+      "title_vi": "Ý nghĩa thực sự của các vạch sóng trên điện thoại di động",
+      "title_en": "The actual meaning of mobile phone signal bars",
+      "summary_vi": [
+        "Các vạch sóng trên điện thoại chỉ hiển thị cường độ tín hiệu chứ không phản ánh chính xác chất lượng hoặc tốc độ internet thực tế của người dùng.",
+        "Các thiết bị iOS và Android đo cường độ tín hiệu qua chỉ số RSRP với mức -80 dBm là mạnh và chỉ số SINR đạt trên 10 dB là kết nối tốt.",
+        "Người dùng muốn kiểm tra thông số kỹ thuật chi tiết có thể truy cập Field Test Mode bằng cú pháp *3001#12345#* trên iPhone hoặc *#*#4636#*#* trên điện thoại Android."
+      ],
+      "summary_en": [
+        "Signal bars on smartphones represent signal strength rather than providing a definitive measure of actual network quality or internet connection speed.",
+        "Mobile devices evaluate connection quality using RSRP where -80 dBm is considered strong and SINR with values above 10 dB indicates a good signal.",
+        "Users can access detailed technical diagnostics via Field Test Mode by dialing *3001#12345#* on iPhone or *#*#4636#*#* on Android devices to verify network performance."
+      ],
+      "originalTitle": "Những vạch sóng trên điện thoại thực sự có ý nghĩa gì?",
+      "url": "https://thanhnien.vn/nhung-vach-song-tren-dien-thoai-thuc-su-co-y-nghia-gi-185261227154127655.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Android",
+        "iOS",
+        "5G",
+        "4G",
+        "Network"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T01:34:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/27/1-17983606874101695334352-0-0-540-864-crop-17983607398842105156256.jpg",
+      "contentSnippet": "Số vạch sóng không phản ánh đầy đủ chất lượng mạng di động, bởi tốc độ internet còn phụ thuộc nhiều yếu tố khác.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f638686214d6eae0",
+      "title_vi": "Một năm nhiều thay đổi về chính sách cho khoa học công nghệ Việt",
+      "title_en": "A year of major policy changes for Vietnam's science and technology",
+      "summary_vi": [
+        "Năm 2026 ghi nhận nhiều luật quan trọng về khoa học, công nghệ và đổi mới sáng tạo có hiệu lực nhằm tháo gỡ các điểm nghẽn phát triển.",
+        "Luật Trí tuệ nhân tạo có hiệu lực từ ngày 1/3 phân loại hệ thống AI thành ba nhóm rủi ro cao, trung bình và thấp với các tiêu chuẩn quản lý cụ thể.",
+        "Doanh nghiệp ứng dụng và chuyển giao công nghệ được Quỹ Natif hỗ trợ 50 phần trăm lãi suất vay tối đa 6 phần trăm mỗi năm trong không quá 5 năm."
+      ],
+      "summary_en": [
+        "The year 2026 marks the enforcement of several important laws on science, technology, and innovation aimed at removing development bottlenecks.",
+        "The Artificial Intelligence Law taking effect on March 1 classifies AI systems into high, medium, and low-risk groups with specific management standards.",
+        "Businesses applying and transferring technology are supported by the Natif fund with a 50 percent loan interest subsidy of up to 6 percent per year for no more than 5 years."
+      ],
+      "originalTitle": "Một năm nhiều thay đổi về chính sách cho khoa học công nghệ Việt",
+      "url": "https://vnexpress.net/mot-nam-nhieu-thay-doi-ve-chinh-sach-cho-khoa-hoc-cong-nghe-viet-5159008.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "AI",
+        "VNeID",
+        "Starlink",
+        "Nafosted",
+        "Natif"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-28T01:30:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/23/11-1797999150-1170-1797999224.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=L3kowL1lbwtEGnplWnrBVw",
+      "contentSnippet": "Nhiều luật mới bắt đầu có hiệu lực, cơ chế tài trợ nghiên cứu được mở rộng, nguồn lực tập trung vào công nghệ chiến lược... tạo nên bước chuyển trong cách Việt Nam phát triển khoa học công nghệ năm 2026.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "05df993cd63c51d2",
+      "title_vi": "Chạy Linux trên M4 Max đạt thời lượng pin gấp 2.8 lần nhờ tối ưu hóa phần cứng",
+      "title_en": "M4 Max on Linux: up to 2.8x the battery life",
+      "summary_vi": [
+        "AxxzyWasTaken công bố các tối ưu hóa chạy Linux trên chip M4 Max giúp giảm đáng kể mức tiêu thụ điện năng và kéo dài thời lượng pin.",
+        "MacBook Pro 16 inch dùng Apple M4 Max đạt mức tiêu thụ khi không tải là 2.38 W và giảm tần suất thức dậy của GPU xuống 0.6 lần mỗi giây trong khi phát video.",
+        "Lập trình viên làm việc với nhân Linux trên Apple Silicon cần áp dụng các bản vá trình điều khiển màn hình và GPU mới nhất để đạt hiệu quả năng lượng này."
+      ],
+      "summary_en": [
+        "AxxzyWasTaken published optimizations for running Linux on the M4 Max chip to significantly reduce power consumption and extend battery life.",
+        "The 16-inch MacBook Pro with Apple M4 Max achieved an idle power draw of 2.38 W and reduced GPU wakeups to 0.6 times per second during video playback.",
+        "Developers working with the Linux kernel on Apple Silicon need to apply the latest display and GPU driver patches to achieve this energy efficiency."
+      ],
+      "originalTitle": "M4 Max on Linux: up to 2.8× the battery life",
+      "url": "https://axxzywastaken.github.io/aurora-feed/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Linux",
+        "Apple Silicon",
+        "M4 Max",
+        "GPU"
+      ],
+      "hotScore": 82,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T00:56:44.000Z",
+      "contentSnippet": "",
+      "authorName": "cwaffles",
+      "upvotes": 227,
+      "commentsCount": 104
+    },
+    {
+      "id": "634f8b58bc09422e",
+      "title_vi": "SpaceX ra mắt Starlink Mini 2 với pin tích hợp và cổng USB-C",
+      "title_en": "SpaceX launches Starlink Mini 2 with integrated battery and USB-C port",
+      "summary_vi": [
+        "SpaceX vừa chính thức giới thiệu Starlink Mini 2, phiên bản kế nhiệm của dòng thiết bị Internet vệ tinh nhỏ gọn với khả năng hoạt động độc lập bằng pin tích hợp.",
+        "Thiết bị nặng 1,6 kg này hỗ trợ chuẩn Wi-Fi 6, khả năng chống bụi nước IP67 và cung cấp thời gian sử dụng pin lên đến 4,5 giờ cho mỗi lần sạc đầy.",
+        "Người dùng có thể sạc pin cho Mini 2 qua cổng USB-C với công suất 60 W hoặc tận dụng thiết bị như một nguồn dự phòng cho điện thoại và máy tính bảng."
+      ],
+      "summary_en": [
+        "SpaceX has officially introduced the Starlink Mini 2, the successor to its compact satellite Internet hardware line, featuring a built-in battery for independent operation.",
+        "The 1.6 kg device supports the Wi-Fi 6 standard, features an IP67 dust and water resistance rating, and provides up to 4.5 hours of battery life per full charge.",
+        "Users can charge the Mini 2 via a 60 W USB-C port or utilize the device as a power bank to charge other electronics like smartphones and tablets."
+      ],
+      "originalTitle": "Starlink Mini vừa bán tại Việt Nam đã có bản kế nhiệm",
+      "url": "https://vnexpress.net/starlink-mini-vua-ban-tai-viet-nam-da-co-ban-ke-nhiem-5160802.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "SpaceX",
+        "Starlink",
+        "Wi-Fi 6",
+        "USB-C"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-28T00:24:18.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/27/ntg07199-1798389849-2711-1798390344.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=tMZwmFkTj6W29dX2yIIjWA",
+      "contentSnippet": "SpaceX bán ra Starlink Mini 2 với pin tích hợp, cổng USB-C, vài tháng sau khi phiên bản Mini đầu tiên có mặt tại Việt Nam.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a4c2bbfc704f1b34",
+      "title_vi": "iPhone Duo 2 có thể đổi cụm camera giống iPhone 18 Pro",
+      "title_en": "iPhone Duo 2 May Adopt a Camera Module Similar to iPhone 18 Pro",
+      "summary_vi": [
+        "Apple đang thử nghiệm nguyên mẫu iPhone Duo 2 với cụm camera sau mang kiểu dáng rất giống với iPhone 18 Pro theo nguồn tin từ Fixed Focus Digital.",
+        "iPhone Duo 2 được kỳ vọng sẽ thay thế thiết kế dạng thanh nhằm bổ sung ống kính tele thứ ba và cải tiến nhẹ độ bền cơ chế bản lề.",
+        "Người dùng iPhone Duo từng phàn nàn về việc thiếu vắng ống kính tele trên mẫu máy gập đầu tiên mặc dù hài lòng với Touch ID và pin."
+      ],
+      "summary_en": [
+        "Apple is currently testing an iPhone Duo 2 prototype featuring a rear camera module very similar in design to the iPhone 18 Pro according to Fixed Focus Digital.",
+        "iPhone Duo 2 is expected to replace the bar-style design to add a third telephoto lens and slightly improve the durability of the hinge mechanism.",
+        "iPhone Duo users previously complained about the lack of a telephoto lens on the first foldable model despite being satisfied with Touch ID and battery life."
+      ],
+      "originalTitle": "iPhone Duo 2 có thể đổi cụm camera giống 18 Pro",
+      "url": "https://vnexpress.net/iphone-duo-2-co-the-doi-cum-camera-giong-18-pro-5159923.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone",
+        "iPhone Duo 2",
+        "iPhone 18 Pro"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/dscf0068-1798124540-1617-1798124585.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ZFglrt0-gMguD1-NAj-xKA",
+      "contentSnippet": "Apple được cho là đang thử nghiệm iPhone Duo 2 với thiết kế cụm camera tương tự trên iPhone 18 Pro, bổ sung ống kính tele.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a95a411b4f807734",
+      "title_vi": "Cảnh báo thủ đoạn lừa đảo đổi tiền và mua vé xe dịp Tết qua mạng xã hội",
+      "title_en": "Warning about Tet money exchange and bus ticket online scams",
+      "summary_vi": [
+        "Công an TP Đồng Nai và Cục An ninh mạng đưa ra cảnh báo về các thủ đoạn lừa đảo chiếm đoạt tài sản nhắm vào nhu cầu đổi tiền mới và mua vé xe dịp Tết trên Facebook, Zalo cùng TikTok.",
+        "Kẻ gian lợi dụng tâm lý người dân để yêu cầu chuyển khoản đặt cọc từ 20-50% giá trị giao dịch hoặc thanh toán toàn bộ trước khi chặn liên lạc và chiếm đoạt tài sản.",
+        "Người dân khi có nhu cầu đổi tiền mặt hoặc mua vé xe dịp Tết cần liên hệ trực tiếp với ngân hàng hoặc các kênh chính thức của nhà xe hợp pháp để tránh rủi ro pháp lý."
+      ],
+      "summary_en": [
+        "Dong Nai City Police and Department of Cyber ​​Security issued warnings regarding fraud schemes targeting Tet money exchange and bus ticket purchasing needs on Facebook, Zalo, and TikTok.",
+        "Fraudsters exploit citizens by demanding deposit transfers of 20 to 50 percent of the transaction value or full payment before blocking communication and stealing the funds.",
+        "Citizens seeking cash exchange or Tet tickets must contact banks or official channels of legitimate transportation providers directly to avoid legal and financial risks."
+      ],
+      "originalTitle": "Nguy cơ mất tiền oan từ một nhu cầu quen thuộc dịp Tết",
+      "url": "https://znews.vn/nguy-co-mat-tien-oan-tu-mot-nhu-cau-quen-thuoc-dip-tet-post1706297.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Facebook",
+        "Zalo",
+        "TikTok",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T23:54:44.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/vpcvodbp/2025_10_09/chuyen_tien_1_257.jpg",
+      "contentSnippet": "Lợi dụng nhu cầu đổi tiền mới, tiền lẻ dịp Tết Nguyên đán, kẻ gian sử dụng nhiều thủ đoạn trên mạng xã hội nhằm chiếm đoạt tài sản của người dân.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "af320954fb48470d",
+      "title_vi": "WhatsApp bổ sung mã hóa hậu lượng tử để bảo mật tin nhắn",
+      "title_en": "WhatsApp implements post-quantum encryption to secure messages",
+      "summary_vi": [
+        "Meta tích hợp lớp bảo vệ hậu lượng tử vào hệ thống mã hóa đầu cuối của WhatsApp nhằm ngăn chặn nguy cơ giải mã từ máy tính lượng tử trong tương lai.",
+        "Tính năng này áp dụng tự động cho tin nhắn trong các cuộc trò chuyện cá nhân trên điện thoại và phiên bản web mà không yêu cầu người dùng kích hoạt thủ công.",
+        "Nhóm phát triển Meta dự kiến mở rộng phạm vi bảo vệ sang các cuộc gọi trong những tháng tới và hoàn thành lộ trình chuyển đổi bảo mật vào cuối năm 2027."
+      ],
+      "summary_en": [
+        "Meta integrates post-quantum security layers into WhatsApp's end-to-end encryption to mitigate threats from future quantum computing capabilities.",
+        "The new security feature is applied automatically to personal chats on mobile and web versions without requiring users to toggle any manual options.",
+        "Meta plans to extend this protection to group chats and voice calls in the coming months, aiming to complete the transition by the end of 2027."
+      ],
+      "originalTitle": "WhatsApp thêm lớp bảo vệ tin nhắn trước máy tính lượng tử",
+      "url": "https://thanhnien.vn/whatsapp-them-lop-bao-ve-tin-nhan-truoc-may-tinh-luong-tu-185261227140002106.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "WhatsApp",
+        "Meta",
+        "Encryption",
+        "Post-Quantum Cryptography"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T23:20:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/27/whatsapp-on-smartphone-at-cafe-1798354760606311884542-54-0-1014-1536-crop-1798354777630402000081.png",
+      "contentSnippet": "Meta đang kết hợp công nghệ mã hóa mới với hệ thống hiện có trên WhatsApp, hướng đến bảo vệ thông tin riêng tư lâu dài.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "30bce7bad3c21c42",
+      "title_vi": "Trump cảnh báo đảng Cộng hòa rằng dự luật xuất khẩu chip khiến tấn công Đài Loan là điều tất yếu",
+      "title_en": "Trump warns Republicans that chip export bill would make attack on Taiwan 'inevitable'",
+      "summary_vi": [
+        "Donald Trump gửi thông điệp cảnh báo các nghị sĩ đảng Cộng hòa rằng luật kiểm soát xuất khẩu chip mới có thể dẫn đến Thế chiến thứ ba.",
+        "House và Senate đã thông qua các biện pháp kiểm soát xuất khẩu mới với các phiếu bầu đều là nhất trí trước khi dự luật được gửi đi.",
+        "Donald Trump có quyền phủ quyết dự luật trước khi kết thúc năm nay để ngăn chặn nó trở thành luật chính thức."
+      ],
+      "summary_en": [
+        "Donald Trump sent a message warning congressional Republicans that the new chip export control laws could lead to World War III.",
+        "The House and Senate recently passed the new export controls with unanimous votes before the bill reaches the president's desk.",
+        "Donald Trump holds the power to veto the bill before the end of the year to prevent it from becoming official law."
+      ],
+      "originalTitle": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Trump",
+        "Nvidia",
+        "China",
+        "Taiwan"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-27T22:15:00.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2309447015.jpg?w=1024",
+      "contentSnippet": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+      "authorName": "Anthony Ha",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "bc37174b22283857",
+      "title_vi": "Trung tâm đào tạo 400 robot hình người rửa bát của Figure AI",
+      "title_en": "Figure AI introduces training center for 400 humanoid robots",
+      "summary_vi": [
+        "Công ty Figure AI giới thiệu The Loop, trung tâm đào tạo robot hình người thông qua việc làm việc nhà và học hỏi lẫn nhau.",
+        "Bên trong trung tâm có 400 robot hoạt động tại các trạm mô phỏng bếp gia đình và cứ sau 5 phút lại gửi dữ liệu trải nghiệm về điểm tập trung.",
+        "Kỹ sư phần mềm và nhà nghiên cứu có thể chia đội robot thành nhóm nhỏ để thử nghiệm đồng thời nhiều thuật toán và tinh chỉnh các mô hình lớn."
+      ],
+      "summary_en": [
+        "Figure AI introduces The Loop, a training center for humanoid robots through doing household chores and learning from each other.",
+        "Inside the center, 400 robots operate at simulated home kitchen stations and send experience data back to a central point every 5 minutes.",
+        "Software engineers and researchers can divide the robot fleet into smaller groups to simultaneously test multiple algorithms and refine large models."
+      ],
+      "originalTitle": "Trung tâm dạy 400 robot hình người rửa bát",
+      "url": "https://vnexpress.net/trung-tam-day-400-robot-hinh-nguoi-rua-bat-5160566.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Figure AI",
+        "Tesla",
+        "LG",
+        "1X",
+        "Dobot"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-27T22:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/26/120067528418833602841883317980-4672-1284-1798287959.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=xUxwyzXI2vWKtApACN-4Mw",
+      "contentSnippet": "Công ty Figure AI giới thiệu The Loop, trung tâm đào tạo robot hình người bằng cách cho chúng liên tục làm việc nhà và học hỏi lẫn nhau.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "7041cdf3c906fe46",
       "title_vi": "File PSD này có thực sự chia layer? Đọc danh sách layer bằng Python thuần",
@@ -206,6 +781,40 @@
       "commentsCount": 0
     },
     {
+      "id": "33dd5ce3a70dd88f",
+      "title_vi": "JSON Huang: Thuật toán phân tích cú pháp JSON trên GPU",
+      "title_en": "JSON Huang: An algorithm for parsing JSON on GPUs",
+      "summary_vi": [
+        "Thuật toán JSON Huang được thiết kế để thực hiện việc phân tích cú pháp JSON hoàn toàn trên GPU nhằm đạt hiệu suất và tiết kiệm năng lượng tối đa.",
+        "Quy trình xây dựng cấu trúc tape gồm 6 giai đoạn kỹ thuật sử dụng thư viện Rust pleasant để ánh xạ các ký tự thô thành đơn vị token có nghĩa.",
+        "Hệ thống tận dụng các nguyên hàm tính toán song song như prefix scan và mô hình SIMT để cố gắng vượt qua mốc hiệu năng của thư viện simdjson nổi tiếng."
+      ],
+      "summary_en": [
+        "The JSON Huang algorithm performs full JSON parsing on GPUs to deliver superior throughput and energy efficiency compared to traditional CPU-based parsers.",
+        "A six-step transformation process uses the pleasant Rust library to map raw sequences of bytes into a structured tape of individual JSON tokens.",
+        "Developers leverage parallel primitives like prefix scan and the SIMT execution model to aim for performance benchmarks that exceed those of the simdjson library."
+      ],
+      "originalTitle": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "JSON",
+        "GPU",
+        "Rust",
+        "Parallel Computing",
+        "simdjson"
+      ],
+      "hotScore": 84,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-27T16:51:00.000Z",
+      "contentSnippet": "",
+      "authorName": "matthewmatthew",
+      "upvotes": 500,
+      "commentsCount": 92
+    },
+    {
       "id": "38569d1f2dc8e07e",
       "title_vi": "Vodafone lộ dữ liệu ngân hàng của một số khách hàng tại Anh",
       "title_en": "Vodafone data breach exposes banking details of some UK customers",
@@ -402,7 +1011,7 @@
       "publishedAt": "2026-12-27T14:28:00.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=254867&width=800",
       "contentSnippet": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
-      "authorName": " Richard Speed ",
+      "authorName": "Richard Speed",
       "upvotes": 0,
       "commentsCount": 0
     },
