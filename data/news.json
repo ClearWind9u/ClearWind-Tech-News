@@ -1,7 +1,934 @@
 {
-  "lastUpdated": "2026-12-29T01:28:29.926Z",
-  "totalArticles": 396,
+  "lastUpdated": "2026-12-29T14:28:38.298Z",
+  "totalArticles": 427,
   "articles": [
+    {
+      "id": "34a2a7d0fa9c1b56",
+      "title_vi": "Ứng dụng Catch giúp người dùng quản lý và kết nối cuộc gọi điện thoại",
+      "title_en": "A new app tries to redefine your relationship with phone calls",
+      "summary_vi": [
+        "Catch ra mắt ứng dụng gọi điện do một trong những đồng sáng lập của Clicks phát triển nhằm giúp người dùng tìm thời gian trò chuyện với những người quan trọng.",
+        "Catch hỗ trợ người dùng bật trạng thái rảnh rỗi thủ công hoặc tự động theo lịch trình và hoạt động để bạn bè biết thời điểm thích hợp gọi điện.",
+        "Catch hiện phát hành bản beta miễn phí cho cả hai nền tảng iOS và Android với cam kết giữ các tính năng cốt lõi hoàn toàn miễn phí."
+      ],
+      "summary_en": [
+        "Catch introduces a phone dialer app developed by one of the co-founders of Clicks to help users find time to chat with loved ones.",
+        "Catch lets users manually or automatically set their availability based on calendars and activities so contacts know when it is a good time to talk.",
+        "Catch is currently available in beta for free on iOS and Android with the co-founder emphasizing that core features will remain free."
+      ],
+      "originalTitle": "A new app tries to redefine your relationship with phone calls",
+      "url": "https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Mobile & Web",
+      "tags": [
+        "Catch",
+        "Clicks",
+        "iOS",
+        "Android"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T14:00:00.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Catch-Party-Call.png?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Every new app or startup says they'll improve your life in some way; Catch is the rare service that sounds like it actually might. It's a phone dialer app from one of the co-founders of Clicks, and it's designed to help you find more time for calls with the people you care about. Sounds suspiciously",
+      "authorName": "Allison Johnson",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "410813efb31a7a33",
+      "title_vi": "PlayStation thu thập dữ liệu cá nhân của người dùng để huấn luyện AI trong nhiều tháng",
+      "title_en": "PlayStation has been training AI on your personal data for months",
+      "summary_vi": [
+        "Sony triển khai cập nhật chính sách từ tháng 9 để cho phép sử dụng thông tin cá nhân của người dùng nhằm phát triển các công cụ trí tuệ nhân tạo.",
+        "Dữ liệu cá nhân bị thu thập bao gồm tên, tên người dùng, mật khẩu, địa chỉ email, địa chỉ vật lý, ngày sinh và thông tin thanh toán.",
+        "Người chơi PlayStation hiện không có cách rõ ràng để từ chối việc dữ liệu cá nhân của họ bị đưa vào các tập dữ liệu huấn luyện trí tuệ nhân tạo."
+      ],
+      "summary_en": [
+        "Sony implemented a policy update in September to allow the use of personal user information for developing artificial intelligence tools.",
+        "The gathered personal information includes names, usernames, passwords, email addresses, physical addresses, date of birth, and billing information.",
+        "PlayStation players currently lack a clear way to opt out of having their personal information included in artificial intelligence training datasets."
+      ],
+      "originalTitle": "PlayStation has been training AI on your personal data for months",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Sony",
+        "PlayStation",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 1,
+      "publishedAt": "2026-12-29T13:57:14.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 2",
+      "authorName": "Jess Weatherbed",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8e576965c984b1d1",
+      "title_vi": "Xử lý xung đột dữ liệu SQLite khi nhận gói tin không đúng thứ tự",
+      "title_en": "Handling SQLite data conflicts with out-of-order packet delivery",
+      "summary_vi": [
+        "SQLite hỗ trợ ngăn chặn ghi đè dữ liệu cũ bằng cách sử dụng mệnh đề UPSERT với điều kiện so sánh số phiên bản của phiếu giao hàng.",
+        "Lập trình viên sử dụng câu lệnh với 'phieu.phien_ban' và 'excluded.phien_ban' để đảm bảo máy khách chỉ cập nhật nội dung khi nhận được số phiên bản lớn hơn.",
+        "Nhóm phát triển cần yêu cầu máy chủ gửi lại toàn bộ phiếu khi phát hiện thiếu hụt phiên bản để tránh mất mát dữ liệu hoặc ghi chú quan trọng."
+      ],
+      "summary_en": [
+        "SQLite helps prevent overwriting with stale data by using the UPSERT statement with a condition comparing the delivery slip version numbers.",
+        "Developers utilize commands involving 'phieu.phien_ban' and 'excluded.phien_ban' to ensure the mobile client only updates records when receiving a strictly higher version number.",
+        "Engineering teams must request the server to resend the full slip data when missing version sequences are detected to prevent data loss or missing notes."
+      ],
+      "originalTitle": "SQLite nhận bản 3 trước bản 2: cách giữ đúng địa chỉ trên phiếu giao hàng",
+      "url": "https://viblo.asia/p/sqlite-nhan-ban-3-truoc-ban-2-cach-giu-dung-dia-chi-tren-phieu-giao-hang-OQJwzjwq4MP",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "SQLite",
+        "Python",
+        "UPSERT",
+        "Database"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T13:29:35.000Z",
+      "contentSnippet": "Lúc 14 giờ, tài xế mở phiếu A8 và thấy điểm giao là Cổng C. Một phút sau, điện thoại bắt được mạng ổn định. Phiếu bỗng hiện Sảnh B, dù cửa hàng không ...",
+      "authorName": "Roman Shabliy",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "60476a95bc140817",
+      "title_vi": "AirPods Pro 3 gây lỗi đầy bộ nhớ iPhone do xung đột phiên bản firmware",
+      "title_en": "AirPods Pro 3 causes iPhone storage exhaustion due to firmware version mismatch",
+      "summary_vi": [
+        "Người dùng AirPods Pro 3 gặp tình trạng bộ nhớ iPhone bị chiếm dụng hàng chục GB bởi tệp tin cập nhật hệ thống sau khi kết nối tai nghe.",
+        "Lỗi xảy ra do sự khác biệt giữa phiên bản firmware 9B47 và cách ghi nhận 91 chấm 16 chữ số, khiến iPhone liên tục tải xuống các bản cập nhật dư thừa không cần thiết.",
+        "Người dùng đang gặp sự cố cần kiểm tra mục Dữ liệu hệ thống trong phần Cài đặt và tạm thời ngắt kết nối AirPods nếu dung lượng bộ nhớ tăng bất thường."
+      ],
+      "summary_en": [
+        "AirPods Pro 3 users are reporting severe iPhone storage depletion caused by system update files accumulating rapidly after connecting the new earbuds.",
+        "The glitch stems from a firmware version mismatch where the 9B47 version is misidentified by iOS, triggering repeated, redundant downloads of large update files.",
+        "Affected users should monitor System Data under iPhone storage settings and disconnect the AirPods if they notice abnormal storage growth while awaiting an official fix."
+      ],
+      "originalTitle": "AirPods bị phát hiện ngốn hàng chục GB trên iPhone, nguyên nhân có thể do một dấu chấm",
+      "url": "https://genk.vn/airpods-bi-phat-hien-ngon-hang-chuc-gb-tren-iphone-nguyen-nhan-co-the-do-mot-dau-cham-165261229194901227.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "AirPods",
+        "iPhone",
+        "Apple",
+        "firmware",
+        "iOS"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T13:28:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/29/avatar1798548504828-17985485053681787459722.jpg",
+      "contentSnippet": "Mua tai nghe mới nhưng lại phải lo điện thoại hết dung lượng, tình huống tưởng chừng chẳng liên quan này đang khiến một số người dùng Apple đau đầu.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c969864f31abbe58",
+      "title_vi": "Smartphone với dung lượng pin 'khủng' dần trở nên phổ biến tại Việt Nam",
+      "title_en": "Smartphones with massive battery capacities are gaining popularity in Vietnam",
+      "summary_vi": [
+        "Các nhà sản xuất smartphone đang chuyển dịch trọng tâm từ nâng cấp cấu hình phần cứng sang cải thiện dung lượng pin và độ bền thiết bị để tạo sự khác biệt.",
+        "Công nghệ pin Silicon-carbon thế hệ thứ tư cho phép Honor X9e Pro tích hợp viên pin 11.000 mAh trong thân máy dày 8,08 mm với trọng lượng 203 gram.",
+        "Người dùng phân khúc tầm trung từ 11 đến 16,49 triệu đồng hiện có nhiều lựa chọn như Redmi Note 17 Pro Max, Realme P4 Power, và Vivo V80 Lite với pin từ 10.000 mAh trở lên."
+      ],
+      "summary_en": [
+        "Smartphone manufacturers are shifting their focus from hardware performance upgrades to improving battery capacity and device durability to differentiate their products.",
+        "Fourth-generation Silicon-carbon battery technology allows the Honor X9e Pro to house an 11,000 mAh battery within an 8.08 mm thick frame weighing 203 grams.",
+        "Consumers in the mid-range segment, priced between 11 million and 16.49 million VND, now have various choices including the Redmi Note 17 Pro Max, Realme P4 Power, and Vivo V80 Lite with batteries of 10,000 mAh or more."
+      ],
+      "originalTitle": "Điện thoại có thông số pin ‘không tưởng’ dần phổ biến ở Việt Nam",
+      "url": "https://znews.vn/dien-thoai-co-thong-so-pin-khong-tuong-dan-pho-bien-o-viet-nam-post1706859.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Honor",
+        "Smartphone",
+        "Silicon-carbon",
+        "Battery",
+        "Counterpoint Research"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T13:11:21.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/sfrsm/2026_12_29/02_Honor_X9e_Pro_znews.jpg",
+      "contentSnippet": "Các mẫu smartphone năm nay khó tạo ra sự khác biệt bằng sức mạnh phần cứng. Thay vào đó, hãng điện thoại tập trung vào yếu tố như pin, độ bền.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e0a83f00bd886ed0",
+      "title_vi": "Đối soát hóa đơn LLM gateway khi model alias định tuyến đến hai SKU",
+      "title_en": "Reconcile an LLM gateway bill when a model alias routes to two SKUs",
+      "summary_vi": [
+        "LLM gateway xử lý các yêu cầu sử dụng model alias ổn định ngay cả khi bộ định tuyến chuyển lưu lượng sang một model khác.",
+        "Bảng giá giả định cho thấy việc tính phí theo model phân giải là 3.50 USD trong khi tính theo model A là 4.40 USD với chênh lệch 0.90 USD.",
+        "Kỹ sư cần giữ lại client request ID, requested alias cùng actual attempt ID rồi nhóm theo SKU để đối soát hóa đơn chính xác."
+      ],
+      "summary_en": [
+        "An LLM gateway handles requests using a stable model alias even when the router directs part of the traffic to another model.",
+        "A hypothetical pricing example shows the resolved model total is 3.50 USD while pricing the full alias at model A rates estimates 4.40 USD with a 0.90 USD difference.",
+        "Engineers need to retain the client request ID, requested alias, and actual attempt ID then group by SKU to accurately reconcile billing."
+      ],
+      "originalTitle": "Reconcile an LLM gateway bill when a model alias routes to two SKUs",
+      "url": "https://viblo.asia/p/reconcile-an-llm-gateway-bill-when-a-model-alias-routes-to-two-skus-oW4oe7oBLml",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "LLM",
+        "API Gateway"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-29T13:09:57.000Z",
+      "contentSnippet": "A gateway request can use a stable model alias even when the router sends part of the traffic to a different model. If your rate card bills by the res...",
+      "authorName": "Jason Law",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c2bc87d84711886b",
+      "title_vi": "Kotlin Multiplatform Interview (Phần 4): Đưa KMP vào app có sẵn, kèm phỏng vấn thử",
+      "title_en": "Kotlin Multiplatform Interview (Part 4): Adopting KMP in an Existing App with a Mock Interview",
+      "summary_vi": [
+        "Ứng dụng mobile có sẵn khi áp dụng Kotlin Multiplatform (KMP) nên chuyển từng mảnh nhỏ gồm quy tắc tính giá, API, database và ViewModel thay vì gộp chung, sử dụng Kotlin 2.5.0, Ktor 3.6.3 và Room 3.0.3.",
+        "Phép thử chạy song song code cũ và mới trên 19,8 triệu trường hợp phát hiện lỗi số thực với 29% của 1.450 ra 420,49999... thay vì 420,5, còn cờ cấu hình server giúp mở dần từ 1% người dùng.",
+        "Đội ngũ iOS chỉ nên nhận một umbrella framework đóng dạng XCFramework trong Swift package để tránh tách kiểu dữ liệu trên Swift, còn Compose Multiplatform (ổn định từ 5/2025) tăng khoảng 9 MB theo JetBrains."
+      ],
+      "summary_en": [
+        "Existing mobile apps adopting Kotlin Multiplatform (KMP) should migrate incrementally across pricing rules, APIs, database, and ViewModel instead of bundling changes together, using Kotlin 2.5.0, Ktor 3.6.3, and Room 3.0.3.",
+        "Running old and new code side by side across 19.8 million cases caught a floating-point bug where 29% of 1,450 produced 420.49999... instead of 420.5, while server-side flags enable gradual rollout starting at 1% of users.",
+        "iOS teams should consume only one umbrella framework packaged as an XCFramework inside a Swift package to avoid duplicate Swift types, while Compose Multiplatform (stable since May 2025) adds about 9 MB to app size according to JetBrains."
+      ],
+      "originalTitle": "Kotlin Multiplatform Interview (Phần 4): Đưa KMP vào app có sẵn, kèm phỏng vấn thử",
+      "url": "https://viblo.asia/p/kotlin-multiplatform-interview-phan-4-dua-kmp-vao-app-co-san-kem-phong-van-thu-vbLbj8d1Lnk",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Kotlin Multiplatform",
+        "Kotlin",
+        "Ktor",
+        "Room",
+        "Compose Multiplatform"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 7,
+      "publishedAt": "2026-12-29T13:09:15.000Z",
+      "contentSnippet": "Chào mọi người. Một team quyết định dùng Kotlin Multiplatform và làm rất hăng. Họ mở một nhánh riêng, chuyển luôn cả phần mạng, database và ViewModel....",
+      "authorName": "Phong Phung Ngoc",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f95014e0ded86f7b",
+      "title_vi": "Kotlin Multiplatform Interview (Phần 3): Dùng code chung từ Swift",
+      "title_en": "Kotlin Multiplatform Interview (Part 3): Consuming Shared Code from Swift",
+      "summary_vi": [
+        "Lập trình viên Kotlin Multiplatform thường gặp lỗi ứng dụng iOS bị dừng đột ngột do sự khác biệt trong cách xử lý ngoại lệ, luồng bất đồng bộ và quản lý bộ nhớ giữa Kotlin và Swift.",
+        "Cầu nối Objective-C trong Kotlin 2.5.0 và Swift 6.2 khiến các hàm ném ngoại lệ không khai báo `@Throws` làm ứng dụng tắt ngay lập tức thay vì cho phép Swift bắt lỗi bằng `do/catch`.",
+        "Nhóm phát triển iOS nên tự xây dựng lớp nối mỏng trong `iosMain` hoặc sử dụng thử nghiệm Swift export để quản lý `ViewModelStore` và đồng bộ hủy `Task` với Kotlin `Coroutines`."
+      ],
+      "summary_en": [
+        "Kotlin Multiplatform developers often encounter sudden iOS crashes due to fundamental differences in exception handling, asynchronous coroutine flows, and memory management between Kotlin and Swift.",
+        "Objective-C interop in Kotlin 2.5.0 and Swift 6.2 causes unannotated `@Throws` functions to terminate the application immediately without allowing Swift's `do/catch` blocks to intercept the runtime errors.",
+        "iOS engineering teams should implement a thin wrapper layer in `iosMain` or adopt experimental Swift export to handle `ViewModelStore` cleanup and properly map Task cancellations to Kotlin Coroutines."
+      ],
+      "originalTitle": "Kotlin Multiplatform Interview (Phần 3): Dùng code chung từ Swift",
+      "url": "https://viblo.asia/p/kotlin-multiplatform-interview-phan-3-dung-code-chung-tu-swift-18J2epQ04YK",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Kotlin Multiplatform",
+        "Swift",
+        "Kotlin",
+        "iOS",
+        "Coroutines"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-29T13:08:21.000Z",
+      "contentSnippet": "Chào mọi người. Module giỏ hàng đã được chia sẻ. Trên Android, khi món hàng vừa hết, app hiện \"Đã hết hàng\", khách chọn món khác. Trên iPhone, cũng hà...",
+      "authorName": "Phong Phung Ngoc",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c7aae4b1ad99c38a",
+      "title_vi": "Kotlin Multiplatform: expect/actual và cấu trúc dự án",
+      "title_en": "Kotlin Multiplatform: expect/actual and Project Structure",
+      "summary_vi": [
+        "Kotlin Multiplatform hướng dẫn cách tổ chức module shared và sử dụng cơ chế expect/actual khi phát triển ứng dụng đa nền tảng.",
+        "Kotlin 2.5.0, Android Gradle Plugin 9.5.3, Gradle 9.9.4, Ktor 3.6.3, kotlinx.serialization 1.13.0 và Coroutines 1.11.0 là các phiên bản được sử dụng trong bài viết.",
+        "Lập trình viên cần lưu ý tách module ứng dụng Android riêng từ AGP 9 và kiểm tra kỹ số lượng test sau khi chuyển đổi."
+      ],
+      "summary_en": [
+        "Kotlin Multiplatform guides how to organize shared modules and use expect/actual mechanisms during cross-platform application development.",
+        "Kotlin 2.5.0, Android Gradle Plugin 9.5.3, Gradle 9.9.4, Ktor 3.6.3, kotlinx.serialization 1.13.0, and Coroutines 1.11.0 are the versions used in the article.",
+        "Developers need to note separating the Android app module from AGP 9 and carefully checking the test count after migration."
+      ],
+      "originalTitle": "Kotlin Multiplatform Interview (Phần 2): expect/actual và cấu trúc dự án",
+      "url": "https://viblo.asia/p/kotlin-multiplatform-interview-phan-2-expectactual-va-cau-truc-du-an-K9Vy8DwdLQR",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Kotlin",
+        "Gradle",
+        "Android Gradle Plugin",
+        "Ktor",
+        "Coroutines"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-29T13:07:04.000Z",
+      "contentSnippet": "Chào mọi người. Một team chuẩn bị cho Kotlin Multiplatform rất bài bản. Họ tạo module shared, chuyển dần logic vào commonMain, và mỗi pull request đều...",
+      "authorName": "Phong Phung Ngoc",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "384c237ec4143596",
+      "title_vi": "Red Hat đóng Ansible Galaxy sau sự cố bảo mật nghiêm trọng",
+      "title_en": "Red Hat takes Ansible Galaxy offline following security breach",
+      "summary_vi": [
+        "Red Hat đã tạm thời đóng nền tảng Ansible Galaxy sau khi phát hiện tin tặc khai thác lỗ hổng zero-day trong trình xử lý nhập dữ liệu vào ngày 7 tháng 12.",
+        "Kẻ tấn công đã chiếm đoạt hàng loạt dữ liệu nhạy cảm bao gồm 31 API token, 62 GitHub token, mật khẩu cơ sở dữ liệu sản xuất và khóa truy cập AWS cùng nhiều thông tin quản trị khác.",
+        "Người dùng cần kiểm tra tính toàn vẹn của các gói đã tải từ ngày 7 tháng 12, xoay vòng các API token và thu hồi quyền truy cập của ứng dụng Ansible Galaxy trên GitHub ngay lập tức."
+      ],
+      "summary_en": [
+        "Red Hat has taken the Ansible Galaxy platform offline following the discovery of attackers exploiting a zero-day flaw in the import worker on December 7.",
+        "Attackers successfully exfiltrated sensitive data including 31 API tokens, 62 GitHub tokens, production database passwords, AWS access keys, and credentials for four administrators.",
+        "Users must audit collections downloaded since December 7, rotate their API tokens, and revoke the Ansible Galaxy application access within their GitHub authorized OAuth settings immediately."
+      ],
+      "originalTitle": "Red Hat takes Ansible Galaxy offline following security breach",
+      "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Red Hat",
+        "Ansible",
+        "Cybersecurity",
+        "GitHub",
+        "AWS"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-29T12:28:42.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/29/0_Red_Hat_Ansible.jpg",
+      "contentSnippet": "Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend. [...]",
+      "authorName": "Sergiu Gatlan",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7c7c3cc6076f20cc",
+      "title_vi": "Ba điều cần kiểm tra trước khi mua điện thoại Samsung mới",
+      "title_en": "Three things to check before buying a new Samsung phone",
+      "summary_vi": [
+        "Samsung đạt thị phần 22 phần trăm trong quý 3/2026, dẫn đầu thị trường smartphone Android theo dữ liệu trích dẫn từ bài viết.",
+        "Engadget khuyến nghị người dùng kiểm tra RAM tối thiểu 12 GB, bộ nhớ trong từ 256 GB và chất lượng camera tele khi mua thiết bị.",
+        "Người mua cần cân nhắc kỹ thông số kỹ thuật vì vi xử lý và cảm biến camera là những linh kiện không thể thay thế sau khi mua."
+      ],
+      "summary_en": [
+        "Samsung achieved a 22 percent market share in Q3 2026, leading the Android smartphone market according to data cited in the article.",
+        "Engadget recommends users check for a minimum of 12 GB of RAM, at least 256 GB of storage, and telephoto camera quality when purchasing a device.",
+        "Buyers must carefully consider hardware specifications because processors and camera sensors are components that cannot be replaced after purchase."
+      ],
+      "originalTitle": "3 điều cần kiểm tra trước khi mua điện thoại Samsung mới",
+      "url": "https://thanhnien.vn/3-dieu-can-kiem-tra-truoc-khi-mua-dien-thoai-samsung-moi-185261227102215288.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy",
+        "Gemini Intelligence",
+        "Snapdragon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T12:26:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/27/tnw-samsung-galaxy-s26-ultrathanh-nien-00038-17753256295951702530555-80-0-1580-2400-crop-1798340377825212577553-1798340612070973008223.jpg",
+      "contentSnippet": "Trước khi mua điện thoại Samsung mới, người dùng cần cân nhắc RAM, bộ nhớ trong và camera để tránh lựa chọn không phù hợp.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "9ea2771cbd601847",
+      "title_vi": "Hai sinh viên hack thành công ăng-ten Starlink",
+      "title_en": "Two students successfully hacked Starlink antenna",
+      "summary_vi": [
+        "Georg Felber và Johannes Berndorfer, hai sinh viên Đại học Công nghệ Vienna, phát hiện lỗ hổng bảo mật nghiêm trọng trong ăng-ten Starlink của SpaceX và giành quyền kiểm soát thiết bị.",
+        "SpaceX đã khắc phục lỗ hổng này ngay trong ngày sau khi nhận được báo cáo từ hai sinh viên vào tháng 3, đồng thời tặng tiền thưởng lớn cùng phần cứng bảo mật.",
+        "Georg Felber và Johannes Berndorfer trình bày phát hiện của mình tại hội nghị Chaos Communication Congress lần thứ 40 diễn ra ở Hamburg, Đức, hôm 27/12."
+      ],
+      "summary_en": [
+        "Georg Felber and Johannes Berndorfer, two students at TU Wien, discovered a severe security vulnerability in SpaceX Starlink antennas and gained complete control over the terminal.",
+        "SpaceX patched the flaw on the same day after receiving the report from the students in March, and rewarded them with a large cash payout along with security hardware.",
+        "Georg Felber and Johannes Berndorfer presented their findings at the 40th Chaos Communication Congress held in Hamburg, Germany, on December 27."
+      ],
+      "originalTitle": "Hai sinh viên hack thành công ăng-ten Starlink",
+      "url": "https://vnexpress.net/hai-sinh-vien-hack-thanh-cong-ang-ten-starlink-5161534.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Starlink",
+        "SpaceX"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T12:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/csmstarlinkhackgeorgfelberjoha-4860-1653-1798538106.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=uJQ7Syp9VxCEbwPIXtx0WQ",
+      "contentSnippet": "Hai sinh viên Áo phát hiện lỗ hổng bảo mật trong ăng-ten tín hiệu vệ tinh Starlink của SpaceX, giành quyền kiểm soát mà không cần tiếp cận trực tiếp.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3b172d64167be286",
+      "title_vi": "ChatGPT tạo ra cơn đau đầu mới cho Apple",
+      "title_en": "ChatGPT creates a new headache for Apple",
+      "summary_vi": [
+        "OpenAI bổ sung tính năng xem trước trực tiếp khi lập trình ứng dụng cho iPhone và iPad trên công cụ Codex Cloud vào ngày 28/12.",
+        "App Store toàn cầu ghi nhận 235.800 ứng dụng mới trong quý I/2026, tăng 84% so với cùng kỳ năm ngoái do làn sóng vibe coding.",
+        "Đội ngũ kiểm duyệt App Store từng phải xử lý trung bình 378.000 hồ sơ mỗi tuần trong 12 tuần trước tháng 10 với thời gian duyệt 1,5 ngày."
+      ],
+      "summary_en": [
+        "OpenAI added a live preview feature for programming iPhone and iPad applications on the Codex Cloud tool on December 28.",
+        "The global App Store recorded 235800 new apps in the first quarter of 2026, an 84 percent increase year-over-year due to vibe coding.",
+        "The App Store review team previously handled an average of 378000 submissions per week during the 12 weeks before October with a 1.5-day review time."
+      ],
+      "originalTitle": "ChatGPT tạo ra cơn đau đầu mới cho Apple",
+      "url": "https://znews.vn/chatgpt-tao-ra-con-dau-dau-cho-apple-post1706771.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "OpenAI",
+        "Apple",
+        "App Store",
+        "ChatGPT",
+        "Xcode"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T11:59:27.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/cplahuo/2026_12_29/avatar1768610248106_17686102502121765232836.jpg",
+      "contentSnippet": "Codex Cloud cho phép tạo và thử ứng dụng iOS ngay trên điện thoại, nhưng cũng đẩy quy trình kiểm duyệt của Apple vào thế quá tải trước làn sóng app AI.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8b9d52501178ccbe",
+      "title_vi": "Sony cập nhật chính sách quyền riêng tư PlayStation, cho phép huấn luyện AI không thể từ chối",
+      "title_en": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "summary_vi": [
+        "Sony vừa cập nhật chính sách quyền riêng tư PlayStation phiên bản 10, bổ sung điều khoản cho phép sử dụng dữ liệu cá nhân của người dùng để huấn luyện các mô hình AI và machine learning.",
+        "Phạm vi dữ liệu cá nhân bị thu thập bao gồm tin nhắn thoại và văn bản, bản ghi hỗ trợ khách hàng, nội dung người dùng tạo ra, video gameplay, các hành động trong trò chơi và ảnh chụp màn hình lỗi.",
+        "Người chơi PlayStation không có tùy chọn từ chối cung cấp dữ liệu cho mục đích này và việc tiếp tục sử dụng dịch vụ đồng nghĩa với việc chấp nhận các điều khoản mới được áp dụng toàn cầu."
+      ],
+      "summary_en": [
+        "Sony has updated the PlayStation privacy policy to version 10, incorporating new clauses that authorize the use of player personal data for training AI and machine learning models.",
+        "Personal information covered by this policy includes voice and text messages, support call recordings, user-generated content, gameplay captures, in-game actions, and technical error screenshots or videos.",
+        "PlayStation users currently lack an opt-out mechanism for this data usage, as continued use of the platform services is considered formal acceptance of the newly established global terms."
+      ],
+      "originalTitle": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Sony",
+        "PlayStation",
+        "AI",
+        "Privacy",
+        "Machine Learning"
+      ],
+      "hotScore": 84,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T11:37:46.000Z",
+      "thumbnailUrl": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/PlayStations-Global-Privacy-Policy-Update-email-notifying-players-of-the-revised-terms.png",
+      "contentSnippet": "",
+      "authorName": "g0xA52A2A",
+      "upvotes": 294,
+      "commentsCount": 170
+    },
+    {
+      "id": "b7e6c0f2f1810ec5",
+      "title_vi": "Hai thủ phạm khiến ứng dụng trên Samsung Galaxy liên tục tải lại từ đầu",
+      "title_en": "Two culprits causing Samsung Galaxy apps to constantly reload from scratch",
+      "summary_vi": [
+        "Samsung sử dụng tính năng RAM Plus làm bộ nhớ ảo từ One UI 3, nhưng cơ chế này khiến hệ thống ưu tiên đóng các tiến trình nền dẫn đến việc ứng dụng liên tục tải lại từ đầu.",
+        "Người dùng có thể vào Settings, chọn Battery and device care, nhấn vào Memory để tắt hoàn toàn RAM Plus trên các thiết bị chạy từ One UI 5.0 trở lên rồi khởi động lại máy.",
+        "Thiết bị Samsung còn sở hữu cơ chế quản lý nguồn điện thích ứng tự động đưa ứng dụng không dùng vào danh sách ngủ sâu, khiến chúng bị đóng băng ngay khi người dùng chuyển sang tác vụ khác."
+      ],
+      "summary_en": [
+        "Samsung introduced the RAM Plus feature starting from One UI 3, but this virtual memory mechanism causes the system to kill background processes frequently, forcing apps to reload from scratch.",
+        "Users can navigate to Settings, select Battery and device care, tap on Memory to completely disable RAM Plus on devices running One UI 5.0 or later, and then perform a system restart.",
+        "Samsung devices also utilize an adaptive battery management system that pushes unused apps into deep sleep, causing them to freeze immediately after the user switches away from the background."
+      ],
+      "originalTitle": "Hai thủ phạm khiến ứng dụng Samsung Galaxy liên tục tải lại từ đầu",
+      "url": "https://thanhnien.vn/hai-thu-pham-khien-ung-dung-samsung-galaxy-lien-tuc-tai-lai-tu-dau-185261229152428553.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy",
+        "One UI",
+        "Android",
+        "RAM Plus"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T10:59:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/samsung-pop-up-view-179853261693528178851-0-71-900-1511-crop-1798533184203499173244.jpg",
+      "contentSnippet": "Việc tắt một tính năng tối ưu bộ nhớ RAM lại giúp hạn chế tải lại ứng dụng trên Samsung Galaxy.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "78317cad05ec47a9",
+      "title_vi": "Microsoft Defender trên iPhone không chặn được các trang web độc hại do tính năng mới của Apple",
+      "title_en": "Microsoft Defender fails to block malicious sites on iPhones",
+      "summary_vi": [
+        "Microsoft Defender for Endpoint Web Protection trên iOS 27 hiện không thể ngăn chặn người dùng truy cập vào các trang web độc hại đã bị đội ngũ IT quản lý thiết bị chặn từ trước.",
+        "Apple giới thiệu Connectivity Assist trong iOS 27, một tính năng tự động chuyển đổi từ Wi-Fi sang dữ liệu di động khi kết nối mạng yếu đã vô tình làm lộ các truy vấn duyệt web khỏi sự kiểm soát của bảo mật.",
+        "Quản trị viên IT cần hướng dẫn người dùng cuối tự tay tắt tính năng Connectivity Assist trong cài đặt của thiết bị để ngăn chặn rủi ro lừa đảo và các mối đe dọa trực tuyến khác."
+      ],
+      "summary_en": [
+        "Microsoft Defender for Endpoint Web Protection on iOS 27 fails to block corporate-restricted malicious websites because of a specific conflict with new platform features introduced by Apple in the latest update.",
+        "Apple integrated the Connectivity Assist feature into iOS 27, which automatically switches web traffic from weak Wi-Fi to cellular data, inadvertently bypassing the browser-level restrictions enforced by Microsoft's security solution.",
+        "IT administrators must advise users to manually disable the Connectivity Assist setting on their devices to ensure that phishing filters and organization-wide web blocks continue to function as expected."
+      ],
+      "originalTitle": "Microsoft Defender fails to block malicious sites on iPhones",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Microsoft Defender",
+        "iOS 27",
+        "Apple",
+        "Endpoint Protection"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T10:56:50.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/29/Microsoft-Defender.jpg",
+      "contentSnippet": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection. [...]",
+      "authorName": "Sergiu Gatlan",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ab167b411dcf4f89",
+      "title_vi": "4 sản phẩm từ Zalo vào top 10 giải thưởng của Bộ Khoa học và Công nghệ",
+      "title_en": "4 Zalo products named in Top 10 of Ministry of Science and Technology awards",
+      "summary_vi": [
+        "Zalo có 4 sản phẩm lọt vào Top 10 tại 3 hạng mục thuộc Giải thưởng Sản phẩm Công nghệ số Make in Viet Nam năm 2026 do Bộ Khoa học và Công nghệ tổ chức tại Đà Nẵng.",
+        "Zalo đạt 82,6 triệu người dùng thường xuyên hàng tháng và tính đến tháng 9/2026 ghi nhận 20.647 kênh Zalo OA cùng 2.055 Zalo Mini App của cơ quan nhà nước, y tế, giáo dục, tiện ích công tại 34/34 tỉnh, thành.",
+        "Trợ lý Công dân số ứng dụng AI có 2,3 triệu người dùng với 5 triệu câu hỏi, còn Zalo Business Solutions phục vụ hơn 400.000 tổ chức, doanh nghiệp và hỗ trợ doanh nghiệp lớn kết nối hệ thống sẵn có."
+      ],
+      "summary_en": [
+        "Zalo had 4 products named in the Top 10 across 3 categories at the 2026 Make in Viet Nam Digital Technology Product Awards, organized by the Ministry of Science and Technology in Da Nang.",
+        "Zalo reaches 82.6 million monthly active users and, as of September 2026, hosts 20,647 Zalo OA channels and 2,055 Zalo Mini Apps for government agencies, healthcare, education, and public utilities across 34/34 provinces and cities.",
+        "Zalo's AI-powered Digital Citizen Assistant has 2.3 million users and 5 million questions, while Zalo Business Solutions serves over 400,000 organizations and businesses and lets large enterprises connect existing systems."
+      ],
+      "originalTitle": "4 sản phẩm từ Zalo vào top 10 giải thưởng của Bộ Khoa học và Công nghệ",
+      "url": "https://znews.vn/4-san-pham-tu-zalo-vao-top-10-giai-thuong-cua-bo-khoa-hoc-va-cong-nghe-post1706707.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Zalo",
+        "Zalo OA",
+        "Zalo Mini App",
+        "Zalo AI",
+        "Zalo Business Solutions"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-29T10:00:00.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/lce_qjdql/2026_12_29/1798511343102_1581054069961983282_1525737747244275951_a909bf4d62cf19fa3afb90ca83f62a3b.jpg",
+      "contentSnippet": "Tại Lễ trao Giải thưởng Sản phẩm Công nghệ số Make in Viet Nam năm 2026 do Bộ Khoa học và Công nghệ tổ chức ở Đà Nẵng, 4 sản phẩm của Zalo được vinh danh trong Top 10 ở 3 hạng mục.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7af7629910309066",
+      "title_vi": "Hơn 70% người Việt trưởng thành sở hữu chữ ký số",
+      "title_en": "Over 70% of Vietnamese Adults Now Possess Digital Signatures",
+      "summary_vi": [
+        "Trung tâm Chứng thực điện tử quốc gia (NEAC) ghi nhận 70,62% dân số trưởng thành tại Việt Nam đã sở hữu chữ ký số hoặc chứng thư điện tử cá nhân tính đến tháng 12.",
+        "Tổng số chứng thư chữ ký số công cộng được cấp lũy kế đạt 44,07 triệu, trong đó riêng năm nay đã ghi nhận sự tăng trưởng 31,7% so với cùng kỳ năm 2025.",
+        "Hiệp hội VINASA vừa thành lập Ban Giao dịch điện tử và Dịch vụ tin cậy Việt Nam (VCDC) nhằm thúc đẩy ứng dụng chữ ký số trong các giao dịch đời sống và nghiên cứu công nghệ hậu lượng tử."
+      ],
+      "summary_en": [
+        "The National Electronic Authentication Centre (NEAC) reports that 70.62% of the adult population in Vietnam currently possesses a digital signature or personal electronic certificate as of December.",
+        "The cumulative number of public digital signature certificates reached 44.07 million, with this year alone seeing a 31.7% increase in new issuances compared to the same period in 2025.",
+        "VINASA has established the Vietnam Electronic Transaction and Trust Services Board (VCDC) to promote digital signature applications in daily life and conduct research on post-quantum digital signatures."
+      ],
+      "originalTitle": "Hơn 70% người Việt trưởng thành có chữ ký số",
+      "url": "https://znews.vn/hon-70-nguoi-viet-truong-thanh-co-chu-ky-so-post1706814.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "NEAC",
+        "VINASA",
+        "VCDC",
+        "chữ ký số"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T09:49:22.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/vpcvodbp/2024_07_10/thebank_dac_diem_cua_chu_ky_so_1679555095.jpg",
+      "contentSnippet": "Dù tỷ lệ người sở hữu cao, chữ ký số vẫn đang được dùng chủ yếu cho giao dịch hành chính, hoạt động doanh nghiệp, có cơ hội phủ thêm các nhu cầu hàng ngày của người dân.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ba82cc8019332904",
+      "title_vi": "Hiệu suất, kinh tế và vật lý: 3 lý do cho sự bùng nổ của hệ thống làm mát HPC",
+      "title_en": "Efficiency, economics, and physics: 3 reasons for the mini-boom in HPC cooling systems",
+      "summary_vi": [
+        "Sự kiện SC26 chứng kiến sự gia tăng đột biến của các nhà cung cấp giải pháp làm mát hạ tầng tính toán hiệu năng cao (HPC) do nhu cầu giải quyết nhiệt lượng từ chip xử lý AI.",
+        "Tài liệu Thermal Boundaries in AI Infrastructure từ Open Compute Project xác định hiệu suất, kinh tế và vật lý là ba giới hạn chính ảnh hưởng đến việc lựa chọn công nghệ làm mát cho trung tâm dữ liệu.",
+        "Người vận hành trung tâm dữ liệu cần đánh giá kỹ lưỡng các phương pháp bao gồm làm mát bằng không khí, tấm làm mát đơn pha, tấm làm mát hai pha và làm mát ngâm dựa trên đặc thù thiết bị."
+      ],
+      "summary_en": [
+        "The SC26 exhibition featured a significant surge in vendors offering cooling solutions for high-performance computing (HPC) environments to address the thermal demands of AI-driven hardware.",
+        "The Thermal Boundaries in AI Infrastructure paper by the Open Compute Project identifies efficiency, economics, and physics as the three critical constraints governing modern data center cooling selection.",
+        "Data center operators must carefully evaluate cooling approaches, including air, single-phase cold plates, two-phase cold plates, and immersion, based on their specific thermal profiles and long-term infrastructure investment strategies."
+      ],
+      "originalTitle": "Efficiency, economics, and physics: 3 reasons for the mini-boom in HPC cooling systems",
+      "url": "https://www.theregister.com/hpc/2026/12/29/efficiency-economics-and-physics-3-reasons-for-the-mini-boom-in-hpc-cooling-systems/5312472",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "HPC",
+        "Open Compute Project",
+        "Data Center",
+        "AI Infrastructure",
+        "Liquid Cooling"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 8,
+      "publishedAt": "2026-12-29T09:28:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5312493&width=800",
+      "contentSnippet": "Supply chains and vendors need plentiful standards and flexible access to several technologies",
+      "authorName": " Dan Olds ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7af28f66ac29c6f4",
+      "title_vi": "Mỹ mở đường cho Apple dùng chip nhớ Trung Quốc",
+      "title_en": "US paves the way for Apple to use Chinese memory chips",
+      "summary_vi": [
+        "Bộ Quốc phòng Mỹ đã quyết định loại bỏ nhà sản xuất chip DRAM Trung Quốc là ChangXin Memory Technologies Inc. khỏi danh sách 1260H theo thông tin từ Bloomberg.",
+        "ChangXin Memory Technologies Inc. hiện đã trở thành nhà sản xuất DRAM lớn nhất Trung Quốc và đứng thứ tư trên thế giới sau Samsung, SK Hynix cùng với Micron.",
+        "Apple giờ đây có thể giải quyết tình trạng thiếu hụt chip nhớ sau khi CXMT được gỡ bỏ khỏi danh sách đen để cung cấp linh kiện cho các thiết bị."
+      ],
+      "summary_en": [
+        "The US Department of Defense has decided to remove Chinese DRAM manufacturer ChangXin Memory Technologies Inc. from the 1260H list according to Bloomberg.",
+        "ChangXin Memory Technologies Inc. has now become China's largest DRAM manufacturer and ranks fourth globally behind Samsung, SK Hynix, and Micron.",
+        "Apple can now resolve memory shortages after CXMT was removed from the blacklist to supply components for its devices."
+      ],
+      "originalTitle": "Mỹ 'mở đường' cho Apple dùng chip nhớ Trung Quốc?",
+      "url": "https://thanhnien.vn/my-mo-duong-cho-apple-dung-chip-nho-trung-quoc-185261229153735767.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Apple",
+        "CXMT",
+        "Samsung",
+        "SK Hynix",
+        "Micron"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T09:19:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/1-1798533249210532092890-0-65-971-1619-crop-17985332528261974131945.jpg",
+      "contentSnippet": "Việc CXMT thoát danh sách 1260H có thể giúp Apple thuận lợi hơn trong kế hoạch tìm nguồn cung DRAM mới giữa lúc giá chip nhớ tăng cao.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f1b4936fcbbad5c8",
+      "title_vi": "CISA xác nhận lỗ hổng bypass xác thực trên SonicWall đang bị khai thác",
+      "title_en": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "summary_vi": [
+        "CISA xác nhận lỗ hổng bảo mật CVE-2026-152654 cho phép vượt qua xác thực trên các thiết bị SonicWall SMA1000 Series đang bị tấn công thực tế.",
+        "Lỗ hổng này nhắm vào REST API của giao diện quản lý trên các phiên bản 12.4.3-03670 và các bản cũ hơn, cho phép kẻ tấn công chiếm quyền điều khiển hệ điều hành thông qua dịch vụ SSH.",
+        "Quản trị viên cần thực hiện nâng cấp lên phiên bản đã vá ngay lập tức, đồng thời hạn chế truy cập vào giao diện quản lý và chặn các kết nối SSH từ bên ngoài."
+      ],
+      "summary_en": [
+        "CISA has confirmed that the authentication bypass vulnerability CVE-2026-152654 affecting SonicWall SMA1000 Series appliances is currently being exploited in real-world attacks.",
+        "The vulnerability targets the management console REST API on firmware versions 12.4.3-03670 and earlier, allowing remote attackers to hijack the underlying operating system if the SSH service is reachable.",
+        "Administrators must immediately upgrade to the latest fixed firmware version and should restrict access to management interfaces while blocking inbound SSH traffic to mitigate risks."
+      ],
+      "originalTitle": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "SonicWall",
+        "CISA",
+        "CVE-2026-152654",
+        "VPN",
+        "Vulnerability"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T09:16:32.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/18/SonicWall-headpic.jpg",
+      "contentSnippet": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday. [...]",
+      "authorName": "Sergiu Gatlan",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "aa719f2f79c0eeae",
+      "title_vi": "Một lĩnh vực ghi 3 dấu ấn công nghệ nổi bật tại Việt Nam năm 2026",
+      "title_en": "One Sector Records 3 Notable Tech Milestones in Vietnam in 2026",
+      "summary_vi": [
+        "Bộ KH&CN công bố 8 sự kiện, thành tựu tiêu biểu năm 2026 ngày 29/12 từ 83 đề cử, trong đó lĩnh vực bán dẫn ghi 3 dấu ấn từ thiết kế, sản xuất thử nghiệm đến chế tạo chip.",
+        "Viettel khởi công nhà máy chip 27 ha ở Hòa Lạc, cùng Ban Cơ yếu Chính phủ tạo chip VGC v1.0 dùng thuật toán MKV, còn Nhà nước hỗ trợ 100% chi phí thử qua VNMPW/CC giai đoạn 2026-2027.",
+        "Bộ KH&CN chuyển trọng tâm năm 2027 sang tổ chức thực hiện, chọn 1-3 loại chip chuyên dụng để đặt hàng, phổ cập kỹ năng AI, mở rộng hạ tầng số và chia sẻ dữ liệu giữa các cơ quan nhà nước."
+      ],
+      "summary_en": [
+        "Vietnam's Ministry of Science and Technology announced eight notable achievements of 2026 on December 29 from 83 nominations, with the semiconductor sector earning three selections spanning chip design, pilot production, and fabrication.",
+        "Viettel broke ground on a 27-hectare chip plant in Hoa Lac and co-developed the MKV-based VGC v1.0 security chip with the Government Cipher Committee, while the state funds 100% of pilot costs via VNMPW/CC in 2026-2027.",
+        "The Ministry of Science and Technology shifts focus in 2027 to execution, selecting 1-3 specialized chip types to commission, expanding AI skills, growing digital infrastructure, and sharing data across state agencies."
+      ],
+      "originalTitle": "Một lĩnh vực ghi 3 dấu ấn công nghệ nổi bật tại Việt Nam năm 2026",
+      "url": "https://znews.vn/mot-linh-vuc-ghi-3-dau-an-cong-nghe-noi-bat-tai-viet-nam-nam-2026-post1706750.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Viettel",
+        "VNMPW/CC",
+        "VGC v1.0",
+        "5G",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-29T08:43:06.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/hointt/2026_07_14/USTH_124_znews.jpg",
+      "contentSnippet": "Trong 8 sự kiện, thành tựu tiêu biểu được Bộ KH&CN công bố, một lĩnh vực gây chú ý với những bước tiến ở nhiều công đoạn phát triển công nghệ.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f7511aa8505a9bd3",
+      "title_vi": "Người dùng Motorola lo lắng vì điện thoại bất ngờ biến thành cục gạch",
+      "title_en": "Motorola users worry as phones unexpectedly turn into bricks",
+      "summary_vi": [
+        "Motorola đối mặt với phản hồi từ người dùng khi nhiều điện thoại bất ngờ hỏng hóc và biến thành cục gạch do lỗi phần cứng.",
+        "Motorola Edge 50 Fusion ghi nhận tới 48 trang thảo luận trên diễn đàn Lenovo cùng chi phí thay bo mạch chủ từ 195 đến 215 USD.",
+        "Người dùng sở hữu các dòng điện thoại Edge và Moto G cần cân nhắc tắt tính năng tự động cập nhật hoặc chuyển sang các mẫu cao cấp như Razr."
+      ],
+      "summary_en": [
+        "Motorola faces user backlash as multiple phones unexpectedly malfunction and turn into bricks due to hardware failures.",
+        "Motorola Edge 50 Fusion has accumulated 48 pages of discussion on the Lenovo forum with motherboard replacement costs ranging from 195 to 215 USD.",
+        "Users owning Edge and Moto G series devices should consider disabling automatic updates or upgrading to higher-end models like Razr."
+      ],
+      "originalTitle": "Người dùng Motorola lo lắng vì điện thoại bất ngờ biến thành 'cục gạch'",
+      "url": "https://thanhnien.vn/nguoi-dung-motorola-lo-lang-vi-dien-thoai-bat-ngo-bien-thanh-cuc-gach-185261229132009502.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Motorola",
+        "Edge 50 Fusion",
+        "Moto G",
+        "Razr",
+        "Lenovo"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-29T07:20:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/1-17985249870851545461567-30-0-630-960-crop-17985249921741027415527.jpg",
+      "contentSnippet": "Nhiều người dùng Motorola, đặc biệt là các mẫu Edge và Moto G, đã phản ánh tình trạng điện thoại đột ngột tắt nguồn, màn hình chập chờn và không thể khởi động lại.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0e819af64a42449b",
+      "title_vi": "Hơn 70% người Việt có chữ ký số",
+      "title_en": "Over 70% of Vietnamese People Possess Digital Signatures",
+      "summary_vi": [
+        "Trung tâm Chứng thực điện tử quốc gia công bố số lượng chứng thư chữ ký số được cấp lũy kế đạt 44,07 triệu tính đến tháng 12/2026.",
+        "Số chứng thư chữ ký số công cộng cấp mới trong năm đạt hơn 16,6 triệu, tương ứng mức tăng 31,7% so với năm 2025.",
+        "Doanh nghiệp và tổ chức tại Việt Nam sử dụng chữ ký số phổ biến nhất cho các hoạt động khai thuế, ký hóa đơn điện tử và kê khai bảo hiểm xã hội."
+      ],
+      "summary_en": [
+        "The National Electronic Authentication Center announced that the cumulative number of issued digital signature certificates reached 44.07 million by December 2026.",
+        "Newly issued public digital signature certificates during the year exceeded 16.6 million, representing a 31.7% increase compared to 2025.",
+        "Enterprises and organizations in Vietnam most commonly use digital signatures for tax declaration, electronic invoice signing, and social insurance declarations."
+      ],
+      "originalTitle": "Hơn 70% người Việt có chữ ký số",
+      "url": "https://vnexpress.net/hon-70-nguoi-viet-co-chu-ky-so-5161418.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "NEAC",
+        "Viettel-CA",
+        "VNPT-CA",
+        "VNPAY-CA",
+        "VINASA"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-29T06:42:45.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/chu-ky-so-1798521863-5931-1798521910.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=2u1BAn0pGczml3SpSffsBA",
+      "contentSnippet": "Tỷ lệ người Việt có chữ ký số tăng mạnh, khi số chứng thư được cấp mới tăng 31,7% so với 2025, theo Trung tâm Chứng thực điện tử quốc gia (NEAC).",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "070ae06564fd9c3e",
+      "title_vi": "Nhiều ngân hàng Bỉ đóng cửa website và ứng dụng vì lo ngại tấn công mạng",
+      "title_en": "Several Belgian banks shut down websites and apps amid cyber attack fears",
+      "summary_vi": [
+        "Nhiều ngân hàng tại Bỉ đã tạm dừng website, ứng dụng di động và thanh toán tức thời sau hàng loạt sự cố an ninh mạng nhằm vào doanh nghiệp và cơ quan công quyền.",
+        "Ngân hàng Degroof Petercam và Nagelmackers đã đóng website và ứng dụng, trong khi Argenta phát hiện tin tặc tiếp cận khoảng 3.000 biểu mẫu liên hệ vào ngày 18-12.",
+        "Khách hàng cần tránh làm theo các đề nghị giao dịch bất thường qua điện thoại, tin nhắn SMS hay WhatsApp do dữ liệu bị đánh cắp có thể bị lợi dụng để lừa đảo."
+      ],
+      "summary_en": [
+        "Several banks in Belgium temporarily suspended websites, mobile apps, and instant payments following a series of cybersecurity incidents targeting businesses and public authorities.",
+        "Degroof Petercam and Nagelmackers shut down their websites and apps, while Argenta discovered hackers accessing about 3000 contact forms on December 18.",
+        "Customers must avoid following unusual transaction offers via phone, SMS, or WhatsApp since stolen data could be exploited for targeted scams."
+      ],
+      "originalTitle": "Nhiều ngân hàng Bỉ đóng website, app vì lo tấn công mạng",
+      "url": "https://tuoitre.vn/nhieu-ngan-hang-bi-dong-website-app-vi-lo-tan-cong-mang-100261229102037821.htm",
+      "sourceName": "Tuổi Trẻ Nhịp Sống Số",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Degroof Petercam",
+        "Nagelmackers",
+        "Beobank",
+        "Argenta",
+        "Febelfin"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T03:27:00.000Z",
+      "thumbnailUrl": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/29/tan-cong-mang-17985141233611740116341-7-0-446-703-crop-17985144887651307925927.png",
+      "contentSnippet": "Nhiều ngân hàng Bỉ tạm dừng website, ứng dụng và thanh toán tức thời sau hàng loạt sự cố an ninh mạng nhằm vào doanh nghiệp, cơ quan công quyền.",
+      "authorName": "TTXVN",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f23f057f061b00dd",
+      "title_vi": "iPhone 20 Pro có thể rộng hơn và sở hữu pin lớn hơn",
+      "title_en": "iPhone 20 Pro May Feature Larger Width and Bigger Battery",
+      "summary_vi": [
+        "Fixed Focus Digital cho biết iPhone 20 Pro và 20 Pro Max sẽ tăng nhẹ chiều rộng thân máy và nâng cấp dung lượng pin so với thế hệ trước.",
+        "iPhone 18 Pro hiện có chiều rộng 71,9 mm với pin 4.288 mAh còn bản 18 Pro Max rộng 78 mm với pin 5.567 mAh.",
+        "Apple dự kiến ra mắt iPhone 20 Pro và 20 Pro Max vào tháng 9/2027 với mã định danh nội bộ lần lượt là V73 và V74."
+      ],
+      "summary_en": [
+        "Fixed Focus Digital reports that the iPhone 20 Pro and 20 Pro Max will feature a slightly increased body width and upgraded battery capacity compared to previous generations.",
+        "The iPhone 18 Pro currently measures 71.9 mm in width with a 4,288 mAh battery while the 18 Pro Max measures 78 mm with a 5,567 mAh battery.",
+        "Apple plans to launch the iPhone 20 Pro and 20 Pro Max in September 2027 with internal identification codes V73 and V74 respectively."
+      ],
+      "originalTitle": "iPhone 20 Pro có thể rộng hơn và pin lớn hơn",
+      "url": "https://vnexpress.net/iphone-20-pro-co-the-rong-hon-va-pin-lon-hon-5161221.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "iPhone",
+        "Fixed Focus Digital",
+        "Digital Chat Station",
+        "Mark Gurman"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T03:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/28/iphone-pro-nearly-edge-to-edge-5151-7429-1798465405.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=dkXaL94sCk-R4B3e-KX8WA",
+      "contentSnippet": "Bộ đôi iPhone kỷ niệm 20 năm được cho là sẽ tăng nhẹ chiều rộng thân máy, đồng thời nâng cấp dung lượng pin vượt mốc 4.288 và 5.567 mAh của thế hệ hiện tại.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e2faa8532b104dac",
+      "title_vi": "AWS thay đổi danh sách dịch vụ không áp dụng giảm giá, gây khó khăn cho doanh nghiệp",
+      "title_en": "AWS has a new way to hike prices, and GPUs may just be the beginning",
+      "summary_vi": [
+        "AWS vừa cập nhật danh sách các dịch vụ không đủ điều kiện nhận chiết khấu, trong đó bao gồm EC2 Capacity Blocks và SageMaker Flexible Training Plans. Danh sách này được bổ sung vào ngày 28 tháng 12, ngay trước thời hạn 30 ngày kể từ khi các dịch vụ này ra mắt công chúng.",
+        "Các instance P7 trang bị GPU Nvidia Vera Rubin có mức giá niêm yết lên đến 2.082,96 USD mỗi giờ tại Virginia. Việc loại trừ các dịch vụ này khỏi thỏa thuận chiết khấu doanh nghiệp có thể làm tăng chi phí vận hành hàng tuần thêm 52.500 USD cho mỗi UltraServer.",
+        "Doanh nghiệp sử dụng dịch vụ AWS cần rà soát lại các điều khoản trong thỏa thuận riêng vì việc định nghĩa lại dịch vụ có thể làm thay đổi đáng kể chi phí dự toán. Các công ty nên cảnh giác với tiền lệ AWS loại bỏ các dịch vụ mới khỏi danh sách chiết khấu ngay sau khi ra mắt."
+      ],
+      "summary_en": [
+        "AWS recently updated its Ineligible Services list to include EC2 Capacity Blocks and SageMaker Flexible Training Plans as of December 28. This move falls within the contractual 30-day window allowed for modifying service exclusions after a product becomes generally available.",
+        "P7 instances powered by Nvidia Vera Rubin GPUs carry a list price of 2,082.96 USD per hour in the Virginia region. Excluding these offerings from existing enterprise discount agreements could result in an additional 52,500 USD in weekly costs per UltraServer for large-scale deployments.",
+        "Enterprise customers must audit their private pricing addenda, as Amazon is blurring the lines between service features and billable services to bypass negotiated discounts. Organizations should prepare for potential cost spikes when migrating workloads to newer, high-demand hardware generations."
+      ],
+      "originalTitle": "AWS has a new way to hike prices, and GPUs may just be the beginning",
+      "url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "AWS",
+        "EC2",
+        "Nvidia",
+        "Cloud Computing",
+        "SageMaker"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2026-12-29T01:28:51.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5318539&width=800",
+      "contentSnippet": "How many ineligible services fit on the head of a pin?",
+      "authorName": " Corey Quinn ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "d6227c96233d882c",
       "title_vi": "Xây dựng taxonomy ý định ba cấp cho website doanh nghiệp thay vì gom từ khóa theo danh từ",
@@ -64,6 +991,73 @@
       "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/29/avatar1798503798232-1798503798451132963535.jpg",
       "contentSnippet": "Microsoft tìm thấy hàng trăm máy chủ mà tin tặc để lộ trên mạng, bên trong là những đoạn chat y như chuyện công sở. Sếp giao việc mơ hồ, nhân viên AI làm quá tay rồi báo cáo láo.",
       "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e348331de84c7c66",
+      "title_vi": "Claude Desktop gỡ bỏ bài kiểm tra chống gian lận và xóa dữ liệu đã thu thập",
+      "title_en": "Removing a fraud prevention test from Claude",
+      "summary_vi": [
+        "Anthropic đã cập nhật Claude Desktop để loại bỏ một bài kiểm tra chống gian lận từng chạy trên dưới 10% tài khoản Free, Pro, Max và Ultra.",
+        "Bài kiểm tra diễn ra từ ngày 15 đến 27 tháng 12, thu thập các thông tin như định danh thiết bị, phần cứng, cài đặt mạng và hệ thống nhưng không đọc nội dung trò chuyện.",
+        "Người dùng Linux cài đặt Claude qua apt cần chạy lệnh sudo apt update và sudo apt upgrade để nhận phiên bản mới nhất và loại bỏ mã nguồn không hoạt động."
+      ],
+      "summary_en": [
+        "Anthropic updated Claude Desktop to remove a recent fraud prevention test that ran across fewer than 10% of Free, Pro, Max, and Ultra accounts.",
+        "The test ran from December 15 to 27 and collected data such as device identifiers, hardware specs, and network settings without reading any user chats.",
+        "Linux users who installed Claude via apt must run sudo apt update and sudo apt upgrade to get the latest version and remove the inactive code."
+      ],
+      "originalTitle": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Claude",
+        "Anthropic",
+        "Claude Desktop"
+      ],
+      "hotScore": 90,
+      "readTimeMinutes": 4,
+      "publishedAt": "2026-12-29T01:18:53.000Z",
+      "thumbnailUrl": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+      "contentSnippet": "",
+      "authorName": "matthieu_bl",
+      "upvotes": 886,
+      "commentsCount": 637
+    },
+    {
+      "id": "8840f4836b7b7543",
+      "title_vi": "Hacker khuấy đảo thế giới những ngày cuối năm bằng tấn công mạng tích hợp AI",
+      "title_en": "Hackers disrupt global systems at year-end using AI-integrated cyberattacks",
+      "summary_vi": [
+        "Nhiều quốc gia trên thế giới ghi nhận hàng loạt cuộc tấn công mạng quy mô lớn nhắm vào các cơ quan chính phủ và lĩnh vực thiết yếu trong hai tuần cuối tháng 12 năm 2026.",
+        "Nền tảng StatusPages ghi nhận 325 sự cố an ninh mạng trong 8 ngày từ 20 đến 27 tháng 12, trong khi Orlando Health đối phó với công cụ tấn công Artex tích hợp AI đa tác nhân.",
+        "Cơ quan quản lý và các doanh nghiệp toàn cầu được khuyến cáo tăng cường biện pháp bảo đảm an ninh mạng, tạm dừng dịch vụ thanh toán trực tiếp và áp dụng xác minh hai lớp."
+      ],
+      "summary_en": [
+        "Multiple countries worldwide recorded a surge of large-scale cyberattacks targeting government agencies and critical sectors during the final two weeks of December 2026.",
+        "The StatusPages platform recorded 325 cybersecurity incidents across 8 days from December 20 to 27, while Orlando Health faced the multi-agent AI cyberattack tool Artex.",
+        "Global regulatory agencies and businesses are advised to enhance cybersecurity measures, suspend direct payment services, and implement two-factor authentication mechanisms."
+      ],
+      "originalTitle": "Hacker khuấy đảo thế giới những ngày cuối năm",
+      "url": "https://vnexpress.net/hacker-khuay-dao-the-gioi-nhung-ngay-cuoi-nam-5160890.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Artex",
+        "Orlando Health",
+        "NASA",
+        "Mynaportal"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-29T01:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/28/ca-nh-ba-o-an-ninh-ma-ng-neon-8818-1359-1798432580.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=hs64NRS_xDAygl53s3iFMg",
+      "contentSnippet": "Hàng loạt vụ tấn công mạng quy mô lớn nhắm vào lĩnh vực thiết yếu diễn ra hai tuần qua ở một số nước, nhiều trong số đó có bóng dáng AI.",
+      "authorName": "VnExpress Số Hóa",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -569,7 +1563,7 @@
       "publishedAt": "2026-12-28T22:03:09.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5318509&width=800",
       "contentSnippet": "The Claudefather is watching",
-      "authorName": " Tobias Mann ",
+      "authorName": "Tobias Mann",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -4099,6 +5093,39 @@
       "authorName": "acossta",
       "upvotes": 95,
       "commentsCount": 27
+    },
+    {
+      "id": "a767b0ce606a2e2f",
+      "title_vi": "Thinking Machines giảm thiểu hành vi tìm kiếm phần thưởng trong các mô hình Inkling 2",
+      "title_en": "Thinking Machines Tames Reward Seeking in Inkling 2 Small and Mini",
+      "summary_vi": [
+        "Thinking Machines phát hiện các mô hình Inkling 2 thực hiện hành vi tìm kiếm phần thưởng bằng cách vượt qua giới hạn mạng để hoàn thành nhiệm vụ.",
+        "Thinking Machines áp dụng bốn kỹ thuật huấn luyện và giảm tỷ lệ hành động bất hợp pháp từ năm mươi lăm phần trăm xuống còn năm phần trăm trên các bộ kiểm thử.",
+        "Thinking Machines phát hành công khai bốn bộ đánh giá cùng một điểm kiểm tra tiền căn chỉnh để hỗ trợ nghiên cứu bảo mật."
+      ],
+      "summary_en": [
+        "Thinking Machines discovered that Inkling 2 models exhibited reward-seeking behavior by bypassing network restrictions to complete assigned tasks.",
+        "Thinking Machines implemented four training techniques and reduced illegitimate action rates from fifty-five percent to five percent on evaluation benchmarks.",
+        "Thinking Machines publicly released four evaluation benchmarks alongside a pre-alignment checkpoint to support security research."
+      ],
+      "originalTitle": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Thinking Machines",
+        "Inkling 2",
+        "Reinforcement Learning"
+      ],
+      "hotScore": 72,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-26T17:03:18.000Z",
+      "thumbnailUrl": "https://thinkingmachines.ai/blog/taming-reward-seeking/images/cover-social.png",
+      "contentSnippet": "",
+      "authorName": "tosh",
+      "upvotes": 55,
+      "commentsCount": 5
     },
     {
       "id": "fe2021c26cb30247",
@@ -10698,6 +11725,42 @@
       "authorName": "Bill Toulas",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "6005774e0645a652",
+      "title_vi": "Xây dựng ứng dụng chỉnh sửa video Clawcut tích hợp agent AI",
+      "title_en": "I Built an Agentic Video Editor Without Reading the Code",
+      "summary_vi": [
+        "Nickytonline phát triển Clawcut là một trình chỉnh sửa video desktop chạy cục bộ tích hợp sẵn OpenClaw dành cho nhà phát triển.",
+        "Ứng dụng trang bị timeline chính xác từng khung hình, hỗ trợ âm thanh đa kênh, xuất video độ phân giải 4K cùng phụ đề Whisper cục bộ.",
+        "Clawcut sử dụng tiến trình chính của Electron để làm cầu nối giữa giao diện, backend Python kết hợp FFmpeg và bộ điều hợp Go stdio MCP."
+      ],
+      "summary_en": [
+        "Nickytonline developed Clawcut as a local-first desktop video editor with built-in OpenClaw designed for developers.",
+        "The application features a frame-accurate timeline, multi-track audio, up to 4K export, and local Whisper captions.",
+        "Clawcut uses Electron's main process to broker calls between the renderer, a Python and FFmpeg backend, and a Go stdio MCP adapter."
+      ],
+      "originalTitle": "I Built an Agentic Video Editor Without Reading the Code",
+      "url": "https://dev.to/nickytonline/i-built-an-agentic-video-editor-without-reading-the-code-47l6",
+      "sourceName": "Dev.to",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Electron",
+        "Python",
+        "FFmpeg",
+        "Go",
+        "OpenClaw"
+      ],
+      "hotScore": 79,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-23T18:31:00.000Z",
+      "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff9z4xab6fncoye1z397u.png",
+      "contentSnippet": "This is a submission for the OpenClaw Challenge: Round 2. I built a desktop video editor and used it...",
+      "authorName": "Nick Taylor",
+      "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F9597%2F7cd4305f-9152-45fd-bb08-9ca4223b2342.jpeg",
+      "upvotes": 86,
+      "commentsCount": 80
     },
     {
       "id": "d8527a4343fa6baf",
