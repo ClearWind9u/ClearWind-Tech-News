@@ -1,7 +1,752 @@
 {
-  "lastUpdated": "2026-12-29T23:03:52.056Z",
-  "totalArticles": 446,
+  "lastUpdated": "2026-12-30T04:20:09.848Z",
+  "totalArticles": 468,
   "articles": [
+    {
+      "id": "ade2b16622c79b70",
+      "title_vi": "Hiểu sâu về Union Type trong PHP: Cú pháp, quy tắc và những cạm bẫy thực tế",
+      "title_en": "Deep Dive into PHP Union Types: Syntax, Rules, and Practical Pitfalls",
+      "summary_vi": [
+        "PHP giới thiệu Union Type từ phiên bản 8.0 nhằm cho phép một giá trị thuộc một trong nhiều kiểu dữ liệu khác nhau thông qua cú pháp T1|T2|... ngay trong chữ ký hàm.",
+        "PHP áp dụng quy tắc ép kiểu mềm theo thứ tự ưu tiên cố định khi lập trình viên quên khai báo declare(strict_types=1); ở đầu file mã nguồn.",
+        "Lập trình viên cần luôn bật declare(strict_types=1); và tránh tạo ra các Union Type quá dài lê thê để ngăn chặn lỗi sai kiểu dữ liệu."
+      ],
+      "summary_en": [
+        "PHP introduced Union Types starting from version 8.0 to allow a value to belong to one of several data types using the T1|T2|... syntax directly in function signatures.",
+        "PHP applies coercive type casting rules in a fixed priority order when developers forget to declare declare(strict_types=1); at the beginning of source files.",
+        "Developers must always enable declare(strict_types=1); and avoid creating overly long union types to prevent unexpected data type errors."
+      ],
+      "originalTitle": "Hiểu sâu về Union Type trong PHP: Cú pháp, Quy tắc và Những cái bẫy thực tế",
+      "url": "https://viblo.asia/p/hieu-sau-ve-union-type-trong-php-cu-phap-quy-tac-va-nhung-cai-bay-thuc-te-PoL7eqWX4vk",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "PHP",
+        "PHP 8.0",
+        "PHP 8.2",
+        "PHPStan"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T04:11:09.000Z",
+      "thumbnailUrl": "https://viblo.asia/og-facebook-3.png",
+      "contentSnippet": "Trước PHP 8.0, khi một hàm cần nhận vào nhiều kiểu dữ liệu khác nhau (ví dụ vừa chấp nhận int vừa chấp nhận float), lập trình viên chỉ có thể bỏ trống...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c471045f9fee681b",
+      "title_vi": "Thiết kế AI agent quy mô nhỏ với cơ chế bàn giao công việc cho con người",
+      "title_en": "Design a Small AI Agent That Knows When to Hand Over",
+      "summary_vi": [
+        "Các lập trình viên có thể xây dựng AI agent quy mô nhỏ bằng cách tập trung vào một nhiệm vụ hẹp và xác định rõ điểm cần sự can thiệp của con người. Quy trình này giúp việc kiểm thử, xây dựng niềm tin và quản lý rủi ro khi xử lý dữ liệu đầu vào không đồng nhất từ nhiều nhà cung cấp trở nên dễ dàng hơn.",
+        "Hệ thống AI agent nên sử dụng các công cụ giới hạn quyền truy cập như đọc file dữ liệu mà không cho phép chỉnh sửa trực tiếp cơ sở dữ liệu bán hàng. Các kỹ sư cần thiết lập giới hạn số bước thực thi để ngăn chặn agent lặp vô tận và tốn kém chi phí khi gặp lỗi file không xác định.",
+        "Người triển khai cần giám sát kỹ các log thực thi, kiểm tra các trường hợp bị tấn công prompt injection qua dữ liệu nhà cung cấp và yêu cầu con người phê duyệt mười bản nháp đầu tiên. Chỉ sau khi agent đạt độ chính xác ổn định, các công cụ hoặc quyền hạn mới mới nên được tích hợp thêm vào hệ thống."
+      ],
+      "summary_en": [
+        "Developers can build small-scale AI agents by focusing on a narrow task and clearly defining the point where human intervention becomes necessary. This approach simplifies testing, builds system trust, and manages risks when handling inconsistent data inputs from multiple external suppliers.",
+        "The AI agent architecture should utilize limited tools that only read data files instead of granting direct permissions to modify the live product database. Engineers must implement a step limit to prevent the agent from executing infinite loops and consuming excessive costs when encountering unreachable files.",
+        "Implementers need to review execution logs, check for potential prompt injection attacks within supplier documents, and require human approval for the first ten draft outputs. Only after the agent consistently produces high-quality results should additional tools or extended permissions be integrated into the workflow."
+      ],
+      "originalTitle": "Design a Small AI Agent That Knows When to Hand Over",
+      "url": "https://viblo.asia/p/design-a-small-ai-agent-that-knows-when-to-hand-over-y0VGwbopVPA",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI Agent",
+        "LLM",
+        "Automation",
+        "Prompt Injection"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T04:01:10.000Z",
+      "contentSnippet": "Give your first AI agent a narrow job and a clear point at which a person takes over. That makes the project easier to build, test and trust. Imagine...",
+      "authorName": "Ritesh Singh",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a96a211757ff0c3c",
+      "title_vi": "Tính năng Always-on Display trên Samsung Galaxy: Hành trình từ năm 2016 đến tiêu chuẩn ngành",
+      "title_en": "Always-on Display on Samsung Galaxy: A journey from 2016 to industry standard",
+      "summary_vi": [
+        "Samsung đã phổ biến tính năng màn hình luôn bật (Always-on Display - AOD) cho người dùng di động kể từ khi tích hợp công nghệ này vào các dòng Galaxy S7, S7 Edge và Note7 năm 2016.",
+        "AOD trên thiết bị Samsung tiêu tốn năng lượng tối ưu ở mức khoảng 1% pin mỗi giờ, đồng thời người dùng có thể tùy chỉnh chế độ chỉ hiển thị khi chạm vào màn hình để tiết kiệm điện năng hơn.",
+        "Người dùng có thể kích hoạt AOD thông qua cài đặt Settings > Lock screen > Always on Display, hoặc tìm mục Lock screen and AOD trên các dòng smartphone mới hơn như Galaxy S26 Ultra."
+      ],
+      "summary_en": [
+        "Samsung has popularized the Always-on Display (AOD) feature for mobile users since integrating this technology into its Galaxy S7, S7 Edge, and Note7 lineups back in 2016.",
+        "AOD on Samsung devices consumes power at an optimized rate of approximately 1% battery per hour, and users can further conserve energy by setting it to display only upon screen touch.",
+        "Users can enable AOD via Settings > Lock screen > Always on Display, or locate the Lock screen and AOD option on newer smartphone models such as the Galaxy S26 Ultra."
+      ],
+      "originalTitle": "Tính năng trên Samsung Galaxy hơn 10 năm tuổi vẫn hữu ích đến ngày nay",
+      "url": "https://thanhnien.vn/tinh-nang-tren-samsung-galaxy-hon-10-nam-tuoi-van-huu-ich-den-ngay-nay-185261228114001811.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy",
+        "Always-on Display",
+        "Android",
+        "iPhone"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T03:46:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/tnw-1-17985290158101370058053-29-0-654-1000-crop-1798529021418312554566-17985291579351209989518.jpg",
+      "contentSnippet": "Xuất hiện trên dòng Galaxy từ năm 2016, Always-On Display vẫn hữu ích nhờ khả năng hiển thị thông tin nhanh mà không cần mở khóa, theo BGR.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "17e9f468960f3bc4",
+      "title_vi": "Dòng Galaxy S27 đối mặt nguy cơ ế ẩm kỷ lục do thiết kế và giá bán",
+      "title_en": "Galaxy S27 series faces potential sales slump due to design and pricing",
+      "summary_vi": [
+        "Samsung dự kiến ra mắt dòng Galaxy S27 vào đầu năm 2027 với bốn phiên bản bao gồm Galaxy S27, S27 Plus, S27 Pro và S27 Ultra.",
+        "Chuyên gia rò rỉ Ice Universe cảnh báo dòng máy này có thể gặp khó khăn do thiết kế camera mới bị chê và việc cắt giảm camera tele trên bản Ultra.",
+        "Người dùng sở hữu các đời máy trước có thể trì hoãn nâng cấp khi giá khởi điểm của Galaxy S27 Ultra tăng lên mức 1.450 USD."
+      ],
+      "summary_en": [
+        "Samsung plans to introduce the Galaxy S27 series in early 2027 featuring four models including the Galaxy S27, S27 Plus, S27 Pro, and S27 Ultra.",
+        "Leakster Ice Universe warns that the lineup may struggle due to controversial new camera designs and hardware cuts on the Ultra model.",
+        "Users with older devices may delay upgrading as the starting price for the Galaxy S27 Ultra increases to 1450 USD."
+      ],
+      "originalTitle": "Galaxy S27 series có thể \"ế\" nhất lịch sử: Leakster nổi tiếng đưa ra 4 lý do này",
+      "url": "https://genk.vn/galaxy-s27-series-co-the-e-nhat-lich-su-leakster-noi-tieng-dua-ra-4-ly-do-nay-165261229213237639.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy S27 Ultra",
+        "Snapdragon 8 Elite Extreme Gen 6"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T03:23:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/29/avatar1798554682709-1798554683021288012247.jpg",
+      "contentSnippet": "Thiết kế gây tranh cãi, camera bị cắt giảm, phần cứng thiếu đột phá và giá bán dự kiến tăng cao đang khiến thế hệ Galaxy S tiếp theo khó thuyết phục người dùng nâng cấp.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "05911fe561340b78",
+      "title_vi": "Cách dựng workflow AI agent để một lỗi không kéo cả chuỗi",
+      "title_en": "How to build AI agent workflows to prevent single step failures",
+      "summary_vi": [
+        "AI Hive triển khai AI agent trên hệ thống sẵn có bằng cách tách các quy trình nhiều bước thành những đầu ra có cấu trúc rõ ràng.",
+        "Các nhóm lập trình cần đặt cổng kiểm tra bằng code thường giữa các bước quan trọng để xác thực dữ liệu trước khi chuyển tiếp.",
+        "Các kỹ sư phần mềm phải thiết lập chính sách thử lại cụ thể, lưu trạng thái bền vững và viết test cho từng cổng của workflow."
+      ],
+      "summary_en": [
+        "AI Hive implements AI agents on existing systems by breaking multi-step processes into clearly structured outputs.",
+        "Development teams must place traditional code check gates between critical steps to validate data before proceeding.",
+        "Software engineers must establish specific retry policies, persist state durably, and write tests for each workflow gate."
+      ],
+      "originalTitle": "Quy trình AI agent 10 bước gãy ở bước nào? Cách dựng workflow để một lỗi không kéo cả chuỗi",
+      "url": "https://viblo.asia/p/quy-trinh-ai-agent-10-buoc-gay-o-buoc-nao-cach-dung-workflow-de-mot-loi-khong-keo-ca-chuoi-Nj4vgmoOJ6r",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI Hive",
+        "AI agent"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T03:16:53.000Z",
+      "contentSnippet": "Một quy trình agent nhiều bước giống một dây chuyền. Chỉ cần một công đoạn trả kết quả sai, mọi công đoạn sau vẫn chạy tiếp trên dữ liệu sai đó, và đế...",
+      "authorName": "Darius Tran",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e3efbdd1e4bd0024",
+      "title_vi": "Ingress NGINX nghỉ hưu và các bước chuyển đổi sang Gateway API",
+      "title_en": "Ingress NGINX retirement and migration steps to Gateway API",
+      "summary_vi": [
+        "Kubernetes Steering Committee thông báo cộng đồng Ingress NGINX đã ngừng phát hành bản mới, sửa lỗi và vá bảo mật với phiên bản cuối là v1.15.1 ra mắt ngày 19/3/2026.",
+        "Tool ingress2gateway giúp chuyển đổi cấu hình sang agentgateway trên Kubernetes 1.35 với Docker, kind v0.33.0, kubectl và helm, nhưng cần lưu ý các annotation configuration-snippet không được hỗ trợ.",
+        "Nhóm phát triển cần kiểm tra kỹ cơ chế rate limit tính trên toàn replica thay vì từng client và cấu hình lại CORS filter khi chuyển sang kiến trúc mới."
+      ],
+      "summary_en": [
+        "Kubernetes Steering Committee announced that the community Ingress NGINX has stopped releases, bug fixes, and security patches with version v1.15.1 released on March 19, 2026.",
+        "The ingress2gateway tool helps migrate configurations to agentgateway on Kubernetes 1.35 using Docker, kind v0.33.0, kubectl, and helm, though configuration-snippet annotations are unsupported.",
+        "Development teams must carefully check rate limiting scoped to the entire replica instead of individual clients and reconfigure CORS filters when moving to the new architecture."
+      ],
+      "originalTitle": "Ingress NGINX nghỉ hưu - Đã đến lúc chia tay nginx?",
+      "url": "https://viblo.asia/p/ingress-nginx-nghi-huu-da-den-luc-chia-tay-nginx-XP4WEKNDL7G",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Kubernetes",
+        "NGINX",
+        "Docker",
+        "Helm"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T03:05:49.000Z",
+      "contentSnippet": "Thang máy chung cư vẫn chạy êm ru. Có điều hãng bảo trì giải thể từ hồi tháng 3, và tờ thông báo dán ở sảnh thì chưa ai đọc. Ingress NGINX đang y cha...",
+      "authorName": "Phúc Trần",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "35f9adbb6477f29d",
+      "title_vi": "Điểm tin lỗ hổng bảo mật 29/12/2026: ArangoDB 9.9, SOGo 9.8, TimeTracker 9.8, MeetingHub 9.8 và danh sách CVE",
+      "title_en": "Security Vulnerability Bulletin December 29, 2026: ArangoDB 9.9, SOGo 9.8, TimeTracker 9.8, MeetingHub 9.8 and CVE List",
+      "summary_vi": [
+        "Security Discovery VN công bố bản tin điểm tin lỗ hổng bảo mật tổng hợp 21 CVE mới bao gồm các sản phẩm như ArangoDB, SOGo, TimeTracker và MeetingHub.",
+        "Bản tin ghi nhận chùm ArangoDB có 5 CVE với điểm số gồm bốn lỗ 9.9 và một lỗ 9.8, cùng nhiều CVE đạt chuẩn CVSS từ 8.1 đến 9.8 trong ngày.",
+        "Quản trị viên cần kiểm tra danh sách CVE và áp dụng ngay các bản vá phòng thủ do các hãng phát hành trước thời hạn."
+      ],
+      "summary_en": [
+        "Security Discovery VN published a security vulnerability bulletin synthesizing 21 new CVEs covering products such as ArangoDB, SOGo, TimeTracker, and MeetingHub.",
+        "The bulletin recorded the ArangoDB cluster with 5 CVEs featuring four 9.9-scored vulnerabilities and one 9.8-scored vulnerability, alongside various CVEs scoring CVSS 8.1 to 9.8.",
+        "Administrators must review the CVE list and immediately apply defensive patches released by the vendors before the deadlines."
+      ],
+      "originalTitle": "Điểm tin lỗ hổng bảo mật 29/12/2026: ArangoDB 9.9, SOGo 9.8, TimeTracker 9.8, MeetingHub 9.8 — danh sách CVE và cách vá",
+      "url": "https://viblo.asia/p/diem-tin-lo-hong-bao-mat-29122026-arangodb-99-sogo-98-timetracker-98-meetinghub-98-danh-sach-cve-va-cach-va-1QLxnDoo4Aw",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "ArangoDB",
+        "SOGo",
+        "TimeTracker",
+        "MeetingHub",
+        "OpenSSH"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T03:04:57.000Z",
+      "contentSnippet": "Ngày 29/12/2026 ghi nhận 21 CVE trong ba bản tin sáng, trưa và tối của Security Discovery VN. Nặng nhất là chùm ArangoDB 5 CVE buổi sáng, bốn lỗ cùng ...",
+      "authorName": "Security Discovery VN",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f10cccf4bb3b471b",
+      "title_vi": "Hãng Trung Quốc ra mắt card đồ họa gaming có bộ nhớ gấp 3 lần RTX 5090, tuyên bố chạy AI nhanh gấp 7 lần RTX 5080",
+      "title_en": "Chinese company launches gaming graphics card with 3x the memory of RTX 5090 and claims 7x faster AI performance than RTX 5080",
+      "summary_vi": [
+        "Moore Threads trình làng card đồ họa MTT S180 tại Hội nghị các nhà phát triển MUSA 2026 diễn ra ngày 29/12 để phục vụ nhu cầu chơi game, sáng tạo nội dung và chạy mô hình AI.",
+        "MTT S180 phát triển dựa trên kiến trúc Huagang thế hệ thứ 5, sở hữu dung lượng VRAM 96GB, bus nhớ 768-bit, băng thông 920GB/s và năng lực tính toán FP32 đạt 57,6 TFLOPS.",
+        "Moore Threads chưa công bố giá bán và thời điểm lên kệ chính thức của mẫu card đồ họa MTT S180 sở hữu dung lượng VRAM 96GB này."
+      ],
+      "summary_en": [
+        "Moore Threads introduced the MTT S180 graphics card at the MUSA 2026 Developers Conference on December 29 for gaming, content creation, and running AI models.",
+        "MTT S180 is built on the fifth-generation Huagang architecture featuring 96GB of VRAM, a 768-bit memory bus, 920GB/s bandwidth, and an FP32 computing capacity of 57.6 TFLOPS.",
+        "Moore Threads has not yet announced the pricing and official release date for this MTT S180 graphics card model equipped with 96GB of VRAM."
+      ],
+      "originalTitle": "Hãng Trung Quốc ra mắt card đồ họa gaming có bộ nhớ gấp 3 lần RTX 5090, tuyên bố chạy AI nhanh gấp 7 lần RTX 5080",
+      "url": "https://genk.vn/hang-trung-quoc-ra-mat-card-do-hoa-gaming-co-bo-nho-gap-3-lan-rtx-5090-tuyen-bo-chay-ai-nhanh-gap-7-lan-rtx-5080-165261230030738016.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Moore Threads",
+        "MTT S180",
+        "NVIDIA",
+        "RTX 5090",
+        "RTX 5080"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T03:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/29/avatar1798574801721-17985748020911282021257.jpg",
+      "contentSnippet": "Trong khi 16GB VRAM vẫn là trang bị phổ biến trên nhiều mẫu card đồ họa, Moore Threads vừa trình làng một chiếc card gaming sở hữu tới 96GB VRAM.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "fe455feeca85627e",
+      "title_vi": "Hệ thống chữ ký số tích hợp trên VNeID được ưu tiên hoàn thành thẩm định trong năm 2027",
+      "title_en": "Public digital signature system integrated on VNeID prioritized for appraisal by 2027",
+      "summary_vi": [
+        "Bộ Khoa học và Công nghệ đặt mục tiêu hoàn thành thẩm định và cấp phép hệ thống chữ ký số công cộng tích hợp trên VNeID trong năm 2027.",
+        "Việt Nam đã cấp 40,5 triệu chứng thư chữ ký số tương ứng 58,66% dân số trưởng thành tính đến hết tháng 11/2026.",
+        "Thủ tướng Chính phủ phê duyệt Đề án triển khai chữ ký số tập trung trên VNeID giai đoạn 2026-2030 với mục tiêu phổ cập và cấp miễn phí chữ ký số cá nhân cho toàn bộ công dân đủ điều kiện vào năm 2030."
+      ],
+      "summary_en": [
+        "Ministry of Science and Technology aims to complete the appraisal and licensing of the public digital signature system integrated on VNeID in 2027.",
+        "Vietnam issued 40.5 million digital signature certificates accounting for 58.66% of the adult population by the end of November 2026.",
+        "Prime Minister approved the project deploying centralized digital signatures on VNeID for 2026-2030 aiming to universalize and issue free personal digital signatures to all eligible citizens by 2030."
+      ],
+      "originalTitle": "Một tiện ích trên VNeID được ưu tiên triển khai trong năm 2027",
+      "url": "https://znews.vn/mot-tien-ich-tren-vneid-duoc-uu-tien-trien-khai-trong-nam-2027-post1706895.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "VNeID",
+        "chữ ký số",
+        "Bộ Khoa học và Công nghệ"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T02:46:49.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ycivoviu/2025_07_09/VNeID_hien_thi_chung_thu_chu_ky_so.jpeg",
+      "contentSnippet": "Bộ KH&CN đặt mục tiêu hoàn thành thẩm định, cấp phép hệ thống chữ ký số công cộng tích hợp trên VNeID, phục vụ người dân ký hồ sơ và thực hiện giao dịch điện tử.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8b61c6fc08446e10",
+      "title_vi": "Hai sinh viên Đại học Kỹ thuật Vienna thực hiện tấn công từ xa vào ăng-ten Starlink",
+      "title_en": "Two students from Vienna University of Technology execute remote exploit on Starlink terminals",
+      "summary_vi": [
+        "Hai sinh viên từ Đại học Kỹ thuật Vienna là Georg Felber và Johannes Berndorfer đã công bố thành công phương thức tấn công từ xa nhằm chiếm quyền kiểm soát hoàn toàn ăng-ten Starlink.",
+        "Các nhà nghiên cứu tận dụng lỗ hổng bảo mật để vượt qua nhiều lớp bảo vệ, đồng thời trình bày phát hiện này tại Đại hội Truyền thông Hỗn loạn lần thứ 40 diễn ra ở Hamburg.",
+        "Người dùng Starlink cần lưu ý cuộc tấn công yêu cầu quyền truy cập trực tiếp vào mạng cục bộ thông qua cáp Ethernet hoặc bộ định tuyến ở chế độ bỏ qua trước khi SpaceX phát hành bản vá lỗi."
+      ],
+      "summary_en": [
+        "Two students from Vienna University of Technology, Georg Felber and Johannes Berndorfer, successfully demonstrated a remote exploit to gain full control over Starlink satellite terminals.",
+        "The researchers leveraged a security vulnerability to bypass multiple protective layers, presenting their findings at the 40th Chaos Communication Congress held in Hamburg, Germany.",
+        "Starlink users should note that the attack requires prior local network access via Ethernet or a bypassed router, a vulnerability which SpaceX patched after receiving notification from the researchers."
+      ],
+      "originalTitle": "Hai sinh viên thực hiện cuộc tấn công chưa từng xảy ra đối với ăng-ten Starlink",
+      "url": "https://thanhnien.vn/hai-sinh-vien-thuc-hien-cuoc-tan-cong-chua-tung-xay-ra-doi-voi-ang-ten-starlink-185261229145723582.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Starlink",
+        "SpaceX",
+        "Cybersecurity",
+        "Vulnerability",
+        "40C3"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T02:42:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/1-17985306795061218310415-0-0-1250-2000-crop-17985306838911155506368.jpg",
+      "contentSnippet": "Bằng cách vượt qua nhiều lớp bảo vệ, hai sinh viên đã giành quyền kiểm soát ăng-ten Starlink, phát hiện lỗ hổng sau đó được SpaceX khắc phục.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c79916f54df0511c",
+      "title_vi": "Google bị đánh cắp mã nguồn hai mô hình Gemini 4 trong dịp Giáng sinh",
+      "title_en": "Google Suffers Source Code Theft of Two Gemini 4 Models During Christmas",
+      "summary_vi": [
+        "Google xác nhận kẻ tấn công đã xâm nhập môi trường thử nghiệm trên đám mây để lấy đi bản sao mã của hai mô hình AI Gemini 4 Hydrogen và Gemini 4 Carbon.",
+        "Vụ việc diễn ra trong hai ngày 24 và 25 tháng 12, và Google đã công bố sự cố này bốn ngày sau khi xảy ra với Ủy ban Chứng khoán và Giao dịch Mỹ.",
+        "Người dùng sản phẩm của Google không cần thực hiện thao tác nào vì hãng khẳng định dữ liệu khách hàng và dữ liệu huấn luyện không bị truy cập trái phép."
+      ],
+      "summary_en": [
+        "Google confirmed that an attacker breached its cloud testing environment to steal code copies of two AI models named Gemini 4 Hydrogen and Gemini 4 Carbon.",
+        "The incident took place on December 24 and 25, and Google publicly disclosed the breach four days later to the US Securities and Exchange Commission.",
+        "Users of Google products do not need to take any action as the company stated that customer data and training data were not accessed without authorization."
+      ],
+      "originalTitle": "Google bị đánh cắp ngay trong đêm Giáng sinh",
+      "url": "https://genk.vn/google-bi-danh-cap-ngay-trong-dem-giang-sinh-165261230003209568.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Google",
+        "Gemini",
+        "Alphabet",
+        "SentinelOne",
+        "Semgrep"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T02:37:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/29/lead-d7165dad.jpg",
+      "contentSnippet": "Vụ đột nhập xảy ra đúng dịp Giáng sinh, bắt nguồn từ một lỗ hổng liên quan đến thông tin đăng nhập của nhân viên.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f508cc94fbc5f455",
+      "title_vi": "Lỗi firmware AirPods Pro 3 gây tràn bộ nhớ iPhone do tải dữ liệu lặp lại",
+      "title_en": "AirPods Pro 3 firmware update bug causes iPhone storage bloat due to redundant downloads",
+      "summary_vi": [
+        "Người dùng AirPods Pro 3 phát hiện lỗi cập nhật firmware khiến iPhone tự động tải xuống hàng GB dữ liệu trùng lặp liên tục mỗi khi kết nối thiết bị.",
+        "Bản cập nhật chứa giá trị FirmwareVersionMinor bất thường lên đến hơn 91 triệu tỷ, làm iOS hiểu nhầm tai nghe cần cập nhật dù đã cài đặt phiên bản mới nhất.",
+        "Lỗi này khiến System Data trên iPhone tăng lên tới 150 GB do hàng trăm bản sao file 18 MB được giải nén, buộc người dùng phải xóa toàn bộ dữ liệu máy để khắc phục."
+      ],
+      "summary_en": [
+        "AirPods Pro 3 users have discovered a firmware update bug that causes iPhones to repeatedly download gigabytes of redundant data every time the device connects.",
+        "The update contains an abnormally high FirmwareVersionMinor value exceeding 91 quadrillion, causing iOS to erroneously trigger continuous update attempts despite the firmware already being current.",
+        "This issue causes iPhone System Data to bloat by up to 150 GB due to the accumulation of hundreds of extracted 18 MB file copies, requiring a full device data wipe to resolve."
+      ],
+      "originalTitle": "Lỗi lạ trên tai nghe AirPods",
+      "url": "https://znews.vn/loi-la-tren-tai-nghe-airpods-post1706920.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "AirPods Pro 3",
+        "iPhone",
+        "iOS",
+        "firmware"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T02:15:00.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/pqmcbzwv/2026_12_30/P1011222_820x461.jpeg",
+      "contentSnippet": "Quá trình cập nhật AirPods Pro 3 gặp lỗi, tự động tải xuống hàng GB dữ liệu trùng lặp, khiến bộ nhớ điện thoại bị đầy.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f03a3c16c1600bc0",
+      "title_vi": "Viện Năng lượng nguyên tử Việt Nam tập trung ứng dụng công nghệ và trí tuệ nhân tạo vào nghiên cứu",
+      "title_en": "Vietnam Atomic Energy Institute prioritizes technology application and AI in research",
+      "summary_vi": [
+        "Thứ trưởng Khoa học và Công nghệ Lê Xuân Định yêu cầu Viện Năng lượng nguyên tử Việt Nam đẩy mạnh nghiên cứu dài hạn với sản phẩm đầu ra thực tế và hiệu quả ứng dụng rõ ràng.",
+        "Vinatom cần triển khai Trung tâm Nghiên cứu khoa học công nghệ hạt nhân tại Đồng Nai với công suất lò phản ứng gấp 20 lần lò Đà Lạt để hỗ trợ sản xuất dược chất phóng xạ.",
+        "Các nhà khoa học tại Viện phải đẩy mạnh chuyển đổi số, áp dụng trí tuệ nhân tạo và nội địa hóa thiết bị đo lường phóng xạ để phục vụ chương trình điện hạt nhân quốc gia."
+      ],
+      "summary_en": [
+        "Deputy Minister of Science and Technology Le Xuan Dinh urges the Vietnam Atomic Energy Institute to prioritize long-term research with clear practical products and measurable application efficiency.",
+        "Vinatom is tasked with developing the Nuclear Science and Technology Research Center in Dong Nai featuring a reactor with 20 times the capacity of the Da Lat facility to boost radiopharmaceutical production.",
+        "Research teams must accelerate digital transformation, implement artificial intelligence, and localize radiation measurement equipment to support the national nuclear power program."
+      ],
+      "originalTitle": "'Lấy hiệu quả ứng dụng làm thước đo các nghiên cứu năng lượng hạt nhân'",
+      "url": "https://vnexpress.net/lay-hieu-qua-ung-dung-lam-thuoc-do-cac-nghien-cuu-nang-luong-hat-nhan-5161587.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "AI",
+        "Digital Transformation",
+        "Vinatom",
+        "Nuclear Energy"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T02:00:06.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/nha-khoa-hoc-1798595976-7494-1798596007.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ggSrD4FsX6qRk32fcFszRg",
+      "contentSnippet": "Thứ trưởng Khoa học và Công nghệ Lê Xuân Định đề nghị Viện Năng lượng nguyên tử Việt Nam tổ chức nghiên cứu dài hạn, lấy sản phẩm và hiệu quả ứng dụng làm thước đo.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d38f56ff7e528bca",
+      "title_vi": "Ứng dụng Claude Desktop bị phát hiện âm thầm quét hệ thống trên PC người dùng",
+      "title_en": "Claude Desktop app discovered silently scanning systems on user PCs",
+      "summary_vi": [
+        "Anthropic thừa nhận Claude Desktop từng thử nghiệm mô-đun kiểm tra thiết bị mang tên Umber Finch để chống lạm dụng tài khoản.",
+        "Mô-đun Umber Finch thực hiện 153 truy vấn hệ thống và tạo báo cáo chứa 136 trường dữ liệu bao gồm phần cứng, mạng và cài đặt vị trí.",
+        "Người dùng Claude Desktop cần lưu ý rằng tính năng thu thập dữ liệu này hiện đã tạm dừng trong lúc công ty xem xét các bước tiếp theo."
+      ],
+      "summary_en": [
+        "Anthropic admitted that Claude Desktop previously tested a device inspection module named Umber Finch to prevent account abuse.",
+        "The Umber Finch module performed 153 system queries and generated a report containing 136 data fields including hardware, network, and location settings.",
+        "Claude Desktop users should note that this data collection feature has currently been paused while the company considers future steps."
+      ],
+      "originalTitle": "Ứng dụng Claude bị phát hiện âm thầm quét hệ thống trên PC người dùng",
+      "url": "https://thanhnien.vn/ung-dung-claude-bi-phat-hien-am-tham-quet-he-thong-tren-pc-nguoi-dung-185261229163053638.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Anthropic",
+        "Claude Desktop",
+        "Umber Finch"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2026-12-30T01:57:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/claude-1798536763974789954052-0-64-675-1144-crop-17985368068041398818053.jpg",
+      "contentSnippet": "Anthropic thừa nhận Claude Desktop từng âm thầm thử nghiệm chống lạm dụng và hiện đã tắt, sau khi bị phát hiện thu thập nhiều dữ liệu.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "153f3a07946e4cf6",
+      "title_vi": "Vì sao các sàn giao dịch khoa học công nghệ tại Việt Nam kém hiệu quả?",
+      "title_en": "Why are science and technology trading platforms in Vietnam underperforming?",
+      "summary_vi": [
+        "Các sàn giao dịch khoa học công nghệ tại Việt Nam như Techmart đang đối mặt với tỷ lệ giao dịch thành công thấp do sản phẩm thiếu độ hoàn thiện và chưa đáp ứng nhu cầu thực tế từ phía doanh nghiệp.",
+        "Dữ liệu tháng 11 cho thấy Techmart niêm yết 80.000 sản phẩm nhưng chỉ đạt 8.000 giao dịch với tổng trị giá 13 tỷ đồng, trong đó phần lớn công nghệ vẫn ở thang đo sẵn sàng TRL cấp 1 đến 5.",
+        "Bộ Khoa học và Công nghệ dự kiến vận hành sàn giao dịch quốc gia vào tháng 7 năm 2027, tập trung vào việc chuẩn hóa thẩm định giá tài sản trí tuệ và tăng cường các cơ chế chia sẻ rủi ro."
+      ],
+      "summary_en": [
+        "Science and technology trading platforms in Vietnam such as Techmart are facing low transaction rates due to incomplete product maturity and a lack of effective connection with actual business demands.",
+        "November data shows that while Techmart lists 80,000 items, only 8,000 transactions were successful with a total value of 13 billion VND, as most technologies remain at TRL levels 1 to 5.",
+        "The Ministry of Science and Technology plans to launch a national trading platform in July 2027, focusing on standardizing intellectual property valuation and enhancing risk-sharing mechanisms for enterprises."
+      ],
+      "originalTitle": "Vì sao giao dịch khoa học công nghệ ở Việt Nam còn ít?",
+      "url": "https://vnexpress.net/vi-sao-giao-dich-khoa-hoc-cong-nghe-o-viet-nam-con-it-5161561.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Techmart",
+        "TRL",
+        "Intellectual Property",
+        "Vietnam Ministry of Science and Technology"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T01:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/2aobor34wlckgptbtumegccdglmyyj-3844-5667-1798542650.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=-a46ZwisykfxCpXXLhXNCw",
+      "contentSnippet": "Nhiều sản phẩm đưa lên sàn giao dịch chưa đủ độ hoàn thiện, thiếu cơ chế định giá và chưa kết nối hiệu quả với nhu cầu doanh nghiệp, khiến hiệu quả thương mại hóa thấp.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6ad08933d920db01",
+      "title_vi": "Bệnh viện Tâm Anh ứng dụng AI trong phẫu thuật nội soi lấy u não",
+      "title_en": "Tam Anh Hospital utilizes AI-integrated neuro-navigation for endoscopic brain tumor resection",
+      "summary_vi": [
+        "Bác sĩ tại Bệnh viện Đa khoa Tâm Anh TP HCM sử dụng hệ thống nội soi Karl Storz kết hợp định vị thần kinh tích hợp AI để thực hiện ca mổ u não cho bệnh nhân 63 tuổi.",
+        "Công nghệ Neuro-Navigation Curve Brainlab hỗ trợ xây dựng bản đồ giải phẫu 3D, theo dõi vị trí dụng cụ phẫu thuật theo thời gian thực và tự động cảnh báo các vùng nguy hiểm quanh khối u.",
+        "Lập trình viên và chuyên gia y tế cần lưu ý rằng hệ thống AI này giúp xác định phương hướng chính xác ngay cả khi các mốc giải phẫu tự nhiên của bệnh nhân không còn nguyên vẹn."
+      ],
+      "summary_en": [
+        "Surgeons at Tam Anh General Hospital in Ho Chi Minh City utilized a Karl Storz endoscopic system combined with AI-integrated neuro-navigation to perform a brain tumor resection on a 63-year-old patient.",
+        "The Neuro-Navigation Curve Brainlab technology generates 3D anatomical maps, tracks surgical instruments in real-time, and provides automated warnings when tools approach critical nerve or vascular structures.",
+        "Developers and medical experts should note that this AI system enables accurate navigation even when a patient's natural anatomical landmarks have been compromised by previous surgeries or scar tissue."
+      ],
+      "originalTitle": "Bác sĩ dùng AI mổ nội soi, lấy u não qua đường mũi",
+      "url": "https://vnexpress.net/bac-si-dung-ai-mo-noi-soi-lay-u-nao-qua-duong-mui-5161209.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Brainlab",
+        "Karl Storz",
+        "Neuro-Navigation"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T01:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/3-1798510805-5253-1798511561.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=RUadGrLRzOJFtHbhxU-WDg",
+      "contentSnippet": "Ông Hoàng, 63 tuổi, tái phát u não lần ba, sẹo - xơ dính gây \"mù\" phẫu trường, được bác sĩ Bệnh viện Tâm Anh dùng hệ thống nội soi với AI dẫn đường, lấy trọn khối u qua đường mũi.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "7a6a08b906812212",
+      "title_vi": "Đánh giá ưu nhược điểm khi lưu trữ video camera an ninh vào thẻ nhớ và ổ cứng",
+      "title_en": "Pros and Cons of Storing Security Camera Video Locally on Memory Cards and Hard Drives",
+      "summary_vi": [
+        "Người dùng camera an ninh thông minh phải lựa chọn giữa việc lưu trữ video cục bộ vào thiết bị ngoài hoặc sử dụng dịch vụ đám mây trả phí.",
+        "Hình thức lưu trữ ngoại tuyến giúp tránh phí đăng ký định kỳ và cho phép truy cập video nhanh chóng mà không cần chờ tải từ đám mây.",
+        "Dữ liệu cục bộ đối mặt với rủi ro bị đánh cắp, phá hủy, lỗi phần cứng hoặc mất mát do thiên tai và lỗi dữ liệu."
+      ],
+      "summary_en": [
+        "Smart security camera users must choose between storing video locally on external devices or using paid cloud storage services.",
+        "Offline storage options help avoid recurring subscription fees and allow fast video access without waiting for cloud downloads.",
+        "Local data faces risks of being stolen, destroyed, damaged by hardware failure, or lost due to natural disasters and data errors."
+      ],
+      "originalTitle": "Có nên lưu video camera an ninh trực tiếp vào thẻ nhớ, ổ cứng?",
+      "url": "https://thanhnien.vn/co-nen-luu-video-camera-an-ninh-truc-tiep-vao-the-nho-o-cung-185261229235414167.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "microSD",
+        "Pro SmartHub"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T00:34:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/29/tnw-1-17985629801381597539471-0-0-1227-1963-crop-17985631348711910302512-17985631397472048937312.jpg",
+      "contentSnippet": "Lưu video camera an ninh vào ổ cứng ngoài giúp giảm phí thuê bao, nhưng người dùng cần cân nhắc nguy cơ mất dữ liệu khi xảy ra sự cố.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6786eb116754e9ca",
+      "title_vi": "Giám đốc AI của Meta đưa ra nhận định trái chiều về tương lai của trí tuệ nhân tạo trong buổi họp kín",
+      "title_en": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "summary_vi": [
+        "Meta phải đối mặt với sự chú ý của dư luận sau khi các phát ngôn riêng tư của Giám đốc AI Wang bị rò rỉ từ một sự kiện do công ty đầu tư Greenoaks tổ chức vào mùa hè.",
+        "Wang phát biểu trước các nhà sáng lập startup rằng AI sẽ vượt trội hơn con người trong việc xây dựng doanh nghiệp và chính phủ sẽ phải phân phối lại khối lượng tài sản khổng lồ do AI tạo ra.",
+        "Wang sau đó đã đưa ra lời xin lỗi trên mạng xã hội X vì đã sử dụng ngôn từ không phù hợp và cho rằng các đoạn trích dẫn từ tờ The New York Times đã bị đưa ra khỏi ngữ cảnh."
+      ],
+      "summary_en": [
+        "Meta faced public attention after private remarks made by chief AI officer Wang were leaked from an event hosted by investment firm Greenoaks this past summer.",
+        "Wang told startup founders that AI will be better than humans at building businesses and that governments will have to redistribute the massive wealth generated by artificial intelligence.",
+        "Wang later issued an apology on the social network X for using inappropriate language and stated that the excerpts published by The New York Times were taken out of context."
+      ],
+      "originalTitle": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Meta",
+        "OpenAI",
+        "Greenoaks",
+        "The New York Times"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-30T00:02:26.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2026/12/Alexandr-Wang.jpg?w=1024",
+      "contentSnippet": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+      "authorName": "Connie Loizos",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b5503305c6cd10d7",
+      "title_vi": "Apple áp dụng chiến lược kỷ luật vốn khác biệt giữa cuộc đua AI",
+      "title_en": "Apple adopts a disciplined capital strategy amid the AI race",
+      "summary_vi": [
+        "Apple duy trì chiến lược chi tiêu vốn tối thiểu và tránh các thương vụ thâu tóm lớn trong năm 2026, khác biệt hoàn toàn với các ông lớn công nghệ đang đầu tư hàng nghìn tỷ USD vào AI.",
+        "Báo cáo tài chính quý III/2026 cho thấy Apple chỉ chi 2 tỷ USD cho đầu tư vốn, trong khi Amazon, Meta, Microsoft và Google cùng nhau giải ngân hơn 200 tỷ USD vào hạ tầng trung tâm dữ liệu.",
+        "Người làm công nghệ cần lưu ý mô hình vận hành tập trung vào tối ưu hóa dòng tiền và trả cổ tức cho cổ đông này, vốn đi kèm rủi ro tụt hậu về công nghệ AI so với các đối thủ cạnh tranh."
+      ],
+      "summary_en": [
+        "Apple maintains a minimal capital expenditure strategy and avoids massive acquisitions in 2026, standing in contrast to major tech giants investing over 1 trillion USD in AI technologies.",
+        "Financial reports for the third quarter of 2026 indicate that Apple spent only 2 billion USD on capital expenditure, while Amazon, Meta, Microsoft, and Google collectively disbursed over 200 billion USD into data centers.",
+        "Developers should note this operational model focused on cash flow efficiency and shareholder returns, which carries the potential risk of falling behind in AI innovation compared to market rivals."
+      ],
+      "originalTitle": "Apple là ngoại lệ của năm",
+      "url": "https://znews.vn/apple-la-ngoai-le-cua-nam-post1706634.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Apple",
+        "AI",
+        "Tim Cook",
+        "CapEx"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-30T00:01:12.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ivpbciv2/2026_12_28/1x_1.jpg",
+      "contentSnippet": "Thay vì chạy đua vào cuộc đua AI, mua lại cổ phiếu và tăng chi tiêu vốn, nhà sản xuất iPhone có cách suy nghĩ khác biệt khi chọn \"thắt lưng buộc bụng\" trong năm 2026.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f58461bea72bd68c",
+      "title_vi": "Nhìn lại 17 năm hoạt động của trang tin bảo mật KrebsOnSecurity",
+      "title_en": "Looking back at 17 years of KrebsOnSecurity",
+      "summary_vi": [
+        "Trang tin KrebsOnSecurity đánh dấu cột mốc 17 năm hoạt động bằng việc tổng hợp các sự kiện an ninh mạng nổi bật trong năm 2026 đầy biến động. Các chiến dịch tấn công từ botnet, lỗ hổng chuỗi cung ứng phần mềm đến vi phạm dữ liệu tại các cơ quan chính phủ đều được tác giả phân tích chi tiết.",
+        "Báo cáo chỉ ra các mối đe dọa từ botnet Kimwolf, hành vi chèn mã độc vào phần mềm nguồn mở của nhóm TeamPCP và vụ rò rỉ dữ liệu tại CISA chứa các khóa quản trị AWS GovCloud. Những thông tin này giúp người làm bảo mật hiểu rõ phương thức tấn công mới của tội phạm mạng quốc tế.",
+        "Người dùng và quản trị viên hệ thống cần kiểm tra kỹ các ứng dụng Android TV vì nguy cơ chứa mã độc proxy, đồng thời lưu ý các báo cáo về việc dữ liệu nhạy cảm bị rò rỉ trên các kho lưu trữ công cộng."
+      ],
+      "summary_en": [
+        "KrebsOnSecurity marks its 17th anniversary by reviewing major cybersecurity events throughout a tumultuous 2026. The retrospective covers a wide range of threats, including botnet campaigns, software supply-chain vulnerabilities, and significant data breaches within government agencies.",
+        "Analysis highlights the Kimwolf botnet, the TeamPCP group's malicious code injection in open source tools, and the exposure of AWS GovCloud administrative keys in a CISA GitHub repository. These cases provide critical insights into current cybercriminal tactics and exploitation methods.",
+        "Developers and system administrators should audit Android TV applications for pre-installed proxy malware and remain vigilant against the exposure of sensitive credentials and data on public repositories."
+      ],
+      "originalTitle": "Happy 17th Birthday to Krebsonsecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Cybersecurity",
+        "Botnet",
+        "CISA",
+        "Supply Chain Attack",
+        "Data Breach"
+      ],
+      "hotScore": 78,
+      "readTimeMinutes": 10,
+      "publishedAt": "2026-12-29T23:33:38.000Z",
+      "contentSnippet": "",
+      "authorName": "notfried",
+      "upvotes": 189,
+      "commentsCount": 13
+    },
+    {
+      "id": "4b47b9fd497a9b24",
+      "title_vi": "Google bị hacker xâm nhập, đánh cắp mã nguồn của hai mô hình AI Gemini 4 Hydrogen và Carbon",
+      "title_en": "Google cries thief as attacker steals code from two AI models",
+      "summary_vi": [
+        "Google báo cáo với chính phủ về việc một kẻ tấn công chưa xác định đã xâm nhập vào môi trường thử nghiệm trên đám mây để đánh cắp mã nguồn của hai mô hình AI Gemini 4 Hydrogen và Carbon.",
+        "Kẻ tấn công đã thực hiện vụ đột nhập vào đêm Giáng sinh và ngày Giáng sinh thông qua một lỗ hổng bảo mật liên quan đến thông tin xác thực của nhân viên.",
+        "Bộ phận an ninh của Google khẳng định không có dấu hiệu cho thấy dữ liệu người dùng bị ảnh hưởng và hiện FBI đã được triệu tập để phối hợp điều tra vụ trộm tài sản trí tuệ này."
+      ],
+      "summary_en": [
+        "Google reported to the government that an unidentified attacker breached a cloud testing environment to steal source code from its proprietary Gemini 4 Hydrogen and Carbon AI models.",
+        "The intruder successfully gained access during Christmas Eve and Christmas Day by exploiting a specific vulnerability involving compromised employee credentials within the company's internal systems.",
+        "Google security teams confirmed that customer and training data remain secure, while the FBI has officially launched an investigation into the incident as a potential corporate or state-sponsored heist."
+      ],
+      "originalTitle": "Google cries thief as attacker steals code from two AI models",
+      "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Google",
+        "Gemini",
+        "AI",
+        "Cybersecurity",
+        "FBI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-29T23:24:30.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5318585&width=800",
+      "contentSnippet": "The FBI is reportedly on the case",
+      "authorName": " Matt Rosoff ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2db4cf3b9fa8c837",
+      "title_vi": "Tóm tắt các bản tin độc quyền nổi bật của TechCrunch trong năm 2026",
+      "title_en": "TechCrunch highlights its favorite investigative scoops and exclusive stories of 2026",
+      "summary_vi": [
+        "TechCrunch tổng hợp lại những bài báo độc quyền và phóng sự điều tra nổi bật nhất trong năm 2026 về các lĩnh vực công nghệ, bảo mật và khởi nghiệp.",
+        "Báo cáo bao gồm vụ kết án bảy năm tù đối với Peter Williams của công ty Trenchant và khoản gọi vốn Series B trị giá 230 triệu USD của startup bán dẫn Positron.",
+        "Các phóng viên và kỹ sư phần mềm có thể theo dõi các vụ việc liên quan đến bê mật khởi nghiệp, bảo mật AI và những tranh chấp pháp lý trong ngành công nghệ."
+      ],
+      "summary_en": [
+        "TechCrunch compiles its most prominent exclusive reports and investigative journalism pieces of 2026 spanning cybersecurity, artificial intelligence, and startups.",
+        "The coverage includes the seven-year prison sentence for Trenchant boss Peter Williams and semiconductor startup Positron securing 230 million dollars in Series B funding.",
+        "Software engineers and industry reporters can examine the details regarding startup metrics inflation, AI safety warnings, and ongoing legal disputes within the technology sector."
+      ],
+      "originalTitle": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "TechCrunch",
+        "OpenAI",
+        "Waymo",
+        "Positron",
+        "Trenchant"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-29T23:23:56.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2026/12/news-illustration-Getty.jpg?resize=1200,933",
+      "contentSnippet": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+      "authorName": "Kirsten Korosec",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "1e753c59111cefed",
       "title_vi": "Giám đốc AI của Meta Alexandr Wang gọi con người là ngốc nghếch và dự đoán một xã hội hậu AI",
@@ -204,7 +949,7 @@
       "publishedAt": "2026-12-29T19:58:57.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5318576&width=800",
       "contentSnippet": "Plus it has a whole new family of LLM-assisted forks",
-      "authorName": " Liam Proven ",
+      "authorName": "Liam Proven",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -510,7 +1255,7 @@
       "publishedAt": "2026-12-29T14:47:00.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5317470&width=800",
       "contentSnippet": "CEO Antonio Neri sees strong demand through 2030, provided someone keeps paying for it",
-      "authorName": " Paul Kunert ",
+      "authorName": "Paul Kunert",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -3163,7 +3908,7 @@
       "publishedAt": "2026-12-28T10:07:35.000Z",
       "thumbnailUrl": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdc5wwzjwm0xn3ow7b535.png",
       "contentSnippet": "Hi friends! 👋 If you're trying to land your first developer job right now, or you're wondering if...",
-      "authorName": "Lauren Lee👩🏼‍💻",
+      "authorName": "Lauren Lee🏼",
       "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F236316%2Ff37b78ae-1962-4d42-a508-e19f25cf6452.png",
       "upvotes": 31,
       "commentsCount": 26
