@@ -1,7 +1,622 @@
 {
-  "lastUpdated": "2027-01-01T04:48:41.911Z",
-  "totalArticles": 589,
+  "lastUpdated": "2027-01-01T14:22:03.990Z",
+  "totalArticles": 608,
   "articles": [
+    {
+      "id": "6165d6dcfdd6dc3c",
+      "title_vi": "Kiểm thử ranh giới subnet IPv4: địa chỉ .127 và .128 không cùng mạng /25",
+      "title_en": "IPv4 subnet boundary testing: addresses .127 and .128 are not on the same /25 network",
+      "summary_vi": [
+        "Bài kiểm thử này minh họa sai lầm khi giả định hai địa chỉ IP liền kề luôn thuộc cùng một mạng con trong quá trình phát triển hàm phân loại mạng.",
+        "Mạng 192.168.10.0/25 sử dụng mặt nạ mạng 255.255.255.128, trong đó địa chỉ .127 đóng vai trò là địa chỉ broadcast của subnet đầu và .128 là địa chỉ mạng của subnet kế tiếp.",
+        "Nhóm phát triển cần sử dụng cờ strict=False để hàm tìm mạng chứa địa chỉ đầu vào thay vì yêu cầu địa chỉ đó phải là địa chỉ mạng hợp lệ."
+      ],
+      "summary_en": [
+        "This test case demonstrates the error of assuming two adjacent IP addresses always belong to the same subnet when developing network classification functions.",
+        "The 192.168.10.0/25 network uses a 255.255.255.128 subnet mask, where the .127 address acts as the broadcast address for the first subnet and .128 as the network address for the next.",
+        "Developers should utilize the strict=False flag to allow functions to identify the network containing the input address instead of requiring valid network addresses as input."
+      ],
+      "originalTitle": "Kiểm thử ranh giới subnet IPv4: địa chỉ .127 và .128 không cùng mạng /25",
+      "url": "https://viblo.asia/p/kiem-thu-ranh-gioi-subnet-ipv4-dia-chi-127-va-128-khong-cung-mang-25-2vJPdM0MJeK",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "IPv4",
+        "Subnetting",
+        "Network",
+        "Testing"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T14:05:14.000Z",
+      "contentSnippet": "Khi kiểm tra một hàm phân loại mạng, chỉ tính đúng một địa chỉ bất kỳ là chưa đủ. Hai địa chỉ liền nhau ở ranh giới subnet có thể thuộc hai mạng khác ...",
+      "authorName": "Hassan ALRowaie",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "96c37ed15d188963",
+      "title_vi": "Bộ công cụ khai thác iOS d0wnp0ur nhắm vào iPhone để đánh cắp session cookie",
+      "title_en": "New iOS exploit kit d0wnp0ur targets iPhones to steal session cookies",
+      "summary_vi": [
+        "Bộ công cụ khai thác iOS mang tên d0wnp0ur đang được triển khai trên các trang web bị hack để đánh cắp session cookie và chiếm quyền điều khiển tài khoản người dùng iPhone.",
+        "Công cụ này nhắm vào lỗ hổng WebKit CVE-2026-132519 trên các thiết bị chạy iOS 27.0 đến 27.2.1, vốn đã được Apple phát hành bản vá trong phiên bản iOS 27.3 vào ngày 14 tháng 12.",
+        "Người dùng cần cập nhật thiết bị lên iOS hoặc iPadOS 27.3.1 trở lên để ngăn chặn rủi ro bị tấn công zero-click mà không cần bất kỳ sự tương tác nào từ phía người dùng."
+      ],
+      "summary_en": [
+        "The new iOS exploit kit known as d0wnp0ur is being deployed on compromised websites to steal session cookies and hijack online accounts from vulnerable iPhone users.",
+        "This kit targets the WebKit vulnerability CVE-2026-132519 affecting devices running iOS 27.0 through 27.2.1, which Apple addressed on December 14 with the iOS 27.3 security update.",
+        "Users must update their devices to iOS or iPadOS 27.3.1 or later to mitigate the risk of zero-click attacks that trigger automatically upon visiting malicious websites."
+      ],
+      "originalTitle": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "sourceName": "BleepingComputer",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "iOS",
+        "iPhone",
+        "WebKit",
+        "d0wnp0ur",
+        "Apple"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T13:31:39.000Z",
+      "thumbnailUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/31/apple-raining.jpg",
+      "contentSnippet": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]",
+      "authorName": "Lawrence Abrams",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "53f9a7e5ce81ff42",
+      "title_vi": "5 thói quen công nghệ lỗi thời đã đến lúc từ bỏ",
+      "title_en": "5 outdated tech habits it is time to abandon",
+      "summary_vi": [
+        "NIST và các cơ quan công nghệ khuyến cáo người dùng nên từ bỏ năm thói quen công nghệ cũ không còn phù hợp với các hệ thống hiện tại.",
+        "Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ đã thay đổi hướng dẫn về mật khẩu khi không còn yêu cầu người dùng đổi mật khẩu mỗi 90 ngày.",
+        "Người dùng cần cập nhật các phương pháp bảo mật và sử dụng thiết bị chính xác để tránh làm hỏng phần cứng hoặc giảm hiệu năng."
+      ],
+      "summary_en": [
+        "NIST and technology agencies recommend that users abandon five old technology habits that are no longer suitable for current systems.",
+        "The National Institute of Standards and Technology changed its password guidelines by no longer requiring users to change passwords every 90 days.",
+        "Users need to update security methods and proper device usage to avoid damaging hardware or reducing performance."
+      ],
+      "originalTitle": "5 thói quen công nghệ lỗi thời đã đến lúc từ bỏ",
+      "url": "https://thanhnien.vn/5-thoi-quen-cong-nghe-loi-thoi-da-den-luc-tu-bo-185270101170735979.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "NIST",
+        "Apple",
+        "Microsoft",
+        "Chrome",
+        "FBI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T13:24:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/1/1-1798797697900778423844-0-72-756-1282-crop-17987977041261288731178.jpg",
+      "contentSnippet": "Nhiều thói quen công nghệ từng được xem là hữu ích nhưng nay đã lỗi thời, thậm chí khiến thiết bị gặp thêm rắc rối.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "322ad54d355c99a8",
+      "title_vi": "SPF, DKIM pass nhưng DMARC fail khi gửi hóa đơn điện tử — Cách kiểm tra alignment theo RFC 9989",
+      "title_en": "SPF and DKIM pass but DMARC fails for electronic invoices — How to check alignment per RFC 9989",
+      "summary_vi": [
+        "Nhiều doanh nghiệp gặp tình trạng email hóa đơn điện tử bị rơi vào Spam hoặc từ chối dù SPF và DKIM đều pass vì lỗi Identifier Alignment không khớp với header From theo đặc tả RFC 9989.",
+        "Cơ chế DMARC chỉ xác thực pass khi SPF hoặc DKIM vừa hợp lệ vừa có tên miền khớp với địa chỉ From, trong đó các thẻ aspf và adkim quyết định độ chặt của việc đối soát này.",
+        "Người quản trị cần sử dụng báo cáo DMARC XML để kiểm tra từng nguồn gửi hợp lệ và cân nhắc cấu hình strict hoặc relaxed trước khi chuyển bản ghi DNS sang chính sách p=reject."
+      ],
+      "summary_en": [
+        "Many businesses experience electronic invoices landing in Spam or being rejected despite passing SPF and DKIM due to Identifier Alignment mismatches defined in the RFC 9989 specification.",
+        "DMARC authentication returns pass only when SPF or DKIM mechanisms are both valid and aligned with the From header, with aspf and adkim tags determining the strictness of this alignment.",
+        "Administrators should analyze DMARC XML reports to verify legitimate sending sources and review strict or relaxed configurations before enforcing the DNS record with a p=reject policy."
+      ],
+      "originalTitle": "SPF, DKIM pass nhưng DMARC fail khi gửi hóa đơn điện tử — Cách kiểm tra alignment theo RFC 9989",
+      "url": "https://viblo.asia/p/spf-dkim-pass-nhung-dmarc-fail-khi-gui-hoa-don-dien-tu-cach-kiem-tra-alignment-theo-rfc-9989-ZjJYW5ROVOE",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "DMARC",
+        "SPF",
+        "DKIM",
+        "DNS",
+        "RFC 9989"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T13:00:12.000Z",
+      "contentSnippet": "Nhiều doanh nghiệp khi cấu hình xong SPF và DKIM cho Microsoft 365 hoặc Google Workspace vẫn gặp tình trạng email hóa đơn điện tử, thông báo giao dịch...",
+      "authorName": "KhietLabs",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "739a2bee42024203",
+      "title_vi": "Các luật công nghệ mới và quy định AI tại các tiểu bang từ tháng 1 năm 2027",
+      "title_en": "Meet the new tech laws of 2027",
+      "summary_vi": [
+        "Nhiều quy định công nghệ mới chính thức có hiệu lực tại các tiểu bang từ California đến New York nhằm giải quyết các vấn đề về sức khỏe tâm thần, chi phí năng lượng và deepfake.",
+        "New York ban hành đạo luật RAISE Act yêu cầu các nhà phát triển mô hình AI tiên tiến công bố khung an toàn và báo cáo sự cố an ninh cho tổng chưởng lý.",
+        "Nhóm nhà phát triển mô hình AI có doanh thu gộp hàng năm từ 500 triệu USD trở xuống được miễn trừ khỏi một số quy định nghiêm ngặt của đạo luật này."
+      ],
+      "summary_en": [
+        "Various new technology regulations officially take effect across states from California to New York to address mental health concerns, energy costs, and deepfakes.",
+        "New York implements the RAISE Act requiring frontier AI model developers to publish safety frameworks and report major safety incidents to the attorney general.",
+        "Developers with annual gross revenue of 500 million dollars or less are exempted from certain strict compliance requirements outlined in the legislation."
+      ],
+      "originalTitle": "Meet the new tech laws of 2027",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Meta",
+        "Apple"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T13:00:00.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK470_AI_LAW_CVIRGINIA_D.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model comp",
+      "authorName": "Lauren Feiner",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "228c3fd03993758a",
+      "title_vi": "Localhost hỗ trợ các tên miền phụ tự động phân giải về 127.0.0.1",
+      "title_en": "localhost has automatic subdomains",
+      "summary_vi": [
+        "Localhost hỗ trợ các tên miền phụ tự động phân giải trực tiếp về địa chỉ IP 127.0.0.1 trong quá trình phát triển web.",
+        "Bất kỳ chuỗi nào như anything.localhost hoặc nhiều cấp như many.nested.subdomains.localhost đều có thể hoạt động mà không cần chỉnh sửa tệp /etc/hosts.",
+        "Trình duyệt xử lý các tên miền này như những miền bảo mật ngay cả khi không sử dụng kết nối HTTPS để phục vụ thử nghiệm."
+      ],
+      "summary_en": [
+        "Localhost supports automatic subdomains that all resolve directly to the 127.0.0.1 IP address during web development.",
+        "Any string such as anything.localhost or multiple levels like many.nested.subdomains.localhost will work without editing the /etc/hosts file.",
+        "Browsers treat these domains as secure environments even without using an HTTPS connection for testing purposes."
+      ],
+      "originalTitle": "localhost has automatic subdomains",
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "localhost",
+        "HTTPS",
+        "DNS"
+      ],
+      "hotScore": 77,
+      "readTimeMinutes": 1,
+      "publishedAt": "2027-01-01T12:46:10.000Z",
+      "contentSnippet": "",
+      "authorName": "michalc",
+      "upvotes": 109,
+      "commentsCount": 30
+    },
+    {
+      "id": "423ffd29e3c4a2d6",
+      "title_vi": "Làm chủ openapiv2_operation [Bài 4/20] Làm chủ summary, description Markdown và external_docs — Biến tài liệu API thành sổ tay tích hợp chuẩn Production",
+      "title_en": "Mastering openapiv2_operation [Part 4/20] Mastering summary, Markdown description, and external_docs — Turning API Documentation into a Production-Ready Integration Handbook",
+      "summary_vi": [
+        "Message Operation trong openapiv2_operation đặt summary, description và external_docs liền kề nhau tại các field số 2, 3 và 4, phục vụ ba tầng thông tin khi biên dịch sang .swagger.json và hiển thị trên Swagger UI.",
+        "OpenAPI 2.0 khuyến nghị summary ngắn hơn 120 ký tự, tối ưu từ 40 đến 80 ký tự dạng văn bản thuần, trong khi description hỗ trợ GitHub Flavored Markdown và được Swagger UI lọc HTML qua DOMPurify.",
+        "ExternalDocumentation bắt buộc có url dạng https://... còn description là tùy chọn; nếu thiếu url hoặc dùng đường dẫn tương đối, protoc-gen-openapiv2 vẫn sinh JSON nhưng Swagger Editor, Spectral và trình sinh SDK báo lỗi đặc tả không hợp lệ."
+      ],
+      "summary_en": [
+        "Operation in openapiv2_operation places summary, description, and external_docs consecutively at fields 2, 3, and 4, serving three distinct information tiers when compiled to .swagger.json and rendered in Swagger UI.",
+        "OpenAPI 2.0 recommends keeping summary shorter than 120 characters, optimally 40 to 80 characters in plain text, while description supports GitHub Flavored Markdown and has HTML filtered by Swagger UI using DOMPurify.",
+        "ExternalDocumentation requires a valid url formatted as https://... while description is optional; omitting url or passing a relative path lets protoc-gen-openapiv2 generate JSON, yet Swagger Editor, Spectral, and SDK generators report an invalid specification."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 4/20] Làm chủ summary, description Markdown và external_docs — Biến tài liệu API thành sổ tay tích hợp chuẩn Production",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-420-lam-chu-summary-description-markdown-va-external-docs-bien-tai-lieu-api-thanh-so-tay-tich-hop-chuan-production-lZL9XvP7JQK",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "OpenAPI 2.0",
+        "Protobuf",
+        "Swagger UI",
+        "protoc-gen-openapiv2",
+        "Spectral"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2027-01-01T12:20:08.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 4 1. Giải phẫu bộ ba tài liệu trong openapiv2_operation: Vị trí hiển thị thực tế của summary, description và external_docs tr...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "118b83c960d3dcc8",
+      "title_vi": "Làm chủ openapiv2_operation: Ánh xạ additional_bindings, Custom Verb và xử lý va chạm route",
+      "title_en": "Mastering openapiv2_operation: Mapping additional_bindings, Custom Verbs, and Route Collisions",
+      "summary_vi": [
+        "Protoc-gen-openapiv2 tách bạch rõ ràng giữa google.api.http để dựng khung định tuyến và openapiv2_operation nhằm hoàn thiện hợp đồng giao tiếp OpenAPI 2.0.",
+        "Khối openapiv2_operation bị nhân bản nguyên vẹn sang tất cả N cộng 1 Operation khi sử dụng additional_bindings, gây ra các hệ lụy về metadata và định danh operationId.",
+        "Grpc-gateway hỗ trợ chuẩn Google AIP-136 cho các custom verb như cancel hoặc export, nhưng lập trình viên cần kiểm thử cẩn thận qua tầng proxy thực tế."
+      ],
+      "summary_en": [
+        "Protoc-gen-openapiv2 clearly separates google.api.http for routing setup from openapiv2_operation to complete the OpenAPI 2.0 communication contract.",
+        "The openapiv2_operation block is entirely duplicated across all N plus 1 operations when using additional_bindings, causing metadata and operationId issues.",
+        "Grpc-gateway supports the Google AIP-136 standard for custom verbs like cancel or export, but developers must carefully test through the actual proxy layer."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 3/20] Tương tác với google.api.http — Ánh xạ additional_bindings, Custom Verb (AIP-136) và xử lý va chạm route",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-320-tuong-tac-voi-googleapihttp-anh-xa-additional-bindings-custom-verb-aip-136-va-xu-ly-va-cham-route-oKLnqMXgJQO",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Protobuf",
+        "OpenAPI",
+        "gRPC",
+        "Swagger"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T12:19:57.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 3 1. Phân công ranh giới google.api.http và openapiv2_operation: Ai quyết định Path/Method/Parameter, ai quyết định lớp đặc tả...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d2df48096dc08b80",
+      "title_vi": "Quyết tâm năm 2027 của các CEO công nghệ hàng đầu",
+      "title_en": "New Year 2027 resolutions from top tech CEOs",
+      "summary_vi": [
+        "Các lãnh đạo công nghệ lớn như Marc Benioff, Dario Amodei và Clément Delangue đã chia sẻ kế hoạch phát triển cho năm 2027 với trọng tâm là an ninh AI và hệ sinh thái mã nguồn mở.",
+        "Anthropic ưu tiên chuyển nhân sự giỏi sang bộ phận an ninh để bảo vệ mô hình AI, trong khi CEO Hugging Face chuyển sang chế độ nhà sáng lập thời chiến để thúc đẩy AI mã nguồn mở.",
+        "Người làm công nghệ cần lưu ý các thay đổi chiến lược này để điều chỉnh hướng nghiên cứu và bảo mật sản phẩm, đặc biệt trước các nguy cơ tấn công mạng liên quan đến AI ngày càng tinh vi."
+      ],
+      "summary_en": [
+        "Major tech leaders such as Marc Benioff, Dario Amodei, and Clément Delangue have shared their development plans for 2027 with a strong focus on AI security and the open-source ecosystem.",
+        "Anthropic is prioritizing the reallocation of top talent to its security department to protect AI models, while the Hugging Face CEO is moving to wartime founder mode to champion open-source AI.",
+        "Tech professionals should monitor these strategic shifts to adjust their research and product security roadmaps, especially in light of the growing ease of large-scale AI-driven cyberattacks."
+      ],
+      "originalTitle": "Quyết tâm năm mới của các CEO công nghệ",
+      "url": "https://vnexpress.net/quyet-tam-nam-moi-cua-cac-ceo-cong-nghe-5162646.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "AI",
+        "Open Source",
+        "Anthropic",
+        "Hugging Face",
+        "Nvidia"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2027/01/01/ap26337552927634-1798789843-1514-1798790264.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=Dz3-dwwUh5SntpQZUDNRMw",
+      "contentSnippet": "Các CEO công nghệ chia sẻ kế hoạch cho năm 2027, từ tăng cường an ninh AI, thúc đẩy mã nguồn mở đến cân bằng công việc và gia đình.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "76ee104fb8cbad2d",
+      "title_vi": "Cốc Cốc Maps ra mắt phiên bản thử nghiệm cạnh tranh với VIETMAP",
+      "title_en": "Coc Coc Maps launches beta version to compete with VIETMAP",
+      "summary_vi": [
+        "Cốc Cốc chính thức mở bản thử nghiệm ứng dụng bản đồ Cốc Cốc Maps vào ngày 1/1/2027 trên cả App Store và Google Play.",
+        "Ứng dụng cung cấp các tính năng dẫn đường, cảnh báo tốc độ, biển báo, hiển thị trạm sạc xe điện và hỗ trợ iOS 15.5 trở lên cùng thiết bị Android.",
+        "Người dùng cần lưu ý tính thống nhất về chính sách bảo mật dữ liệu và nên đối chiếu với biển báo thực tế do ứng dụng vẫn đang trong giai đoạn thử nghiệm."
+      ],
+      "summary_en": [
+        "Coc Coc officially released the beta version of its Coc Coc Maps application on January 1, 2027, for both App Store and Google Play platforms.",
+        "The application features navigation, speed and sign alerts, electric vehicle charging station displays, and supports devices running iOS 15.5 or later and Android.",
+        "Users should note the inconsistent data privacy policies and verify routes against physical signs as the application is currently in its testing phase."
+      ],
+      "originalTitle": "Cốc Cốc Maps ra mắt, cạnh tranh với VIETMAP?",
+      "url": "https://genk.vn/coc-coc-maps-ra-mat-canh-tranh-voi-vietmap-165270101162718735.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Cốc Cốc",
+        "Tasco",
+        "VETC",
+        "Google Play",
+        "App Store"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T09:32:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/1/ccmaps-app-store-56ef4d35-49-0-689-1024-crop-1798796028621777006520.jpg",
+      "contentSnippet": "Hai tuần sau khi về tay chủ mới, hãng trình duyệt Việt bước vào cuộc đua dẫn đường với cảnh báo tốc độ, biển báo và trạm sạc.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "07e4751bffcf3c11",
+      "title_vi": "Mặt trái của thói quen hỏi AI",
+      "title_en": "The downside of the habit of asking AI",
+      "summary_vi": [
+        "Nhà toán học Terence Tao cảnh báo rằng việc phụ thuộc quá mức vào chatbot AI có thể dẫn đến tình trạng béo phì nhận thức và khiến con người lười suy nghĩ.",
+        "Nghiên cứu năm 2025 tại Đại học Pennsylvania cho thấy học sinh dùng AI cung cấp trực tiếp đáp án đạt điểm kiểm tra độc lập thấp hơn 17% so với nhóm không dùng AI.",
+        "Giáo sư Terence Tao dự đoán các trò chơi trí tuệ và phòng tập chuyên dành cho toán học sẽ ngày càng phổ biến khi AI đảm nhiệm nhiều công việc đòi hỏi tư duy."
+      ],
+      "summary_en": [
+        "Mathematician Terence Tao warned that over-reliance on AI chatbots could lead to cognitive obesity and make people lazy in thinking.",
+        "A 2025 study at the University of Pennsylvania showed that students using AI providing direct answers scored 17% lower on independent tests than the control group.",
+        "Professor Terence Tao predicted that brain games and specialized math gyms will become increasingly popular as AI takes over tasks requiring thinking."
+      ],
+      "originalTitle": "Mặt trái của thói quen 'hỏi AI'",
+      "url": "https://znews.vn/mat-trai-cua-thoi-quen-hoi-ai-post1706584.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "OpenAI",
+        "ChatGPT",
+        "Terence Tao"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T09:31:57.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2026_12_28/AI.jpg",
+      "contentSnippet": "Nhà toán học Terence Tao cảnh báo con người có thể phải tìm đến những “phòng gym” cho trí não khi AI ngày càng đảm nhiệm nhiều công việc đòi hỏi tư duy.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "79fc99a7d0f1efdd",
+      "title_vi": "Sự trỗi dậy của các bộ tăng tốc AI thay thế",
+      "title_en": "The rise of the alt AI accelerators",
+      "summary_vi": [
+        "Các công ty sản xuất bộ tăng tốc AI chuyên dụng đang tìm cách khẳng định vị thế bền vững thay vì cạnh tranh trực tiếp với các dòng GPU của Nvidia và AMD.",
+        "Cerebras đạt tăng trưởng doanh thu 70% trong năm qua nhờ kiến trúc chip wafer-scale, trong khi NextSilicon và SambaNova triển khai các hệ thống cấu hình lại cho HPC và suy luận AI.",
+        "Người làm phần mềm cần theo dõi các công nghệ thay thế này vì sự cải thiện của các công cụ lập trình AI giúp giảm đáng kể rào cản phần mềm so với hệ sinh thái CUDA độc quyền."
+      ],
+      "summary_en": [
+        "Specialized AI accelerator companies are seeking to establish sustainable niches rather than competing directly against dominant GPU offerings from Nvidia and AMD.",
+        "Cerebras achieved 70 percent revenue growth this past year with its wafer-scale architecture, while NextSilicon and SambaNova deploy reconfigurable hardware systems for HPC and specific inference tasks.",
+        "Software engineers should monitor these alternatives as improved AI-assisted coding tools are effectively lowering the software barriers previously dominated by the proprietary CUDA ecosystem."
+      ],
+      "originalTitle": "The rise of the alt AI accelerators",
+      "url": "https://www.theregister.com/hpc/2027/01/01/the-rise-of-the-alt-ai-accelerators/5313280",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Cerebras",
+        "Nvidia",
+        "SambaNova",
+        "NextSilicon",
+        "GPU"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T09:14:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5313334&width=800",
+      "contentSnippet": "Nothing like a GPU shortage to focus minds and open pockets",
+      "authorName": " Dan Olds ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3597e3e844b6f536",
+      "title_vi": "Lập trình viên Việt Nam đưa tính năng AirDrop lên máy ảnh Sony để gửi ảnh sang iPhone",
+      "title_en": "Vietnamese developer brings AirDrop to Sony cameras for direct transfer to iPhone",
+      "summary_vi": [
+        "Lê Vĩnh Khang thuộc cộng đồng công nghệ J2TEAM đã thành công đưa tính năng AirDrop từ máy ảnh Sony ZV-E10 sang iPhone mà không cần ứng dụng trung gian.",
+        "Quá trình thử nghiệm với một tấm ảnh JPEG 13 MB đạt tốc độ nhanh nhất là 11,1 giây, tương đương gần 1,2 MB mỗi giây với độ phân giải gốc 24 MP.",
+        "Mã nguồn dự án độc lập này đã được công khai trên GitHub để cộng đồng nghiên cứu, dù tác giả khuyến cáo người dùng tự chịu rủi ro khi can thiệp phần mềm."
+      ],
+      "summary_en": [
+        "Developer Le Vinh Khang from the J2TEAM tech community successfully brought the AirDrop feature from a Sony ZV-E10 camera to an iPhone without intermediary apps.",
+        "Testing with a 13 MB JPEG image achieved a top speed of 11.1 seconds, translating to nearly 1.2 MB per second while retaining the original 24 MP resolution.",
+        "The source code for this independent project has been published on GitHub for community research, while the author advises users to assume risks when tampering with software."
+      ],
+      "originalTitle": "Tới lượt \"pháp sư\" Việt đưa AirDrop lên máy ảnh Sony, gửi thẳng ảnh sang iPhone",
+      "url": "https://genk.vn/toi-luot-phap-su-viet-dua-airdrop-len-may-anh-sony-gui-thang-anh-sang-iphone-165270101155115923.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Sony ZV-E10",
+        "iPhone",
+        "AirDrop",
+        "GitHub",
+        "J2TEAM"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T08:55:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/1/airdrop-sony-avatar-54b48e22.jpg",
+      "contentSnippet": "Ảnh chụp xong được gửi thẳng sang iPhone chỉ với một lần chạm, nhưng phía sau là nhiều lần thử và một bài toán tốc độ chưa có lời giải.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f6274a23970aacb4",
+      "title_vi": "Phát hiện mã độc trong firmware của đồ chơi trẻ em bán trên Amazon",
+      "title_en": "Hidden malware discovered in firmware of children's toy phone sold on Amazon",
+      "summary_vi": [
+        "Một mẫu điện thoại đồ chơi trẻ em mang mã PH05 chứa đoạn mã ẩn có khả năng tự động liên lạc với máy chủ bên ngoài để gửi thông tin SIM và tin nhắn.",
+        "Phần mềm độc hại này được thiết kế để kích hoạt sau khi thiết bị hoạt động tổng cộng 20 ngày, nhưng hiện tại không thể kết nối mạng do thiếu khe cắm SIM và ăng-ten.",
+        "Người dùng nên thận trọng với các thiết bị điện tử giá rẻ có dấu hiệu sử dụng lại firmware từ điện thoại cũ, vì đoạn mã tương tự cũng được tìm thấy trên nhiều mẫu điện thoại khác."
+      ],
+      "summary_en": [
+        "A children's toy phone model PH05 contains hidden code capable of communicating with an external server to transmit SIM account details and send unauthorized text messages.",
+        "The malicious software is programmed to execute after the device has been powered on for 20 days, though it currently lacks physical means to connect to cellular networks.",
+        "Security-conscious users should be wary of low-cost electronics using recycled firmware, as the same hidden program was also identified within the firmware of several other phone models."
+      ],
+      "originalTitle": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+      "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Cybersecurity",
+        "Firmware",
+        "Amazon",
+        "Malware",
+        "IoT"
+      ],
+      "hotScore": 79,
+      "readTimeMinutes": 10,
+      "publishedAt": "2027-01-01T08:13:18.000Z",
+      "thumbnailUrl": "https://aaddrick.com/og/post/a-toy-phone-that-knows-how-to-phone-home.png",
+      "contentSnippet": "",
+      "authorName": "felineflock",
+      "upvotes": 166,
+      "commentsCount": 46
+    },
+    {
+      "id": "c3a61bf7ab9690c9",
+      "title_vi": "Các quy định về đời sống số tại Việt Nam bắt đầu từ năm 2027",
+      "title_en": "Key digital regulations in Vietnam starting in 2027",
+      "summary_vi": [
+        "Nhiều quy định mới về xác thực tài khoản VNeID, thương mại điện tử, và tài sản mã hóa chính thức có hiệu lực từ ngày 1.1.2027 tại Việt Nam.",
+        "Người bán hàng trên sàn thương mại điện tử phải xác thực danh tính từ ngày 1.2.2027 hoặc đối mặt với mức phạt hành chính từ 5 đến 10 triệu đồng.",
+        "Nhà đầu tư tài sản mã hóa cần lưu ý sàn SCEX bắt đầu hoạt động từ 5.1.2027 và các giao dịch ngoài tổ chức được cấp phép sẽ chịu mức phạt 15 đến 25 triệu đồng."
+      ],
+      "summary_en": [
+        "Multiple new regulations regarding VNeID account verification, e-commerce, and crypto assets officially take effect from January 1, 2027, in Vietnam.",
+        "E-commerce sellers must verify their identities by February 1, 2027, or face administrative fines ranging from 5 to 10 million VND.",
+        "Crypto investors should note that the SCEX exchange launches on January 5, 2027, and trades outside licensed organizations will incur fines of 15 to 25 million VND."
+      ],
+      "originalTitle": "Loạt thay đổi lớn về đời sống số người Việt cần biết trong năm 2027",
+      "url": "https://thanhnien.vn/loat-thay-doi-lon-ve-doi-song-so-nguoi-viet-can-biet-trong-nam-2027-185270101104114864.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "VNeID",
+        "SCEX",
+        "AI",
+        "E-commerce"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T08:08:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/1/tnw-dang-ky-tam-truvneidthanh-nien5-1798774858771109880281-77-0-1277-1920-crop-17987792387801391227742.jpg",
+      "contentSnippet": "Từ ngày 1.1.2027, người bán hàng trên sàn thương mại điện tử phải được xác thực danh tính, người trẻ có 3 năm dùng miễn phí tên miền .vn, trong khi chỉ 4 ngày nữa, sàn giao dịch tài sản mã hóa đầu tiên của Việt Nam sẽ mở cửa.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c854524eb64d00f4",
+      "title_vi": "Hãng máy ghi âm AI Plaud bị tấn công mạng và lộ dữ liệu khách hàng",
+      "title_en": "AI Voice Recorder Maker Plaud Suffers Data Breach Affecting Customer Files",
+      "summary_vi": [
+        "Plaud xác nhận kẻ xâm nhập đã truy cập trái phép vào kho lưu trữ đám mây trên Amazon để lấy đi file ghi âm và bản tóm tắt của một nhóm khách hàng.",
+        "Plaud phát hiện dấu hiệu bất thường từ ngày 15/12/2026 và đến ngày 31/12/2026 mới bắt đầu gửi email thông báo cho những người dùng bị ảnh hưởng theo từng đợt.",
+        "Người dùng Plaud cần kiểm tra cả hộp thư rác từ địa chỉ no-reply@plaud.ai và thận trọng trước các email giả mạo lợi dụng sự cố bảo mật này."
+      ],
+      "summary_en": [
+        "Plaud confirmed that an intruder illegally accessed a cloud storage repository hosted on Amazon to steal audio recordings and summaries of a customer group.",
+        "Plaud detected abnormal signs on December 15, 2026 and began sending notification emails to affected users in batches starting December 31, 2026.",
+        "Plaud users should check their spam folders for emails from no-reply@plaud.ai and remain cautious against phishing messages exploiting this security incident."
+      ],
+      "originalTitle": "Hãng máy ghi âm AI bị hack",
+      "url": "https://genk.vn/hang-may-ghi-am-ai-bi-hack-165270101145657276.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Plaud",
+        "Amazon"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T08:06:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/1/plaud-note-pro-ade7c313.jpg",
+      "contentSnippet": "File ghi âm, bản chép lời và tóm tắt của một nhóm khách hàng đã bị kẻ xâm nhập truy cập, trong khi email cảnh báo vẫn đang gửi theo từng đợt.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e49a6d550d8ec08b",
+      "title_vi": "Công ty Agibot ra mắt robot hình người chuyên làm thần tượng giải trí",
+      "title_en": "Agibot launches humanoid robot designed as an entertainment idol",
+      "summary_vi": [
+        "Công ty Agibot vừa giới thiệu Nora, robot hình người nữ được định vị là thần tượng AI với khả năng đàn hát, võ thuật và thực hiện hơn 30 phong cách nhảy khác nhau.",
+        "Nora sở hữu mô hình AI WITA-Omni, hệ thống 29 bậc tự do ở phần đầu, cùng hơn 40 nhóm cơ mặt nhân tạo giúp tạo biểu cảm với thời gian phản hồi dưới 200 mili giây.",
+        "Nhà phát triển dự kiến tung ra phiên bản thương mại trong năm nay để phục vụ các mục đích như quảng bá thương hiệu, tương tác tại trung tâm mua sắm và công viên giải trí."
+      ],
+      "summary_en": [
+        "Agibot has introduced Nora, a female humanoid robot positioned as an AI idol capable of performing music, martial arts, and over 30 distinct dance styles.",
+        "Nora features the WITA-Omni AI model, 29 degrees of freedom in the head, and over 40 artificial facial muscle groups, enabling expressions with a response time under 200 milliseconds.",
+        "The developer plans to launch a commercial version this year to serve roles such as brand ambassadors, customer interaction in shopping malls, and theme park attractions."
+      ],
+      "originalTitle": "Công ty Trung Quốc ra mắt robot thần tượng",
+      "url": "https://vnexpress.net/cong-ty-trung-quoc-ra-mat-robot-than-tuong-5162508.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Agibot",
+        "AI",
+        "Robot",
+        "WITA-Omni"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T08:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2027/01/01/nora-1798742284-6589-1798743021.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=BfVnbWzJQ8bUDJ-C5JDlLA",
+      "contentSnippet": "Công ty Agibot giới thiệu Nora, robot hình người nữ có khả năng biểu diễn trên sân khấu, phục vụ các hoạt động giải trí và quảng bá.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "bfabdbb5787dfd3b",
+      "title_vi": "Nhiều iPhone tại Việt Nam nhiễm mã độc đánh cắp dữ liệu",
+      "title_en": "Many iPhones in Vietnam Infected with Data-Stealing Malware",
+      "summary_vi": [
+        "Việt Nam nằm trong nhóm quốc gia ghi nhận nhiều thiết bị iPhone nhiễm mã độc P7 có khả năng thu thập thông tin nhạy cảm mà không cần người dùng cài đặt ứng dụng.",
+        "Các chuyên gia bảo mật tại iVerify phát hiện mã độc giấu địa chỉ máy chủ điều khiển bên trong logo của Nike, Facebook và Telegram để qua mặt hệ thống kiểm tra.",
+        "Nhóm nghiên cứu khuyến nghị người dùng cập nhật thiết bị lên phiên bản iOS 27.3.1 hoặc cài đặt bản cập nhật bảo mật mới nhất để hạn chế nguy cơ bị tấn công."
+      ],
+      "summary_en": [
+        "Vietnam is among the countries recording numerous iPhone devices infected with P7 malware capable of collecting sensitive information without requiring users to install applications.",
+        "Security experts at iVerify discovered that the malware conceals its command server addresses inside logos of Nike, Facebook, and Telegram to evade detection systems.",
+        "Researchers recommend that users update their devices to iOS 27.3.1 or install the latest compatible security updates to mitigate the risk of attacks."
+      ],
+      "originalTitle": "Nhiều iPhone tại Việt Nam nhiễm mã độc đánh cắp dữ liệu",
+      "url": "https://znews.vn/nhieu-iphone-tai-viet-nam-nhiem-ma-doc-post1707368.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "iPhone",
+        "Apple",
+        "iVerify",
+        "AWS",
+        "Alibaba"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T05:11:43.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ovhunst/2027_01_01/iPhone.jpg",
+      "contentSnippet": "Việt Nam nằm trong nhóm quốc gia ghi nhận nhiều iPhone nhiễm mã độc có khả năng đánh cắp dữ liệu mà không cần người dùng cài đặt ứng dụng.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "7a4df52e681df459",
       "title_vi": "Express 5 khắc phục âm thầm vấn đề lỗi bất đồng bộ và loại bỏ wrapper",
@@ -672,6 +1287,40 @@
       "authorName": "Connie Loizos",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "f278cc717215dd2f",
+      "title_vi": "The Last Shelf: Dự án phi tập trung hóa kho lưu trữ sách Anna's Archive",
+      "title_en": "The Last Shelf: A Project to Decentralize Anna's Archive",
+      "summary_vi": [
+        "Dự án The Last Shelf ra mắt ứng dụng giúp người dùng lưu trữ và chia sẻ 157 triệu đầu sách, tài liệu khoa học thông qua giao thức BitTorrent để ngăn chặn tình trạng mất dữ liệu.",
+        "Hệ thống ứng dụng này chỉ lưu trữ danh mục chứa metadata và danh sách torrent, trong khi việc truyền tải file sách thực tế giữa các người dùng diễn ra hoàn toàn qua mạng BitTorrent.",
+        "Người tham gia đóng góp lưu trữ cần lưu ý về quyền riêng tư vì thông tin IP có thể hiển thị với các máy khách khác, đồng thời dự án khuyến nghị cân nhắc sử dụng VPN tùy theo khu vực."
+      ],
+      "summary_en": [
+        "The Last Shelf project launched an application to help users preserve and share 157 million books and academic papers via the BitTorrent protocol to prevent the permanent loss of rare literary collections.",
+        "The application architecture stores only a catalog containing metadata and torrent listings, while actual file transfers are handled independently by users participating in the decentralized BitTorrent network.",
+        "Users participating in the sharing network should consider potential privacy risks as IP addresses are visible to peers, with the project suggesting the use of a VPN depending on individual local regulations."
+      ],
+      "originalTitle": "The Last Shelf – A Project to Decentralize Anna's Archive",
+      "url": "https://thelastshelf.org/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "BitTorrent",
+        "Decentralization",
+        "Open Source",
+        "Anna's Archive"
+      ],
+      "hotScore": 86,
+      "readTimeMinutes": 3,
+      "publishedAt": "2026-12-31T19:19:02.000Z",
+      "thumbnailUrl": "https://thelastshelf.org/social.jpg",
+      "contentSnippet": "",
+      "authorName": "rzk",
+      "upvotes": 760,
+      "commentsCount": 168
     },
     {
       "id": "12ea679145c9264d",
