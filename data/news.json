@@ -1,7 +1,541 @@
 {
-  "lastUpdated": "2026-12-31T23:02:25.675Z",
-  "totalArticles": 572,
+  "lastUpdated": "2027-01-01T04:48:41.911Z",
+  "totalArticles": 589,
   "articles": [
+    {
+      "id": "7a4df52e681df459",
+      "title_vi": "Express 5 khắc phục âm thầm vấn đề lỗi bất đồng bộ và loại bỏ wrapper",
+      "title_en": "Express 5 Quietly Fixed the Async Error Problem. Delete Your Wrappers",
+      "summary_vi": [
+        "Express 5 thay đổi quy tắc xử lý lỗi bất đồng bộ để tự động gọi next với giá trị bị từ chối hoặc ném ra từ route handlers và middleware trả về promise.",
+        "Express 5.3.0 gửi phản hồi JSON lỗi khi thử nghiệm và ghi thông báo gốc vào nhật ký máy chủ theo tài liệu hướng dẫn chính thức.",
+        "Lập trình viên cần kiểm tra lại các đoạn mã bọc try catch hoặc gói hỗ trợ cũ để dọn dẹp mã nguồn ứng dụng Node.js."
+      ],
+      "summary_en": [
+        "Express 5 changes the async error handling rule to automatically call next with the rejected or thrown value from route handlers and middleware returning promises.",
+        "Express 5.3.0 sends an error JSON response during testing and writes the original message to the server log according to the official guide.",
+        "Developers need to review existing try catch wrapper functions or helper packages to clean up their Node.js application codebase."
+      ],
+      "originalTitle": "Express 5 Quietly Fixed the Async Error Problem. Delete Your Wrappers.",
+      "url": "https://viblo.asia/p/express-5-quietly-fixed-the-async-error-problem-delete-your-wrappers-bA468qowLKv",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Express",
+        "Node.js"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T04:10:56.000Z",
+      "contentSnippet": "If your Express routes still look like this, you can probably delete half of the code: That try/catch existed for a good reason. In Express 4, an asy...",
+      "authorName": "Ritesh Singh",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "b90f7587d63f0bc9",
+      "title_vi": "Điện thoại Samsung có thể dùng tốt trong bao nhiêu năm?",
+      "title_en": "How many years can Samsung phones last?",
+      "summary_vi": [
+        "Samsung cung cấp cam kết hỗ trợ phần mềm kéo dài đến 7 năm cho các dòng điện thoại Galaxy S, Z và A hiện tại.",
+        "Galaxy S26 FE có giá 700 USD, Galaxy S26 Ultra có giá hơn 1.000 USD và Galaxy Z Fold8 Ultra có giá khởi điểm lên tới 1.800 USD.",
+        "Pin lithium-ion và ứng dụng đòi hỏi cao như Gemini Intelligence là các yếu tố quyết định tuổi thọ thực tế của thiết bị."
+      ],
+      "summary_en": [
+        "Samsung provides a software support commitment extending up to 7 years for current Galaxy S, Z, and A smartphone models.",
+        "Galaxy S26 FE is priced at 700 USD, Galaxy S26 Ultra costs over 1,000 USD, and Galaxy Z Fold8 Ultra starts at 1,800 USD.",
+        "Lithium-ion batteries and demanding applications like Gemini Intelligence are the factors determining the actual lifespan of devices."
+      ],
+      "originalTitle": "Điện thoại Samsung có thể dùng tốt trong bao nhiêu năm?",
+      "url": "https://thanhnien.vn/dien-thoai-samsung-co-the-dung-tot-trong-bao-nhieu-nam-185261231093733816.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Samsung",
+        "Galaxy S26",
+        "Galaxy Z Fold8",
+        "Android"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T04:03:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/31/tnw-1-179868437520458841087-6-0-430-678-crop-1798684380830388548958-1798684464268662249003.jpg",
+      "contentSnippet": "Điện thoại Samsung hiện có thời gian cập nhật dài, nhưng tuổi thọ thực tế còn phụ thuộc vào pin, độ bền và nhu cầu sử dụng.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "10107cc449292767",
+      "title_vi": "NSA cảnh báo 4 nhóm thuật toán mã hóa, yêu cầu khẩn trương nâng cấp bảo mật hậu lượng tử",
+      "title_en": "NSA warns about 4 encryption algorithm groups and urges urgent upgrade to post-quantum security",
+      "summary_vi": [
+        "NSA đưa ra thông báo vào ngày 30/12 cung cấp hướng dẫn cụ thể cho các doanh nghiệp và tổ chức về quá trình chuyển đổi sang mật mã hậu lượng tử.",
+        "NSA xác định 4 nhóm công nghệ mật mã cần ưu tiên gồm thuật toán chữ ký số DSA, nhóm Diffie-Hellman ngừng khuyến nghị, mật mã đường cong elliptic dựa trên phép ghép cặp và mật mã đường cong elliptic trên trường số nguyên tố.",
+        "Các tổ chức cần cập nhật cấu hình hệ thống hoặc thay thế các thành phần mật mã bị ảnh hưởng bằng giải pháp thay thế đã được phê duyệt để giảm thiểu rủi ro."
+      ],
+      "summary_en": [
+        "NSA released a notice on December 30 providing specific guidance for enterprises and organizations on transitioning to post-quantum cryptography.",
+        "NSA identified 4 groups of cryptographic technologies requiring priority including DSA digital signature algorithms, deprecated Diffie-Hellman groups, pairing-based elliptic curve cryptography, and prime field elliptic curve cryptography.",
+        "Organizations need to update system configurations or replace affected cryptographic components with approved alternatives to mitigate security risks."
+      ],
+      "originalTitle": "NSA cảnh báo 4 nhóm thuật toán mã hóa, yêu cầu khẩn trương nâng cấp bảo mật hậu lượng tử",
+      "url": "https://genk.vn/nsa-canh-bao-4-nhom-thuat-toan-ma-hoa-yeu-cau-khan-truong-nang-cap-bao-mat-hau-luong-tu-165261231105431384.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "NSA",
+        "NIST",
+        "Microsoft",
+        "DSA",
+        "ECDH"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T04:02:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/31/avatar1798689176958-1798689177159785527729.jpg",
+      "contentSnippet": "Nhiều công nghệ đang bảo vệ hoạt động duyệt web, VPN và đăng nhập trực tuyến có thể đối mặt với rủi ro từ máy tính lượng tử. NSA muốn các tổ chức đẩy nhanh quá trình chuyển đổi sang tiêu chuẩn bảo mật mới.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "203457adc060c4bb",
+      "title_vi": "Bức tranh công nghệ 2027",
+      "title_en": "The Technology Landscape of 2027",
+      "summary_vi": [
+        "Năm 2027, ngành công nghệ đối mặt làn sóng siết quản lý và tấn công mạng từ AI trong bối cảnh các AI agent, robot và xe tự lái cùng bước vào đời sống.",
+        "Trợ lý Gemini Agent tự động thực hiện nhiều tác vụ, các mô hình nguồn mở DeepSeek và Qwen chiếm phần lớn chi tiêu token trên sàn OpenRouter tính đến tháng 11/2026.",
+        "Nhà phát triển và doanh nghiệp cần lưu ý xu hướng lập trình bằng ngôn ngữ tự nhiên và áp lực cạnh tranh từ các thiết bị AI phần cứng mới trong năm 2027."
+      ],
+      "summary_en": [
+        "Technology industries face regulatory crackdowns and AI-driven cyberattacks in 2027 as AI agents, humanoid robots, and autonomous vehicles enter daily life together.",
+        "Gemini Agent automates various tasks while open-source models like DeepSeek and Qwen dominated token spending on OpenRouter as of November 2026.",
+        "Developers and businesses must prepare for natural language coding trends and heightened hardware competition from new AI devices throughout 2027."
+      ],
+      "originalTitle": "Bức tranh công nghệ 2027",
+      "url": "https://znews.vn/buc-tranh-cong-nghe-2027-post1707283.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "AI",
+        "Gemini",
+        "DeepSeek",
+        "Qwen",
+        "Tesla"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T03:30:01.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/ivpbciv2/2026_12_30/illo_AI_answer_final.jpg",
+      "contentSnippet": "Năm 2027, các hãng công nghệ đối mặt làn sóng siết quản lý và tấn công mạng từ AI. Cùng lúc, AI agent, robot hình người và xe tự lái đồng loạt bước vào đời sống.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "06e942b8b13e156c",
+      "title_vi": "Series Go Backend: Dependency Injection - Bơm dependencies vào HTTP Handler",
+      "title_en": "Go Backend Series: Dependency Injection - Injecting Dependencies into HTTP Handlers",
+      "summary_vi": [
+        "Go Backend giới thiệu các phương pháp Dependency Injection để truyền các dependencies như Database hoặc Logger vào bên trong hàm Handler của thư viện net/http.",
+        "Go Backend phân tích các nhược điểm của biến toàn cục gồm cản trở Unit Test với Mocking và không hỗ trợ mở rộng kết nối nhiều Database.",
+        "Go Backend khuyến nghị sử dụng Struct để chứa toàn bộ dependencies và gắn hàm Handler thông qua Method Receiver để quản lý trạng thái gọn gàng."
+      ],
+      "summary_en": [
+        "Go Backend introduces Dependency Injection methods to pass dependencies like Database or Logger into the Handler function of the net/http library.",
+        "Go Backend analyzes the disadvantages of global variables including hindering Unit Tests with Mocking and failing to support scaling multiple Database connections.",
+        "Go Backend recommends using Structs to hold all dependencies and attaching Handler functions via Method Receivers for clean state management."
+      ],
+      "originalTitle": "Series Go Backend: Dependency Injection - Bơm dependencies (DB, Logger) vào HTTP Handler",
+      "url": "https://viblo.asia/p/series-go-backend-dependency-injection-bom-dependencies-db-logger-vao-http-handler-kNLr3naEVgA",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Go",
+        "Dependency Injection",
+        "HTTP Handler"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T03:27:51.000Z",
+      "contentSnippet": "Khi bắt đầu viết các API thực tế, bạn sẽ đối mặt với một bức tường kỹ thuật rất lớn của thư viện net/http: Hàm Handler bắt buộc phải tuân thủ đúng chữ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "6a90021715c0e2b5",
+      "title_vi": "Kỹ thuật chuyển giao dữ liệu giữa các Middleware trong Go bằng HTTP Request Context",
+      "title_en": "Techniques for transferring data between Middleware in Go using HTTP Request Context",
+      "summary_vi": [
+        "Lập trình viên Go sử dụng HTTP Request Context để chuyển giao dữ liệu xuyên suốt các lớp Middleware và đi thẳng đến Handler chính mà không cần dùng biến toàn cục gây ra Race Condition.",
+        "Go cung cấp phương thức r.Context() và r.WithContext(newCtx) từ phiên bản 1.7 để đính kèm dữ liệu, đồng thời yêu cầu lập trình viên sử dụng các kiểu dữ liệu không export làm khóa để tránh đụng độ.",
+        "Người phát triển phần mềm cần thận trọng với việc ép kiểu ngược lại từ interface{} bằng Type Assertion vì sai sót trong cấu trúc hoặc khóa có thể dẫn đến lỗi Panic trong quá trình thực thi runtime."
+      ],
+      "summary_en": [
+        "Go developers utilize HTTP Request Context to pass data across middleware layers directly to the main handler, avoiding global variables that lead to race conditions.",
+        "Go provides the r.Context() and r.WithContext(newCtx) methods since version 1.7 for data injection, while requiring developers to use unexported custom types as keys to prevent data collisions.",
+        "Software engineers must remain cautious with Type Assertion when retrieving data from the interface{} type, as incorrect structures or keys can trigger runtime panics."
+      ],
+      "originalTitle": "Series Go Backend - Chuyển giao dữ liệu giữa các Middleware bằng HTTP Request Context",
+      "url": "https://viblo.asia/p/series-go-backend-chuyen-giao-du-lieu-giua-cac-middleware-bang-http-request-context-pPLkNbaZJRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Go",
+        "Middleware",
+        "Backend",
+        "Context"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T03:27:43.000Z",
+      "contentSnippet": "Ở bài trước, chúng ta đã đặt ra một bài toán nan giải: Làm thế nào để truyền thông tin User (vừa được query từ Database trong AuthMiddleware) xuyên qu...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1dfb8a86f7f451e1",
+      "title_vi": "Windows 11 cung cấp sẵn các giải pháp khôi phục dữ liệu người dùng",
+      "title_en": "Windows 11 provides built-in user data recovery solutions",
+      "summary_vi": [
+        "Windows 11 tích hợp sẵn tính năng File History để lưu giữ bản sao các tệp cá nhân giúp người dùng khôi phục khi cần thiết.",
+        "File History nằm trong Control Panel dưới mục System and Security và người dùng cần kích hoạt tính năng này trước khi xóa tệp.",
+        "Người dùng có thể kiểm tra Recycle Bin lưu trữ tệp trong thời gian mặc định 30 ngày hoặc sử dụng ứng dụng Windows File Recovery chính thức từ Microsoft."
+      ],
+      "summary_en": [
+        "Windows 11 integrates the File History feature to keep copies of personal files so users can restore them when needed.",
+        "File History is located in the Control Panel under System and Security and users must activate this feature before deleting files.",
+        "Users can check the Recycle Bin which stores files for a default period of 30 days or use the official Windows File Recovery app from Microsoft."
+      ],
+      "originalTitle": "Windows 11 có sẵn giải pháp khôi phục dữ liệu người dùng nên khai thác",
+      "url": "https://thanhnien.vn/windows-11-co-san-giai-phap-khoi-phuc-du-lieu-nguoi-dung-nen-khai-thac-185261231234316526.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Windows 11",
+        "Microsoft",
+        "Control Panel"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T03:21:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/31/thumb-1-17987351374231388363474-1798735138728592676140-76-41-672-994-crop-1798735270959356375329.jpg",
+      "contentSnippet": "Không phải dữ liệu đã xóa đều biến mất vĩnh viễn, Windows 11 có những công cụ giúp người dùng tìm lại tập tin.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1c8bcf374f37d37c",
+      "title_vi": "Apache Doris 4.2 Peer Read: Chia sẻ cache giúp truy vấn lạnh nhanh hơn 7,5 lần",
+      "title_en": "Apache Doris 4.2 Peer Read: 7.5x Faster Cold Queries with Shared Caches",
+      "summary_vi": [
+        "Apache Doris 4.2 ra mắt tính năng Peer Read cho phép các node đọc từ cache của node thuộc compute group khác khi cache cục bộ bị miss.",
+        "Workload tra cứu khóa chính trên dịch vụ Doris cloud ghi nhận độ trễ trung bình ở trạng thái lạnh giảm từ 4,45 giây xuống 0,59 giây và số request tới object storage giảm 98%.",
+        "Nhóm phát triển thực hiện kiểm thử trên môi trường phần cứng gồm 1 FE và 6 BE với cơ chế cache block 1 MB ở chế độ race mặc định."
+      ],
+      "summary_en": [
+        "Apache Doris 4.2 introduces the Peer Read feature enabling nodes to read from the cache of nodes in other compute groups upon a local cache miss.",
+        "Primary key lookup workloads on a Doris cloud service show cold average latency dropping from 4.45 seconds to 0.59 seconds while object storage requests decrease by 98 percent.",
+        "Developers conducted tests on a hardware environment consisting of 1 FE and 6 BE nodes using 1 MB block caches under the default race mode."
+      ],
+      "originalTitle": "Apache Doris 4.2 Peer Read: Chia sẻ cache giúp truy vấn lạnh nhanh hơn 7,5 lần",
+      "url": "https://viblo.asia/p/apache-doris-42-peer-read-chia-se-cache-giup-truy-van-lanh-nhanh-hon-75-lan-pPLkNzbdJRZ",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Apache Doris",
+        "Peer Read",
+        "TPC-H",
+        "object storage"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T02:48:29.000Z",
+      "contentSnippet": "Bài viết này được dịch và biên soạn lại sang tiếng Việt từ bài gốc 「Apache Doris 4.2 Peer Read: 7.5× Faster Cold Queries with Shared Caches」(https://d...",
+      "authorName": "VeloDB",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "63bea92c83032ed8",
+      "title_vi": "Kiểm tra link ra ngoài trong CI để bắt link chết và link tài trợ thiếu nhãn",
+      "title_en": "Checking Outbound Links in CI for Broken Links and Unlabeled Sponsored Links",
+      "summary_vi": [
+        "Nhóm phát triển xây dựng một script chạy trong CI nhằm đọc các trang đã build, liệt kê mọi link ra ngoài và báo lỗi khi gặp link chết, link tài trợ thiếu nhãn hoặc tên miền lạ.",
+        "Script sử dụng thư viện node-html-parser kết hợp với các API có sẵn từ Node 20 để xử lý dữ liệu HTML tĩnh.",
+        "Lập trình viên cần lưu ý rằng script đọc HTML tĩnh nên các link do JavaScript chèn sau khi tải trang sẽ nằm ngoài tầm quét."
+      ],
+      "summary_en": [
+        "The development team built a script running in CI to read built pages, list all outbound links, and report errors when encountering broken links, unlabeled sponsored links, or strange domains.",
+        "The script utilizes the node-html-parser library combined with built-in APIs from Node 20 to process static HTML data.",
+        "Developers should note that since the script reads static HTML, links inserted by JavaScript after page load fall outside the scanning range."
+      ],
+      "originalTitle": "Kiểm link ra ngoài trong CI: bắt link chết, link tài trợ thiếu nhãn và nguồn bị chuyển hướng",
+      "url": "https://viblo.asia/p/kiem-link-ra-ngoai-trong-ci-bat-link-chet-link-tai-tro-thieu-nhan-va-nguon-bi-chuyen-huong-Nj4vgmGxJ6r",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Node.js",
+        "CI",
+        "HTML",
+        "JavaScript",
+        "WordPress"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T02:32:10.000Z",
+      "contentSnippet": "Mục tiêu của bài: có một script chạy trong CI, đọc các trang đã build, liệt kê mọi link ra ngoài, rồi báo lỗi khi gặp link chết, link tài trợ thiếu nh...",
+      "authorName": "Mạnh Digital",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0c0319125c8666fc",
+      "title_vi": "Firefox và chiến lược kinh doanh giúp Mozilla thu về hơn 20.000 tỷ đồng mỗi năm",
+      "title_en": "Firefox and the business strategy helping Mozilla generate over 20,000 billion VND annually",
+      "summary_vi": [
+        "Mozilla duy trì lượng người dùng hoạt động hàng tháng trên toàn cầu đạt 205 triệu người theo chia sẻ của CEO Anthony Enzor-DeMeo với Fortune.",
+        "Mozilla đạt doanh thu 783 triệu USD trong năm 2025 và nhận khoảng 484,5 triệu USD từ thỏa thuận tìm kiếm mặc định với Google trong năm 2024.",
+        "Mozilla mất khoảng một triệu người dùng khi người dùng nâng cấp từ Windows 10 lên Windows 11 do hộp thoại ưu ái Microsoft Edge."
+      ],
+      "summary_en": [
+        "Mozilla maintains 205 million monthly active users globally according to CEO Anthony Enzor-DeMeo in an interview with Fortune.",
+        "Mozilla achieved 783 million USD in revenue in 2025 and received about 484.5 million USD from Google's default search agreement in 2024.",
+        "Mozilla lost about one million users when users upgraded from Windows 10 to Windows 11 due to a dialog promoting Microsoft Edge."
+      ],
+      "originalTitle": "Firefox từng được người Việt đua nhau cài đặt, nay văng khỏi top 6: Vì sao Mozilla vẫn ung dung thu hơn 20.000 tỷ đồng mỗi năm?",
+      "url": "https://genk.vn/firefox-tung-duoc-nguoi-viet-dua-nhau-cai-dat-nay-vang-khoi-top-6-vi-sao-mozilla-van-ung-dung-thu-hon-20000-ty-dong-moi-nam-165270101013108773.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Firefox",
+        "Mozilla",
+        "Google",
+        "Microsoft Edge",
+        "Windows"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T02:25:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/31/avatar1798741688817-1798741689191342813751.jpg",
+      "contentSnippet": "Google muốn bạn dùng Chrome. Nhưng nếu bạn vẫn thích Firefox, hãng cũng sẵn sàng trả hàng trăm triệu USD để được đón bạn ngay khi gõ từ khóa đầu tiên.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "faac7b70ea7b6846",
+      "title_vi": "ASUS khuyên người dùng cho 239 mẫu laptop nghỉ hưu vì lỗ hổng driver bàn di chuột",
+      "title_en": "ASUS advises users to retire 239 laptop models due to a touchpad driver vulnerability",
+      "summary_vi": [
+        "ASUS phát hành thông báo bảo mật xác nhận một lỗ hổng nghiêm trọng tồn tại trong bộ driver điều khiển bàn di chuột trên hàng loạt mẫu laptop của hãng.",
+        "Lỗ hổng mang mã định danh CVE-2026-137719 có điểm CVSS 7,3 trên 10, cho phép tài khoản quyền hạn thấp thực thi mã với đặc quyền SYSTEM trên Windows.",
+        "ASUS khuyến cáo người dùng ngừng sử dụng 239 mẫu laptop bị ảnh hưởng vì driver đã kết thúc vòng đời hỗ trợ và cung cấp công cụ ASGCoInstallerRemediation.zip để loại bỏ tệp nguy cơ."
+      ],
+      "summary_en": [
+        "ASUS issued a security advisory confirming a severe vulnerability existing in the touchpad driver package across numerous laptop models of the company.",
+        "The vulnerability identified as CVE-2026-137719 carries a CVSS score of 7.3 out of 10, allowing low-privileged accounts to execute code with SYSTEM privileges on Windows.",
+        "ASUS recommended users to stop using the 239 affected laptop models because the driver has reached its end of life and provided the ASGCoInstallerRemediation.zip tool to remove risky files."
+      ],
+      "originalTitle": "Laptop vẫn chạy ngon lành, ASUS khuyên người dùng cho 239 mẫu máy nghỉ hưu chỉ vì… bàn di chuột",
+      "url": "https://genk.vn/laptop-van-chay-ngon-lanh-asus-khuyen-nguoi-dung-cho-239-mau-may-nghi-huu-chi-vi-ban-di-chuot-165270101012338933.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "ASUS",
+        "Windows"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T02:00:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/31/avatar1798741359395-1798741359821381565703.jpg",
+      "contentSnippet": "Một lỗi bảo mật xuất phát từ bộ phận tưởng chừng vô hại trên laptop đang khiến ASUS đưa ra lời khuyên mà có lẽ không nhiều khách hàng muốn nghe.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "bc17b8005551dcb1",
+      "title_vi": "Miễn phí tên miền .vn cho người trẻ và doanh nghiệp từ ngày 1.1",
+      "title_en": "Free .vn Domain Names for Youth and Businesses Starting January 1st",
+      "summary_vi": [
+        "Trung tâm Internet Việt Nam triển khai chính sách ưu đãi mới kéo dài thời gian miễn phí tên miền quốc gia .vn từ 2 năm lên 3 năm cho người dân và doanh nghiệp.",
+        "Thông tư số 149/2026/TT-BTC của Bộ Tài chính quy định giai đoạn ưu đãi từ 2027 đến 2030, bỏ điều kiện doanh nghiệp thành lập trong vòng 1 năm và bổ sung hợp tác xã.",
+        "Người làm phần mềm và doanh nghiệp khi đăng ký tên miền id.vn hoặc biz.vn cần chuẩn bị giấy tờ tùy thân, mã số thuế và thực hiện xác thực eKYC theo quy định."
+      ],
+      "summary_en": [
+        "The Vietnam Internet Network Information Center is implementing a new incentive policy extending the free registration period for national .vn domains from two to three years.",
+        "Ministry of Finance Circular No. 149/2026/TT-BTC governs the 2027-2030 incentive phase, removing the one-year incorporation limit for businesses and adding cooperatives.",
+        "Software engineers and businesses registering id.vn or biz.vn domains must prepare identification documents, tax codes, and complete eKYC verification according to regulations."
+      ],
+      "originalTitle": "Miễn phí tên miền '.vn' cho người trẻ, doanh nghiệp từ ngày 1.1",
+      "url": "https://thanhnien.vn/mien-phi-ten-mien-vn-cho-nguoi-tre-doanh-nghiep-tu-ngay-11-185270101073141245.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "VNNIC",
+        "id.vn",
+        "biz.vn"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T01:53:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/1/tnw-ten-mien-vn-mien-phi-1798763537501537494058-269-333-1558-2396-crop-17987642737081607311861.jpg",
+      "contentSnippet": "Từ ngày 1.1.2027, người dân, doanh nghiệp sẽ được miễn phí đăng ký và sử dụng tên miền quốc gia Việt Nam \".vn\" trong vòng 3 năm, thay vì 2 năm như trước.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d2597f15b19716ed",
+      "title_vi": "Những cách giúp Google Chrome giảm ngốn RAM trên Windows 11",
+      "title_en": "Ways to help Google Chrome reduce RAM consumption on Windows 11",
+      "summary_vi": [
+        "Google Chrome trên Windows 11 cung cấp một số tính năng và cài đặt giúp người dùng kiểm soát tốt hơn mức tiêu thụ tài nguyên phần cứng.",
+        "Người dùng có thể kích hoạt Trình tiết kiệm bộ nhớ bằng cách nhập chrome://settings/performance để tự động tạm dừng các tab không sử dụng.",
+        "Lập trình viên và người dùng có thể tắt các tiện ích mở rộng không cần thiết hoặc dùng phím Shift + Esc để quản lý tiến trình."
+      ],
+      "summary_en": [
+        "Google Chrome on Windows 11 provides several features and settings to help users better control hardware resource consumption.",
+        "Users can enable Memory Saver by entering chrome://settings/performance to automatically pause inactive tabs.",
+        "Developers and users can disable unnecessary extensions or use the Shift + Esc shortcut to manage processes."
+      ],
+      "originalTitle": "Những cách giúp Google Chrome giảm ngốn RAM trên Windows 11",
+      "url": "https://thanhnien.vn/nhung-cach-giup-google-chrome-giam-ngon-ram-tren-windows-11-185261231224834668.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Google Chrome",
+        "Windows 11"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T01:33:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2026/12/31/1-1798731840093670213932-0-0-712-1139-crop-17987318449431941669865.jpg",
+      "contentSnippet": "Chỉ với vài thao tác trong phần cài đặt, người dùng Windows 11 có thể hạn chế Chrome chiếm RAM khi duyệt web.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "98c61c7965439c5b",
+      "title_vi": "Elon Musk khoe robot Optimus Gen 3 tự chơi bóng và bê sofa",
+      "title_en": "Elon Musk showcases Optimus Gen 3 humanoid robot playing ball and moving sofas",
+      "summary_vi": [
+        "Tesla tung đoạn video dài gần ba phút trên X để giới thiệu mẫu robot hình người Optimus Gen 3 với khả năng tự vận động thuần thục. Mẫu robot này có thể tự chơi bóng, phối hợp bê sofa, di chuyển trên địa hình dốc và cầm nắm đồ vật mà không cần điều khiển từ xa.",
+        "Optimus Gen 3 sử dụng cảm biến kết hợp năng lực xử lý AI tích hợp trên robot để nhận biết môi trường và tự động thực hiện nhiệm vụ. Tesla hiện chưa công bố thời điểm ra mắt chính thức, giá bán cũng như các tính năng khác của thế hệ robot mới này.",
+        "Thị trường robot hình người toàn cầu đã vượt 38.000 chiếc xuất xưởng tính đến hết quý III theo Counterpoint Research, nhưng Gartner dự báo đến năm 2028 sẽ có chưa đến 20 doanh nghiệp đưa được loại robot này vào vận hành sản xuất thực tế."
+      ],
+      "summary_en": [
+        "Tesla released a nearly three-minute video on X to introduce the Optimus Gen 3 humanoid robot with advanced autonomous movement capabilities. The robot can play ball, coordinate to lift a sofa, navigate slopes, and handle objects without remote control.",
+        "Optimus Gen 3 utilizes onboard sensors and integrated AI processing capabilities to perceive its environment and execute tasks autonomously. Tesla has not yet announced the official launch timing, pricing, or other specifications for this new generation of robots.",
+        "Global shipments of humanoid robots exceeded 38,000 units by the end of the third quarter according to Counterpoint Research, while Gartner forecasts that fewer than 20 enterprises will deploy them into actual production by 2028."
+      ],
+      "originalTitle": "Elon Musk khoe robot hình người tự chơi bóng, bê sofa",
+      "url": "https://vnexpress.net/elon-musk-khoe-robot-hinh-nguoi-tu-choi-bong-be-sofa-5162512.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Optimus",
+        "Tesla",
+        "Elon Musk",
+        "AI",
+        "Counterpoint Research"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T01:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2027/01/01/Optimus34-1798750998-1728-1798751104.gif?w=1200&h=0&q=100&dpr=1&fit=crop&s=9oHnh6HhHH7AsBQE5LMlmQ&t=image",
+      "contentSnippet": "Robot Optimus Gen 3 của Elon Musk có thể tự chơi bóng, phối hợp bê sofa mà không cần con người điều khiển.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3f56bb3a04758603",
+      "title_vi": "Chính phủ Mỹ nắm cổ phần tại startup AI quản lý không lưu Air Space Intelligence",
+      "title_en": "The government squeezes in one more startup stake before 2027",
+      "summary_vi": [
+        "Cơ quan Hàng không Liên bang Mỹ ký thỏa thuận nhận quyền mua cổ phần lên tới 10% tại Air Space Intelligence trước thời điểm năm 2027.",
+        "Air Space Intelligence nhận khoản đầu tư vòng Series C trị giá 325 triệu USD vào tháng 10 ở mức định giá 3 tỷ USD do Spark Capital dẫn dắt.",
+        "Air Space Intelligence hiện đang vướng tranh cãi về hợp đồng trị giá khoảng 875 triệu USD triển khai hệ thống quản lý không lưu SMART."
+      ],
+      "summary_en": [
+        "The Federal Aviation Administration secured a warrant covering up to 10% of Air Space Intelligence before the year 2027 arrives.",
+        "Air Space Intelligence previously raised a 325 million dollar Series C round in October at a 3 billion dollar valuation led by Spark Capital.",
+        "Air Space Intelligence currently faces scrutiny over an 875 million dollar contract to deploy the SMART air traffic management system."
+      ],
+      "originalTitle": "The government squeezes in one more startup stake before 2027",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Air Space Intelligence",
+        "Spark Capital",
+        "Andreessen Horowitz"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T00:27:13.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2026/05/american-airlines-airbus.jpg?resize=1200,800",
+      "contentSnippet": "The FAA is already paying this AI startup to help untangle air traffic, and now it has a shot at owning up to 10% of it, too.",
+      "authorName": "Connie Loizos",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "c1fa11df75f64173",
+      "title_vi": "Những chính sách khoa học công nghệ thay đổi trong năm 2027",
+      "title_en": "Key science and technology policy changes taking effect in 2027",
+      "summary_vi": [
+        "Bộ Khoa học và Công nghệ triển khai Thông tư 63 cấm nhập khẩu điện thoại thông minh, máy tính và thiết bị công nghệ số đã qua sử dụng bắt đầu từ ngày đầu năm mới.",
+        "Nghị định 415 quy định mức phạt tiền từ 70 đến 100 triệu đồng đối với hành vi chuyển giao công nghệ bị hạn chế chưa được cấp phép hoặc làm lộ bí mật công nghệ.",
+        "Luật Định danh và xác thực điện tử có hiệu lực từ ngày 1/7 yêu cầu các tài khoản giao dịch rủi ro cao phải gắn với danh tính điện tử đã xác thực."
+      ],
+      "summary_en": [
+        "The Ministry of Science and Technology implements Circular 63 banning the import of used smartphones, computers, and digital devices starting on New Year's Day.",
+        "Decree 415 stipulates fines ranging from 70 to 100 million VND for unauthorized technology transfers or the disclosure of restricted technology secrets.",
+        "The Law on Electronic Identification and Authentication taking effect on July 1 requires high-risk transaction accounts to be linked with verified electronic identities."
+      ],
+      "originalTitle": "Những chính sách khoa học công nghệ thay đổi trong năm 2027",
+      "url": "https://vnexpress.net/nhung-chinh-sach-khoa-hoc-cong-nghe-thay-doi-trong-nam-2027-5161724.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Bộ Khoa học và Công nghệ",
+        "Nguyễn Khắc Lịch",
+        "Thông tư 63",
+        "Nghị định 415"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T00:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/image004-5410-1798617852.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=1yvYChFVV3YRcEEbUM5-gA",
+      "contentSnippet": "Năm 2027, nhiều chính sách khoa học công nghệ bắt đầu có hiệu lực, tác động đến cả hoạt động nghiên cứu, sản xuất, kinh doanh và đời sống.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "5fa0e04f46aef0cd",
       "title_vi": "Virginia ban bố tình trạng khẩn cấp do các cuộc tấn công mạng tăng mạnh nhờ AI",
@@ -101,7 +635,7 @@
       "publishedAt": "2026-12-31T19:42:50.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5318783&width=800",
       "contentSnippet": "Does vinyl still sound better when the music comes from pixels?",
-      "authorName": " Brandon Vigliarolo ",
+      "authorName": "Brandon Vigliarolo",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -303,7 +837,7 @@
       "publishedAt": "2026-12-31T17:17:01.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=228607&width=800",
       "contentSnippet": "Sorry, security teams: You've got a lot of work to do",
-      "authorName": " Brandon Vigliarolo ",
+      "authorName": "Brandon Vigliarolo",
       "upvotes": 0,
       "commentsCount": 0
     },
@@ -340,6 +874,40 @@
       "authorAvatar": "https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F264%2Fb75f6edf-df7b-406e-a56b-43facafb352c.jpg",
       "upvotes": 78,
       "commentsCount": 13
+    },
+    {
+      "id": "4772eb2e62fe9818",
+      "title_vi": "Thế giới công nghệ sẽ thay đổi ra sao năm 2027?",
+      "title_en": "How will the tech world change by 2027?",
+      "summary_vi": [
+        "Hãng nghiên cứu Gartner dự báo một phần ba hệ thống Agentic AI được triển khai năm 2027 sẽ kết hợp nhiều tác nhân có kỹ năng khác nhau để tự giải quyết công việc phức tạp.",
+        "Tập đoàn IBM đặt mục tiêu năm 2027 kết nối hai bộ xử lý thành hệ thống 1040 qubit để tiến tới đưa máy tính lượng tử chịu lỗi Starling vào hoạt động năm 2029.",
+        "Lập trình viên và các tổ chức cần nắm bắt sự dịch chuyển của công nghệ AI đa tác nhân, xu hướng tìm kiếm qua AI và các thách thức an ninh mạng gia tăng."
+      ],
+      "summary_en": [
+        "Research firm Gartner forecasts that one-third of Agentic AI systems deployed in 2027 will combine multiple agents with different skills to independently solve complex tasks.",
+        "IBM aims to connect two processors into a 1040-qubit system by 2027 as a step toward launching the fault-tolerant Starling quantum computer in 2029.",
+        "Software engineers and organizations need to understand the shift toward multi-agent AI systems, AI-driven search trends, and escalating cybersecurity challenges."
+      ],
+      "originalTitle": "Thế giới công nghệ sẽ thay đổi ra sao năm 2027?",
+      "url": "https://vnexpress.net/the-gioi-cong-nghe-se-thay-doi-ra-sao-nam-2027-5161887.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Gartner",
+        "IBM",
+        "Google",
+        "ARK Invest"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2026-12-31T17:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/Congnghetuonglai2027Nangluongv-1721-5320-1798623615.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=DprF2FgFpM_QEty9RRs2XA",
+      "contentSnippet": "AI làm việc theo nhóm, tham gia khám phá khoa học và thay đổi cách con người dùng Internet, trong khi ranh giới thật - giả ngày càng mong manh.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
     },
     {
       "id": "6c440cfe69fa9d2a",
@@ -404,7 +972,7 @@
       "publishedAt": "2026-12-31T16:30:00.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5318761&width=800",
       "contentSnippet": "Whole new digital sovereignty-focused remix of Kubuntu with added AI",
-      "authorName": " Liam Proven ",
+      "authorName": "Liam Proven",
       "upvotes": 0,
       "commentsCount": 0
     },
