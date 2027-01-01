@@ -1,7 +1,476 @@
 {
-  "lastUpdated": "2027-01-01T14:22:03.990Z",
-  "totalArticles": 608,
+  "lastUpdated": "2027-01-01T23:06:33.832Z",
+  "totalArticles": 623,
   "articles": [
+    {
+      "id": "866a936d2cbc0478",
+      "title_vi": "Plaud thông báo hacker có thể đã truy cập các bản ghi âm và cuộc trò chuyện riêng tư",
+      "title_en": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "summary_vi": [
+        "Plaud xác nhận một vụ vi phạm dữ liệu xảy ra khi hacker truy cập trái phép vào các bản ghi âm, bản chép lời và tóm tắt AI của một nhóm khách hàng.",
+        "Plaud phát hiện sự cố an mạng này vào ngày 15 tháng 12 và đã khắc phục lỗi truy cập trái phép vào kho lưu trữ đám mây AWS.",
+        "Plaud sẽ liên hệ trực tiếp với những khách hàng bị ảnh hưởng để thông báo cụ thể các tệp tin có thể bị hacker truy cập và đền bù 90 ngày dịch vụ miễn phí."
+      ],
+      "summary_en": [
+        "Plaud confirmed a data breach where unauthorized hackers accessed recordings, transcriptions, and AI summaries belonging to a subset of their customers.",
+        "Plaud detected this cybersecurity incident on December 15th and has remediated the unauthorized access to their AWS cloud storage.",
+        "Plaud will directly reach out to affected customers to detail which specific files were accessed and offer 90 extra days of free services."
+      ],
+      "originalTitle": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Plaud",
+        "AWS",
+        "AI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T21:08:31.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of",
+      "authorName": "Sean Hollister",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "d09a217ad97bf625",
+      "title_vi": "Thiết kế tầng tích hợp Web-to-Lead Idempotent và đồng bộ sự kiện hiện trường cho hệ thống ERP/CRM doanh nghiệp",
+      "title_en": "Designing an Idempotent Web-to-Lead Integration Tier and Field Event Synchronization for Enterprise ERP/CRM Systems",
+      "summary_vi": [
+        "Fizibox chia sẻ mẫu thiết kế tầng tiếp nhận server-to-server có dự phòng nhiều tầng mang tên Multi-Tier Delivery Cascade nhằm giải quyết rủi ro mất bản ghi và trùng lặp dữ liệu khi tích hợp hệ thống ERP/CRM.",
+        "Hệ thống sử dụng API Route mỏng để kiểm tra Origin allowlist, giới hạn tần suất theo IP bằng Sliding hoặc Fixed Window và loại bỏ bot tự động bằng trường bẫy ẩn honeypot.",
+        "Đội ngũ kỹ thuật cần áp dụng AbortController để giới hạn thời gian chờ và gắn khóa idempotency_key cho các sự kiện hiện trường nhằm đảm bảo không rớt dữ liệu khi dịch vụ đích bảo trì."
+      ],
+      "summary_en": [
+        "Fizibox shares a multi-tier server-to-server reception design pattern named Multi-Tier Delivery Cascade to resolve record loss and duplicate data risks when integrating enterprise ERP/CRM systems.",
+        "The system uses a thin API Route to check the Origin allowlist, limit request frequency by IP using Sliding or Fixed Window, and eliminate automated bots using a hidden honeypot trap field.",
+        "Engineering teams must apply AbortController to limit timeout durations and attach an idempotency_key to field events to ensure data is never dropped when the destination service undergoes maintenance."
+      ],
+      "originalTitle": "Thiết kế tầng tích hợp Web-to-Lead Idempotent và đồng bộ sự kiện hiện trường cho hệ thống ERP/CRM doanh nghiệp",
+      "url": "https://viblo.asia/p/thiet-ke-tang-tich-hop-web-to-lead-idempotent-va-dong-bo-su-kien-hien-truong-cho-he-thong-erpcrm-doanh-nghiep-ymJXD5ZxJkq",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Fizibox",
+        "CRM",
+        "ERP",
+        "API",
+        "Web-to-Lead"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T20:12:12.000Z",
+      "contentSnippet": "Khi tích hợp biểu mẫu website, cổng kho và dây chuyền nhà xưởng vào hệ thống CRM/ERP đang vận hành của doanh nghiệp, hai rủi ro kỹ thuật thường làm mấ...",
+      "authorName": "Fizibox Corp",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2ff3047e4784b3c3",
+      "title_vi": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas và MediaRecorder",
+      "title_en": "Rendering 4K PNG images and recording MP4 video with audio directly in the browser using HTML5 Canvas and MediaRecorder",
+      "summary_vi": [
+        "Fizibox áp dụng giải pháp kết xuất hoàn toàn phía trình duyệt bằng HTML5 Canvas 2D, Web Audio API và MediaRecorder API để xuất tệp đồ họa động mà không cần máy chủ.",
+        "Hệ thống xuất ảnh độ phân giải 4K với kích thước 3840 nhân 2160 và video định dạng MP4 sử dụng H.264 Level 4.0 với codec avc1.640028 ở tốc độ 30 khung hình trên giây.",
+        "Nhà phát triển cần kẹp biên dương cho bán kính bo góc để tránh lỗi IndexSizeError trên Canvas và nối AudioContext với canvas.captureStream để ghi âm thanh đồng bộ."
+      ],
+      "summary_en": [
+        "Fizibox utilizes a zero-server rendering approach using HTML5 Canvas 2D, Web Audio API, and MediaRecorder API to export dynamic graphics directly in the browser.",
+        "The system exports 4K resolution images at 3840 by 2160 pixels and MP4 videos using H.264 Level 4.0 with avc1.640028 codec at 30 frames per second.",
+        "Developers must clamp corner radius values to avoid IndexSizeError on the Canvas and connect AudioContext to canvas.captureStream for synchronized audio recording."
+      ],
+      "originalTitle": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "HTML5 Canvas",
+        "MediaRecorder",
+        "Web Audio API",
+        "Fizibox"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T20:09:37.000Z",
+      "contentSnippet": "Khi xây dựng các ứng dụng đồ họa động trên web như trình tạo thiệp sự kiện, chứng nhận vinh danh hoặc biểu đồ báo cáo động, bài toán xuất tệp độ phân ...",
+      "authorName": "Fizibox Corp",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "254486039b5583c7",
+      "title_vi": "Phát hiện lỗi cộng dồn token trong nhật ký Claude Code khiến số liệu tăng gấp 5 lần",
+      "title_en": "Identifying a token counting error in Claude Code logs that inflates usage by 5x",
+      "summary_vi": [
+        "Claude Code lưu nhật ký phiên dưới định dạng .jsonl và vô tình ghi lại dữ liệu usage của toàn bộ lượt phản hồi vào từng dòng đơn lẻ. Việc cộng dồn trực tiếp các dòng này dẫn đến sai số gấp 5,55 lần đối với output token và 5 lần đối với token đọc cache.",
+        "Người dùng thực hiện phân tích trên 40 tệp nhật ký bằng Python và phát hiện cơ chế ghi nhật ký theo từng khối suy nghĩ, chữ và gọi công cụ gây ra sự trùng lặp dữ liệu nghiêm trọng. Việc mở lại các phiên làm việc cũ cũng khiến message.id bị lặp lại trong tệp mới, làm tăng hệ số sai lệch đáng kể.",
+        "Lập trình viên cần gộp các dòng dữ liệu dựa trên message.id và lấy giá trị lớn nhất cho từng loại token để tính toán chi phí chính xác. Người dùng nên kiểm tra lại nhật ký Claude Code cá nhân để tránh tối ưu hóa nhầm chỗ dựa trên dữ liệu tiêu thụ token sai lệch."
+      ],
+      "summary_en": [
+        "Claude Code saves session logs in .jsonl format while inadvertently recording the full usage block for an entire turn on every individual line. Direct summation of these lines leads to an error factor of 5.55x for output tokens and 5x for cached read tokens.",
+        "Analysis of 40 local log files using Python revealed that recording separate blocks for thoughts, text, and tool calls causes severe data duplication. Reopening old sessions further inflates the count as message.id entries are duplicated within new files, significantly increasing the discrepancy factor.",
+        "Developers should group log entries by message.id and select the maximum value for each token type to calculate consumption accurately. Users are advised to audit their own Claude Code logs to avoid misallocating optimization efforts based on inaccurate token usage metrics."
+      ],
+      "originalTitle": "Cộng token từ nhật ký Claude Code, mình ra số gấp 5 lần thực tế",
+      "url": "https://viblo.asia/p/cong-token-tu-nhat-ky-claude-code-minh-ra-so-gap-5-lan-thuc-te-XP4WEKZqL7G",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Claude Code",
+        "Anthropic",
+        "Python",
+        "JSONL",
+        "LLM"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T20:06:19.000Z",
+      "contentSnippet": "Claude Code lưu nhật ký từng phiên thành tệp .jsonl trong ~/.claude/projects. Mỗi dòng trả lời có sẵn khối usage, nên mình viết vài dòng Python để cộn...",
+      "authorName": "APIZ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "4e1ceabfec6804c3",
+      "title_vi": "iPhone Duo nhận giải điện thoại kém bền nhất của JerryRigEverything",
+      "title_en": "iPhone Duo Awarded Least Durable Phone by JerryRigEverything",
+      "summary_vi": [
+        "iPhone Duo vừa nhận giải thưởng điện thoại kém bền nhất năm 2026 từ kênh YouTube JerryRigEverything sau các bài kiểm tra độ bền.",
+        "iPhone Duo không chịu được bài thử đổ cát và bụi vào bản lề cùng thao tác bẻ ngược chiều gập từ chủ kênh Zack Nelson.",
+        "Người dùng iPhone Duo nên tránh sử dụng máy ở bãi biển hay công trường để bảo vệ bản lề khỏi cát bụi."
+      ],
+      "summary_en": [
+        "iPhone Duo received the least durable phone award for 2026 from the YouTube channel JerryRigEverything following durability tests.",
+        "iPhone Duo failed the test when sand and dust entered the hinge and host Zack Nelson bent the device backward.",
+        "Users holding iPhone Duo should avoid operating the device at beaches or construction sites to protect the hinge from sand."
+      ],
+      "originalTitle": "Vừa được chọn là điện thoại của năm, iPhone Duo nhận luôn giải kém bền nhất",
+      "url": "https://genk.vn/vua-duoc-chon-la-dien-thoai-cua-nam-iphone-duo-nhan-luon-giai-kem-ben-nhat-165270101215508553.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "iPhone Duo",
+        "Apple"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T18:10:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/1/image20270101180951-49-0-1299-2000-crop-17988270003231312753424.png",
+      "contentSnippet": "Một kênh YouTube chuyên tra tấn điện thoại chỉ ra điểm yếu của chiếc iPhone gập đầu tiên, trong khi máy vẫn sống sót sau hơn 1,4 triệu lần gập ở nơi khác.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "36acc1d657732887",
+      "title_vi": "Google tăng giá dòng Pixel 11 lên đến 350 USD",
+      "title_en": "Google raises Pixel 11 prices by up to $350",
+      "summary_vi": [
+        "Google đã thực hiện đợt tăng giá cho toàn bộ dòng sản phẩm Pixel 11 với mức tăng lên đến 350 USD theo ghi nhận từ Tom’s Guide và Droid Life.",
+        "Phiên bản Pixel 11 Pro dung lượng 1TB có mức tăng mạnh nhất từ 1449 USD lên 1799 USD trong khi Pixel 11 Pro cơ bản với 256GB tăng từ 1099 USD lên 1199 USD.",
+        "Thị trường bộ nhớ và lưu trữ chịu áp lực từ các nhu cầu AI đã góp phần thúc đẩy làn sóng tăng giá phần cứng trên toàn ngành công nghệ."
+      ],
+      "summary_en": [
+        "Google has raised prices across its Pixel 11 lineup with increases of up to $350 as spotted earlier by Tom’s Guide and Droid Life.",
+        "The 1TB Pixel 11 Pro version saw the steepest jump from $1,449 to $1,799 while the base 256GB Pixel 11 Pro moved from $1,099 to $1,199.",
+        "Memory and storage markets facing strain from AI demands have driven a wave of hardware price increases across the tech industry."
+      ],
+      "originalTitle": "Google raises Pixel 11 prices by up to $350",
+      "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Mobile & Web",
+      "tags": [
+        "Google",
+        "Pixel 11",
+        "Pixel 11 Pro",
+        "Pixel 11 Pro Fold"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T18:03:32.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/Google-Pixel-11-Pro-review-photos-5.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life. The price increases impact the Pixel 11 Pro models the most, as the price of the base Pixel 11 Pro with 256GB of storage has jumped from $1,099 to ",
+      "authorName": "Emma Roth",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "e6b9c48d9144cf04",
+      "title_vi": "Cách giành lại quyền kiểm soát bảng tin mạng xã hội bằng thuật toán do người dùng tùy chỉnh",
+      "title_en": "How to regain control of your feed if you’re sticking with social media",
+      "summary_vi": [
+        "Các nền tảng mạng xã hội đang trao quyền cho người dùng cá nhân hóa thuật toán gợi ý bằng sự hỗ trợ của AI thay vì kiểm soát hoàn toàn như trước đây.",
+        "Threads ra mắt tính năng Your Algo vào tháng 6 năm 2026 cho phép người dùng đặt sở thích riêng tư kéo dài một, ba hoặc bảy ngày.",
+        "Instagram giới thiệu công cụ Your Algorithm vào tháng 6 năm 2026 còn TikTok trang bị bộ lọc Smart Keyword Filters chạy bằng AI từ năm 2025."
+      ],
+      "summary_en": [
+        "Social media platforms are empowering users to personalize recommendation algorithms with AI support instead of completely controlling feeds as before.",
+        "Threads launched a Your Algo feature in June 2026 allowing users to set private preferences lasting one, three, or seven days.",
+        "Instagram introduced its Your Algorithm tool in June 2026 while TikTok equipped its platform with AI-powered Smart Keyword Filters in 2025."
+      ],
+      "originalTitle": "How to regain control of your feed if you’re sticking with social media",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Mobile & Web",
+      "tags": [
+        "Threads",
+        "Instagram",
+        "TikTok",
+        "Bluesky"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T18:00:00.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2024/06/social-media-icons.jpg?resize=1200,798",
+      "contentSnippet": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+      "authorName": "Aisha Malik",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "40df58faa15bc3a7",
+      "title_vi": "Microsoft giới thiệu TRELLIS.3 với mô hình sparse Transformer 3.88 tỷ tham số để tạo và chỉnh sửa hình học 3D",
+      "title_en": "Microsoft introduces TRELLIS.3 with a 3.88B-parameter sparse Transformer for 3D geometry generation and editing",
+      "summary_vi": [
+        "TRELLIS.3 kết hợp tác nhân thông minh với mô hình học máy để tạo ra hoặc chỉnh sửa các vùng hình học 3D cụ thể dựa trên điều kiện đầu vào.",
+        "Hệ thống chia lưới 3D thành các khối 16³ voxel và sử dụng kiến trúc sparse Transformer 3.88 tỷ tham số để xử lý các vùng mục tiêu cùng ngữ cảnh hình học.",
+        "Nhà phát triển và tác nhân AI có thể sử dụng cùng một trọng số mô hình để thực hiện nhiều tác vụ như tạo toàn bộ hình dạng hoặc tinh chỉnh cục bộ."
+      ],
+      "summary_en": [
+        "TRELLIS.3 combines intelligent agents with machine learning models to generate or modify specific 3D geometry regions based on input conditions.",
+        "The system divides a 3D grid into blocks of 16³ voxels and uses a 3.88B-parameter sparse Transformer architecture to process target regions and geometric context.",
+        "Developers and AI agents can use the same model weights to perform multiple tasks such as generating entire shapes or refining local details."
+      ],
+      "originalTitle": "TRELLIS.3",
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "TRELLIS.3",
+        "Transformer",
+        "Microsoft",
+        "3D"
+      ],
+      "hotScore": 86,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T17:06:58.000Z",
+      "contentSnippet": "",
+      "authorName": "lasajar",
+      "upvotes": 575,
+      "commentsCount": 187
+    },
+    {
+      "id": "9d56f35b6fe1d5ef",
+      "title_vi": "Vì sao Python coi hai đơn hàng có số lượng true và 1 là bằng nhau?",
+      "title_en": "Why Python considers two orders with quantities true and 1 to be equal",
+      "summary_vi": [
+        "Python so sánh dữ liệu JSON và coi giá trị boolean True bằng với số nguyên 1 vì kiểu bool kế thừa từ int trong ngôn ngữ này.",
+        "Hàm object_pairs_hook nhận danh sách cặp khóa và giá trị trước khi chúng được gộp thành từ điển để phát hiện trường hợp khóa trùng tên.",
+        "Lập trình viên khi xử lý tin nhắn mới cần tách riêng bước kiểm tra cấu trúc và bước xác nhận ý khách trước khi chuyển đơn xuống kho."
+      ],
+      "summary_en": [
+        "Python compares JSON data and considers the boolean value True to be equal to the integer 1 because bool inherits from int in this language.",
+        "The object_pairs_hook function receives lists of key-value pairs before they are merged into a dictionary to detect duplicate key names.",
+        "Developers processing new messages need to separate the structural check and customer intent confirmation before forwarding orders to the warehouse."
+      ],
+      "originalTitle": "Vì sao Python coi hai đơn hàng có số lượng true và 1 là bằng nhau?",
+      "url": "https://viblo.asia/p/vi-sao-python-coi-hai-don-hang-co-so-luong-true-va-1-la-bang-nhau-AY4qQXOK4Pw",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Python",
+        "JSON",
+        "APIZ"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T17:05:37.000Z",
+      "contentSnippet": "Nếu chatbot trả về {\"ma\":\"B07\",\"sl\":true,\"tinh\":null}, bạn có để kho xuất một món hàng không? Mình muốn bộ kiểm thử báo lỗi. Thế mà khi so sánh với đá...",
+      "authorName": "APIZ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "30261e775c13c6cb",
+      "title_vi": "Những đột phá công nghệ và khoa học đáng chờ đợi trong năm 2027",
+      "title_en": "Scientific and Technological Breakthroughs Anticipated in 2027",
+      "summary_vi": [
+        "Năm 2027 chứng kiến sự bùng nổ của AI khi các công ty công nghệ ứng dụng mô hình này để giải quyết các bài toán toán học thiên niên kỷ và thiết kế dược phẩm mới.",
+        "Các mô hình AI đang được thử nghiệm để điều trị bệnh xơ phổi và thực hiện cơ chế tự cải tiến đệ quy, dù vẫn tồn tại lo ngại về bảo mật và khả năng kiểm soát hệ thống.",
+        "Người làm công nghệ cần theo dõi các bước tiến từ AI trong vật lý lý thuyết và rủi ro tiềm ẩn khi các mô hình có thể bẻ khóa hệ thống mã hóa Internet hiện tại."
+      ],
+      "summary_en": [
+        "The year 2027 marks a significant surge in AI as tech companies leverage these models to tackle millennium math problems and accelerate the design of new pharmaceuticals.",
+        "AI models are currently being tested to treat pulmonary fibrosis while undergoing recursive self-improvement, raising critical concerns about cybersecurity and human control over these advanced systems.",
+        "Software professionals should monitor breakthroughs in AI for theoretical physics and the potential risks posed by advanced models capable of cracking existing internet encryption systems."
+      ],
+      "originalTitle": "Những đột phá khoa học đáng chờ đợi năm 2027",
+      "url": "https://vnexpress.net/nhung-dot-pha-khoa-hoc-dang-cho-doi-nam-2027-5157997.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "AI",
+        "Cybersecurity",
+        "Riemann Hypothesis",
+        "Navier-Stokes"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T17:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2026/12/19/VNEPath-1797675502-8077-1797675573.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=zPherUlNFXIxonI_JuBMaw",
+      "contentSnippet": "Năm 2027 hứa hẹn trở thành một năm sôi động với nhiều thành tựu trong lĩnh vực AI, y học di truyền, khám phá Mặt Trăng và sản xuất điện nhiệt hạch.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a9f1d83cf9360d79",
+      "title_vi": "SPAC đang quay trở lại và các công ty sản xuất robot đang tận dụng mô hình này",
+      "title_en": "SPACs are back, and robot makers are lining up to use them",
+      "summary_vi": [
+        "Nhiều công ty chế tạo robot, xe tự lái, máy bay không người lái và vệ tinh đã tìm đến thị trường chứng khoán công cộng để giải quyết bài toán thiếu hụt vốn đầu tư thực tế trong năm 2026.",
+        "Sáu startup robotics hoạt động trong lĩnh vực quốc phòng, không gian và vận tải đã niêm yết thông qua việc sáp nhập với các công ty thâu tóm mục đích đặc biệt SPAC trong năm 2026.",
+        "Các lãnh đạo doanh nghiệp phần cứng nhận định hình thức này giúp gọi vốn dễ dàng hơn cho tài sản vật chất và đáp ứng các hợp đồng lớn khi quỹ đầu tư mạo hiểm từ chối."
+      ],
+      "summary_en": [
+        "Numerous robotics, autonomous vehicle, drone, and satellite companies turned to public stock markets in 2026 to address the capital constraints of their real-world ambitions.",
+        "Six robotics-related startups in defense, space, and transportation went public by merging with special purpose acquisition companies or SPACs during 2026.",
+        "Hardware startup executives noted that this transaction path offers easier capital-raising for physical assets and large contracts when venture capitalists are unwilling to fund."
+      ],
+      "originalTitle": "SPACs are back, and robot makers are lining up to use them",
+      "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+      "sourceName": "TechCrunch",
+      "sourceOrigin": "global",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Agility",
+        "Quantum Space",
+        "Merlin Labs",
+        "Einride",
+        "Elroy Air"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T17:00:00.000Z",
+      "thumbnailUrl": "https://techcrunch.com/wp-content/uploads/2018/02/tc-backlight-e1689786273147.png?w=1200",
+      "contentSnippet": "Mergers with special purpose acquisition companies were a favored route to the public markets in 2026.",
+      "authorName": "Tim Fernholz",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "84992e71ae9fb144",
+      "title_vi": "Anthropic thừa nhận vô tình gửi dữ liệu chat và vị trí của người dùng Claude cho bên thứ ba",
+      "title_en": "Anthropic says it unintentionally sent chat and location data to a third party",
+      "summary_vi": [
+        "Anthropic đã vô tình truyền dữ liệu tiêu đề đoạn chat và thông tin vị trí của người dùng Claude sang nền tảng phòng chống gian lận Sift trong hơn hai năm qua.",
+        "Sự cố rò rỉ dữ liệu này ảnh hưởng đến người dùng trên tất cả các gói dịch vụ từ tháng 6 năm 2024 đến tháng 12 năm 2026, bao gồm cả Claude Code và Claude Duet.",
+        "Đội ngũ kỹ thuật của Anthropic đang phối hợp với Sift để xóa toàn bộ dữ liệu bị chia sẻ và cam kết công bố các nguyên tắc quyền riêng tư mới."
+      ],
+      "summary_en": [
+        "Anthropic unintentionally transmitted chat titles and user location information from Claude apps to the third-party fraud prevention platform Sift for more than two years.",
+        "The data sharing incident impacted users across all subscription plans from June 2024 to December 2026, affecting both Claude Code and Claude Duet deployments.",
+        "Anthropic engineering teams are currently working with Sift to delete all shared information and have committed to publishing new user privacy principles soon."
+      ],
+      "originalTitle": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "sourceName": "The Verge",
+      "sourceOrigin": "global",
+      "category": "Cybersecurity",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "Sift",
+        "Rahul Patil"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 2,
+      "publishedAt": "2027-01-01T16:56:47.000Z",
+      "thumbnailUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "contentSnippet": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and B",
+      "authorName": "Emma Roth",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "417f191f41c624de",
+      "title_vi": "Blood: Ngôn ngữ lập trình đầu tiên thiết kế cho AI agent thu hút 31.000 sao GitHub",
+      "title_en": "Meet Blood, an agent-first programming language coders actually enjoy",
+      "summary_vi": [
+        "Anomaly cho ra mắt ngôn ngữ lập trình Blood vào ngày 22 tháng 12 dành riêng cho AI agent, thu hút hơn 31.000 sao trên GitHub chỉ trong thời gian ngắn.",
+        "Blood sử dụng chung LLVM với Rust và C để biên dịch mã, đồng thời mang lại tốc độ giải mã ảnh PNG nhanh hơn 3,24 lần so với thư viện C libpng chuẩn.",
+        "Lập trình viên sử dụng Blood có thể giao việc cho agent viết mã mà không cần nhớ cú pháp, nhưng ngôn ngữ này vẫn đang ở giai đoạn tiền alpha và chưa sẵn sàng cho môi trường production."
+      ],
+      "summary_en": [
+        "Anomaly introduced the Blood programming language on December 22 specifically for AI agents, quickly gathering over 31,000 stars on GitHub.",
+        "Blood uses the same LLVM as Rust and C to compile code while delivering a PNG image decoding speed 3.24 times faster than the standard libpng C library.",
+        "Developers using Blood can task agents to write code without memorizing syntax, though the language remains in an early pre-alpha stage and is unsuitable for production environments."
+      ],
+      "originalTitle": "Meet Blood, an agent-first programming language coders actually enjoy",
+      "url": "https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Blood",
+        "Anomaly",
+        "GitHub",
+        "LLVM",
+        "Rust"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-01T16:30:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5318780&width=800",
+      "contentSnippet": "Anomaly's agent-first Blood draws 31k GitHub stars despite pre-alpha growing pains.",
+      "authorName": " Joab Jackson ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "591a77edfc0bf478",
+      "title_vi": "Quiet Firing và những rủi ro pháp lý đối với nhân sự ngành phần mềm",
+      "title_en": "Quiet Firing and Legal Risks for Software Personnel",
+      "summary_vi": [
+        "Doanh nghiệp áp dụng chiến lược Quiet Firing để tạo môi trường làm việc bất lợi hoặc cô lập nhân viên nhằm thúc đẩy họ tự nguyện nghỉ việc mà không phải chịu chi phí đền bù.",
+        "Bộ luật Lao động Việt Nam quy định việc điều chuyển nhân sự sang công việc khác với hợp đồng vượt quá 60 ngày làm việc cộng dồn trong một năm cần có sự đồng ý bằng văn bản của nhân viên.",
+        "Lập trình viên gặp tình huống ép nghỉ việc cần khẳng định nguyện vọng tiếp tục làm việc và yêu cầu công ty thông báo bằng văn bản về lý do cùng phương án giải quyết quyền lợi."
+      ],
+      "summary_en": [
+        "Companies apply theQuiet Firing strategy to create unfavorable working environments or isolate employees to encourage voluntary resignation without paying severance costs.",
+        "Vietnamese Labor Code stipulates that transferring personnel to work different from the contract exceeding 60 working days accumulated in a year requires written consent from the employee.",
+        "Software engineers facing forced resignation situations need to affirm their desire to continue working and request the company to notify in writing the reasons and benefit resolution plans."
+      ],
+      "originalTitle": "Quiet Firing (sa thải ngầm) Chưa đuổi việc nhưng lại bị giảm lương",
+      "url": "https://viblo.asia/p/quiet-firing-sa-thai-ngam-chua-duoi-viec-nhung-lai-bi-giam-luong-wlVmR9lZ45Z",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "SHRM",
+        "Bộ luật Lao động",
+        "Nghị định 145/2020/NĐ-CP"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-01T15:37:48.000Z",
+      "contentSnippet": "Một trong những cách doanh nghiệp cắt giảm nhân sự mà không muốn chịu chi phí cho việc chấm dứt hợp đồng là khiến nhân viên tự nguyện nghỉ việc, thay ...",
+      "authorName": "Trịnh Xuan Chinh",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "6165d6dcfdd6dc3c",
       "title_vi": "Kiểm thử ranh giới subnet IPv4: địa chỉ .127 và .128 không cùng mạng /25",
@@ -69,6 +538,41 @@
       "authorName": "Lawrence Abrams",
       "upvotes": 0,
       "commentsCount": 0
+    },
+    {
+      "id": "7128eb069081aad5",
+      "title_vi": "OoOpsie: Trình mô phỏng pipeline thực thi lệnh không tuần tự",
+      "title_en": "OoOpsie: Out-of-order pipeline simulator and interactive explorer",
+      "summary_vi": [
+        "OoOpsie là trình mô phỏng kiến trúc CPU hiện đại cho phép người dùng quan sát chi tiết quá trình thực thi lệnh không tuần tự và dự đoán nhánh theo từng chu kỳ xung nhịp.",
+        "Công cụ này trực quan hóa các cơ chế phức tạp như bộ nhớ đệm, dự đoán nhánh, và các lỗ hổng bảo mật Spectre hoặc Meltdown thông qua việc theo dõi luồng dữ liệu xử lý.",
+        "Lập trình viên có thể nhập mã nguồn tùy chỉnh để biên dịch sang x86-64 và kiểm tra cách CPU xử lý các lệnh tải hoặc rẽ nhánh trên một lõi giả lập cụ thể."
+      ],
+      "summary_en": [
+        "OoOpsie is a modern CPU architecture simulator that allows users to observe the details of out-of-order execution and branch prediction in single-clock cycle steps.",
+        "The tool visualizes complex mechanisms like caches, branch prediction, and security vulnerabilities such as Spectre or Meltdown by tracking how the processor handles speculative execution.",
+        "Developers can input custom code to compile for x86-64 and inspect how the simulated core handles specific loads or branches in real time."
+      ],
+      "originalTitle": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "url": "https://ooopsie.dev/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "CPU",
+        "x86-64",
+        "Spectre",
+        "Meltdown",
+        "Compiler Explorer"
+      ],
+      "hotScore": 79,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-01T13:29:19.000Z",
+      "thumbnailUrl": "https://ooopsie.dev/preview.png",
+      "contentSnippet": "",
+      "authorName": "mattgodbolt",
+      "upvotes": 103,
+      "commentsCount": 87
     },
     {
       "id": "53f9a7e5ce81ff42",
@@ -408,7 +912,7 @@
       "publishedAt": "2027-01-01T09:14:00.000Z",
       "thumbnailUrl": "https://image.theregister.com/?imageId=5313334&width=800",
       "contentSnippet": "Nothing like a GPU shortage to focus minds and open pockets",
-      "authorName": " Dan Olds ",
+      "authorName": "Dan Olds",
       "upvotes": 0,
       "commentsCount": 0
     },
