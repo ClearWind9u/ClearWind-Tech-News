@@ -1,7 +1,513 @@
 {
-  "lastUpdated": "2027-01-02T04:17:05.932Z",
-  "totalArticles": 632,
+  "lastUpdated": "2027-01-02T12:55:58.450Z",
+  "totalArticles": 647,
   "articles": [
+    {
+      "id": "e805bd4fc09063f4",
+      "title_vi": "Làm chủ OpenAPI v2: Thiết kế Unified Error Schema và Response Headers trong Protobuf",
+      "title_en": "Mastering OpenAPI v2: Designing Unified Error Schema and Response Headers in Protobuf",
+      "summary_vi": [
+        "protoc-gen-openapiv2 hỗ trợ chuẩn hóa Responses trong OpenAPI v2 bằng cách thiết kế Unified Error Schema đồng nhất và khai báo chi tiết các Response Headers thực chiến chuẩn Production.",
+        "Plugin sử dụng json_schema.ref để thay thế rpcStatus bằng ApiError tùy chỉnh, đồng thời hỗ trợ khai báo ví dụ JSON trực tiếp trong file .proto qua cú pháp dấu nháy đơn.",
+        "Lập trình viên cần lưu ý cấu hình Access-Control-Expose-Headers trong lớp CORS để cho phép Swagger UI hiển thị được các header tùy chỉnh như X-RateLimit-* hoặc ETag."
+      ],
+      "summary_en": [
+        "protoc-gen-openapiv2 supports standardizing Responses in OpenAPI v2 by designing a unified Unified Error Schema and declaring detailed Response Headers for production-ready environments.",
+        "The plugin utilizes json_schema.ref to replace the default rpcStatus with custom ApiError and enables declaring JSON examples directly in .proto files using single quote syntax.",
+        "Developers must configure Access-Control-Expose-Headers in the CORS layer to ensure that Swagger UI can display custom headers such as X-RateLimit-* or ETag correctly."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 13/20] Làm chủ responses (Phần 2) — Gắn Unified Error Schema qua json_schema, khai báo Response Headers (Location, ETag, X-RateLimit-*) và Examples",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-1320-lam-chu-responses-phan-2-gan-unified-error-schema-qua-json-schema-khai-bao-response-headers-location-etag-x-ratelimit-va-examples-8X4EjyqBJN2",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "OpenAPI",
+        "Protobuf",
+        "REST API",
+        "gRPC-gateway",
+        "Go"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 8,
+      "publishedAt": "2027-01-02T12:24:41.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 13 1. Giải phẫu 3 mảnh ghép nâng cao của message Response: schema, headers và examples — cùng khác biệt cú pháp dễ nhầm giữa H...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "0f6ab75cc8e6a2db",
+      "title_vi": "Kiểm soát HTTP Status Code với responses và đồng bộ Runtime Go",
+      "title_en": "Control HTTP Status Codes with Responses and Sync Go Runtime",
+      "summary_vi": [
+        "Protoc-gen-openapiv2 tự động sinh hai mục 200 và default cho mọi RPC trong grpc-gateway, khiến tài liệu API thiếu các mã trạng thái thực tế.",
+        "Lập trình viên cần bật cờ disable_default_errors trong buf.gen.yaml, cấu hình responses trong file .proto và bổ sung WithForwardResponseOption cùng noContentResponseWriter trong Go.",
+        "Dự án openapiv2-lab chuẩn hóa trọn bộ CRUD để trả về đúng mã HTTP như 201 Created và 204 No Content mà không làm hỏng tài liệu Swagger."
+      ],
+      "summary_en": [
+        "Protoc-gen-openapiv2 automatically generates 200 and default entries for every RPC in grpc-gateway, causing API documentation to lack actual status codes.",
+        "Developers must enable the disable_default_errors flag in buf.gen.yaml, configure responses in .proto files, and add WithForwardResponseOption and noContentResponseWriter in Go.",
+        "The openapiv2-lab project standardizes the complete CRUD set to return exact HTTP codes like 201 Created and 204 No Content without breaking Swagger documentation."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 12/20] Kiểm soát HTTP Status Code với responses (Phần 1) — Chuẩn hóa 201, 204, 4xx, 5xx, cờ disable_default_responses và đồng bộ Runtime Go",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-1220-kiem-soat-http-status-code-voi-responses-phan-1-chuan-hoa-201-204-4xx-5xx-co-disable-default-responses-va-dong-bo-runtime-go-G24B87gWLz3",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "Go",
+        "gRPC",
+        "Swagger",
+        "Protobuf"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-02T12:24:32.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 12 1. Giải phẫu responses (Field 9) & Hành vi mặc định: Vì sao mọi endpoint đều tự mọc ra \"200\" và \"default\", và góc nhìn thực...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "aa7ec96df830e431",
+      "title_vi": "Làm chủ openapiv2_operation: Các ca biên về payload và xử lý multipart/form-data",
+      "title_en": "Mastering openapiv2_operation: Payload Edge Cases and multipart/form-data Handling",
+      "summary_vi": [
+        "Nhóm phát triển grpc-gateway và protoc-gen-openapiv2 hướng dẫn xử lý các ca biên về payload như google.protobuf.Empty, FieldMask, allow_delete_body và upload file multipart/form-data.",
+        "Plugin protoc-gen-openapiv2 ánh xạ google.protobuf.Empty thành đối tượng rỗng trong schema phản hồi và yêu cầu bật allow_delete_body=true để cho phép thân JSON trên HTTP DELETE.",
+        "Lập trình viên cần lưu ý protoc-gen-openapiv2 không hỗ trợ trực tiếp multipart/form-data nên phải kết hợp kiến trúc HandlePath để tích hợp Swagger UI và đặc tả tự động."
+      ],
+      "summary_en": [
+        "The development team for grpc-gateway and protoc-gen-openapiv2 provides guidance on handling payload edge cases such as google.protobuf.Empty, FieldMask, allow_delete_body, and multipart/form-data file uploads.",
+        "The protoc-gen-openapiv2 plugin maps google.protobuf.Empty to an empty object in response schemas and requires setting allow_delete_body=true to enable JSON bodies on HTTP DELETE.",
+        "Developers must note that protoc-gen-openapiv2 lacks direct support for multipart/form-data, thus requiring a HandlePath architecture to integrate Swagger UI and automated specifications."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 11/20] Các ca biên về Payload — Xử lý google.protobuf.Empty, FieldMask, allow_delete_body và giải pháp Upload File multipart/form-data với HandlePath",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-1120-cac-ca-bien-ve-payload-xu-ly-googleprotobufempty-fieldmask-allow-delete-body-va-giai-phap-upload-file-multipartform-data-voi-handlepath-RlL5eqPPLbB",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "grpc-gateway",
+        "protobuf",
+        "Swagger UI",
+        "Buf"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 5,
+      "publishedAt": "2027-01-02T12:24:23.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 11 1. google.protobuf.Empty: Hành vi sinh tham số và schema phản hồi 200 {} trong .swagger.json, cùng cấu hình buf.yaml để khô...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "2112403092ee1624",
+      "title_vi": "Làm chủ openapiv2_operation [Bài 10/20] Khai báo HTTP Request Header tùy chỉnh với parameters (HeaderParameter) — Nối Idempotency-Key & X-Tenant-ID xuyên suốt tới IncomingHeaderMatcher trong Go Gateway",
+      "title_en": "Mastering openapiv2_operation [Part 10/20] Declaring Custom HTTP Request Headers with parameters (HeaderParameter) — Connecting Idempotency-Key & X-Tenant-ID Through to IncomingHeaderMatcher in Go Gateway",
+      "summary_vi": [
+        "Trường parameters trong openapiv2_operation kết hợp runtime.WithIncomingHeaderMatcher của grpc-gateway v2 giúp truyền các HTTP Request Header tùy chỉnh như Idempotency-Key, X-Tenant-ID và X-Request-Timeout-Ms xuyên suốt tới tầng gRPC server Go.",
+        "Field số 14 của message Operation dùng HeaderParameter với 5 trường dữ liệu (name, description, type, format, required) và chỉ chấp nhận 4 kiểu string, number, integer, boolean, đồng thời cấm khai báo Accept, Content-Type, Authorization.",
+        "Hàm IncomingHeaderMatcher trong cmd/gateway/main.go cần so khớp theo strings.ToLower(key) do net/http đổi X-Tenant-ID thành X-Tenant-Id, giữ nhánh default gọi runtime.DefaultHeaderMatcher(key) và bổ sung các header vào Access-Control-Allow-Headers tránh bị CORS Preflight chặn."
+      ],
+      "summary_en": [
+        "The parameters field in openapiv2_operation combined with runtime.WithIncomingHeaderMatcher in grpc-gateway v2 passes custom HTTP Request Headers such as Idempotency-Key, X-Tenant-ID, and X-Request-Timeout-Ms through to the Go gRPC server.",
+        "Field 14 of the Operation message uses HeaderParameter with 5 fields (name, description, type, format, required), accepts only 4 types (string, number, integer, boolean), and prohibits declaring Accept, Content-Type, and Authorization.",
+        "IncomingHeaderMatcher in cmd/gateway/main.go must match using strings.ToLower(key) because net/http converts X-Tenant-ID to X-Tenant-Id, keep the default branch calling runtime.DefaultHeaderMatcher(key), and add custom headers to Access-Control-Allow-Headers to avoid CORS Preflight blocking."
+      ],
+      "originalTitle": "Làm chủ openapiv2_operation [Bài 10/20] Khai báo HTTP Request Header tùy chỉnh với parameters (HeaderParameter) — Nối Idempotency-Key & X-Tenant-ID xuyên suốt tới IncomingHeaderMatcher trong Go Gateway",
+      "url": "https://viblo.asia/p/lam-chu-openapiv2-operation-bai-1020-khai-bao-http-request-header-tuy-chinh-voi-parameters-headerparameter-noi-idempotency-key-x-tenant-id-xuyen-suot-toi-incomingheadermatcher-trong-go-gateway-7Z4DE3gyJnX",
+      "sourceName": "Viblo Tech",
+      "sourceOrigin": "vietnam",
+      "category": "Software Engineering",
+      "tags": [
+        "grpc-gateway",
+        "OpenAPI",
+        "Go",
+        "Protobuf",
+        "Swagger UI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 6,
+      "publishedAt": "2027-01-02T12:24:16.000Z",
+      "contentSnippet": "Cấu trúc nội dung Bài 10 1. Bài toán thực tế: Vì sao Idempotency-Key, X-Tenant-ID hay X-Correlation-ID không nên nhét vào Protobuf Request Message, ...",
+      "authorName": "Huy Hoàng",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "a090181cdb85661c",
+      "title_vi": "Ajax là mô hình Qwen 3.5 9B tinh chỉnh bởi pewdiepie",
+      "title_en": "Ajax is a fine-tuned Qwen 3.5 9B from pewdiepie",
+      "summary_vi": [
+        "Ajax xuất hiện dưới dạng mô hình Qwen 3.5 9B được tinh chỉnh để cải thiện khả năng tìm kiếm web và gọi công cụ.",
+        "Mô hình đạt điểm GAIA tăng thêm 15.0 phần trăm nhờ quá trình huấn luyện và đạt 54.7 phần trăm trong bộ khung Odysseus.",
+        "Kỹ sư phần mềm có thể chạy mô hình này hoàn toàn trên phần cứng cá nhân để đọc tệp và duyệt trang web."
+      ],
+      "summary_en": [
+        "Ajax appears as a fine-tuned Qwen 3.5 9B model designed to improve web searching and tool calling capabilities.",
+        "The model achieves a 15.0 percentage point GAIA score increase from training and reaches 54.7 percent within the Odysseus harness.",
+        "Software engineers can run this model entirely on their own hardware to read files and browse web pages."
+      ],
+      "originalTitle": "Ajax is a fine-tuned Qwen 3.5 9B from pewdiepie",
+      "url": "https://data.pewdiepie.com/",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Qwen",
+        "Ajax",
+        "GAIA"
+      ],
+      "hotScore": 75,
+      "readTimeMinutes": 1,
+      "publishedAt": "2027-01-02T11:58:16.000Z",
+      "contentSnippet": "",
+      "authorName": "wiradikusuma",
+      "upvotes": 59,
+      "commentsCount": 32
+    },
+    {
+      "id": "ae4fd90b85958661",
+      "title_vi": "Viettel Post phát triển robot giao hàng tự hành Delivery Car",
+      "title_en": "Viettel Post develops Delivery Car autonomous delivery robot",
+      "summary_vi": [
+        "Viettel Post đã hoàn tất quá trình nghiên cứu và thử nghiệm robot giao hàng tự hành mang tên Delivery Car do các kỹ sư Việt Nam phát triển để thương mại hóa vào năm 2027.",
+        "Delivery Car vận hành 24/7 với tốc độ tối đa 10 km/h, tải trọng lên tới 60 kg, dung tích chứa hàng 200 lít và gồm 12 ngăn tủ thông minh.",
+        "Khách hàng nhận bưu phẩm từ robot bằng mã QR hoặc mã OTP, trong khi robot sử dụng hệ thống định vị LiDAR 3D kết hợp cảm biến IMU và trí tuệ nhân tạo để điều hướng."
+      ],
+      "summary_en": [
+        "Viettel Post has completed research and testing of an autonomous delivery robot named Delivery Car developed by Vietnamese engineers for commercialization in 2027.",
+        "Delivery Car operates 24/7 with a maximum designed speed of 10 km/h, a total payload capacity of up to 60 kg, a 200-liter cargo volume, and 12 smart storage compartments.",
+        "Customers retrieve packages from the robot using a QR code or OTP code, while the robot uses a 3D LiDAR positioning system combined with IMU sensors and artificial intelligence to navigate."
+      ],
+      "originalTitle": "Một nghề quen thuộc với hàng triệu người Việt sắp có đối thủ đặc biệt: Làm việc 24/24, không cần trả lương, giao hàng chỉ trong 10 phút",
+      "url": "https://genk.vn/mot-nghe-quen-thuoc-voi-hang-trieu-nguoi-viet-sap-co-doi-thu-dac-biet-lam-viec-24-24-khong-can-tra-luong-giao-hang-chi-trong-10-phut-165270102174723281.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "Viettel Post",
+        "Delivery Car",
+        "AI",
+        "LiDAR"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-02T11:27:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/2/avatar1798886825048-179888682575983092307.jpg",
+      "contentSnippet": "Được chính các kỹ sư Việt Nam nghiên cứu và phát triển, thiết bị này có khả năng tự động sạc pin, vận chuyển hàng chục kg hàng hóa và giao cho nhiều khách hàng trong cùng một chuyến đi.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "ada019b5d528617c",
+      "title_vi": "Chiếm quyền SIM kết hợp deepfake và camera ảo để vượt xác thực ngân hàng",
+      "title_en": "SIM Swap combined with deepfake and virtual camera used to bypass banking authentication",
+      "summary_vi": [
+        "OCB phát cảnh báo về chiêu lừa đảo kết hợp chiếm quyền SIM, deepfake và camera ảo để giả mạo khách hàng.",
+        "Kẻ gian sử dụng SIM Swap để nhận mã OTP, kết hợp deepfake và VCam để qua mặt hệ thống nhận diện khuôn mặt.",
+        "Khách hàng cần liên hệ ngay nhà mạng khi điện thoại mất sóng bất thường và bảo vệ tuyệt đối mã OTP cùng thông tin cá nhân."
+      ],
+      "summary_en": [
+        "OCB issued a warning about a fraud scheme combining SIM swap, deepfake, and virtual cameras to impersonate customers.",
+        "Attackers use SIM Swap to intercept OTPs, combining deepfakes and VCam to bypass facial recognition security systems.",
+        "Customers must contact telecom operators immediately during unusual signal loss and strictly protect OTP codes and personal data."
+      ],
+      "originalTitle": "Chiếm quyền SIM, vượt sinh trắc học: Ngân hàng phát thông báo về chiêu lừa đảo rút sạch tiền trong tài khoản",
+      "url": "https://genk.vn/chiem-quyen-sim-vuot-sinh-trac-hoc-ngan-hang-phat-thong-bao-ve-chieu-lua-dao-rut-sach-tien-trong-tai-khoan-1652701021743212.chn",
+      "sourceName": "GenK",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "OCB",
+        "OCB OMNI"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T10:43:00.000Z",
+      "thumbnailUrl": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2027/1/2/avatar1798886440307-179888644088658855621.jpg",
+      "contentSnippet": "Chiếc điện thoại đột ngột mất sóng có thể không đơn thuần là lỗi mạng. OCB cảnh báo kẻ gian có thể kết hợp chiếm quyền SIM, deepfake và camera ảo để giả danh khách hàng, tìm cách vượt các lớp xác thực và chiếm đoạt tiền.",
+      "authorName": "GenK",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "88ed17ed2c5d752b",
+      "title_vi": "Trung tâm dữ liệu chuyển sang nguồn điện 800V DC và máyσ biến áp thể rắn để cấp nguồn cho AI",
+      "title_en": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
+      "summary_vi": [
+        "Các nhà vận hành trung tâm dữ liệu đang lên kế hoạch chuyển sang hệ thống phân phối điện một chiều 800 vôn để đáp ứng mật độ công suất ngày càng tăng của các máy chủ AI.",
+        "Nvidia Blackwell tiêu thụ tới 1200 oát mỗi chip, đẩy công suất một số giá đỡ máy chủ AI dự kiến đạt tới 1 mê-ga-oát, vượt xa mức 10 ki-lô-oát truyền thống.",
+        "Kỹ sư và các công ty năng lượng đang nghiên cứu giải pháp sử dụng tủ nguồn phụ sidecar và máy biến áp thể rắn nhằm giảm tổn thất năng lượng từ lưới điện."
+      ],
+      "summary_en": [
+        "Datacenter operators are planning a move to 800-volt DC power distribution in response to higher rack power densities driven by AI servers.",
+        "Nvidia Blackwell GPUs consume up to 1200 W each, pushing some planned AI racks to reach 1 MW compared to traditional racks operating at 10 kW or below.",
+        "Engineers and energy firms are exploring sidecar power cabinets and solid-state transformers to reduce energy losses across the power distribution chain."
+      ],
+      "originalTitle": "As AI cranks up datacenter voltage, solid-state transformers take the strain",
+      "url": "https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741",
+      "sourceName": "The Register",
+      "sourceOrigin": "global",
+      "category": "DevOps & Cloud",
+      "tags": [
+        "Nvidia",
+        "Schneider Electric",
+        "Infineon",
+        "SolarEdge",
+        "Siemens"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 4,
+      "publishedAt": "2027-01-02T10:15:00.000Z",
+      "thumbnailUrl": "https://image.theregister.com/?imageId=5317747&width=800",
+      "contentSnippet": "Megawatt GPU racks need more than a bigger plug so engineers are rethinking how to feed them",
+      "authorName": " Dan Robinson ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "1f7fbf579e26b8f5",
+      "title_vi": "Các nhà sản xuất PC tích trữ linh kiện trước lo ngại giá tăng và thiếu hụt nguồn cung",
+      "title_en": "PC manufacturers stockpile components amid concerns over price hikes and supply shortages",
+      "summary_vi": [
+        "Các nhà sản xuất máy tính như ASUS, Acer và MSI đang đẩy mạnh thu mua linh kiện nhằm hạn chế rủi ro gián đoạn sản xuất và kiểm soát chi phí.",
+        "Tổng giá trị hàng tồn kho của ba doanh nghiệp này vào cuối quý 3/2026 đạt 19,5 tỉ USD, trong đó ASUS chiếm 14,6 tỉ USD với phần lớn là nguyên vật liệu sản xuất.",
+        "Các doanh nghiệp dự kiến sử dụng bộ xử lý ít nhân hoặc bộ nhớ thông số thấp hơn trên các dòng máy 2027 để đối phó với chi phí RAM và SSD đang tăng cao."
+      ],
+      "summary_en": [
+        "Computer manufacturers including ASUS, Acer, and MSI are aggressively stockpiling components to mitigate production risks and manage rising costs.",
+        "The combined inventory value of these three firms reached 19.5 billion USD by the end of Q3 2026, with ASUS accounting for 14.6 billion USD primarily in production materials.",
+        "Companies are considering utilizing lower-core processors or reduced-spec memory in 2027 product lines to navigate the impacts of surging RAM and SSD prices."
+      ],
+      "originalTitle": "Các nhà sản xuất PC đua nhau gom linh kiện trước nguy cơ tăng giá",
+      "url": "https://thanhnien.vn/cac-nha-san-xuat-pc-dua-nhau-gom-linh-kien-truoc-nguy-co-tang-gia-18527010215250581.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Tech Trends & Startups",
+      "tags": [
+        "ASUS",
+        "Acer",
+        "MSI",
+        "PC",
+        "TrendForce"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T09:51:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/2/tech-warehouse-growth-scene-17988759496561739534396-0-0-960-1536-crop-17988759660502100562014.png",
+      "contentSnippet": "Giá trị linh kiện tồn kho của ba thương hiệu PC lớn tại Đài Loan tăng gần 140%, trong khi nhu cầu mua máy tính đang có dấu hiệu suy yếu.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "3a719010b62f9499",
+      "title_vi": "Macintosh đời 1990 hoạt động bình thường sau hai năm để ngoài trời",
+      "title_en": "1990s Macintosh remains functional after being left on a roof for two years",
+      "summary_vi": [
+        "YouTuber CelGenStudios đã thực hiện thử nghiệm để một chiếc Macintosh Classic trên mái nhà liên tục trong vòng 2 năm để kiểm tra độ bền.",
+        "Thiết bị đời cũ của Apple vẫn khởi động được dù xuất hiện tình trạng màn hình nhấp nháy cùng một số lỗi nhỏ tại ổ đĩa mềm sau thời gian dài chịu mưa nắng.",
+        "Người dùng các dòng MacBook hiện đại cần lưu ý rằng thiết bị ngày nay không có khả năng chống nước và dễ bị hư hỏng linh kiện nếu để trong môi trường nắng nóng."
+      ],
+      "summary_en": [
+        "YouTuber CelGenStudios conducted an experiment by leaving a Macintosh Classic on a roof for two years to test its long-term durability.",
+        "The vintage Apple computer remained functional despite experiencing occasional screen flickering and minor hardware issues with the floppy disk drive after being exposed to the elements.",
+        "Users of modern MacBooks should note that current models lack water resistance and are susceptible to screen or battery damage if left in harsh heat or improper environments."
+      ],
+      "originalTitle": "Macintosh thập niên 1990 để trên mái nhà 2 năm vẫn chạy được",
+      "url": "https://thanhnien.vn/macintosh-thap-nien-1990-de-tren-mai-nha-2-nam-van-chay-duoc-185270102102927042.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Mobile & Web",
+      "tags": [
+        "Apple",
+        "Macintosh",
+        "MacBook",
+        "Hardware"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T08:53:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/2/mac-17988606338191538929852-0-32-438-733-crop-1798860679848723859289.jpg",
+      "contentSnippet": "Thử nghiệm của một YouTuber gây ấn tượng về độ bền của máy tính Apple Macintosh đời cũ.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "37250d1e325a9a92",
+      "title_vi": "Phần mềm độc hại đào tiền ảo ẩn mình hai năm trên Windows 11",
+      "title_en": "Cryptojacking Malware Hides on Windows 11 for Two Years",
+      "summary_vi": [
+        "Người dùng Reddit u/-magnanimous phát hiện một phần mềm độc hại đào tiền ảo hoạt động âm thầm trong hệ thống Windows 11 suốt 817 ngày.",
+        "Mã độc này giả dạng tiến trình WindowsService.exe trong thư mục %LocalAppData%\\Updates để đánh lừa người dùng và ẩn mình khỏi Task Manager.",
+        "Chủ sở hữu máy tính cần cảnh giác với các dấu hiệu như CPU quá tải, quạt tản nhiệt kêu to hoặc nhiệt độ máy bất thường dù máy đang ở trạng thái nghỉ."
+      ],
+      "summary_en": [
+        "A Reddit user known as u/-magnanimous discovered a cryptojacking malware that operated silently on their Windows 11 system for 817 days.",
+        "The malicious software camouflaged itself as a system process named WindowsService.exe within the %LocalAppData%\\Updates directory to evade detection in Task Manager.",
+        "Computer users should remain vigilant for symptoms like high CPU usage, noisy cooling fans, or abnormal system temperatures while the device is idling."
+      ],
+      "originalTitle": "Phần mềm độc hại đào tiền ảo ẩn mình hai năm trên Windows 11",
+      "url": "https://thanhnien.vn/phan-mem-doc-hai-dao-tien-ao-an-minh-hai-nam-tren-windows-11-185270102112429558.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Windows 11",
+        "Malware",
+        "Cryptojacking",
+        "WindowsService.exe"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T08:36:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/2/hidden-cryptominer-running-on-windows-11-1798863925801383562500-0-128-1080-1856-crop-1798864055743489203212.jpg",
+      "contentSnippet": "Đội lốt tiến trình WindowsService.exe, phần mềm độc hại còn 'sống sót' qua cả lần cài lại hệ điều hành Windows 11.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "f54d9626dd3dc6fe",
+      "title_vi": "Maple Mono 8 ra mắt font chữ lập trình bo tròn mã nguồn mở với trọng lượng biến đổi",
+      "title_en": "Maple Mono 8 released as an open-source rounded monospace font with variable weight",
+      "summary_vi": [
+        "Maple Mono 8 phát hành font chữ monospace bo tròn dành riêng cho việc viết mã, thiết bị terminal và các cuộc trò chuyện AI.",
+        "Maple Mono 8 tích hợp các chữ nghiêng biểu cảm, tính năng nối chữ thông minh và căn chỉnh CJK tỷ lệ 2:1 vô cùng nghiêm ngặt.",
+        "Lập trình viên chỉ cần sử dụng tiếng Latin nên bắt đầu với phiên bản static TTF của dòng Maple Mono."
+      ],
+      "summary_en": [
+        "Maple Mono 8 released a rounded monospace font designed specifically for coding environments, terminals, and AI conversations.",
+        "Maple Mono 8 features expressive italics, smart ligatures, and a strict 2:1 CJK alignment for multilingual developers.",
+        "Latin-only coders should start with the static TTF version of Maple Mono as recommended in the release guide."
+      ],
+      "originalTitle": "Maple Mono 8: open-source rounded monospace font with variable weight",
+      "url": "https://font.subf.dev/?v=8",
+      "sourceName": "Hacker News",
+      "sourceOrigin": "global",
+      "category": "Software Engineering",
+      "tags": [
+        "Maple Mono",
+        "Font",
+        "Terminal"
+      ],
+      "hotScore": 78,
+      "readTimeMinutes": 1,
+      "publishedAt": "2027-01-02T08:15:53.000Z",
+      "thumbnailUrl": "https://font.subf.dev/og-image.png",
+      "contentSnippet": "",
+      "authorName": "gpessia",
+      "upvotes": 123,
+      "commentsCount": 39
+    },
+    {
+      "id": "d5fca194ff154bfa",
+      "title_vi": "Moore Threads giới thiệu card đồ họa MTT S180 với 96 GB VRAM",
+      "title_en": "Moore Threads unveils MTT S180 graphics card with 96GB VRAM",
+      "summary_vi": [
+        "Moore Threads chính thức giới thiệu mẫu card đồ họa cao cấp MTT S180 tại hội nghị MUSA Developer Conference 2026 với thiết kế kiến trúc Huagang hai die GPU.",
+        "MTT S180 sở hữu bộ nhớ đồ họa lên đến 96 GB VRAM cùng băng thông 920 GB/giây và đạt hiệu năng tính toán lý thuyết FP32 ở mức 57,6 TFLOPS.",
+        "Người dùng chuyên sâu về mô hình ngôn ngữ lớn có thể tận dụng dung lượng VRAM khổng lồ này để chạy AI cục bộ mà không cần phụ thuộc vào dịch vụ đám mây."
+      ],
+      "summary_en": [
+        "Moore Threads officially introduced the high-end MTT S180 graphics card at the MUSA Developer Conference 2026 featuring a dual-die Huagang architecture design.",
+        "MTT S180 provides 96GB of VRAM with 920GB/s memory bandwidth and achieves a theoretical FP32 compute performance of 57.6 TFLOPS.",
+        "Developers working with large language models can utilize this massive VRAM capacity to execute AI workloads locally without needing to rely on cloud services."
+      ],
+      "originalTitle": "Trung Quốc phát triển card đồ họa có VRAM gấp 3 lần RTX 5090",
+      "url": "https://thanhnien.vn/trung-quoc-phat-trien-card-do-hoa-co-vram-gap-3-lan-rtx-5090-185270102141309122.htm",
+      "sourceName": "Thanh Niên Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "AI & Machine Learning",
+      "tags": [
+        "Moore Threads",
+        "GPU",
+        "VRAM",
+        "AI",
+        "Nvidia"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T08:11:00.000Z",
+      "thumbnailUrl": "https://images2.thanhnien.vn/zoom/600_315/528068263637045248/2027/1/2/moore-threads-mtt-s180-gpu-1-728x410-1798873778675450659514-0-32-410-688-crop-17988737848291888871485.jpg",
+      "contentSnippet": "Với dung lượng bộ nhớ gấp ba lần dòng card đồ họa GeForce cao cấp nhất của Nvidia, Moore Threads đang hướng đến cả game thủ lẫn người dùng AI.",
+      "authorName": "Thanh Niên Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "afafb0b0d33ed212",
+      "title_vi": "Google xác nhận bị hacker đánh cắp mã nguồn hai mô hình AI Gemini",
+      "title_en": "Google confirms source code theft of two Gemini AI models",
+      "summary_vi": [
+        "Google vừa chính thức xác nhận hệ thống của họ bị hacker đột nhập, dẫn đến việc mã nguồn của hai mô hình AI tiên tiến bị đánh cắp trong khoảng thời gian từ ngày 24-25/12.",
+        "Kẻ tấn công đã khai thác lỗ hổng để truy cập vào hệ thống đám mây dùng thử nghiệm, lấy đi mã nguồn của Gemini 4 Hydrogen và Gemini 4 Carbon vừa phát hành tháng 11.",
+        "Google hiện đã chặn đứng sự xâm nhập và đang hợp tác với cơ quan thực thi pháp luật, đồng thời khẳng định dữ liệu khách hàng cùng các mô hình thế hệ tiếp theo vẫn an toàn."
+      ],
+      "summary_en": [
+        "Google has officially confirmed that its systems were breached, resulting in the theft of source code for two advanced AI models between December 24 and December 25.",
+        "The attacker exploited a vulnerability to access the cloud system used for testing, stealing the source code of Gemini 4 Hydrogen and Gemini 4 Carbon released in November.",
+        "Google has since blocked the intruder and is collaborating with law enforcement, confirming that customer data and unreleased next-generation models remain secure."
+      ],
+      "originalTitle": "Hacker đánh cắp mã nguồn Google Gemini",
+      "url": "https://znews.vn/hacker-danh-cap-ma-nguon-google-gemini-post1706953.html",
+      "sourceName": "Zing News Công nghệ",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "Google",
+        "Gemini",
+        "Cybersecurity",
+        "AI",
+        "Cloud"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T07:10:05.000Z",
+      "thumbnailUrl": "https://photo.znews.vn/w660/Uploaded/pqmcbzwv/2026_12_30/tgy4ahh5rm7pt50u7xle.jpeg",
+      "contentSnippet": "Đây là lần đầu tiên một nhà phát triển trí tuệ nhân tạo (AI) lớn xác nhận mã nguồn độc quyền của họ bị người ngoài đánh cắp.",
+      "authorName": "Zing News Công nghệ",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
+    {
+      "id": "8e354c4ac25f9a70",
+      "title_vi": "Tin tặc phát triển bộ mã độc d0wnp0ur nhắm vào lỗ hổng iOS",
+      "title_en": "Hackers develop d0wnp0ur exploit targeting iOS vulnerabilities",
+      "summary_vi": [
+        "iVerify và Report URI cảnh báo một nhóm tin tặc ẩn danh đang thử nghiệm bộ mã độc d0wnp0ur khai thác hai lỗ hổng iOS trên các trang web từ ngày 28/12.",
+        "iVerify ước tính 350 triệu thiết bị chạy iOS 27.0 đến iOS 27.2.1 chưa được vá lỗi đối mặt nguy cơ tấn công khi mã độc đã được chỉnh sửa 433 lần tính đến ngày 30/12.",
+        "Người dùng sở hữu iPhone chưa nâng cấp lên iOS 27.3 cần nhanh chóng cập nhật thiết bị vì d0wnp0ur có thể xâm nhập tự động mà không cần nạn nhân bấm vào liên kết."
+      ],
+      "summary_en": [
+        "iVerify and Report URI warn that an anonymous hacker group has been testing the d0wnp0ur exploit targeting two iOS vulnerabilities on websites since December 28.",
+        "iVerify estimates that 350 million devices running iOS 27.0 through iOS 27.2.1 remain unpatched and at risk as the malware code was modified 433 times by December 30.",
+        "Users holding unpatched iPhones should update to iOS 27.3 immediately because d0wnp0ur can execute automatically without requiring victims to click any malicious links."
+      ],
+      "originalTitle": "Tin tặc tìm cách khai thác lỗ hổng iOS, đe dọa 350 triệu iPhone",
+      "url": "https://vnexpress.net/tin-tac-tim-cach-khai-thac-lo-hong-ios-de-doa-350-trieu-iphone-5162766.html",
+      "sourceName": "VnExpress Số Hóa",
+      "sourceOrigin": "vietnam",
+      "category": "Cybersecurity",
+      "tags": [
+        "iOS",
+        "Apple",
+        "iVerify"
+      ],
+      "hotScore": 50,
+      "readTimeMinutes": 3,
+      "publishedAt": "2027-01-02T05:00:00.000Z",
+      "thumbnailUrl": "https://vcdn1-vnexpress.vnecdn.net/2027/01/02/Apple-Store-TQ-53-3291-1798858261.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=4xm2WYfsfGqicS8NYOi2ZQ",
+      "contentSnippet": "Các nhà nghiên cứu bảo mật cảnh báo tin tặc đang cấp tốc phát triển một công cụ khai thác lỗ hổng mới có khả năng đe dọa hàng trăm triệu điện thoại iPhone.",
+      "authorName": "VnExpress Số Hóa",
+      "upvotes": 0,
+      "commentsCount": 0
+    },
     {
       "id": "228d7545e8dd5f73",
       "title_vi": "Những quy định người dùng mạng xã hội cần biết trong năm 2027",
